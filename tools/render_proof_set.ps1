@@ -1999,11 +1999,13 @@ if ($editionNumber -ge 4) {
 </section>
 '@
     if ($editionNumber -ge 33) {
+        # The literal here-string inherits the checkout line endings. Match both LF and CRLF.
+        $searchLineBreak = if ($searchShell.Contains("`r`n")) { "`r`n" } else { "`n" }
         $searchShell = $searchShell.Replace(
             '<div class="proof-search__controls">',
             '<div class="proof-search__controls proof-search__controls--families">'
         ).Replace(
-            '</div>' + "`n" + '<p id="proof-search-status"',
+            '</div>' + $searchLineBreak + '<p id="proof-search-status"',
             @'
 <label for="proof-search-view">Result view
 <select id="proof-search-view"><option value="families">Table families</option><option value="records">All records</option></select>
@@ -2013,6 +2015,11 @@ if ($editionNumber -ge 4) {
 <p id="proof-search-status"
 '@
         )
+        foreach ($control in @('query', 'kind', 'domain', 'view', 'status', 'results')) {
+            if ([regex]::Matches($searchShell, ('id="proof-search-' + $control + '"')).Count -ne 1) {
+                throw "Missing or duplicated search element proof-search-$control"
+            }
+        }
     }
     $htmlText = $htmlText.Replace('</head>', "<style>`n$searchCss`n</style>`n</head>")
     $navigationIndex = $htmlText.IndexOf('<nav id="TOC"', [System.StringComparison]::Ordinal)
@@ -4033,11 +4040,12 @@ $(if ($formariumIdentityPreview) { '<p><strong>Public feedback name for Factoriu
 </div>
 </section>
 "@
+        $homeTableCount = @($searchRecords | Where-Object { $_.recordClass -eq "canonical-entry" }).Count
         $compactContentsSection = @"
 
 <section id="contents" class="site-contents site-contents--compact">
 <h2>Keep exploring</h2>
-<p>Browse all 304 A-Z entries, read the condensed book, or open the Pointer index.</p>
+<p>Browse $homeTableCount Tables A-Z, read the condensed book, or explore $($pointerRecords.Count) pointers.</p>
 <div class="site-book-card__actions">
 <a class="site-book-card__primary" href="tables.html">Browse A-Z</a>
 <a href="book.html">Read The Formarium</a>
