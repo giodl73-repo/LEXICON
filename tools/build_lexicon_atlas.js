@@ -1,6 +1,6 @@
 "use strict";
 
-// source: guides/atlas/collection.json and its 30 candidate guide files.
+// source: guides/atlas/collection.json and the candidate guides named there.
 // Generated reading copies, backlinks and trace receipts are checked, never
 // used as inputs to the comparisons.
 const assert = require("node:assert/strict");
@@ -75,8 +75,9 @@ function renderGuide({ recipe, results }, catalog) {
 function renderIndex(collection, guides) {
   const lines = [
     "# Lexicon Atlas", "",
-    "Thirty ways to compare two readings of a question. In each of the 100 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
+    "Seventy-five ways to compare two readings of a question. In each of the 275 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
     "Start with [road safety](who-is-counted.md#road-safety), transfer the checks to [program effectiveness](who-is-counted.md#program-effectiveness), then find their limit in [rule fairness](who-is-counted.md#rule-fairness).", "",
+    "For Wave 2, compare [a waiting-time claim](align-the-care-clock.md#earlier-offer), [shared electricity reserves](stress-a-shared-power-budget.md#library-and-studio) and [what an exhibition catalog proves](follow-a-museum-object.md#second-stop). Follow a case back to the exact senses used in its checks.", "",
     "A selected reading has support for the stated purpose. A retained option stays plausible. A rejected reading fails on the stated evidence, an unresolved one needs information, and a reading outside a changed question is marked not applicable.", "",
   ];
   let n = 0;
@@ -117,8 +118,10 @@ function loadCollection(catalog) {
       guides.set(id, { recipe, results, file });
     }
   }
-  assert.equal(guides.size, 30);
-  assert.equal(cases.size, 100);
+  assert.equal(collection.wave, 2);
+  assert.equal(collection.sections.length, 13);
+  assert.equal(guides.size, 75);
+  assert.equal(cases.size, 275);
   const actual = fs.readdirSync(path.join(root, folder)).filter(file =>
     file.endsWith(".json") && !["collection.json", "ledger.json"].includes(file)).sort();
   assert.deepEqual(actual, [...guides.keys()].map(id => id + ".json").sort(), "unregistered guide file");
@@ -179,7 +182,9 @@ function build(check) {
     ledger.guides.push(receipt);
   }
   assert.equal(sha(fs.readFileSync(binary)), nativeSha, "native binary changed during replay");
-  const added = load("reference/lexicon-collection-wave-1-admissions-v1.json").entries;
+  const added = [1, 2].flatMap(wave =>
+    load("reference/lexicon-collection-wave-" + wave + "-admissions-v1.json").entries);
+  assert.equal(added.length, 317);
   for (const record of added) assert(entries.has(record.id), "new entry without any case " + record.id);
   counts.entriesUsed = entries.size;
   counts.sensesUsed = [...matrix.values()].filter(m => m.size > 0).length;

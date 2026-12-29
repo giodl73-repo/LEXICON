@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "preserve-the-assertion",
+    "title": "Did the summary keep the original assertion?",
+    "reader": "An editor carrying observations from a source into a report.",
+    "method": "Identify exactly what the statement is about. Then list the qualifications the source requires, including who made the observation, which time it describes and how wide the claim is. Compare the draft with that inventory.",
+    "limit": "Matching labels tests the recorded interpretation. An ambiguous sentence may need clarification from its author before either reading can be selected.",
+    "checks": [
+      {
+        "id": "subject",
+        "operation": "same",
+        "observed": "Referent in the summary",
+        "criterion": "Referent in the source",
+        "senses": [
+          "sense:observation-grain/row-grain",
+          "sense:timestamp-semantics/event-timestamp",
+          "sense:evidential-marking/evidential-source",
+          "sense:quantifier-scope/quantifier-domain"
+        ]
+      },
+      {
+        "id": "qualifiers",
+        "operation": "covers",
+        "observed": "Qualifications preserved",
+        "criterion": "Qualifications the source requires",
+        "senses": [
+          "sense:observation-grain/compound-observation-key",
+          "sense:timestamp-semantics/utc-offset",
+          "sense:evidential-marking/reported-evidential",
+          "sense:quantifier-scope/scope-countermodel"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "double-depth",
+      "question": "Can the lake bulletin reproduce the surface reading with its present label?",
+      "observations": "The source identifies station M at noon and distinguishes surface and bottom temperatures. The bulletin prints the surface value as station M at noon. The editor requires a label that selects one source row.",
+      "proposal": "The label uniquely identifies the reading.",
+      "rival": "The label could refer to either depth.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:observation-grain/row-grain",
+          "observed": "station M",
+          "criterion": "station M",
+          "reason": "Both readings share the station."
+        },
+        "qualifiers": {
+          "sense": "sense:observation-grain/compound-observation-key",
+          "observed": [
+            "noon"
+          ],
+          "criterion": [
+            "noon",
+            "surface"
+          ],
+          "reason": "The stated time leaves two levels until depth is supplied."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-scope/description-target",
+          "reason": "The description concerns a reading at one level in the water column."
+        }
+      ],
+      "judgment": "The number may have been copied accurately. Its label still fails to identify the row.",
+      "revision": {
+        "check": "qualifiers",
+        "field": "observed",
+        "value": [
+          "noon",
+          "surface"
+        ],
+        "evidence": "The editor adds surface to the noon label.",
+        "judgment": "Station, time and depth select the intended row in this table. Preserve the variable as well if more measures are combined later."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "delayed-packet",
+      "question": "Does the summary give the sensor event time?",
+      "observations": "The bulletin labels 14:10 UTC on 6 May as the event. A field glossary identifies the timestamp as event time. The source and summary both specify UTC and the date.",
+      "proposal": "The time belongs to the observation.",
+      "rival": "The time might instead refer to server receipt.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:timestamp-semantics/event-timestamp",
+          "observed": "observation",
+          "criterion": "observation",
+          "reason": "The downstream label describes the event at the sensor."
+        },
+        "qualifiers": {
+          "sense": "sense:timestamp-semantics/utc-offset",
+          "observed": [
+            "UTC",
+            "6 May"
+          ],
+          "criterion": [
+            "UTC",
+            "6 May"
+          ],
+          "reason": "An explicit date and time standard keep the instant interpretable."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-instant",
+          "reason": "An instant can label different steps in the record's history."
+        }
+      ],
+      "judgment": "The current glossary supports the bulletin label. Check which version of the exporter produced this row.",
+      "revision": {
+        "check": "subject",
+        "field": "criterion",
+        "value": "server receipt",
+        "evidence": "The correct version of the glossary identifies this column as arrival at the server.",
+        "judgment": "The bulletin assigns receipt to the wrong event. Recover the device field before stating when the sensor took the reading."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "ranger-message",
+      "question": "Can the field note be attributed to the caller as an eyewitness?",
+      "observations": "The caller clearly marks the ridge closure as something the ranger reported. The desk summary says the caller observed it. Both accounts refer to the ridge gate.",
+      "proposal": "The summary preserves the reported basis.",
+      "rival": "The summary upgrades a relay into direct testimony.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:evidential-marking/evidential-source",
+          "observed": "ridge gate",
+          "criterion": "ridge gate",
+          "reason": "The event under discussion stays fixed."
+        },
+        "qualifiers": {
+          "sense": "sense:evidential-marking/reported-evidential",
+          "observed": [
+            "caller attribution"
+          ],
+          "criterion": [
+            "caller attribution",
+            "ranger report"
+          ],
+          "reason": "The source chain includes a report from the ranger."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/paraphrase",
+          "reason": "A paraphrase can preserve the event while altering the speaker's basis for knowing it."
+        }
+      ],
+      "judgment": "The eyewitness wording goes beyond the caller's statement. Keep the two speakers distinct.",
+      "revision": {
+        "check": "qualifiers",
+        "field": "observed",
+        "value": [
+          "caller attribution",
+          "ranger report"
+        ],
+        "evidence": "The revision reads that the caller relayed the ranger's report of a closure.",
+        "judgment": "The revision preserves the information route. It leaves the ranger's own access to the event open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "not-every-gauge",
+      "question": "Does the headline preserve the auditor's claim about all gauges?",
+      "observations": "The report says that universal success is false for the west wing. The headline says that every gauge failed. The reporter's list of possible outcomes excludes a mixture.",
+      "proposal": "The headline has the same force as the report.",
+      "rival": "The headline rules out an outcome the report allows.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:quantifier-scope/quantifier-domain",
+          "observed": "west wing gauges",
+          "criterion": "west wing gauges",
+          "reason": "Both statements cover the same equipment."
+        },
+        "qualifiers": {
+          "sense": "sense:quantifier-scope/scope-countermodel",
+          "observed": [
+            "all fail"
+          ],
+          "criterion": [
+            "all fail",
+            "mixed"
+          ],
+          "reason": "A mixture is a counterexample to equivalence under the binary scoring rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meaning-reference-interpretation-use/interpretation-act",
+          "reason": "The construction determines what the report denies."
+        }
+      ],
+      "judgment": "The headline strengthens the claim. A single passing gauge alongside a failure exposes the difference.",
+      "revision": {
+        "check": "subject",
+        "field": "observed",
+        "value": "all building gauges",
+        "evidence": "The publisher expands the headline to cover every gauge in the building.",
+        "judgment": "The negative is still too strong and the domain has widened. Correct both before publication."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

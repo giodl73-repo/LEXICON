@@ -1,0 +1,172 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-a-diversified-plot",
+    "title": "How many distinct contributions did a plot supply?",
+    "reader": "A reader comparing the variety and productivity of land uses.",
+    "method": "List the components the comparison requires. Count eligible components once at the intended scale, then inspect the reference used for each contribution. Keep simultaneous mixtures separate from successive uses of the same ground.",
+    "limit": "Meeting a minimum count establishes the scope of a comparison. A claim about benefits still needs the distribution of abundances, yields or costs.",
+    "checks": [
+      {
+        "id": "components",
+        "operation": "at-least",
+        "observed": "Distinct eligible components recorded",
+        "criterion": "Components needed for the comparison",
+        "unit": "components",
+        "senses": [
+          "sense:species-diversity/observed-richness",
+          "sense:land-equivalent-ratio/sole-crop-reference",
+          "sense:cropping-intensity/harvest-cycle"
+        ]
+      },
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Reference used in the account",
+        "criterion": "Reference required by the question",
+        "senses": [
+          "sense:species-diversity/sampling-completeness",
+          "sense:land-equivalent-ratio/mixed-component-yield",
+          "sense:cropping-intensity/physical-crop-area"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "meadow-list",
+      "question": "Can the second meadow enter a comparison restricted to four or more species under equal effort?",
+      "observations": "Both meadows have ten equal-area quadrats. The first has five recorded species. The second lists four after merging repeat observations. The comparison requires four distinct species per meadow.",
+      "proposal": "The second meadow meets the comparison rule.",
+      "rival": "Two names may represent one species.",
+      "inputs": {
+        "components": {
+          "sense": "sense:species-diversity/observed-richness",
+          "observed": 4,
+          "criterion": 4,
+          "reason": "The smaller list determines eligibility in this exercise."
+        },
+        "reference": {
+          "sense": "sense:species-diversity/sampling-completeness",
+          "observed": "ten quadrats",
+          "criterion": "ten quadrats",
+          "reason": "Matched effort defines the sampling reference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ecosystem-habitat-niche-food-web-interdependence/ecological-community",
+          "reason": "The claim concerns composition within each sampled community."
+        }
+      ],
+      "judgment": "The second meadow meets the threshold on the recorded list. Evenness still needs counts.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": 3,
+        "evidence": "A review of the names confirms that two entries are synonyms for the same species.",
+        "judgment": "Count three distinct species in the second meadow and exclude it from this restricted comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "grain-beans",
+      "question": "Can the trial compute a two-crop land equivalent against same-season stands?",
+      "observations": "Grain and bean yields are recorded per mixed hectare. A comparable sole grain yield is available from this season. The only sole bean figure comes from an earlier season. The trial counts same-season controls only.",
+      "proposal": "Both component ratios can be calculated under the trial rule.",
+      "rival": "A sole-crop benchmark is missing from this season.",
+      "inputs": {
+        "components": {
+          "sense": "sense:land-equivalent-ratio/sole-crop-reference",
+          "observed": 1,
+          "criterion": 2,
+          "reason": "Every component needs its own eligible sole yield."
+        },
+        "reference": {
+          "sense": "sense:land-equivalent-ratio/mixed-component-yield",
+          "observed": "whole mixed hectare",
+          "criterion": "whole mixed hectare",
+          "reason": "The mixed outputs use the common land denominator."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:crop-diversification/intercropping",
+          "reason": "The crops share space during the season rather than alternating across years."
+        }
+      ],
+      "judgment": "The grain component is supported. The earlier bean stand falls outside the trial definition.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": 2,
+        "evidence": "An overlooked same-season bean control supplies a positive yield under the same field conditions.",
+        "judgment": "Both partial ratios now have defined benchmarks. Add them to evaluate the land comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-seasons",
+      "question": "Does the table document two cycles relative to the farm's physical area?",
+      "observations": "The ledger verifies a spring and autumn crop on the same plot. Its denominator is the sum of the two harvest areas. The question requires at least two cycles measured against the distinct plot area.",
+      "proposal": "The table supplies the requested physical-area comparison.",
+      "rival": "The second use has also entered the denominator.",
+      "inputs": {
+        "components": {
+          "sense": "sense:cropping-intensity/harvest-cycle",
+          "observed": 2,
+          "criterion": 2,
+          "reason": "Two separate crop occupations meet the cycle requirement."
+        },
+        "reference": {
+          "sense": "sense:cropping-intensity/physical-crop-area",
+          "observed": "summed harvest areas",
+          "criterion": "distinct plot area",
+          "reason": "Only physical area should enter the denominator once."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/area",
+          "reason": "The plot remains the same size through both uses."
+        }
+      ],
+      "judgment": "The two cycles are genuine. The reported denominator prevents a physical-area interpretation.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "distinct plot area",
+        "evidence": "The land register replaces the accumulated areas with the single surveyed plot area.",
+        "judgment": "The comparison now expresses both uses relative to the same physical ground."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

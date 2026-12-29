@@ -1,0 +1,236 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-counted-unit",
+    "title": "Is the same unit still in view at the second count?",
+    "reader": "A reader tracing persistence through a change in the census or observation interval.",
+    "method": "Name the unit that can survive or continue, establish how it can be recognized again, and inspect what else could remove it from view. Separate unknown outcomes from confirmed exits.",
+    "limit": "A repeated survey can describe turnover in observed units. Survival, demographic change and organizational continuity each need their own account of loss.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit represented in the follow-up",
+        "criterion": "Unit tracked from the first record",
+        "senses": [
+          "sense:nest-survival/nest-discovery",
+          "sense:apparent-survival/local-retention",
+          "sense:population-age-structure/cohort-progression",
+          "sense:farm-census-unit/operating-unit"
+        ]
+      },
+      {
+        "id": "loss",
+        "operation": "disjoint",
+        "observed": "Unresolved ways to disappear from the record",
+        "criterion": "Losses that would confound the inference",
+        "senses": [
+          "sense:nest-survival/nest-exposure",
+          "sense:apparent-survival/permanent-emigration",
+          "sense:population-age-structure/age-assignment-error",
+          "sense:farm-census-unit/operation-continuity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "late-nests",
+      "question": "Can these nest histories be used as complete records from initiation?",
+      "observations": "The histories follow individual nesting attempts. A subset appears for the first time near fledging. All have documented outcomes once found.",
+      "proposal": "The register contains complete attempts.",
+      "rival": "Late entry hides the beginning of some attempts.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:nest-survival/nest-discovery",
+          "observed": "nest attempt",
+          "criterion": "nest attempt",
+          "reason": "The follow-up continues to refer to the original nesting attempt."
+        },
+        "loss": {
+          "sense": "sense:nest-survival/nest-exposure",
+          "observed": [
+            "late entry"
+          ],
+          "criterion": [
+            "late entry",
+            "unknown fate"
+          ],
+          "reason": "A full-history review needs the earlier exposure as well as the outcome."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "Observed exposure can be shorter than total nesting duration."
+        }
+      ],
+      "judgment": "Keep the late discoveries as partial histories. Their successful outcomes do not restore missing exposure.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [],
+        "evidence": "Archived observations supply the initiation and uninterrupted histories of every late discovery in this register.",
+        "judgment": "The linked histories now cover each registered attempt from initiation. Unfound nests remain outside this conclusion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "headland-returns",
+      "question": "Can a fall in local returns be attributed solely to mortality?",
+      "observations": "The register tracks the same marked birds each year. Complete local detection is assumed in this exercise. The reviewer lacks a report on movement beyond the headland.",
+      "proposal": "Mortality accounts for every missing bird.",
+      "rival": "Some birds may have left permanently.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:apparent-survival/local-retention",
+          "observed": "marked birds",
+          "criterion": "marked birds",
+          "reason": "The returns refer to the initial set of individuals."
+        },
+        "loss": {
+          "sense": "sense:apparent-survival/permanent-emigration",
+          "observed": null,
+          "criterion": [
+            "permanent departures",
+            "missed local birds"
+          ],
+          "reason": "Mortality alone requires the competing routes out of view to be excluded."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "reason": "Encounter probability depends on being available in the local area."
+        }
+      ],
+      "judgment": "The mortality reading is unresolved even under the assumed local detection rule.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [
+          "permanent departures"
+        ],
+        "evidence": "Verified encounters show two missing birds breeding permanently in another colony.",
+        "judgment": "Departure accounts for at least two local losses. The remaining losses need their own evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "island-yearlings",
+      "question": "Does the second tally follow the island's original yearlings?",
+      "observations": "The first census records the spring 2021 birth group in spring 2022. The second table selects yearlings in spring 2023. The island group is closed in this exercise and ages are verified.",
+      "proposal": "The later tally follows the original birth group.",
+      "rival": "It describes a new generation of yearlings.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:population-age-structure/cohort-progression",
+          "observed": "born 2022",
+          "criterion": "born 2021",
+          "reason": "Birth year fixes the unit across census dates."
+        },
+        "loss": {
+          "sense": "sense:population-age-structure/age-assignment-error",
+          "observed": [],
+          "criterion": [
+            "age uncertainty",
+            "untracked migration"
+          ],
+          "reason": "The exercise removes the two listed sources of ambiguity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/stratifying-variable",
+          "reason": "Age at a date is a changing grouping variable."
+        }
+      ],
+      "judgment": "The second yearling count describes a later birth cohort.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "born 2021",
+        "evidence": "The analyst selects the two-year-olds in the spring 2023 census.",
+        "judgment": "The revised tally follows the original birth cohort under the stated assumptions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "three-parcels",
+      "question": "Does the follow-up identify one continuing operation?",
+      "observations": "Both census files group three parcels under one operating unit. A reviewed management register originally shows no split or transfer. The comparison requires continuity of management.",
+      "proposal": "The three parcels belong to one continuing operation.",
+      "rival": "A management split may be hidden by the land record.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:farm-census-unit/operating-unit",
+          "observed": "operation",
+          "criterion": "operation",
+          "reason": "Both files use management as the counting unit."
+        },
+        "loss": {
+          "sense": "sense:farm-census-unit/operation-continuity",
+          "observed": [],
+          "criterion": [
+            "management split",
+            "unlinked transfer"
+          ],
+          "reason": "A split would break the assumption of one continuing operation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:census-coverage/census-universe",
+          "reason": "Both years apply the same eligibility definition."
+        }
+      ],
+      "judgment": "The register supports continuity under the stated management rule.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [
+          "management split"
+        ],
+        "evidence": "An amendment shows that a tenant began to manage one tract independently before the second census.",
+        "judgment": "Reconcile the operation records with the split. Unchanged parcel boundaries cannot settle continuity."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

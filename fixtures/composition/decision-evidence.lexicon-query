@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query evidence-qualifies-alternative-evaluation
 problem Which evidence qualification must be reviewed before using a claim to evaluate an alternative?
-source cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source 90947366d25942531f8ef7431e8477cfc45b339d00dd9ebe81a360a591c9a503 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context synthetic-intervention-choice | population=bounded-service-team,reference-frame=decision-horizon
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=3,work=9

@@ -1,8 +1,9 @@
 # Lexicon collection program
 
-> [Collection Wave 1 is delivered](LEXICON-COLLECTION-WAVE-1-RESULT.md) for internal use.
-> The [execution review](LEXICON-COLLECTION-WAVE-1-ROLES-REVIEW.md) covers
-> 275 entries, 30 recipes and 100 cases. The original planning text follows.
+> [Collection Wave 2 is delivered](LEXICON-COLLECTION-WAVE-2-RESULT.md) for internal use.
+> The [execution review](LEXICON-COLLECTION-WAVE-2-ROLES-REVIEW.md) covers
+> 450 entries, 75 recipes and 275 cases. The [Wave 1 baseline](LEXICON-COLLECTION-WAVE-1-RESULT.md)
+> remains available. The original planning text follows.
 
 Proposed destination: **1,000 canonical concept entries, 250 reusable recipes,
 and 1,000 worked cases**. A concept entry is a canonical Factor Table, which

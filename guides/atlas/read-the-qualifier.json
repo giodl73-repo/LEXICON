@@ -1,0 +1,250 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-qualifier",
+    "title": "What does the number on this line actually assert?",
+    "reader": "Anyone comparing results that carry flags, bounds or review labels.",
+    "method": "Read the qualifier with the value. Name the status the proposed use accepts. Then ask whether any flag on this particular record rules that use out. Preserve the original report when translating it for a new table.",
+    "limit": "An acceptable record for one use may be too coarse for another. The checks classify what a report says. Estimating an unreported value needs a separate model.",
+    "checks": [
+      {
+        "id": "status",
+        "operation": "includes",
+        "observed": "Uses permitted by the record",
+        "criterion": "Proposed use",
+        "senses": [
+          "sense:censored-observation/left-censoring",
+          "sense:field-blank/blank-exposure-path",
+          "sense:provisional-data/approval-interval",
+          "sense:missing-data-codes/applicability-filter"
+        ]
+      },
+      {
+        "id": "flags",
+        "operation": "disjoint",
+        "observed": "Flags on the observation",
+        "criterion": "Flags barring that use",
+        "senses": [
+          "sense:censored-observation/censor-indicator",
+          "sense:field-blank/blank-association",
+          "sense:provisional-data/quality-flag-scope",
+          "sense:missing-data-codes/structural-omission"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lake-bound",
+      "question": "Can the editor print 4 as the measured amount in the lake survey?",
+      "observations": "The export has a numeric field of 4 and a less-than flag. The archive allows either an inequality or a numeric summary for quantified results. A note permits the bound to be printed.",
+      "proposal": "Four is a measured point.",
+      "rival": "Four is the reporting boundary.",
+      "inputs": {
+        "status": {
+          "sense": "sense:censored-observation/left-censoring",
+          "observed": [
+            "bound display",
+            "point display"
+          ],
+          "criterion": "point display",
+          "reason": "The export format permits both displays across the collection."
+        },
+        "flags": {
+          "sense": "sense:censored-observation/censor-indicator",
+          "observed": [
+            "less than"
+          ],
+          "criterion": [
+            "less than",
+            "greater than"
+          ],
+          "reason": "The flag constrains which display applies to this row."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/variable-documentation",
+          "reason": "The codebook identifies the numeric field as the limit when this flag appears."
+        }
+      ],
+      "judgment": "Preserve the inequality. Printing 4 by itself turns an upper bound into a point.",
+      "revision": {
+        "check": "flags",
+        "field": "observed",
+        "value": [],
+        "evidence": "A signed correction removes the flag and confirms a quantified result of 4 in this row.",
+        "judgment": "The corrected report supports the point display. Keep the superseded row with its revision history."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "unopened-bottle",
+      "question": "Can the transport blank clear the sampling pump in this audit?",
+      "observations": "A sealed bottle accompanied a pump kit on its journey and returned without a reported signal. The route sheet permits review of shipping only. The audit calls for a pump contact check.",
+      "proposal": "The bottle documents a clean pump pathway.",
+      "rival": "The bottle covers transit while pump contact is untested.",
+      "inputs": {
+        "status": {
+          "sense": "sense:field-blank/blank-exposure-path",
+          "observed": [
+            "shipping"
+          ],
+          "criterion": "pump contact",
+          "reason": "Only stages actually encountered can be assessed from this blank."
+        },
+        "flags": {
+          "sense": "sense:field-blank/blank-association",
+          "observed": [],
+          "criterion": [
+            "wrong shipment",
+            "broken custody"
+          ],
+          "reason": "The shipment identity and custody are documented."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/comparison-condition",
+          "reason": "The comparison must include the operation that the reviewer wants to assess."
+        }
+      ],
+      "judgment": "The bottle supports the transit check. Its route bypassed the pump.",
+      "revision": {
+        "check": "status",
+        "field": "observed",
+        "value": [
+          "shipping",
+          "pump contact"
+        ],
+        "evidence": "The reviewer finds the associated equipment blank from the same shipment. Its record confirms contact with the pump and no reported signal.",
+        "judgment": "The expanded file now covers pump contact under this reporting rule. It cannot establish that every sample was free of all contamination."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "july-flow",
+      "question": "May the planning office close its annual table with the July discharge figure?",
+      "observations": "The office accepts signed monthly records for annual totals. Its archive contains a reviewed July row with no open flag. The live page also shows a newer daily estimate.",
+      "proposal": "The archived monthly record qualifies for the annual table.",
+      "rival": "An open review may still bar the archived record.",
+      "inputs": {
+        "status": {
+          "sense": "sense:provisional-data/approval-interval",
+          "observed": [
+            "annual table",
+            "working note"
+          ],
+          "criterion": "annual table",
+          "reason": "The office permits signed monthly figures for this use."
+        },
+        "flags": {
+          "sense": "sense:provisional-data/quality-flag-scope",
+          "observed": [],
+          "criterion": [
+            "review reopened",
+            "withdrawn"
+          ],
+          "reason": "Check flags on July itself, since a newer daily item has separate status."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/document-edition",
+          "reason": "The office must be able to identify the exact object retrieved."
+        }
+      ],
+      "judgment": "The monthly row qualifies under the office rule. A newer daily estimate alone leaves that status intact.",
+      "revision": {
+        "check": "flags",
+        "field": "observed",
+        "value": [
+          "review reopened"
+        ],
+        "evidence": "The publisher flags July for renewed review after discovering a shift in the station rating.",
+        "judgment": "Reopen the annual calculation. Preserve the old snapshot for explaining any subsequent revision."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "permit-skip",
+      "question": "Does this blank belong in the survey's unanswered-item total?",
+      "observations": "The row falls within the permit module. The export lost the reason for the blank. The quality report excludes structural skips and suppressed responses.",
+      "proposal": "The question was offered and unanswered.",
+      "rival": "A routing rule could have bypassed the question.",
+      "inputs": {
+        "status": {
+          "sense": "sense:missing-data-codes/applicability-filter",
+          "observed": [
+            "item review",
+            "module review"
+          ],
+          "criterion": "item review",
+          "reason": "The row is within the module under audit."
+        },
+        "flags": {
+          "sense": "sense:missing-data-codes/structural-omission",
+          "observed": null,
+          "criterion": [
+            "structural skip",
+            "suppressed"
+          ],
+          "reason": "The missing source code determines whether the blank counts."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/missing-value-convention",
+          "reason": "The export used a single empty field for three source states."
+        }
+      ],
+      "judgment": "The module is relevant, but defer classification until the original code is available.",
+      "revision": {
+        "check": "flags",
+        "field": "observed",
+        "value": [
+          "structural skip"
+        ],
+        "evidence": "The source file shows a skip because the rider did not own a car.",
+        "judgment": "Exclude this row from unanswered permit questions. Keep it in the overall survey return count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

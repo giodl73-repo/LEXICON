@@ -35,17 +35,17 @@ frozen HRR/bakeoff expectations. No failed control or approval hash was changed.
 
 ## Current wave
 
-[Collection Wave 1](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-RESULT.md)
-is complete at internal candidate maturity. The current `sim-76` proof has
-275 canonical entries plus [30 recipes and 100 synthetic cases](guides/atlas/INDEX.md).
+[Collection Wave 2](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-RESULT.md)
+is complete at internal candidate maturity. The current `sim-77` proof has
+450 canonical entries plus [75 recipes and 275 synthetic cases](guides/atlas/INDEX.md).
 The [Atlas contract](specs/LEXICON-ATLAS.md) keeps recipe logic and case
-evidence separate within a Factor Guide. Replaying 200 traces exercises the
+evidence separate within a Factor Guide. Replaying 550 traces exercises the
 existing query contract. The collection reaches all ten primary classes on a
 provisional Dewey crosswalk. Independent classification and external reader
 observations remain open.
 
-The Wave 1 recheck on 2026-12-28 found the same 56 historical mismatches in
-386 bindings, with no new mismatches. The Windows suite remains at 84 pass
+The Wave 2 recheck on 2026-12-28 found the same 56 historical mismatches in
+561 bindings, with no new mismatches. The Windows suite remains at 84 pass
 and three fail. Publication remains blocked.
 
 Qualification on 2026-11-01 found review-custody drift:
@@ -83,14 +83,18 @@ merge admits those families as canonical entries at candidate maturity. This
 does not establish reader demand or domain outcomes.
 
 The current machine-readable owner is
-`reference/lexicon-reference-v4.lexicon` with 275 entries, 1,556 senses, 2,129 factors,
+`reference/lexicon-reference-v4.lexicon` with 450 entries, 2,431 senses, 3,004 factors,
 and 100 views. Its eleven relations are
-`reference/lexicon-relations-v2.lexicon`. Its 386 declared review bindings are
+`reference/lexicon-relations-v2.lexicon`. Its 561 declared review bindings are
 `reference/lexicon-assurance-v4.lexicon`. Eleven current Composition Query
 fixtures use `.lexicon-query`, and the current 270-label pointer registry
 uses `.lexicon`.
 
-`sim-75` is the preceding Lexicon-native reconciliation projection. It renders the 133 canonical
+The [Wave 1 edition](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-RESULT.md)
+`sim-76` is reproducible from `e7a8b4d`. Its 200 queries retain their evidence
+and outcomes in the larger reference.
+
+`sim-75` is the earlier Lexicon-native reconciliation projection. It renders the 133 canonical
 Tables, 100 specialized views, and 270 noncanonical pointer records while
 using only Lexicon-native active contracts, `LEXICON_` browser globals, and
 `data-lexicon-handoff`. `sim-74` remains the 133-Table language, culture, arts,
@@ -1362,6 +1366,9 @@ node tools\build_lexicon_collection_crosswalk.js --check
 .\tools\render_proof_set.ps1 -Edition sim-75
 .\tools\render_proof_set.ps1 -Edition sim-76
 node tools\check_lexicon_collection_wave_1.js
+.\tools\render_proof_set.ps1 -Edition sim-77
+node tools\check_lexicon_roadmap_ordinary_language.js sim-77
+node tools\check_lexicon_collection_wave_2.js
 node tools\check_lexicon_atlas_browser.js
 node tools\check_lexicon_candidate_admissions.js
 node tools\check_lexicon_domain_admissions.js

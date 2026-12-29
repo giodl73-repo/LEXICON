@@ -1,0 +1,271 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "require-common-support",
+    "title": "Where can both sides of the comparison be observed?",
+    "reader": "A reviewer comparing methods or populations across several groups.",
+    "method": "Write down the groups or combinations named in the claim. Make a separate inventory of usable observations for each side. A direct comparison is available only where both inventories reach the required groups.",
+    "limit": "Coverage of a cell says little about precision or exchangeability. Where an inventory is blank, an estimate would rely on a new assumption or a narrower claim.",
+    "checks": [
+      {
+        "id": "first",
+        "operation": "covers",
+        "observed": "Groups with usable evidence on the first side",
+        "criterion": "Groups required of the first side",
+        "senses": [
+          "sense:blocked-experiment/block-membership",
+          "sense:factor-interaction/factor-combination",
+          "sense:survey-weighting/weight-support",
+          "sense:survey-imputation/imputation-recipient"
+        ]
+      },
+      {
+        "id": "second",
+        "operation": "covers",
+        "observed": "Groups with usable evidence on the second side",
+        "criterion": "Groups required of the second side",
+        "senses": [
+          "sense:blocked-experiment/complete-block",
+          "sense:factor-interaction/simple-effect",
+          "sense:survey-weighting/calibration-margin",
+          "sense:survey-imputation/donor-eligibility"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "press-shifts",
+      "question": "Can a paper mill compare the two finishes within each shift?",
+      "observations": "The mill blocks on shift. Finish A has results at dawn and dusk. Finish B has a dawn result and an illegible dusk slip. The review requires both shifts.",
+      "proposal": "Both shift contrasts are ready.",
+      "rival": "Only the dawn contrast has a readable pair.",
+      "inputs": {
+        "first": {
+          "sense": "sense:blocked-experiment/block-membership",
+          "observed": [
+            "dawn",
+            "dusk"
+          ],
+          "criterion": [
+            "dawn",
+            "dusk"
+          ],
+          "reason": "The A register identifies both planned blocks."
+        },
+        "second": {
+          "sense": "sense:blocked-experiment/complete-block",
+          "observed": [
+            "dawn"
+          ],
+          "criterion": [
+            "dawn",
+            "dusk"
+          ],
+          "reason": "A legible B result is still needed in each block."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:random-allocation/random-allocation-sequence",
+          "reason": "The draw schedule records which finish should have run without supplying its result."
+        }
+      ],
+      "judgment": "The dawn contrast can be reported. An allocation card cannot supply the missing dusk measurement.",
+      "revision": {
+        "check": "second",
+        "field": "observed",
+        "value": [
+          "dawn",
+          "dusk"
+        ],
+        "evidence": "The shift supervisor recovers the duplicate dusk result for finish B with the correct run number.",
+        "judgment": "The mill can compute both within-shift differences and inspect whether their directions agree."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-surfaces",
+      "question": "Can the team calculate an additive interaction between polish and coating?",
+      "observations": "The uncoated readings are 10 on matte and 20 on polished panels. Coated panels read 12 and 27. The report compares changes in gloss units.",
+      "proposal": "The four cell readings support a difference of differences.",
+      "rival": "A single background may be missing from one side.",
+      "inputs": {
+        "first": {
+          "sense": "sense:factor-interaction/factor-combination",
+          "observed": [
+            "matte",
+            "polished"
+          ],
+          "criterion": [
+            "matte",
+            "polished"
+          ],
+          "reason": "Both uncoated backgrounds supply a baseline."
+        },
+        "second": {
+          "sense": "sense:factor-interaction/simple-effect",
+          "observed": [
+            "matte",
+            "polished"
+          ],
+          "criterion": [
+            "matte",
+            "polished"
+          ],
+          "reason": "The coated readings complete the two simple contrasts."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/stratum-contrast",
+          "reason": "The two surface-specific differences are the ingredients for the interaction."
+        }
+      ],
+      "judgment": "The additive contrasts are 2 and 7, giving a difference of 5 gloss units. Four readings alone say little about sampling variability.",
+      "revision": {
+        "check": "first",
+        "field": "observed",
+        "value": [
+          "matte"
+        ],
+        "evidence": "The label for the uncoated polished panel proves to belong to another trial and that cell is withdrawn.",
+        "judgment": "Only the matte contrast remains. The original interaction calculation loses one of its baselines."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "coastal-shops",
+      "question": "Can direct group calibration represent both trading zones in this file?",
+      "observations": "The survey requires a returned form and a population control for each zone. The control sheet lists inland and coast. Respondents are tagged inland only.",
+      "proposal": "Both calibration groups have direct support.",
+      "rival": "A coastal control has nobody to carry its weight.",
+      "inputs": {
+        "first": {
+          "sense": "sense:survey-weighting/weight-support",
+          "observed": [
+            "inland"
+          ],
+          "criterion": [
+            "inland",
+            "coast"
+          ],
+          "reason": "Only a returned form can carry positive response weight in its own group."
+        },
+        "second": {
+          "sense": "sense:survey-weighting/calibration-margin",
+          "observed": [
+            "inland",
+            "coast"
+          ],
+          "criterion": [
+            "inland",
+            "coast"
+          ],
+          "reason": "The published controls distinguish the two zones."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "reason": "Weights multiply existing observations. They do not reveal the missing shop outcomes."
+        }
+      ],
+      "judgment": "The coastal total exists but the coastal respondent group is empty.",
+      "revision": {
+        "check": "first",
+        "field": "observed",
+        "value": [
+          "inland",
+          "coast"
+        ],
+        "evidence": "A late return from one eligible coastal shop is added to the working file.",
+        "judgment": "Both groups now have a contributing unit and a control. Report the dependence of the coastal estimate on a single shop."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "donor-pool",
+      "question": "Can an exact-match donor rule fill the two missing freight returns?",
+      "observations": "One missing item belongs to a small carrier and one to a large carrier. The recipient records passed review. The file lists possible donors but their eligibility marks have not been recovered.",
+      "proposal": "The exact rule can serve both size groups.",
+      "rival": "One recipient group may have no eligible donor.",
+      "inputs": {
+        "first": {
+          "sense": "sense:survey-imputation/imputation-recipient",
+          "observed": [
+            "small",
+            "large"
+          ],
+          "criterion": [
+            "small",
+            "large"
+          ],
+          "reason": "Both recipient categories require a replacement."
+        },
+        "second": {
+          "sense": "sense:survey-imputation/donor-eligibility",
+          "observed": null,
+          "criterion": [
+            "small",
+            "large"
+          ],
+          "reason": "The pool must supply observed values from eligible carriers at each size."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/data-derivation",
+          "reason": "Any transferred item needs a record of its derivation."
+        }
+      ],
+      "judgment": "Request the donor flags before promising both fills.",
+      "revision": {
+        "check": "second",
+        "field": "observed",
+        "value": [
+          "large"
+        ],
+        "evidence": "The audit confirms two large carriers as donors and excludes the small carrier because its own figure was imputed.",
+        "judgment": "Only the large recipient has direct donor support. Record the small-group gap before considering a revised procedure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

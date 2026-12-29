@@ -1,0 +1,229 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-a-plant-transfer",
+    "title": "What moved between the two observations?",
+    "reader": "A reader interpreting a diagram of movement or development in a plant.",
+    "method": "Identify the item or cohort that left the starting point, then the evidence for its arrival or subsequent fate. Require a link between records and separate the immediate event from later development.",
+    "limit": "Joining observations does not identify the cause of failure at an unobserved step. A material balance and a reproductive history need different evidence.",
+    "checks": [
+      {
+        "id": "link",
+        "operation": "same",
+        "observed": "Unit followed at the second observation",
+        "criterion": "Unit named in the first observation",
+        "senses": [
+          "sense:pollen-transfer/flower-visit",
+          "sense:plant-source-sink/source-organ",
+          "sense:seed-dispersal/seed-origin",
+          "sense:orchard-fruit-set/flower-denominator"
+        ]
+      },
+      {
+        "id": "destination",
+        "operation": "includes",
+        "observed": "Events supported by the destination record",
+        "criterion": "Event required by the claim",
+        "senses": [
+          "sense:pollen-transfer/pollen-deposition",
+          "sense:plant-source-sink/source-sink-reversal",
+          "sense:seed-dispersal/primary-deposition",
+          "sense:orchard-fruit-set/retained-crop"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "orchard-visit",
+      "question": "Does the photograph establish delivery to the tagged stigma?",
+      "observations": "A bee visits blossom F. A second image of blossom F shows loose pollen on a petal. The caption claims deposition on the stigma.",
+      "proposal": "The images document delivery to the target surface.",
+      "rival": "The pollen may only be visible on a petal.",
+      "inputs": {
+        "link": {
+          "sense": "sense:pollen-transfer/flower-visit",
+          "observed": "blossom f",
+          "criterion": "blossom f",
+          "reason": "The later image must show the blossom that was visited."
+        },
+        "destination": {
+          "sense": "sense:pollen-transfer/pollen-deposition",
+          "observed": [
+            "petal"
+          ],
+          "criterion": "stigma",
+          "reason": "Where pollen lands is decisive for this claim."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ecosystem-habitat-niche-food-web-interdependence/biological-species-interaction",
+          "reason": "The encounter supplies a possible transfer mechanism."
+        }
+      ],
+      "judgment": "The visit is linked, but the pictured petal does not establish deposition on the stigma.",
+      "revision": {
+        "check": "destination",
+        "field": "observed",
+        "value": [
+          "petal",
+          "stigma"
+        ],
+        "evidence": "A second angle from the same visit clearly shows pollen on the stigma as well.",
+        "judgment": "The photographs now support deposition there. Fertilization remains a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "spring-root",
+      "question": "Can the spring arrow be assigned to the storage root as a source?",
+      "observations": "An allocation chart identifies root R in spring. A linked transport summary reports net export from R for that period. A second root S shares the same shoot.",
+      "proposal": "The record supports a source role for R.",
+      "rival": "The export may have come from S.",
+      "inputs": {
+        "link": {
+          "sense": "sense:plant-source-sink/source-organ",
+          "observed": "root r",
+          "criterion": "root r",
+          "reason": "The organ supplying the reported flow determines the role."
+        },
+        "destination": {
+          "sense": "sense:plant-source-sink/source-sink-reversal",
+          "observed": [
+            "spring export"
+          ],
+          "criterion": "spring export",
+          "reason": "A previous season's storage cannot establish a spring reversal."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "Net movement across the root boundary is the relevant quantity."
+        }
+      ],
+      "judgment": "The labeled spring transfer supports R as a source during that period.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": "root s",
+        "evidence": "The chart key was transposed. The linked export record actually names S.",
+        "judgment": "Assign the recorded export to S. The spring role of R requires separate evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "east-pine",
+      "question": "Does the far tray establish that seeds from the east pine reached the ridge?",
+      "observations": "A tray on the ridge contains a pine seed. The map identifies an east pine and a second pine west of the tray. The deposition log has no source label.",
+      "proposal": "The east pine contributed a seed at ridge distance.",
+      "rival": "The seed could have arrived from the west.",
+      "inputs": {
+        "link": {
+          "sense": "sense:seed-dispersal/seed-origin",
+          "observed": null,
+          "criterion": "east pine",
+          "reason": "Distance from a parent requires identification of the source."
+        },
+        "destination": {
+          "sense": "sense:seed-dispersal/primary-deposition",
+          "observed": [
+            "ridge deposition"
+          ],
+          "criterion": "ridge deposition",
+          "reason": "The tray directly records arrival at the ridge."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/displacement",
+          "reason": "Displacement is measured from a defined starting location."
+        }
+      ],
+      "judgment": "Arrival is documented. Its displacement from the east pine remains unresolved.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": "west pine",
+        "evidence": "A recovered field label links this tracked seed to the west pine.",
+        "judgment": "This seed supports a west-to-ridge transfer. Its arrival supplies no east-pine distance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "tagged-spur",
+      "question": "Can the ledger report retention of six fruit from the original sixty blossoms?",
+      "observations": "Sixty blossoms were recorded on spur group A. A count of six young fruit on group B precedes thinning. The requested measure concerns group A after thinning.",
+      "proposal": "The six support a ten percent retained fraction.",
+      "rival": "The count belongs to a different group and stage.",
+      "inputs": {
+        "link": {
+          "sense": "sense:orchard-fruit-set/flower-denominator",
+          "observed": "group b",
+          "criterion": "group a",
+          "reason": "The blossom denominator fixes the marked group."
+        },
+        "destination": {
+          "sense": "sense:orchard-fruit-set/retained-crop",
+          "observed": [
+            "young fruit"
+          ],
+          "criterion": "post-thinning count",
+          "reason": "The retention date falls after a known removal."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/fraction",
+          "reason": "The numerator must describe a subset of the stated cohort."
+        }
+      ],
+      "judgment": "Neither the group nor the counting stage matches the proposed fraction.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": "group a",
+        "evidence": "A duplicate tag register assigns the early six to A. The timing of the count stands.",
+        "judgment": "The six now support a ten percent early set. A retained fraction still needs the later count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

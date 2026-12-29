@@ -1,0 +1,230 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "preserve-the-persons-account",
+    "title": "Whose answer does the record preserve?",
+    "reader": "A service reviewer reading a score, an account of a visit or a request for support.",
+    "method": "Identify the person or instrument that supplied the statement. Reconstruct the question and its reference period. Check whether the interpretation follows from the answer and whether a later retelling changed its meaning.",
+    "limit": "A score or affiliation cannot stand in for a person's wishes. The checks establish what can be attributed to a recorded account.",
+    "checks": [
+      {
+        "id": "source",
+        "operation": "same",
+        "observed": "Voice or point of reference recorded",
+        "criterion": "Voice or point of reference the claim requires",
+        "senses": [
+          "sense:patient-reported-outcome/outcome-respondent",
+          "sense:patient-experience-report/survey-recall-period",
+          "sense:response-shift/internal-reference-standard",
+          "sense:spiritual-care-request/community-contact-preference"
+        ]
+      },
+      {
+        "id": "meaning",
+        "operation": "includes",
+        "observed": "Information explicitly established",
+        "criterion": "Information required for this interpretation",
+        "senses": [
+          "sense:patient-reported-outcome/reported-health-domain",
+          "sense:patient-experience-report/experience-item",
+          "sense:response-shift/longitudinal-interpretation",
+          "sense:spiritual-care-request/religious-observance-request"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "helper-form",
+      "question": "Can this activity score enter the self-report series?",
+      "observations": "The form records daily activity on the correct item. The helper entered the answer. The first note states that the helper selected the score from personal observation.",
+      "proposal": "The form supports a self-reported activity score.",
+      "rival": "The recorded answer reflects a proxy judgment.",
+      "inputs": {
+        "source": {
+          "sense": "sense:patient-reported-outcome/outcome-respondent",
+          "observed": "helper",
+          "criterion": "respondent",
+          "reason": "A direct report depends on who selected the substantive answer."
+        },
+        "meaning": {
+          "sense": "sense:patient-reported-outcome/reported-health-domain",
+          "observed": [
+            "daily activity"
+          ],
+          "criterion": "daily activity",
+          "reason": "The item addresses the intended outcome domain."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:clinical-outcome-response-recovery-remission-quality-of-life/clinical-outcome",
+          "reason": "The outcome can stay fixed while the reporting source changes."
+        }
+      ],
+      "judgment": "Keep the score in the proxy series on the available note.",
+      "revision": {
+        "check": "source",
+        "field": "observed",
+        "value": "respondent",
+        "evidence": "A signed correction confirms that the respondent chose the box and the helper only recorded the choice.",
+        "judgment": "The assisted response can enter the self-report series with its recording method preserved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "directions-item",
+      "question": "Can the office report the share who always received directions this month?",
+      "observations": "The file contains responses from this month's visitors. The only tabulated field is an overall service rating. The office needs the frequency item on directions.",
+      "proposal": "The rating table supplies the requested experience percentage.",
+      "rival": "A different item is needed to report frequency.",
+      "inputs": {
+        "source": {
+          "sense": "sense:patient-experience-report/survey-recall-period",
+          "observed": "this month",
+          "criterion": "this month",
+          "reason": "The recall period must coincide with the visits in scope."
+        },
+        "meaning": {
+          "sense": "sense:patient-experience-report/experience-item",
+          "observed": [
+            "overall rating"
+          ],
+          "criterion": "directions frequency",
+          "reason": "An overall assessment does not establish how often directions were given."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/score",
+          "reason": "A summary score inherits the question it summarizes."
+        }
+      ],
+      "judgment": "The time frame fits. The rating does not measure the requested event.",
+      "revision": {
+        "check": "meaning",
+        "field": "observed",
+        "value": [
+          "overall rating",
+          "directions frequency"
+        ],
+        "evidence": "An item table supplies all applicable answers to the directions question, including the count choosing always.",
+        "judgment": "Calculate the requested share from those item responses and keep the global rating separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "same-four",
+      "question": "Do two scores of four support a comparison under the same personal benchmark?",
+      "observations": "One respondent gives four on the same mobility item twice. Both interview summaries initially say that walking to the station anchored the rating. The review requires the same task and unchanged wording.",
+      "proposal": "The personal benchmark appears comparable.",
+      "rival": "The respondent may have changed the reference task.",
+      "inputs": {
+        "source": {
+          "sense": "sense:response-shift/internal-reference-standard",
+          "observed": "station walk",
+          "criterion": "station walk",
+          "reason": "The reference task is the anchor for interpreting four."
+        },
+        "meaning": {
+          "sense": "sense:response-shift/longitudinal-interpretation",
+          "observed": [
+            "unchanged wording"
+          ],
+          "criterion": "unchanged wording",
+          "reason": "The form itself should not supply a competing wording change."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/evaluation-scale",
+          "reason": "An identical response category can be applied under different standards."
+        }
+      ],
+      "judgment": "The first account supports comparison under a shared benchmark, with no claim about objective ability.",
+      "revision": {
+        "check": "source",
+        "field": "observed",
+        "value": "garden walk",
+        "evidence": "The second interview transcript identifies walking across the garden as the new benchmark.",
+        "judgment": "The numerical tie is no longer enough for the proposed interpretation. The transcript supports a changed personal standard."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "quiet-visit",
+      "question": "Does the record document a personal request for a particular observance?",
+      "observations": "A relative lists the person's religious affiliation. The note also mentions a wish for a quiet conversation without identifying its source. The report concerns an observance personally requested.",
+      "proposal": "The record documents that request.",
+      "rival": "A family description and a conversation request fall short of it.",
+      "inputs": {
+        "source": {
+          "sense": "sense:spiritual-care-request/community-contact-preference",
+          "observed": "relative",
+          "criterion": "individual",
+          "reason": "The question concerns the individual's own present preference."
+        },
+        "meaning": {
+          "sense": "sense:spiritual-care-request/religious-observance-request",
+          "observed": [
+            "affiliation",
+            "conversation"
+          ],
+          "criterion": "observance request",
+          "reason": "The record must name the particular kind of support at issue."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:consent-assent-refusal-withdrawal-revocation/consent",
+          "reason": "Permission and its scope must be grounded in the person's expressed choice."
+        }
+      ],
+      "judgment": "The record supplies neither the required voice nor an explicit request for the observance.",
+      "revision": {
+        "check": "source",
+        "field": "observed",
+        "value": "individual",
+        "evidence": "A dated note in the individual's own words confirms the wish for a quiet conversation and states no other preference.",
+        "judgment": "The personal request for conversation is now clear. A specific observance remains outside the documented request."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

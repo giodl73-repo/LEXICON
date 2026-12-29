@@ -6,9 +6,9 @@ const path = require("node:path");
 const { root, loadReference, read } = require("./lexicon_atlas");
 
 const wave = "context/waves/2026-08-21-funded-domain-gap-roadmap";
-const base = wave + "/LEXICON-DEWEY-BASELINE";
-const dest = wave + "/LEXICON-COLLECTION-WAVE-1";
-const admissions = JSON.parse(read("reference/lexicon-collection-wave-1-admissions-v1.json"));
+const base = wave + "/LEXICON-COLLECTION-WAVE-1-DEWEY";
+const dest = wave + "/LEXICON-COLLECTION-WAVE-2";
+const admissions = JSON.parse(read("reference/lexicon-collection-wave-2-admissions-v1.json"));
 const snapshot = JSON.parse(read(base + ".meta.json"));
 const { entries, pins } = loadReference();
 const [fields, ...rows] = read(base + ".tsv").trimEnd().split(/\r?\n/);
@@ -39,7 +39,9 @@ for (const item of admissions.entries) {
   counts[Number(item.division[0])]++;
 }
 assert.equal(placements.size, entries.size);
-assert.equal(entries.size, 275);
+assert.equal(rows.length, 275);
+assert.equal(entries.size, 450);
+assert.deepEqual(counts, [10, 6, 4, 16, 5, 50, 65, 7, 4, 8]);
 const additions = ["class\tcount", ...counts.map((n, i) => i + "00\t" + n)];
 const lines = [fields, ...Array.from(entries.keys(), id => placements.get(id))];
 function meta(file, source, count, rules) {
@@ -66,9 +68,9 @@ function renderRegister() {
     }
   }
   const table = [
-    "# Collection Wave 1 admission register", "",
-    "All 142 commissions have a canonical owner at candidate maturity. The first two columns identify the entry and its lookup question. The next two record its boundary with previous entries. The final column leads to the worked cases that use its senses.", "",
-    "The primary divisions are editorial crosswalks. The [result review](LEXICON-COLLECTION-WAVE-1-RESULT.md) retains alternate interpretations and the distinction between checks and observed readers.", "",
+    "# Collection Wave 2 admission register", "",
+    "All 175 commissions have a canonical owner at candidate maturity. The first two columns identify the entry and its lookup question. The next two record its boundary with neighboring entries. The final column leads to the worked cases that use its senses.", "",
+    "The primary divisions are editorial crosswalks. The [result review](LEXICON-COLLECTION-WAVE-2-RESULT.md) retains alternate interpretations and the distinction between checks and observed readers.", "",
   ];
   let previous;
   for (let i = 0; i < admissions.entries.length; i++) {
@@ -79,7 +81,7 @@ function renderRegister() {
     if (previous !== group) {
       if (previous) table.push("");
       table.push("## " + group + "00", "",
-        "| Task and division | Entry and question | Earlier owners | Stopping boundary | Cases |",
+        "| Task and division | Entry and question | Related owners | Stopping boundary | Cases |",
         "|---|---|---|---|---|");
       previous = group;
     }
@@ -88,7 +90,7 @@ function renderRegister() {
     const neighbors = [...text.matchAll(/\]\(([a-z0-9-]+)\.md\)/g)].map(m => m[1]);
     assert(question && boundary && neighbors.length >= 2 && cases.get(id)?.length, "incomplete register " + id);
     const link = key => "[" + key + "](../../../" + entries.get(key).file + ")";
-    table.push("| C1-" + String(i + 1).padStart(3, "0") + " · " + division + " | [" + entry.title +
+    table.push("| C2-" + String(i + 1).padStart(3, "0") + " · " + division + " | [" + entry.title +
       "](../../../" + entry.file + ") — " + question + " | " + neighbors.map(link).join(", ") +
       " | " + boundary + " | " + cases.get(id).join(", ") + " |");
   }

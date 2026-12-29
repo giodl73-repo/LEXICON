@@ -43,7 +43,7 @@ assert.equal(
   "round-two analysis source drift",
 );
 const canonical = records.filter((record) => record.recordClass === "canonical-entry");
-assert.equal(canonical.length, edition === "sim-76" ? 275 : 133);
+assert.equal(canonical.length, edition === "sim-77" ? 450 : edition === "sim-76" ? 275 : 133);
 const recordByOwner = new Map(canonical.map((record) => [path.basename(record.path, ".md"), record]));
 
 for (const task of tasks.tasks) {

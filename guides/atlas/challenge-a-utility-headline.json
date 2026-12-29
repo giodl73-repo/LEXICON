@@ -1,0 +1,269 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "challenge-a-utility-headline",
+    "title": "Whose electricity service improved, and over which period?",
+    "reader": "A reader auditing a public claim about outages, demand or electricity charges.",
+    "method": "Translate the headline into a quantity for a named population over a fixed interval. Find the reference needed to calculate the change. Check for exclusions, shifted use and changes in the pricing or reporting basis.",
+    "limit": "Reported improvements can differ between a customer and the system. These checks leave the value of an intervention and any financial decision to a separate assessment.",
+    "checks": [
+      {
+        "id": "comparison",
+        "operation": "covers",
+        "observed": "Evidence available for the contrast",
+        "criterion": "Evidence needed for this claim",
+        "senses": [
+          "sense:interruption-indices/system-average-interruption-duration",
+          "sense:demand-response-baseline/observed-event-load",
+          "sense:load-shifting/net-energy-change",
+          "sense:electricity-tariff/demand-charge"
+        ]
+      },
+      {
+        "id": "distortion",
+        "operation": "disjoint",
+        "observed": "Unresolved changes or offsets",
+        "criterion": "Changes that would defeat the stated comparison",
+        "senses": [
+          "sense:interruption-indices/outage-event-count",
+          "sense:demand-response-baseline/baseline-day-selection",
+          "sense:load-shifting/displaced-consumption",
+          "sense:electricity-tariff/bill-comparison"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "storm-year",
+      "question": "Can the city compare all-event minutes per customer across two years?",
+      "observations": "Both annual reports include customer minutes and customers served. The second excludes designated major events. The first includes them. The headline refers to all recorded events.",
+      "proposal": "The annual means are comparable on the all-event basis.",
+      "rival": "The change in major-event treatment distorts the comparison.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:interruption-indices/system-average-interruption-duration",
+          "observed": [
+            "customer minutes",
+            "customers served"
+          ],
+          "criterion": [
+            "customer minutes",
+            "customers served"
+          ],
+          "reason": "The numerator and denominator are both available."
+        },
+        "distortion": {
+          "sense": "sense:interruption-indices/outage-event-count",
+          "observed": [
+            "major events omitted"
+          ],
+          "criterion": [
+            "major events omitted",
+            "changed service area"
+          ],
+          "reason": "The event set must be consistent with the all-event headline."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:fault-defect-error-failure-incident-outage/outage",
+          "reason": "The same outage definition must govern inclusion in both years."
+        }
+      ],
+      "judgment": "The arithmetic is possible. The event filters make the all-event interpretation unreliable.",
+      "revision": {
+        "check": "distortion",
+        "field": "observed",
+        "value": [],
+        "evidence": "The utility releases a second-year all-event series on the same territory as the first.",
+        "judgment": "Compare the two all-event means for the stated population. Keep the filtered series as a separate comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "closed-gallery",
+      "question": "Does the event estimate use a comparable baseline for the gallery?",
+      "observations": "The gallery records load in the specified hour. Its report compares with a day when all galleries were open. One wing was scheduled to close during the event regardless of participation.",
+      "proposal": "The estimate isolates the proposed response under the comparison rule.",
+      "rival": "The gallery schedule makes the baseline unrepresentative.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:demand-response-baseline/observed-event-load",
+          "observed": [
+            "event hour",
+            "reference hour"
+          ],
+          "criterion": [
+            "event hour",
+            "reference hour"
+          ],
+          "reason": "Both meter traces cover the same hour of day."
+        },
+        "distortion": {
+          "sense": "sense:demand-response-baseline/baseline-day-selection",
+          "observed": [
+            "different opening"
+          ],
+          "criterion": [
+            "different opening",
+            "holiday"
+          ],
+          "reason": "The exercise requires reference days with matching operations."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterfactual-dependence/counterfactual-consequent",
+          "reason": "The missing comparison is demand under the same schedule without a response."
+        }
+      ],
+      "judgment": "The comparison includes a planned closure and cannot isolate the requested contrast.",
+      "revision": {
+        "check": "distortion",
+        "field": "observed",
+        "value": [],
+        "evidence": "The analyst rebuilds the reference from comparable non-event days with the same wing closed.",
+        "judgment": "The revised estimate satisfies the stated baseline rule. Treat the result as model-dependent."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "night-shift",
+      "question": "Does the meter support a full-day saving equal to the afternoon reduction?",
+      "observations": "The afternoon uses ten fewer kilowatt-hours. The first daily audit includes all other hours and reports no offsetting increases relative to a matched day. All other intervals appear unchanged.",
+      "proposal": "The full-day saving equals the afternoon reduction.",
+      "rival": "Some consumption may have moved to the evening.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:load-shifting/net-energy-change",
+          "observed": [
+            "before",
+            "event",
+            "after"
+          ],
+          "criterion": [
+            "before",
+            "event",
+            "after"
+          ],
+          "reason": "A daily energy claim needs the whole time profile."
+        },
+        "distortion": {
+          "sense": "sense:load-shifting/displaced-consumption",
+          "observed": [],
+          "criterion": [
+            "earlier increase",
+            "later increase"
+          ],
+          "reason": "An offset would change the relationship between the event saving and the day's total."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:electrical-quantity/electrical-energy-transfer",
+          "reason": "Energy transferred over separate hours can be summed on a common basis."
+        }
+      ],
+      "judgment": "Under the initial ledger the daily reduction equals the afternoon difference.",
+      "revision": {
+        "check": "distortion",
+        "field": "observed",
+        "value": [
+          "later increase"
+        ],
+        "evidence": "A corrected evening interval adds ten kilowatt-hours relative to the comparison day.",
+        "judgment": "The afternoon change is now fully offset. Report shifted consumption and zero net daily savings."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "new-rate",
+      "question": "Can the office attribute its smaller bill solely to the new use pattern?",
+      "observations": "The bills list monthly energy totals and fixed fees. The fictional tariff also charges peak demand. The demand detail is missing and the second month uses a revised rate.",
+      "proposal": "The records isolate the effect of changing the use pattern.",
+      "rival": "Missing demand detail and a rate revision prevent attribution.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:electricity-tariff/demand-charge",
+          "observed": [
+            "energy",
+            "fees"
+          ],
+          "criterion": [
+            "energy",
+            "fees",
+            "peak"
+          ],
+          "reason": "The calculation requires the billed peak as well as energy."
+        },
+        "distortion": {
+          "sense": "sense:electricity-tariff/bill-comparison",
+          "observed": [
+            "rate revision"
+          ],
+          "criterion": [
+            "rate revision",
+            "different billing length"
+          ],
+          "reason": "The use-pattern comparison requires one tariff over equal periods."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/price",
+          "reason": "A price change can move the amount billed even at identical usage."
+        }
+      ],
+      "judgment": "The supplied totals neither reconstruct the charges nor hold prices fixed.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": [
+          "energy",
+          "fees",
+          "peak"
+        ],
+        "evidence": "An accompanying page lists the peak in each month, with the original rates still applied.",
+        "judgment": "The quantities now support repricing. Apply one schedule to both before reporting the use-pattern effect."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

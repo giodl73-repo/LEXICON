@@ -3,6 +3,7 @@
 (() => {
   const query = document.getElementById("at-query");
   const count = document.getElementById("at-count");
+  const scope = document.getElementById("at-scope");
   const directory = document.getElementById("at-browser");
   const nav = document.getElementById("at-links");
   const mobile = matchMedia("(max-width: 52rem)");
@@ -49,7 +50,10 @@
 
   function filter() {
     const words = normalize(query.value).split(" ").filter(Boolean);
-    links.forEach((a, i) => { a.hidden = !words.every(word => terms[i].includes(word)); });
+    links.forEach((a, i) => {
+      const matches = !scope.value || a.dataset.wave === scope.value || a.dataset.topic === scope.value;
+      a.hidden = !matches || !words.every(word => terms[i].includes(word));
+    });
     nav.querySelectorAll(".at-group, .at-topic").forEach(group => {
       group.hidden = !group.querySelector("a:not([hidden])");
     });
@@ -58,12 +62,14 @@
     nav.scrollTop = 0;
   }
 
+  scope.addEventListener("change", filter);
   query.addEventListener("input", filter);
   query.addEventListener("keydown", e => {
     if (e.key === "Enter") nav.querySelector("a:not([hidden])")?.click();
   });
   document.getElementById("at-reset").addEventListener("click", () => {
     query.value = "";
+    scope.value = "";
     filter();
     query.focus();
   });

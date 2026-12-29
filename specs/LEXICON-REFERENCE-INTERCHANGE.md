@@ -21,13 +21,14 @@ records at candidate maturity and 20 noncanonical pointer labels. The domain
 admission adds another 10 candidate-maturity entry records and no pointer
 labels. Five funded roadmap manifests add 32 candidate-maturity entries and no
 pointer labels. Collection Wave 1 adds 142 candidate entries and 710 senses.
-None of these admissions adds a relation. The reference contains 275 entries,
-1,556 senses, 2,129 factors and 100 specialized views. Assurance declares
-386 source bindings for 275 entries, 100 views and 11 relations. The
+Collection Wave 2 adds 175 candidate entries and 875 senses. These admissions
+preserve the relation set. The reference contains 450 entries, 2,431 senses,
+3,004 factors and 100 specialized views. Assurance declares 561 source
+bindings for 450 entries, 100 views and 11 relations. The
 [review-custody audit](../tools/check_review_custody.py) still reports 56
-historical mismatches. All 142 new bindings match their sources.
+historical mismatches. All 175 new bindings match their sources.
 
-The [Atlas](LEXICON-ATLAS.md) compiles 100 case pairs using the same query
+The [Atlas](LEXICON-ATLAS.md) compiles 275 case pairs using the same query
 interchange. Its local guide records supply evidence and thresholds. They
 add no canonical fields, relations or headwords.
 
@@ -38,6 +39,7 @@ The immutable admission inputs are:
 - `reference/lexicon-roadmap-wave-1-admissions-v1.json` through
   `reference/lexicon-roadmap-wave-5-admissions-v1.json`
 - `reference/lexicon-collection-wave-1-admissions-v1.json`
+- `reference/lexicon-collection-wave-2-admissions-v1.json`
 - `reference/lexicon-admission-index-v1.json`
 - `reference/lexicon-roadmap-reconciliation-v1.json`
 
@@ -74,6 +76,9 @@ node tools\build_lexicon_collection_crosswalk.js --check
 node tools\check_lexicon_roadmap_ordinary_language.js sim-75
 node tools\check_lexicon_roadmap_ordinary_language.js sim-76
 node tools\check_lexicon_collection_wave_1.js
+.\tools\render_proof_set.ps1 -Edition sim-77
+node tools\check_lexicon_roadmap_ordinary_language.js sim-77
+node tools\check_lexicon_collection_wave_2.js
 cargo run --quiet -- reference-check reference\lexicon-reference-v4.lexicon .
 cargo run --quiet -- reference-sidecar-check reference\lexicon-reference-v4.lexicon reference\lexicon-relations-v2.lexicon reference\lexicon-assurance-v4.lexicon .
 ```

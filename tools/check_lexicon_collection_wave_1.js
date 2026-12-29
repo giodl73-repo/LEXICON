@@ -9,6 +9,12 @@ const { read, root, sha, loadReference } = require("./lexicon_atlas");
 const { loadCollection } = require("./build_lexicon_atlas");
 const { searchRecords } = require("../volumes/01-structure-quantity-choice/proof-set-search-families");
 
+// The earlier ledger and rendered proof form a single historical edition.
+if (JSON.parse(read("guides/atlas/collection.json")).wave > 1) {
+  require("./lexicon_wave_1_source").historical("check", process.argv.slice(2));
+  return;
+}
+
 const wave = "context/waves/2026-08-21-funded-domain-gap-roadmap";
 const volume = "volumes/01-structure-quantity-choice/LEXICON-COLLECTION-WAVE-1";
 const base = wave + "/LEXICON-DEWEY-BASELINE";

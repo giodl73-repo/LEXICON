@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reconcile-a-service-count",
+    "title": "Could this total fit the underlying service records?",
+    "reader": "A hospital analyst reviewing a surprising utilization figure.",
+    "method": "Determine whether each row represents a distinct encounter, day, bed or discharge. Reconstruct an upper bound from the roster or calendar, then test the reported figure against that bound on the same basis.",
+    "limit": "A feasible count can still be wrong. The upper bounds here come from each fictional ledger and apply only to its stated reporting rule.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit in the submitted total",
+        "criterion": "Unit required in the audit",
+        "senses": [
+          "sense:staffed-hospital-beds/vacant-operational-bed",
+          "sense:hospital-bed-occupancy/bed-census-convention",
+          "sense:inpatient-length-of-stay/discharge-denominator",
+          "sense:outpatient-encounter/service-line"
+        ]
+      },
+      {
+        "id": "ceiling",
+        "operation": "at-most",
+        "observed": "Submitted count",
+        "criterion": "Largest count allowed by the reconciled roster",
+        "unit": "units",
+        "senses": [
+          "sense:staffed-hospital-beds/staffed-bed-capacity",
+          "sense:hospital-bed-occupancy/available-bed-days",
+          "sense:inpatient-length-of-stay/stay-day-convention",
+          "sense:outpatient-encounter/encounter-grouping"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "west-ward",
+      "question": "Can the west ward report six vacant operational places at noon?",
+      "observations": "The board reports six vacant operational beds. The signed roster supports twenty places and eighteen of those are occupied at noon. The audit accepts a count no larger than the resulting two vacancies.",
+      "proposal": "Six vacancies fit the signed roster.",
+      "rival": "The board may include places outside staffed capacity.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:staffed-hospital-beds/vacant-operational-bed",
+          "observed": "vacant operational beds",
+          "criterion": "vacant operational beds",
+          "reason": "The audit concerns operable vacancies in this service."
+        },
+        "ceiling": {
+          "sense": "sense:staffed-hospital-beds/staffed-bed-capacity",
+          "observed": 6,
+          "criterion": 2,
+          "reason": "The roster limits vacancies after occupied places are deducted."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/capacity",
+          "reason": "Resources constrain the number of places the ward can operate."
+        }
+      ],
+      "judgment": "Six exceeds the roster-based ceiling by four places.",
+      "revision": {
+        "check": "ceiling",
+        "field": "criterion",
+        "value": 6,
+        "evidence": "The supervisor supplies an omitted noon staffing sheet covering four additional equipped, empty places. The audit ceiling rises to six.",
+        "judgment": "The six vacancies now fit the reconciled roster. Retain the additional sheet with the census."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "three-nights",
+      "question": "Can 28 occupied bed-days fit the three midnight returns?",
+      "observations": "The unit has ten staffed beds on each of three nights. Its summary reports 28 occupied bed-days, all defined at midnight. The audit checks the ceiling before calculating a ratio.",
+      "proposal": "The total is possible under the stated census.",
+      "rival": "A missed closure could make the total impossible.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:hospital-bed-occupancy/bed-census-convention",
+          "observed": "midnight bed days",
+          "criterion": "midnight bed days",
+          "reason": "The census definition fixes how multiple users of one bed are handled."
+        },
+        "ceiling": {
+          "sense": "sense:hospital-bed-occupancy/available-bed-days",
+          "observed": 28,
+          "criterion": 30,
+          "reason": "Ten places for three nights supply thirty available bed-days."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/utilization",
+          "reason": "Utilization must refer to capacity available over the same window."
+        }
+      ],
+      "judgment": "The reported 28 is feasible against the recorded 30 bed-days.",
+      "revision": {
+        "check": "ceiling",
+        "field": "criterion",
+        "value": 26,
+        "evidence": "A signed return removes four closed places from the final night. Available bed-days fall to 26.",
+        "judgment": "Investigate the excess of two before reporting a ratio under this one-count-per-night convention."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "short-stays",
+      "question": "Can the listed duration sum be used for the discharge-based mean?",
+      "observations": "Three completed stays have verified elapsed lengths of two, three and four nights. The submitted sum of nine is labeled calendar bed-days for the month. The audit requires nights belonging to those three discharges.",
+      "proposal": "Nine can be used as the submitted numerator.",
+      "rival": "The matching number may represent another cohort.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:inpatient-length-of-stay/discharge-denominator",
+          "observed": "calendar bed days",
+          "criterion": "discharged stay nights",
+          "reason": "The numerator must follow the selected discharge cohort."
+        },
+        "ceiling": {
+          "sense": "sense:inpatient-length-of-stay/stay-day-convention",
+          "observed": 9,
+          "criterion": 9,
+          "reason": "The three verified stays can supply no more than nine nights in total."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "Each duration is measured between the selected admission and discharge."
+        }
+      ],
+      "judgment": "The number is plausible, but the calendar label leaves the accounting basis unresolved.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "discharged stay nights",
+        "evidence": "A linked report identifies the nine as the full stay nights of these exact discharges. The export heading was stale.",
+        "judgment": "Use nine nights over three discharges for a mean of three under this rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "desk-register",
+      "question": "Do 18 listed items support a report of 18 distinct visits?",
+      "observations": "A register lists eighteen service lines and twelve distinct encounter identifiers. The unit allows at most one visit per identifier and wants a count of encounters.",
+      "proposal": "The submitted eighteen is an acceptable visit count.",
+      "rival": "The submission counts components and exceeds the encounter ceiling.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:outpatient-encounter/service-line",
+          "observed": "service lines",
+          "criterion": "encounters",
+          "reason": "A service line can share a visit with another line."
+        },
+        "ceiling": {
+          "sense": "sense:outpatient-encounter/encounter-grouping",
+          "observed": 18,
+          "criterion": 12,
+          "reason": "Twelve identifiers bound the number of visits under this rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:census-coverage/duplicate-enumeration",
+          "reason": "Repeated counting within an encounter inflates the activity measure."
+        }
+      ],
+      "judgment": "The unit and the numerical ceiling both conflict with the visit claim.",
+      "revision": {
+        "check": "ceiling",
+        "field": "observed",
+        "value": 12,
+        "evidence": "The clerk submits twelve instead, using only the first twelve service lines and leaving their unit unchanged.",
+        "judgment": "Twelve is numerically possible. A truncated line list still fails to demonstrate twelve distinct visits."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "account-for-water",
+    "title": "Can this observation support the water quantity in the report?",
+    "reader": "A reader checking a conversion from a field measurement to an amount of water.",
+    "method": "Name the spatial or temporal boundary of the proposed amount. Inventory the observed quantities and conversion assumptions. Reconstruct the calculation for that boundary before interpreting a change in supply.",
+    "limit": "An internally consistent estimate can still miss transfers across the boundary. A station or snow course needs evidence of representativeness before it can stand for a region.",
+    "checks": [
+      {
+        "id": "boundary",
+        "operation": "same",
+        "observed": "Extent of the measurements",
+        "criterion": "Extent in the claim",
+        "senses": [
+          "sense:storm-hydrograph/hydrograph-recession",
+          "sense:groundwater-storage/aquifer-footprint",
+          "sense:snow-water-equivalent/snow-course-average",
+          "sense:drainage-area/pour-point"
+        ]
+      },
+      {
+        "id": "ingredients",
+        "operation": "covers",
+        "observed": "Observed inputs and documented assumptions",
+        "criterion": "Information needed for the calculation",
+        "senses": [
+          "sense:storm-hydrograph/event-flow-volume",
+          "sense:groundwater-storage/well-completion-interval",
+          "sense:snow-water-equivalent/bulk-snow-density",
+          "sense:drainage-area/runoff-depth-equivalent"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "long-recession",
+      "question": "Can the bulletin give total passage for the six-hour event?",
+      "observations": "The event report spans noon to 18:00. The export contains half-hour mean flows through 16:00 with all durations stated. A recession persisted for the final two hours.",
+      "proposal": "The export supplies the six-hour volume.",
+      "rival": "The falling limb extends beyond the present export.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:storm-hydrograph/hydrograph-recession",
+          "observed": "noon to 16",
+          "criterion": "noon to 18",
+          "reason": "The declining part of the response still carries water."
+        },
+        "ingredients": {
+          "sense": "sense:storm-hydrograph/event-flow-volume",
+          "observed": [
+            "mean flows",
+            "durations"
+          ],
+          "criterion": [
+            "mean flows",
+            "durations"
+          ],
+          "reason": "Each covered interval has the information needed for a volume."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "The discharge series supplies a rate that must be accumulated over time."
+        }
+      ],
+      "judgment": "Compute the partial volume only. A low rate in the missing hours would still affect the total.",
+      "revision": {
+        "check": "boundary",
+        "field": "observed",
+        "value": "noon to 18",
+        "evidence": "The gauge office appends the four remaining half-hour means with the same duration convention.",
+        "judgment": "Sum the twelve interval volumes. The result measures total passage. An event-only excess also needs a baseflow estimate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "meadow-well",
+      "question": "Can the survey estimate the change in drainable water under the monitored meadow?",
+      "observations": "The meadow report uses a representative level change over a mapped area and a stated specific yield. An old well card describes the monitored unit as unconfined.",
+      "proposal": "The simple unconfined estimate has the requested inputs.",
+      "rival": "The well may measure pressure in a deeper confined unit.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:groundwater-storage/aquifer-footprint",
+          "observed": "meadow",
+          "criterion": "meadow",
+          "reason": "The mapped area and review question share a boundary."
+        },
+        "ingredients": {
+          "sense": "sense:groundwater-storage/well-completion-interval",
+          "observed": [
+            "area",
+            "level change",
+            "specific yield",
+            "unconfined unit"
+          ],
+          "criterion": [
+            "area",
+            "level change",
+            "specific yield",
+            "unconfined unit"
+          ],
+          "reason": "The interpretation depends on what the well screen intersects."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/stock",
+          "reason": "The desired result is stored water volume rather than the height of a column in one well."
+        }
+      ],
+      "judgment": "The recorded conditions support the simple estimate. Confirm the completion record because the interpretation depends on it.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "area",
+          "level change",
+          "specific yield",
+          "confined unit"
+        ],
+        "evidence": "The signed completion log places the screen entirely below a confining layer.",
+        "judgment": "The observed level now represents a different hydraulic setting. Obtain an appropriate storage model or an observation of the meadow water table."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-drifts",
+      "question": "Does the deeper drift contain more water per square meter?",
+      "observations": "At one patch a drift is 60 centimeters deep, at another it is 40. The shallow drift has a relative density of 0.30. The deeper drift has no density reading yet.",
+      "proposal": "The deeper drift holds more water.",
+      "rival": "The shallower snow may be dense enough to reverse the ranking.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:snow-water-equivalent/snow-course-average",
+          "observed": "two patches",
+          "criterion": "two patches",
+          "reason": "The comparison concerns the two measured patches only."
+        },
+        "ingredients": {
+          "sense": "sense:snow-water-equivalent/bulk-snow-density",
+          "observed": [
+            "both depths",
+            "shallow density"
+          ],
+          "criterion": [
+            "both depths",
+            "shallow density",
+            "deep density"
+          ],
+          "reason": "The unknown mass per volume prevents a water comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantity-value-unit-conversion/measurement-unit",
+          "reason": "Both depths use centimeters and the density ratios are dimensionless."
+        }
+      ],
+      "judgment": "Wait for the deeper column's density. The shallow column has 12 centimeters of water equivalent.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "both depths",
+          "shallow density",
+          "deep density"
+        ],
+        "evidence": "The deeper column has a measured relative density of 0.15.",
+        "judgment": "The deeper drift has 9 centimeters of water equivalent against 12 for the shallow drift. The ranking by depth reverses."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "junction-gauge",
+      "question": "Can the published area be used for runoff depth below the junction?",
+      "observations": "A map shows the upper tributary above its junction. The volume is measured below both tributaries. The GIS export lost the area field and the units.",
+      "proposal": "The map can already support the downstream depth.",
+      "rival": "The drainage boundary is upstream of the required outlet.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:drainage-area/pour-point",
+          "observed": "upper tributary",
+          "criterion": "below both tributaries",
+          "reason": "The position relative to the junction changes which land contributes."
+        },
+        "ingredients": {
+          "sense": "sense:drainage-area/runoff-depth-equivalent",
+          "observed": [
+            "event volume"
+          ],
+          "criterion": [
+            "event volume",
+            "area",
+            "area unit"
+          ],
+          "reason": "A volume needs a compatible area to yield depth."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:regionalization/regional-delineation",
+          "reason": "The requested region follows the gauge outlet."
+        }
+      ],
+      "judgment": "The outlet and missing area each block the calculation.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "event volume",
+          "area",
+          "area unit"
+        ],
+        "evidence": "The archived attribute table supplies the upper tributary area in square kilometers.",
+        "judgment": "The numerical inputs now exist for an area, but it is still the wrong one. Delineate the downstream catchment before dividing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

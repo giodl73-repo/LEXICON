@@ -1,7 +1,7 @@
 {
   "schema": "lexicon.atlas-collection.v1",
   "name": "Lexicon Atlas",
-  "wave": 1,
+  "wave": 2,
   "sections": [
     {
       "title": "Evidence and records",
@@ -66,6 +66,81 @@
         "test-the-rival-cause",
         "compare-changing-boundaries",
         "map-the-reach"
+      ]
+    },
+    {
+      "title": "Measurement and experimental comparison",
+      "guides": [
+        "trace-a-measurement",
+        "read-the-qualifier",
+        "count-independent-units",
+        "require-common-support",
+        "challenge-a-model",
+        "preserve-the-assertion",
+        "audit-the-encoding",
+        "balance-detections"
+      ]
+    },
+    {
+      "title": "Earth systems and astronomy",
+      "guides": [
+        "check-the-sky-window",
+        "choose-a-reference-frame",
+        "test-a-recurrence",
+        "account-for-water",
+        "compare-earth-images",
+        "date-the-right-event",
+        "move-from-site-to-region"
+      ]
+    },
+    {
+      "title": "Plant, animal and agricultural systems",
+      "guides": [
+        "locate-the-growth-stage",
+        "trace-a-plant-transfer",
+        "read-a-wildlife-count",
+        "interpret-a-movement-map",
+        "follow-the-counted-unit",
+        "account-for-a-harvest",
+        "audit-a-field-water-budget",
+        "compare-a-diversified-plot"
+      ]
+    },
+    {
+      "title": "Health and care",
+      "guides": [
+        "align-the-care-clock",
+        "follow-service-reach",
+        "link-a-return-to-care",
+        "reconcile-a-service-count",
+        "preserve-the-persons-account",
+        "investigate-a-gap-in-the-data",
+        "compare-quality-reports",
+        "test-a-service-improvement"
+      ]
+    },
+    {
+      "title": "Energy, materials and infrastructure",
+      "guides": [
+        "stress-a-shared-power-budget",
+        "read-an-electricity-ledger",
+        "compare-building-performance",
+        "read-a-material-test",
+        "read-a-degradation-history",
+        "compare-two-transport-services",
+        "close-a-water-account",
+        "challenge-a-utility-headline",
+        "choose-an-asset-comparison"
+      ]
+    },
+    {
+      "title": "Evidence and institutions",
+      "guides": [
+        "verify-an-institutional-action",
+        "challenge-a-panel-inference",
+        "read-a-passage-in-context",
+        "follow-a-museum-object",
+        "track-a-book-across-institutions"
       ]
     }
   ]

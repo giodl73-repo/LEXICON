@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "date-the-right-event",
+    "title": "Which event does this date belong to?",
+    "reader": "A reader building a chronology from traces left at different times.",
+    "method": "Name the event the evidence can date directly. Compare it with the event in the proposed caption. Then identify the link that would carry an ordering or date from one event to the other. Preserve bounds where the link gives only an order.",
+    "limit": "A material can be older than its use and a dated narrative can look backward. A precise date on the source cannot supply a missing association.",
+    "checks": [
+      {
+        "id": "event",
+        "operation": "same",
+        "observed": "Event named by the caption",
+        "criterion": "Event directly supported by the trace",
+        "senses": [
+          "sense:geologic-relative-age/cross-cutting-event",
+          "sense:tree-ring-crossdating/outer-ring-preservation",
+          "sense:radiocarbon-chronology/dated-carbon-event",
+          "sense:diary-inscription/inscription-occasion"
+        ]
+      },
+      {
+        "id": "warrant",
+        "operation": "covers",
+        "observed": "Supporting observations",
+        "criterion": "Conditions required for this dating claim",
+        "senses": [
+          "sense:geologic-relative-age/relative-age-constraint",
+          "sense:tree-ring-crossdating/crossdating-alignment",
+          "sense:radiocarbon-chronology/calibrated-calendar-interval",
+          "sense:diary-inscription/retrospective-addition"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "cut-bank",
+      "question": "Can a label say the fracture formed after both visible beds?",
+      "observations": "The sketch shows a fracture crossing the lower bed. The upper contact was hidden behind scaffolding when the sketch was made. The label concerns the fracture's formation.",
+      "proposal": "The fracture cuts both beds and is younger than both.",
+      "rival": "It may end below the upper bed.",
+      "inputs": {
+        "event": {
+          "sense": "sense:geologic-relative-age/cross-cutting-event",
+          "observed": "fracture formation",
+          "criterion": "fracture formation",
+          "reason": "The caption concerns the cutting event itself."
+        },
+        "warrant": {
+          "sense": "sense:geologic-relative-age/relative-age-constraint",
+          "observed": [
+            "lower cut"
+          ],
+          "criterion": [
+            "lower cut",
+            "upper cut"
+          ],
+          "reason": "Each bed must show the relation used to order the fracture."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:contested-dating/relative-chronology",
+          "reason": "A relative sequence can be justified without a calendar year."
+        }
+      ],
+      "judgment": "Only the relation to the lower bed is documented. Leave the upper bed's position in the sequence open.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "lower cut",
+          "upper cut"
+        ],
+        "evidence": "A photograph after scaffolding removal shows the same continuous fracture displacing both beds.",
+        "judgment": "The cross-cutting relationship supports the proposed order. It still supplies no duration between deposition and fracture."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "trimmed-beam",
+      "question": "Can the exhibit date the new roof to the last surviving growth year?",
+      "observations": "The matching pattern places the last surviving ring in 1812. The edge has been trimmed and there is no record of immediate use. The exhibit currently dates roof construction to 1812.",
+      "proposal": "The label states the event dated by the ring series.",
+      "rival": "The source dates wood growth and leaves the roof date open.",
+      "inputs": {
+        "event": {
+          "sense": "sense:tree-ring-crossdating/outer-ring-preservation",
+          "observed": "roof construction",
+          "criterion": "last preserved growth",
+          "reason": "The dated outer ring may precede cutting and use."
+        },
+        "warrant": {
+          "sense": "sense:tree-ring-crossdating/crossdating-alignment",
+          "observed": [
+            "matching sequence",
+            "anchored chronology"
+          ],
+          "criterion": [
+            "matching sequence",
+            "anchored chronology"
+          ],
+          "reason": "The surviving growth pattern has a calendar anchor."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-reconstruction/surviving-trace",
+          "reason": "The beam is a surviving trace with a history before its present use."
+        }
+      ],
+      "judgment": "Revise the event description. The ring date alone cannot support the building date.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "last preserved growth",
+        "evidence": "The curator rewrites the label as last surviving growth in 1812.",
+        "judgment": "The wording fits the dating evidence. Leave the roof date open until a construction record or tighter context is found."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "not-applicable",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-intervals",
+      "question": "Can the exhibition chart put the dated grain on a calendar axis?",
+      "observations": "The laboratory report identifies a harvested grain sample and a conventional radiocarbon result with its uncertainty. The exhibition's rule requires the calibration reference and the reported calendar intervals before plotting the sample.",
+      "proposal": "The file already supplies a calendar placement.",
+      "rival": "Only a conventional age is presently documented.",
+      "inputs": {
+        "event": {
+          "sense": "sense:radiocarbon-chronology/dated-carbon-event",
+          "observed": "grain formation",
+          "criterion": "grain formation",
+          "reason": "The proposed point concerns the sampled material itself."
+        },
+        "warrant": {
+          "sense": "sense:radiocarbon-chronology/calibrated-calendar-interval",
+          "observed": [
+            "laboratory result"
+          ],
+          "criterion": [
+            "laboratory result",
+            "calibration reference",
+            "calendar intervals"
+          ],
+          "reason": "The chart uses calendar years and cannot use the conventional age directly."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:contested-dating/recorded-date",
+          "reason": "The reported value must retain the scale in which it was issued."
+        }
+      ],
+      "judgment": "Withhold the calendar placement. The sample report is identified, but the conversion is undocumented.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "laboratory result",
+          "calibration reference",
+          "calendar intervals"
+        ],
+        "evidence": "A signed supplement names the curve and supplies two calibrated ranges with probabilities.",
+        "judgment": "Plot both ranges for the grain. No date for the abandonment of the site follows without further context."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "storm-diary",
+      "question": "Does the dated passage establish that the diarist predicted the closure on Monday?",
+      "observations": "Monday's storm entry contains a line about the next day's bridge closure. The archive initially describes the entire page as a Monday inscription and records no inserted lines.",
+      "proposal": "The dated line can count as a contemporary forecast.",
+      "rival": "The line may have been supplied with hindsight.",
+      "inputs": {
+        "event": {
+          "sense": "sense:diary-inscription/inscription-occasion",
+          "observed": "Monday inscription",
+          "criterion": "Monday inscription",
+          "reason": "The inference depends on the time the line was written."
+        },
+        "warrant": {
+          "sense": "sense:diary-inscription/retrospective-addition",
+          "observed": [
+            "dated original",
+            "continuous text"
+          ],
+          "criterion": [
+            "dated original",
+            "continuous text"
+          ],
+          "reason": "The initial description treats the forecast as part of the original hand."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-time/discourse-order",
+          "reason": "The printed order can give later knowledge an earlier position."
+        }
+      ],
+      "judgment": "The catalog description supports a contemporary reading subject to inspection of the original page.",
+      "revision": {
+        "check": "event",
+        "field": "criterion",
+        "value": "Friday inscription",
+        "evidence": "A dated note by the diarist establishes that the whole Monday account was entered on Friday from memory.",
+        "judgment": "The passage can still narrate Monday. The surviving line cannot establish a forecast written before the closure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

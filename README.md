@@ -88,24 +88,30 @@ The full contract is recorded in
 
 ## Current state
 
-[Collection Wave 1](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-RESULT.md)
-is complete for internal use. The candidate edition `sim-76` brings together
-**275 canonical entries, 30 reusable recipes and 100 worked cases**. The
-reference has 1,556 senses, 2,129 factors, 100 specialized views and 11
+[Collection Wave 2](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-RESULT.md)
+is complete for internal use. The candidate edition `sim-77` brings together
+**450 canonical entries, 75 reusable recipes and 275 worked cases**. The
+reference has 2,431 senses, 3,004 factors, 100 specialized views and 11
 reviewed cross-entry relations. Each case compares two readings before and
 after one change. All observations are synthetic.
 
-- [Follow the 142 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-REGISTER.md)
+- [Follow the 175 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-REGISTER.md)
   from lookup questions to the cases that use them.
 - [Inspect the sense coverage matrix](guides/atlas/coverage.tsv) or the
-  [provisional Dewey crosswalk](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-DEWEY.tsv).
+  [provisional Dewey crosswalk](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-DEWEY.tsv).
 - [Reproduce the Atlas](specs/LEXICON-ATLAS.md) and open
-  `target/proof-set-sim-76/atlas.html` for interactive comparisons.
+  `target/proof-set-sim-77/atlas.html` for interactive comparisons.
+  Choose **New in Wave 2** to browse the 175 new cases. Open **Coverage**
+  to compare the ten class targets and filter by Dewey division, new
+  concepts or concepts that still need cases.
+- Compare [three otter sightings](guides/atlas/read-a-wildlife-count.md#bridge-camera),
+  [the wait to an appointment](guides/atlas/align-the-care-clock.md#earlier-offer)
+  and [two demands on one reserve](guides/atlas/stress-a-shared-power-budget.md#library-and-studio).
 
 The website is a separate published edition. The candidate has no new
 external reader observations. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
 remain open, including the same 56 historical review mismatches among the
-current 386 declarations. All 142 new admission hashes match.
+current 561 declarations. All 175 new admission hashes match.
 
 The [discovery corpus](signals/discover/candidates/README.md) preserves 37
 source drafts and 205 proposed senses admitted in August 2026. These are
@@ -186,6 +192,9 @@ node tools\analyze_lexicon_domain_gap_reader_round_2.js
 node tools\check_lexicon_funded_roadmap_closeout.js
 node tools\check_lexicon_roadmap_ordinary_language.js sim-76
 node tools\check_lexicon_collection_wave_1.js
+.\tools\render_proof_set.ps1 -Edition sim-77
+node tools\check_lexicon_roadmap_ordinary_language.js sim-77
+node tools\check_lexicon_collection_wave_2.js
 node tools\check_lexicon_atlas_browser.js
 ```
 
@@ -193,8 +202,8 @@ A clean internal proof also checks the PDF metadata, embedded fonts,
 searchable text, source binding and page layout.
 
 ```powershell
-.\tools\render_book_proof_pdf.ps1 -Edition sim-76 -RequireCleanSource
-.\tools\check_book_proof_pdf.ps1 -Edition sim-76 -RequireCleanSource
+.\tools\render_book_proof_pdf.ps1 -Edition sim-77 -RequireCleanSource
+.\tools\check_book_proof_pdf.ps1 -Edition sim-77 -RequireCleanSource
 node tools\render_lexicon_atlas_reader.js --require-clean-source
 ```
 

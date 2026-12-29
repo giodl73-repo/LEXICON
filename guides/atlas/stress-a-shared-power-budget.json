@@ -1,0 +1,220 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "stress-a-shared-power-budget",
+    "title": "Can two services draw on the same reserve?",
+    "reader": "A planner comparing service promises with an existing power and duration ledger.",
+    "method": "Align the service intervals and total the simultaneous loads. Count a shared reserve once, remove prior commitments and check both available power and sustainable duration at the specified load. Revisit the schedule or service priorities if either test fails.",
+    "limit": "The figures are illustrative accounting constraints. The checks do not establish physical operability, safety or authorization to change a live system.",
+    "checks": [
+      {
+        "id": "power",
+        "operation": "at-least",
+        "observed": "Available simultaneous output",
+        "criterion": "Required simultaneous output",
+        "unit": "kilowatts",
+        "senses": [
+          "sense:shared-power-reserve/shared-reserve-claim",
+          "sense:coincident-peak/coincident-peak-demand",
+          "sense:storage-discharge-duration/storage-discharge-rating",
+          "sense:seasonal-generating-capacity/seasonal-capability"
+        ]
+      },
+      {
+        "id": "duration",
+        "operation": "at-least",
+        "observed": "Time budget for the service interval",
+        "criterion": "Length of the service interval",
+        "unit": "minutes",
+        "senses": [
+          "sense:shared-power-reserve/reserve-endurance",
+          "sense:coincident-peak/common-demand-interval",
+          "sense:storage-discharge-duration/discharge-duration",
+          "sense:seasonal-generating-capacity/availability-window"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "library-and-studio",
+      "question": "Can the library and studio share a 50 kilowatt reserve for half an hour?",
+      "observations": "The library needs 30 kilowatts and the studio needs 25 over the same half hour. The reserve is rated at 50 kilowatts. Its energy budget would sustain the combined demand for 40 minutes if adequate power were available.",
+      "proposal": "Both commitments fit the shared reserve.",
+      "rival": "The overlap creates a five kilowatt power shortfall.",
+      "inputs": {
+        "power": {
+          "sense": "sense:shared-power-reserve/shared-reserve-claim",
+          "observed": 50,
+          "criterion": 55,
+          "reason": "The two commitments coincide and draw from one source."
+        },
+        "duration": {
+          "sense": "sense:shared-power-reserve/reserve-endurance",
+          "observed": 40,
+          "criterion": 30,
+          "reason": "The separate energy budget covers the requested duration at the modeled load."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:infrastructure-service/service-level",
+          "reason": "Both services promise the same half-hour level of delivery."
+        }
+      ],
+      "judgment": "The duration budget fits. Simultaneous power falls five kilowatts short, so the service promises need reconciliation.",
+      "revision": {
+        "check": "power",
+        "field": "observed",
+        "value": 55,
+        "evidence": "A corrected resource ledger confirms five additional independent kilowatts for the full interval, with the same combined energy budget.",
+        "judgment": "The stated power and duration constraints now fit exactly or better. No spare simultaneous power remains."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "offset-clocks",
+      "question": "Does the combined quarter-hour peak fit a 40 kilowatt allowance?",
+      "observations": "Two rooms share an allowance of 40 kilowatts. The first combined report shows a 45 kilowatt peak for one quarter hour. The resource has a confirmed readiness window of one hour, with no energy constraint over the measured quarter hour.",
+      "proposal": "The rooms fit within the shared interval allowance.",
+      "rival": "The reported overlap exceeds the power limit.",
+      "inputs": {
+        "power": {
+          "sense": "sense:coincident-peak/coincident-peak-demand",
+          "observed": 40,
+          "criterion": 45,
+          "reason": "The peak of aligned sums is the relevant power requirement."
+        },
+        "duration": {
+          "sense": "sense:coincident-peak/common-demand-interval",
+          "observed": 60,
+          "criterion": 15,
+          "reason": "The resource is available throughout the compared quarter hour."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:electrical-quantity/electrical-power",
+          "reason": "The interval values describe electrical power in kilowatts."
+        }
+      ],
+      "judgment": "The reported peak exceeds the allowance by five kilowatts.",
+      "revision": {
+        "check": "power",
+        "field": "criterion",
+        "value": 38,
+        "evidence": "A clock correction aligns the interval logs and puts the separate peaks in different quarters. The largest combined quarter is 38 kilowatts.",
+        "judgment": "The corrected peak fits the power allowance over the stated interval. Keep the clock correction with the calculation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "evening-display",
+      "question": "Can the stored supply support a 12 kilowatt display for 90 minutes?",
+      "observations": "A display needs 12 kilowatts for 90 minutes. The store permits 15 kilowatts and the initial ledger shows 24 kilowatt-hours usable at the output, equivalent to 120 minutes at this load.",
+      "proposal": "Both requirements fit the stored supply.",
+      "rival": "The initial charge might be too low for the full interval.",
+      "inputs": {
+        "power": {
+          "sense": "sense:storage-discharge-duration/storage-discharge-rating",
+          "observed": 15,
+          "criterion": 12,
+          "reason": "The outlet rating exceeds the required constant rate."
+        },
+        "duration": {
+          "sense": "sense:storage-discharge-duration/discharge-duration",
+          "observed": 120,
+          "criterion": 90,
+          "reason": "The usable output energy sets the supported time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:energy-service/delivered-energy",
+          "reason": "The energy budget is measured at the point of delivery."
+        }
+      ],
+      "judgment": "The initial ledger gives thirty minutes of duration margin at the requested power.",
+      "revision": {
+        "check": "duration",
+        "field": "observed",
+        "value": 60,
+        "evidence": "A corrected initial charge record shows only 12 usable kilowatt-hours, enough for sixty minutes at the same load.",
+        "judgment": "The power rating still fits. The available energy now leaves thirty minutes uncovered."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "summer-hall",
+      "question": "Does the summer record support the hall's hour-long service commitment?",
+      "observations": "The hall needs 80 kilowatts for an hour. The summer assessment lists 75 net, with only 45 minutes of confirmed readiness during the service interval. The time check is independent of the output ceiling.",
+      "proposal": "The record establishes both required conditions.",
+      "rival": "Power capability and readiness time are each short.",
+      "inputs": {
+        "power": {
+          "sense": "sense:seasonal-generating-capacity/seasonal-capability",
+          "observed": 75,
+          "criterion": 80,
+          "reason": "The summer service uses seasonal net capability."
+        },
+        "duration": {
+          "sense": "sense:seasonal-generating-capacity/availability-window",
+          "observed": 45,
+          "criterion": 60,
+          "reason": "A separate readiness record must cover the full hour."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/resource-commitment",
+          "reason": "The service commitment binds an amount to a period."
+        }
+      ],
+      "judgment": "Both limits are missed on the submitted evidence.",
+      "revision": {
+        "check": "power",
+        "field": "observed",
+        "value": 85,
+        "evidence": "A corrected seasonal test sheet confirms 85 kilowatts net. The readiness schedule is unchanged.",
+        "judgment": "The power ceiling is adequate. Fifteen minutes of the service interval still lack confirmed availability."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

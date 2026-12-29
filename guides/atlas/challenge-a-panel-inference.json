@@ -1,0 +1,249 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "challenge-a-panel-inference",
+    "title": "What would change the panel's conclusion?",
+    "reader": "A reviewer testing a claim that an early judgment, funding decision or favorable report settles an evaluation.",
+    "method": "State the proposed conclusion and a plausible rival. Identify a comparison that could distinguish them and inspect whether both received a fair evidential test. Separate observations of a decision from explanations of why it happened.",
+    "limit": "A comparison can favor one reading without establishing anyone's motive. The examples use local evidence standards and support no general verdict on an institution.",
+    "checks": [
+      {
+        "id": "contrast",
+        "operation": "covers",
+        "observed": "Evidence available on the two readings",
+        "criterion": "Evidence required to distinguish the readings",
+        "senses": [
+          "sense:judgment-anchoring/anchoring-contrast",
+          "sense:confirmation-bias/selective-search",
+          "sense:public-budget-stages/cash-outlay",
+          "sense:program-effectiveness-efficiency/resource-comparison"
+        ]
+      },
+      {
+        "id": "test",
+        "operation": "same",
+        "observed": "Comparison actually made",
+        "criterion": "Comparison needed for the conclusion",
+        "senses": [
+          "sense:judgment-anchoring/anchor-relevance",
+          "sense:confirmation-bias/asymmetric-appraisal",
+          "sense:public-budget-stages/budget-obligation",
+          "sense:program-effectiveness-efficiency/program-effectiveness"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "first-number",
+      "question": "Can the research panel compare sensitivity to arbitrary starting values?",
+      "observations": "Two randomly allocated groups see high and low arbitrary starting values and make independent estimates. One group initially appears to have received a fuller briefing. The comparison requires identical substantive information.",
+      "proposal": "The two groups provide the intended cue comparison.",
+      "rival": "A difference in information could explain different estimates.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:judgment-anchoring/anchoring-contrast",
+          "observed": [
+            "high cue",
+            "low cue"
+          ],
+          "criterion": [
+            "high cue",
+            "low cue"
+          ],
+          "reason": "Two starting conditions make the proposed contrast observable."
+        },
+        "test": {
+          "sense": "sense:judgment-anchoring/anchor-relevance",
+          "observed": "different briefings",
+          "criterion": "same briefing",
+          "reason": "An informative difference could explain the contrast independently of the cue."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/comparison-condition",
+          "reason": "The comparison condition should isolate the changed starting number."
+        }
+      ],
+      "judgment": "The two cue levels are represented, but the briefing difference prevents the intended interpretation.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": "same briefing",
+        "evidence": "The archive confirms that the extra page was blank. Both groups received the same substantive briefing.",
+        "judgment": "The design now supports comparing estimates across cues. The estimates and their uncertainty determine whether any effect is evident."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "review-file",
+      "question": "Can the review examine whether the panel applied a symmetrical evidence rule?",
+      "observations": "The protocol lists a single appraisal threshold. The first file contains decisions on favorable reports only. The reviewer also needs the decisions on comparable contrary reports.",
+      "proposal": "The file supports a two-sided appraisal audit.",
+      "rival": "The missing decisions leave the other side unobserved.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:confirmation-bias/selective-search",
+          "observed": [
+            "favorable"
+          ],
+          "criterion": [
+            "favorable",
+            "contrary"
+          ],
+          "reason": "The audit needs the record of how each side entered the review."
+        },
+        "test": {
+          "sense": "sense:confirmation-bias/asymmetric-appraisal",
+          "observed": "common threshold",
+          "criterion": "common threshold",
+          "reason": "One declared threshold permits a check for asymmetric application."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterexamples-defeaters/rebutting-defeater",
+          "reason": "A serious contrary finding can bear directly against the preferred conclusion."
+        }
+      ],
+      "judgment": "A common written rule is present, but actual decisions are available on only one side.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": [
+          "favorable",
+          "contrary"
+        ],
+        "evidence": "The records office supplies the contrary-report decisions and reasons for the same review period.",
+        "judgment": "The panel's application can now be compared across the two sets. The audit result remains to be established."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "grant-tracker",
+      "question": "Does the grant tracker establish which of two offices paid more during the year?",
+      "observations": "Both offices report annual totals with the same period and grant scope. The headings identify cash paid. The second office shows the larger figure.",
+      "proposal": "The tracker supports a comparison of outlays.",
+      "rival": "The larger figure might reflect commitments alone.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:public-budget-stages/cash-outlay",
+          "observed": [
+            "first office",
+            "second office"
+          ],
+          "criterion": [
+            "first office",
+            "second office"
+          ],
+          "reason": "Each office needs a reported amount for the same period."
+        },
+        "test": {
+          "sense": "sense:public-budget-stages/budget-obligation",
+          "observed": "cash payments",
+          "criterion": "cash payments",
+          "reason": "The distinction between obligation and payment determines what the larger amount means."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/resource-commitment",
+          "reason": "A commitment can precede actual use or transfer of funds."
+        }
+      ],
+      "judgment": "On the reported basis, the second office paid more during the period.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": "recorded obligations",
+        "evidence": "The second office's data dictionary identifies the field as commitments, including sums still unpaid.",
+        "judgment": "The offices report different stages. Recover actual payment dates and amounts before comparing outlays."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reading-grant",
+      "question": "Can the comparison identify which program produced more independent readers per staff hour?",
+      "observations": "Both programs supply counts of independent readers assessed under a shared rule. Their summary compares total sessions. Staff hours are missing for the second program.",
+      "proposal": "The comparison establishes the requested outcome efficiency.",
+      "rival": "The numerator and resource basis both need review.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:program-effectiveness-efficiency/resource-comparison",
+          "observed": [
+            "outcomes",
+            "first hours"
+          ],
+          "criterion": [
+            "outcomes",
+            "first hours",
+            "second hours"
+          ],
+          "reason": "Hours for both programs are essential to the rate."
+        },
+        "test": {
+          "sense": "sense:program-effectiveness-efficiency/program-effectiveness",
+          "observed": "sessions",
+          "criterion": "independent readers",
+          "reason": "The objective concerns readers reaching a criterion, distinct from attendance."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/target",
+          "reason": "The target defines which achievement counts."
+        }
+      ],
+      "judgment": "Neither the activity comparison nor the partial staffing file establishes reader outcomes per hour.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": [
+          "outcomes",
+          "first hours",
+          "second hours"
+        ],
+        "evidence": "The second program provides its staff-hour ledger. The published comparison still uses sessions.",
+        "judgment": "The records now allow a fresh calculation using independent readers. The session comparison itself still answers another question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

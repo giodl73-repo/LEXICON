@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query road-safety-revised
 problem Can two recorded crashes tell us how safe the crossing is for everyone who wants to cross?
-source cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source 90947366d25942531f8ef7431e8477cfc45b339d00dd9ebe81a360a591c9a503 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-b4fd7e66b763f5456464c3468f70f7303ddeb3f1e1b66c9a656d63b178d3b535,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=8,work=27

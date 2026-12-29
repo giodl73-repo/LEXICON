@@ -11,7 +11,7 @@ const { root, read, sha, digest, loadReference } = require("./lexicon_atlas");
 const { loadCollection, clause } = require("./build_lexicon_atlas");
 const { esc, title, label, disposition } = require("./render_lexicon_atlas");
 
-const site = "target/proof-set-sim-76/";
+const site = "target/proof-set-sim-77/";
 const css = "volumes/01-structure-quantity-choice/proof-set-atlas-reader.css";
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true }).trim();
 const pad = n => String(n).padStart(2, "0");
@@ -25,7 +25,17 @@ function layout(proof, ledger) {
   const pages = [];
   let nr = 0;
   let nc = 0;
-  let p = 4;
+  const ranges = [
+    [0, 4, "Evidence, practices and decisions"],
+    [4, 7, "Works, stories and places"],
+    [7, 9, "Observation and comparison"],
+    [9, 11, "Living systems and care"],
+    [11, 13, "Infrastructure and institutions"],
+  ];
+  assert.equal(collection.sections.length, ranges.at(-1)[1]);
+  const contentsId = i => i === 0 ? "contents" : "contents-" + (i + 1);
+  let currentIndex = "contents";
+  let p = 2 + ranges.length;
   const sections = collection.sections.map(section => ({
     name: section.title,
     methods: section.guides.map(id => {
@@ -48,36 +58,44 @@ function layout(proof, ledger) {
     pages.push(`<article id="${id}" class="${cls}">
 <header><span>${jump("start", "Lexicon Reader")}&ensp; / &ensp;Atlas</span><span>${head}</span></header>
 <div class="body">${html}</div>
-<footer><span>${jump("contents", "Contents")}&emsp;${foot}</span><b>${pages.length + 1}</b></footer></article>`);
+<footer><span>${jump(currentIndex, "Contents")}&emsp;${foot}</span><b>${pages.length + 1}</b></footer></article>`);
   }
   const visits = [
     ["road-safety", "The missing travelers", "A rate counts trips. Who never crossed?"],
-    ["winter-readings", "A winter reading list", "Can a text be read aloud but remain outside the canon?"],
-    ["closed-shutters", "A view of the quay", "Who could have seen the sailor through the shutters?"],
-    ["harbor-bell", "Two accounts of a bell", "What if both accounts relied on one witness?"],
+    ["bridge-camera", "Three otter sightings", "How many individual animals crossed the bridge?"],
+    ["earlier-offer", "A shorter wait", "Did the clock stop at an offer or at the actual visit?"],
+    ["library-and-studio", "One shared reserve", "Can both services draw on the same power at once?"],
   ];
-  add("start", "cover", "Collection 01", `
+  add("start", "cover", "Collection 02", `
 <div class="stripe"></div><p class="kicker">A collection of worked questions</p>
 <h1>Lexicon Atlas</h1>
-<p class="lead">30 recipes for comparing explanations<br>100 cases that turn on a single change</p>
+<p class="lead">75 recipes for comparing explanations<br>275 cases that turn on a single change</p>
 <div class="intro">Take a side. Check what it would require.<br>Change one fact and see what still holds.</div>
 <h3>Four places to start</h3>
 ${visits.map(([id, name, q]) => jump(id, `<b>${name}</b><span>${q}</span>`)).join("")}
 <p class="notice">Internal candidate · All cases are synthetic.<br>
-${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 30 recipes")}</p>`,
+${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 75 recipes")} &ensp; / &ensp; ${jump("contents-3", "New in Wave 2")}</p>`,
   "Gio Della-Libera &ensp; · &ensp; 2026");
-  for (const [num, groups] of [sections.slice(0, 4), sections.slice(4)].entries()) {
-    add(num ? "contents-2" : "contents", "contents", "Contents &ensp; / &ensp; " + (num + 1) + " of 2", `
-<h2>${num ? "Works, stories and places" : "Evidence, practices and decisions"}</h2>
+  const contents = ranges.map(([start, end, name], i) => {
+    const groups = sections.slice(start, end);
+    const label = pad(groups[0].methods[0].number) + "–" + pad(groups.at(-1).methods.at(-1).number);
+    return { name, groups, label, id: contentsId(i) };
+  });
+  for (const [i, { name, groups, label, id }] of contents.entries()) {
+    const tabs = contents.map((c, j) => i === j ? `<b>${c.label}</b>` : jump(c.id, c.label)).join(" &ensp; / &ensp; ");
+    add(id, "contents", `Contents &ensp; / &ensp; ${i + 1} of ${contents.length}`, `
+<h2>${esc(name)}</h2>
 ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
   g.methods.map(m => jump(m.recipe.id, `<span>${pad(m.number)}</span><b>${esc(m.recipe.title)}</b><em>${m.cases.length} cases</em><strong>${m.page}</strong>`)).join("")
 ).join("")}
-<p class="direction">${num ? jump("contents", "← Recipes 01–15") + " &emsp; " + jump("notes", "How to read the checks") : jump("contents-2", "Recipes 16–30 →")}</p>`,
-    "Recipes &ensp; · &ensp; " + (num ? "16–30" : "01–15"));
+<p class="direction">Recipes &ensp; ${tabs}</p>`,
+      `${jump("notes", "How to read the checks")} &ensp; · &ensp; Recipes ${label}`);
   }
   const states = t => `<span class="${t}">${esc(title(t))}</span>`;
   const cases = sections.flatMap(s => s.methods.flatMap(m => m.cases));
-  for (const { name, methods } of sections) {
+  for (const section of sections) {
+    const { name, methods } = section;
+    currentIndex = contents.find(c => c.groups.includes(section)).id;
     for (const { recipe, number, page, cases: group } of methods) {
       const method = "Recipe " + pad(number);
       assert.equal(page, pages.length + 1);
@@ -93,7 +111,7 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <div class="stop"><h3>Where to stop</h3><p>${esc(recipe.limit)}</p></div>
 <h3>Take the method to another case</h3>
 <div class="route">${group.map(c => jump(c.item.id, `<span>${String(c.n).padStart(3, "0")}</span><b>${esc(c.item.question)}</b><strong>${c.page}</strong>`)).join("")}</div>`,
-      jump(number <= 15 ? "contents" : "contents-2", method) + " &ensp; · &ensp; " + esc(name));
+      jump(currentIndex, method) + " &ensp; · &ensp; " + esc(name));
       for (const { item, n, base, revision, page: casePage } of group) {
         assert.equal(casePage, pages.length + 1);
         const rev = item.revision;
@@ -122,6 +140,7 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
       }
     }
   }
+  currentIndex = "contents";
   add("notes", "notes", "Edition and method", `
 <h2>What changed?</h2>
 <p class="lead">A new fact can settle a check while leaving the original disagreement very much alive.</p>
@@ -132,23 +151,25 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <p>The trace is complete if the listed checks pass. A mismatch or unknown leaves it incomplete. The check results and the editorial reading answer different questions. Consider ${jump("rule-fairness", "the timed application")}. A full roster documents equal minutes but cannot choose the fairest rule.</p>
 <p>The companion’s <b>atlas.html</b> contains each query. Search for a case by its title or ID, follow the sense links to the reference and download the original and revised traces. Both travel with the case under one ID.</p>
 <h3>Edition record</h3>
-<p>Collection Wave 1 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
-All 100 cases are synthetic. The 30 recipes use 194 of the reference’s 275 entries. The internal checks establish no observed reader outcome.</p>
+<p>Collection Wave 2 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
+All ${nc} cases are synthetic. The ${nr} recipes use ${ledger.counts.entriesUsed} of the reference’s ${catalog.entries.size} entries. The internal checks establish no observed reader outcome.</p>
 <p class="pin">Source &ensp; ${esc(proof.source_commit)}${proof.workspace_dirty_at_render ? " (working copy)" : ""}<br>Ledger &ensp; ${proof.site_checks.atlas_ledger_sha256}</p>
 <p class="legal">Lexicon by Gio Della-Libera &ensp; · &ensp; © 2026 Gio Della-Libera<br>Content licensed under CC BY-NC 4.0 &ensp; · &ensp; Software licensed under MIT<br>github.com/giodl73-repo/LEXICON</p>`, "Internal proof");
-  assert.equal(pages.length, 134);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 01</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
+  assert.equal(nr, ledger.counts.recipes);
+  assert.equal(nc, ledger.counts.cases);
+  assert.equal(pages.length, 2 + contents.length + nr + nc);
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 02</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
 }
 
 async function run() {
   const proof = JSON.parse(read(site + "manifest.json"));
   const ledger = read("guides/atlas/ledger.json");
   const clean = process.argv.includes("--require-clean-source");
-  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-76 from the current commit");
+  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-77 from the current commit");
   const dirty = () => !!git("status", "--porcelain");
-  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-76 from the current checkout");
+  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-77 from the current checkout");
   if (clean) assert(!proof.workspace_dirty_at_render, "a clean checkout is required");
-  assert.equal(proof.edition, "sim-76");
+  assert.equal(proof.edition, "sim-77");
   assert.equal(proof.site_checks.atlas_ledger_sha256, sha(ledger));
   const html = layout(proof, JSON.parse(ledger));
   const browser = await chromium.launch({ headless: true });
@@ -183,16 +204,16 @@ async function run() {
       }
       return { pages: pages.length, cases: all(".case").length, recipes: all(".method").length, links: links.length, dense };
     });
-    assert.equal(stats.pages, 134);
-    assert.equal(stats.cases, 100);
-    assert.equal(stats.recipes, 30);
+    assert.equal(stats.pages, 357);
+    assert.equal(stats.cases, 275);
+    assert.equal(stats.recipes, 75);
     const data = await page.pdf({ printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
     const pdf = data.toString("latin1");
     assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, stats.pages, "unexpected pagination");
     assert(!pdf.includes("file:///"), "absolute link in PDF");
     assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "source changed while rendering");
     if (clean) assert(!dirty(), "source changed while rendering");
-    const artifact = "Lexicon-Reader-Atlas-sim-76.pdf";
+    const artifact = "Lexicon-Reader-Atlas-sim-77.pdf";
     fs.writeFileSync(path.join(root, site, artifact), data);
     const receipt = {
       artifact, edition: proof.edition, status: "internal candidate", synthetic: true,

@@ -131,7 +131,7 @@ test("each revised case changes exactly one operand without changing its graph",
       total++;
     }
   }
-  assert.equal(total, 100);
+  assert.equal(total, 275);
 });
 
 test("the native checker rejects tampered sources, sense references and completion", () => {

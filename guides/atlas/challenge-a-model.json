@@ -1,0 +1,226 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "challenge-a-model",
+    "title": "Does the observation challenge this model?",
+    "reader": "A reader deciding how much weight to put on a surprising result.",
+    "method": "Name the quantity or proposition predicted. Check that the observation refers to that target. List the outcomes the model admits under its stated assumptions, then locate the observation in that list. For probabilistic models use a predeclared diagnostic region.",
+    "limit": "A result outside a diagnostic region triggers investigation. Only a strict prediction with all its premises established can support a deductive refutation.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Target tested by the observation",
+        "criterion": "Target of the prediction",
+        "senses": [
+          "sense:prediction-interval/individual-response-interval",
+          "sense:residual-structure/residual-sequence",
+          "sense:auxiliary-hypothesis/auxiliary-premise",
+          "sense:empirical-underdetermination/discriminating-prediction"
+        ]
+      },
+      {
+        "id": "fit",
+        "operation": "includes",
+        "observed": "Outcomes inside the declared check",
+        "criterion": "Observed category",
+        "senses": [
+          "sense:prediction-interval/predictive-miss",
+          "sense:residual-structure/residual-definition",
+          "sense:auxiliary-hypothesis/joint-consequence",
+          "sense:empirical-underdetermination/candidate-account"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "one-panel",
+      "question": "Did the new panel miss its individual prediction interval?",
+      "observations": "A report lists a width of 55 against individual limits of 40 and 60. The worksheet labels the width as a batch average. The inspector remembers measuring a single panel.",
+      "proposal": "The recorded value lies inside the intended individual interval.",
+      "rival": "The worksheet may describe a different target.",
+      "inputs": {
+        "target": {
+          "sense": "sense:prediction-interval/individual-response-interval",
+          "observed": "batch mean",
+          "criterion": "individual panel",
+          "reason": "The individual interval includes panel-to-panel variation."
+        },
+        "fit": {
+          "sense": "sense:prediction-interval/predictive-miss",
+          "observed": [
+            "inside"
+          ],
+          "criterion": "inside",
+          "reason": "The numeric value is between the individual bounds."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/confidence-interval",
+          "reason": "An interval for a mean does a different job from the individual prediction limits."
+        }
+      ],
+      "judgment": "The arithmetic works, but the worksheet label prevents interpreting the comparison as an individual prediction check.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "individual panel",
+        "evidence": "The original slip identifies a single panel. The average label was copied from the previous job.",
+        "judgment": "The observed panel falls inside the interval. A series of future panels would be needed to assess coverage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ordered-errors",
+      "question": "Does the residual sequence trigger the mill's run-order review?",
+      "observations": "The mill flags any run of six same-sign residuals in production order. The file initially shows a longest run of three. The diagnostic allows any sequence with a longest run below six.",
+      "proposal": "This sequence clears the local run check.",
+      "rival": "An extended run should prompt investigation.",
+      "inputs": {
+        "target": {
+          "sense": "sense:residual-structure/residual-sequence",
+          "observed": "production order",
+          "criterion": "production order",
+          "reason": "The protocol follows physical acquisition order."
+        },
+        "fit": {
+          "sense": "sense:residual-structure/residual-definition",
+          "observed": [
+            "below six"
+          ],
+          "criterion": "below six",
+          "reason": "The sign convention is observed minus fitted throughout."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/model",
+          "reason": "The residuals are relative to the specified fitted model."
+        }
+      ],
+      "judgment": "A longest run of three stays inside the mill's rule. Other kinds of dependence could remain.",
+      "revision": {
+        "check": "fit",
+        "field": "criterion",
+        "value": "six or more",
+        "evidence": "The auditor restores a missing page between the recorded batches. It extends a positive run to seven.",
+        "judgment": "The amended series triggers review. Inspect process history and model form before attributing the run to a particular cause."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "missing-chime",
+      "question": "Does the audio record conflict with the two-chime prediction for this hour?",
+      "observations": "The model predicts two chimes in a full hour. The recording contains one. Its end marker is unavailable, so the observer cannot yet determine whether it covers the full hour.",
+      "proposal": "The clock model has been disproved.",
+      "rival": "The recording may capture only part of the test interval.",
+      "inputs": {
+        "target": {
+          "sense": "sense:auxiliary-hypothesis/auxiliary-premise",
+          "observed": null,
+          "criterion": "full hour",
+          "reason": "Identifying the observed interval tests a premise of the comparison."
+        },
+        "fit": {
+          "sense": "sense:auxiliary-hypothesis/joint-consequence",
+          "observed": [
+            "two chimes"
+          ],
+          "criterion": "one chime",
+          "reason": "The joint prediction admits two chimes only."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterexamples-defeaters/undercutting-defeater",
+          "reason": "Incomplete coverage would undermine the inference from the recording to the mechanism."
+        }
+      ],
+      "judgment": "One recorded chime conflicts numerically with two. The missing endpoint leaves the intended test uncertain.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "partial hour",
+        "evidence": "The recovered header shows the file ended after forty minutes.",
+        "judgment": "This record covers a different interval. A second chime could lie outside the file. Obtain the full recording before testing the model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "school-stop",
+      "question": "Does the Saturday observation rule out the weekday-only route?",
+      "observations": "Two route plans predict the same noon arrival at the terminal. At the school on Saturday, the weekday-only plan permits a pass without stopping. The other plan requires a stop. The observer initially records a pass.",
+      "proposal": "The weekday-only plan remains compatible with this observation.",
+      "rival": "The compulsory Saturday stop plan fits this observation.",
+      "inputs": {
+        "target": {
+          "sense": "sense:empirical-underdetermination/discriminating-prediction",
+          "observed": "Saturday school visit",
+          "criterion": "Saturday school visit",
+          "reason": "The rival routes disagree only at this stop and time."
+        },
+        "fit": {
+          "sense": "sense:empirical-underdetermination/candidate-account",
+          "observed": [
+            "pass"
+          ],
+          "criterion": "pass",
+          "reason": "The first account specifically rules out a Saturday stop at the school."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:inference-deduction-induction-abduction-analogy/abduction",
+          "reason": "Compatibility with one observation can narrow the field of explanations."
+        }
+      ],
+      "judgment": "The recorded pass favors the first plan over this particular rival. It cannot establish the entire route.",
+      "revision": {
+        "check": "fit",
+        "field": "criterion",
+        "value": "stop",
+        "evidence": "A continuous recording shows the bus stopped just beyond the shelter. The observer corrects the category.",
+        "judgment": "The stop conflicts with the first plan and fits the second. Check the effective schedule date before generalizing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

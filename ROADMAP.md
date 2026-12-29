@@ -5,10 +5,10 @@ Status: active
 Current milestones: **R4 - Volume prototype evidence** and
 **R5 - First substantial volume**
 
-[Collection Wave 1](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-RESULT.md)
-delivers 275 entries, 30 recipes and 100 cases for internal use in `sim-76`.
+[Collection Wave 2](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-RESULT.md)
+delivers 450 entries, 75 recipes and 275 cases for internal use in `sim-77`.
 The next [collection milestone](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
-is 450 / 75 / 275. External reader evidence, review custody and the historical
+is 625 / 125 / 500. External reader evidence, review custody and the historical
 compatibility gate remain open.
 
 Factor Forge intake and the earlier internal Proof Set simulation

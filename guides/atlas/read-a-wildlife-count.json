@@ -1,0 +1,268 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-wildlife-count",
+    "title": "What can a wildlife count tell us about the population?",
+    "reader": "A survey reader deciding whether detections support a claim about sites or animals.",
+    "method": "Identify the unit that a detection represents and look for repeated observations of that unit. Reconstruct where, when and with what effort a detection was possible. Check which assumptions survive a second pass.",
+    "limit": "Counts alone cannot reveal the probability of missing an animal. The checks test the stated survey design and leave the adequacy of a statistical model for separate review.",
+    "checks": [
+      {
+        "id": "coverage",
+        "operation": "covers",
+        "observed": "Documented opportunities or links",
+        "criterion": "Opportunities or links required by the claim",
+        "senses": [
+          "sense:site-occupancy/detection-opportunity",
+          "sense:camera-trap-encounter/individual-identification",
+          "sense:animal-density/survey-footprint",
+          "sense:capture-recapture/recapture-overlap"
+        ]
+      },
+      {
+        "id": "conflicts",
+        "operation": "disjoint",
+        "observed": "Known complications in the record",
+        "criterion": "Complications excluded by this interpretation",
+        "senses": [
+          "sense:site-occupancy/detection-history",
+          "sense:camera-trap-encounter/encounter-interval",
+          "sense:animal-density/population-abundance",
+          "sense:capture-recapture/population-closure"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "reed-bed",
+      "question": "Did the reed-bed record meet the design for a day and dusk comparison?",
+      "observations": "Daylight visits logged zero calls. A dusk recorder logged three calls in the same week. The design requires matched durations and stable site boundaries for both periods.",
+      "proposal": "Both periods can enter the planned comparison.",
+      "rival": "A difference in effort could invalidate the pairing.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:site-occupancy/detection-opportunity",
+          "observed": [
+            "day",
+            "dusk"
+          ],
+          "criterion": [
+            "day",
+            "dusk"
+          ],
+          "reason": "The design explicitly covers two opportunities for detection."
+        },
+        "conflicts": {
+          "sense": "sense:site-occupancy/detection-history",
+          "observed": [],
+          "criterion": [
+            "unequal duration",
+            "moved station"
+          ],
+          "reason": "The initial history lists paired visits of equal length at one station."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/sampling-frame",
+          "reason": "The station belongs to the same defined survey frame in both periods."
+        }
+      ],
+      "judgment": "The pair qualifies. The dusk detections also make a claim of week-long absence untenable.",
+      "revision": {
+        "check": "conflicts",
+        "field": "observed",
+        "value": [
+          "unequal duration"
+        ],
+        "evidence": "The time log reveals a daylight recording that ended after one minute while the dusk recording lasted twenty.",
+        "judgment": "The raw counts no longer meet the paired-effort rule. The dusk record still supplies evidence of presence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "bridge-camera",
+      "question": "Do three spaced passages document three identifiable otters?",
+      "observations": "The bridge camera recorded three bursts separated by an hour. Burst A shows a distinctive tag. Bursts B and C show silhouettes. The survey requires a distinct readable tag for each claimed individual.",
+      "proposal": "The archive supports three identified otters.",
+      "rival": "Repeat visits by a smaller number remain possible.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:camera-trap-encounter/individual-identification",
+          "observed": [
+            "tag a"
+          ],
+          "criterion": [
+            "tag a",
+            "tag b",
+            "tag c"
+          ],
+          "reason": "Separate tag readings are required for all three passages."
+        },
+        "conflicts": {
+          "sense": "sense:camera-trap-encounter/encounter-interval",
+          "observed": [],
+          "criterion": [
+            "overlap",
+            "repeated tag"
+          ],
+          "reason": "The bursts are separate and no tag has yet been seen twice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:census-coverage/duplicate-enumeration",
+          "reason": "The risk is counting the same animal once per passage."
+        }
+      ],
+      "judgment": "Three encounters are documented. Only one individual is identified.",
+      "revision": {
+        "check": "coverage",
+        "field": "observed",
+        "value": [
+          "tag a",
+          "tag b",
+          "tag c"
+        ],
+        "evidence": "Recovered frames reveal three distinct and legible tags, one in each burst.",
+        "judgment": "The passages now document at least three tagged individuals. The total population could be larger."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "meadow-strips",
+      "question": "Can both meadow counts be expressed per surveyed hectare?",
+      "observations": "Maps show lengths for both transects and width for the east strip alone. The logs also report an uncorrected double count where the strips meet.",
+      "proposal": "Both count densities are ready to compare.",
+      "rival": "The west footprint and duplicated sightings need attention.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:animal-density/survey-footprint",
+          "observed": [
+            "east area"
+          ],
+          "criterion": [
+            "east area",
+            "west area"
+          ],
+          "reason": "Both area denominators are needed even for descriptive count densities."
+        },
+        "conflicts": {
+          "sense": "sense:animal-density/population-abundance",
+          "observed": [
+            "duplicate animals"
+          ],
+          "criterion": [
+            "duplicate animals",
+            "off-strip sightings"
+          ],
+          "reason": "Repeated animals inflate the counted numerator under this design."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/area",
+          "reason": "A strip needs a width as well as a length to supply area."
+        }
+      ],
+      "judgment": "Neither the missing west area nor the overlap has been resolved.",
+      "revision": {
+        "check": "coverage",
+        "field": "observed",
+        "value": [
+          "east area",
+          "west area"
+        ],
+        "evidence": "A survey map supplies the west width and confirms the calculated hectares for both strips.",
+        "judgment": "The area denominators are now available. Remove or allocate the duplicated observations before comparing counts."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "island-lists",
+      "question": "Does the island survey qualify for the specified closed-population calculation?",
+      "observations": "The lists contain distinct animal identities and matched recaptures. Observers record a temporary land bridge, but the movement log has yet to be reviewed.",
+      "proposal": "The calculation meets the review conditions.",
+      "rival": "The survey may include arrivals between occasions.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:capture-recapture/recapture-overlap",
+          "observed": [
+            "first list",
+            "second list",
+            "matches"
+          ],
+          "criterion": [
+            "first list",
+            "second list",
+            "matches"
+          ],
+          "reason": "The identities establish the overlap needed for the calculation."
+        },
+        "conflicts": {
+          "sense": "sense:capture-recapture/population-closure",
+          "observed": null,
+          "criterion": [
+            "new arrivals",
+            "departures"
+          ],
+          "reason": "The review requires evidence about movement between lists."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "reason": "The marked fraction among encountered animals depends on the encounter process."
+        }
+      ],
+      "judgment": "The overlap is usable as a description. Admission to the closed calculation awaits the movement record.",
+      "revision": {
+        "check": "conflicts",
+        "field": "observed",
+        "value": [
+          "new arrivals"
+        ],
+        "evidence": "The log identifies newcomers crossing the bridge before the second list.",
+        "judgment": "Reject the closed interpretation for this interval. Keep the matched histories for an analysis allowing movement."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

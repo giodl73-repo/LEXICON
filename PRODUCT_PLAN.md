@@ -116,8 +116,8 @@ The roadmap refines these waves into R0-R8 milestones. It places the
 25-50-entry editorial pilot before interchange freeze, the completed 124-entry
 usability prototype at the top of the 75-125-entry band, and the 133-entry
 domain-expansion prototype before the first substantial volume.
-[Collection Wave 1](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-1-RESULT.md)
-brings the internal reference to 275 entries, 30 embedded recipes and 100
+[Collection Wave 2](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-RESULT.md)
+brings the internal reference to 450 entries, 75 embedded recipes and 275
 synthetic worked cases. The [collection program](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
 targets 1,000 entries, 250 recipes and 1,000 cases. These totals measure
 editorial coverage. Reader and publication gates remain separate, and the

@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { loadCollection, clause } = require("./build_lexicon_atlas");
+const { renderCoverage } = require("./render_lexicon_atlas_coverage");
 const { prepareCollectionBook } = require("./prepare_lexicon_atlas_book");
 const { read, sha, digest, loadReference } = require("./lexicon_atlas");
 
@@ -42,6 +43,12 @@ function render(directory) {
   let number = 0;
   const sidebar = [];
   const articles = [];
+  const firstWave = new Set(collection.sections.slice(0, 7).flatMap(s => s.guides));
+  const firstCount = [...firstWave].reduce((n, id) => n + guides.get(id).results.length, 0);
+  const topics = collection.sections.map(s => {
+    const count = s.guides.reduce((n, id) => n + guides.get(id).results.length, 0);
+    return `<option value="topic-${collection.sections.indexOf(s)}">${esc(s.title)} · ${count}</option>`;
+  });
   const all = [...guides.values()].flatMap(g => g.results);
   for (const section of collection.sections) {
     const groups = [];
@@ -82,8 +89,8 @@ function render(directory) {
         const transfer = results.filter(row => row.item.id !== item.id).map(row =>
           `<li><a href="#${row.item.id}">${esc(row.item.question)}</a></li>`).join("");
         const search = [section.title, recipe.title, item.question, item.observations, item.proposal, item.rival,
-          ...senses.flatMap(ref => [catalog.senses.get(ref).title, catalog.senses.get(ref).owner.title])].join(" ");
-        items.push(`<a href="#${item.id}" data-case="${item.id}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
+          ...senses.flatMap(ref => [ref, catalog.senses.get(ref).title, catalog.senses.get(ref).owner.title])].join(" ");
+        items.push(`<a href="#${item.id}" data-case="${item.id}" data-wave="${firstWave.has(id) ? 1 : 2}" data-topic="topic-${collection.sections.indexOf(section)}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
         articles.push(`<article class="at-case" id="${item.id}" tabindex="-1" aria-labelledby="q-${item.id}">
 <div class="at-path"><span>${esc(section.title)}</span><span>${esc(name)} · ${index} / ${all.length}</span></div>
 <h2 id="q-${item.id}">${esc(item.question)}</h2>
@@ -131,15 +138,21 @@ ${index < all.length ? `<a href="#${all[index].item.id}">${title(all[index].item
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="site-header__inner">
 <a class="site-brand" href="index.html">Lexicon</a>
-<nav class="site-nav" aria-label="Primary"><a href="tables.html">Tables</a><a href="reader.html">Reader</a><a href="atlas.html" aria-current="page">Atlas</a><a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a></nav>
+<nav class="site-nav" aria-label="Primary"><a href="tables.html">Tables</a><a href="reader.html">Reader</a><a href="atlas.html" aria-current="page">Atlas</a><a href="coverage.html">Coverage</a><a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a></nav>
 </div></header>
 <div class="site-main at-frame">
 <aside class="at-directory" aria-label="Browse cases">
-<div class="at-directory-head"><h1>Lexicon Atlas</h1><p>30 recipes · 100 worked cases</p></div>
+<div class="at-directory-head"><h1>Lexicon Atlas</h1><p>${ledger.counts.recipes} recipes · ${ledger.counts.cases} worked cases</p></div>
 <details id="at-browser" open><summary>Browse cases</summary>
 <div class="at-filter"><label for="at-query">Find a case, recipe or concept</label>
 <input id="at-query" type="search" autocomplete="off" placeholder="Search the Atlas">
-<div><output for="at-query" id="at-count">100 cases</output> <button type="button" id="at-reset">Clear</button></div></div>
+<select id="at-scope" aria-label="Filter cases by wave or subject">
+<option value="">All collections · ${all.length}</option>
+<option value="2">New in Wave 2 · ${all.length - firstCount}</option>
+<option value="1">Wave 1 · ${firstCount}</option>
+<optgroup label="By subject">${topics.join("")}</optgroup>
+</select>
+<div><output for="at-query at-scope" id="at-count" aria-live="polite">${all.length} cases</output> <button type="button" id="at-reset">Clear</button></div></div>
 <nav aria-label="Cases by recipe" id="at-links">${sidebar.join("")}</nav></details>
 <a class="at-all" href="${indexPage}">Read the complete index →</a>
 </aside>
@@ -155,8 +168,11 @@ ${articles.join("\n")}
     fs.writeFileSync(path.join(directory, "assets", "atlas." + ext), read(volume + ext).replace(/\r\n/g, "\n"));
   }
   fs.writeFileSync(path.join(directory, "atlas.html"), body);
+  fs.writeFileSync(path.join(directory, "assets", "atlas-coverage.js"),
+    read("volumes/01-structure-quantity-choice/proof-set-atlas-coverage.js").replace(/\r\n/g, "\n"));
+  fs.writeFileSync(path.join(directory, "coverage.html"), renderCoverage({ catalog, ledger, esc, href }));
   const book = path.join(directory, "book.html");
-  fs.writeFileSync(book, prepareCollectionBook(fs.readFileSync(book, "utf8").replace(/\r\n/g, "\n"), catalog));
+  fs.writeFileSync(book, prepareCollectionBook(fs.readFileSync(book, "utf8").replace(/\r\n/g, "\n"), catalog, ledger.counts));
 }
 
 if (require.main === module) render(path.resolve(process.argv[2]));

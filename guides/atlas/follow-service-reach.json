@@ -1,0 +1,255 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-service-reach",
+    "title": "Did an expanded service reach the intended group?",
+    "reader": "A community reviewer checking a claim about who gained access.",
+    "method": "Name the intended group and the specific provision that would make a difference. Combine schedules, eligibility and service records with evidence about that group. Distinguish an available opportunity from documented use.",
+    "limit": "These tests establish the scope of an access claim. An available service can go unused, and a recorded contact alone does not demonstrate an improvement in health.",
+    "checks": [
+      {
+        "id": "requirements",
+        "operation": "covers",
+        "observed": "Provisions or evidence in the record",
+        "criterion": "Provisions or evidence the group needs",
+        "senses": [
+          "sense:community-service-reach/route-schedule-fit",
+          "sense:service-coverage/service-completion",
+          "sense:health-workforce-density/workforce-allocation",
+          "sense:interpreting-translation/interaction-coverage"
+        ]
+      },
+      {
+        "id": "population",
+        "operation": "same",
+        "observed": "Population or unit described",
+        "criterion": "Population or unit named in the claim",
+        "senses": [
+          "sense:community-service-reach/intended-community",
+          "sense:service-coverage/population-in-need",
+          "sense:health-workforce-density/full-time-equivalent",
+          "sense:interpreting-translation/target-modality"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "last-return",
+      "question": "Did the evening branch create a feasible trip for night-shift workers?",
+      "observations": "Night-shift workers previously lacked a visit before work. A new branch accepts them and opens before their shift. A public route gets them there but offers no timely onward trip to work.",
+      "proposal": "The expansion creates a feasible trip for these workers.",
+      "rival": "A missing onward connection defeats the new opportunity.",
+      "inputs": {
+        "requirements": {
+          "sense": "sense:community-service-reach/route-schedule-fit",
+          "observed": [
+            "arrival",
+            "open hours"
+          ],
+          "criterion": [
+            "arrival",
+            "open hours",
+            "onward trip"
+          ],
+          "reason": "The visit must fit between the route arrival and the start of work."
+        },
+        "population": {
+          "sense": "sense:community-service-reach/intended-community",
+          "observed": "night workers",
+          "criterion": "night workers",
+          "reason": "The schedule concerns the group named in the expansion objective."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:effective-access/temporal-availability",
+          "reason": "An open desk helps only during hours the intended group can use."
+        }
+      ],
+      "judgment": "Arrival and opening hours align. The onward journey prevents the claimed gain.",
+      "revision": {
+        "check": "requirements",
+        "field": "observed",
+        "value": [
+          "arrival",
+          "open hours",
+          "onward trip"
+        ],
+        "evidence": "A timetable correction confirms a connecting bus to the workplace before the shift begins.",
+        "judgment": "The branch now offers the group a newly feasible journey. Attendance still needs separate evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "district-calls",
+      "question": "Can the district calculate qualifying coverage among everyone in need?",
+      "observations": "A registry includes distinct recipients and a verified completion checklist. Its population file contains enrollees only. The district definition also includes unenrolled residents who qualify.",
+      "proposal": "The registry is sufficient for district coverage.",
+      "rival": "The file omits people in need outside enrollment.",
+      "inputs": {
+        "requirements": {
+          "sense": "sense:service-coverage/service-completion",
+          "observed": [
+            "recipients",
+            "completion"
+          ],
+          "criterion": [
+            "recipients",
+            "completion"
+          ],
+          "reason": "The local measure requires both contact and completed service elements."
+        },
+        "population": {
+          "sense": "sense:service-coverage/population-in-need",
+          "observed": "enrollees",
+          "criterion": "residents in need",
+          "reason": "The denominator must include everyone meeting the need definition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:program-take-up/eligible-nonparticipation",
+          "reason": "Eligible nonparticipants can disappear from an enrollment-only file."
+        }
+      ],
+      "judgment": "The registry supports an enrolled-group calculation only.",
+      "revision": {
+        "check": "population",
+        "field": "observed",
+        "value": "residents in need",
+        "evidence": "A reconciled district roster identifies all residents meeting the definition, including nonparticipants. The service register covers all local providers.",
+        "judgment": "Use the complete need roster with the qualifying service count. The result applies to the specified district and period."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "split-roster",
+      "question": "Can the district compare credited time per resident after opening a satellite?",
+      "observations": "The payroll extract supplies hours, a common workload standard and a district allocation for each shared appointment. Both periods use the same resident boundaries and full-time equivalents.",
+      "proposal": "The workforce input ratios can be compared.",
+      "rival": "A shared appointment could have been double counted.",
+      "inputs": {
+        "requirements": {
+          "sense": "sense:health-workforce-density/workforce-allocation",
+          "observed": [
+            "hours",
+            "standard",
+            "allocation"
+          ],
+          "criterion": [
+            "hours",
+            "standard",
+            "allocation"
+          ],
+          "reason": "A shared schedule must be apportioned before calculating local supply."
+        },
+        "population": {
+          "sense": "sense:health-workforce-density/full-time-equivalent",
+          "observed": "full time equivalents",
+          "criterion": "full time equivalents",
+          "reason": "The requested comparison concerns credited time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/allocation",
+          "reason": "Provider time is divided between the two service sites."
+        }
+      ],
+      "judgment": "The stated allocation records support the comparison of credited time.",
+      "revision": {
+        "check": "requirements",
+        "field": "observed",
+        "value": [
+          "hours",
+          "standard"
+        ],
+        "evidence": "An audit shows the allocation column was a site list. Each site received the entire shared workload.",
+        "judgment": "Reconstruct the split before comparing local ratios. The system-wide headcount can still be reported separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reception-desk",
+      "question": "Does the new desk provide the two-way language support promised at registration?",
+      "observations": "The service offers a translated notice but no live exchange. Its usage report identifies the language of the notice only. The promise covers visitors who need a spoken exchange in that language.",
+      "proposal": "The desk documents two-way support for the intended visitors.",
+      "rival": "A written notice alone cannot cover a conversation.",
+      "inputs": {
+        "requirements": {
+          "sense": "sense:interpreting-translation/interaction-coverage",
+          "observed": [
+            "notice"
+          ],
+          "criterion": [
+            "question",
+            "answer"
+          ],
+          "reason": "Visitors must be able to ask and receive a reply through the service."
+        },
+        "population": {
+          "sense": "sense:interpreting-translation/target-modality",
+          "observed": "notice readers",
+          "criterion": "visitors needing spoken support",
+          "reason": "The readership of a translated sheet differs from the promised group."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:bilingual-repertoire/audience-design",
+          "reason": "Communication design depends on the intended participant."
+        }
+      ],
+      "judgment": "The report covers a different audience and supplies no evidence of interpreted turns.",
+      "revision": {
+        "check": "requirements",
+        "field": "observed",
+        "value": [
+          "notice",
+          "question",
+          "answer"
+        ],
+        "evidence": "The desk adds an interpreter and a complete two-way exchange is documented. Reporting still covers notice readers only.",
+        "judgment": "Two-way support now exists in the documented exchange. The reach claim for the intended group remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

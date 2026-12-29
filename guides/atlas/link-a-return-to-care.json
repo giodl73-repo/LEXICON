@@ -1,0 +1,235 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "link-a-return-to-care",
+    "title": "Does the later contact belong to this episode?",
+    "reader": "An analyst tracing records after a discharge or first visit.",
+    "method": "Locate the anchor event, count elapsed days under the named convention and verify the later event against the inclusion rule. Keep transfers, appointments and attended contacts distinguishable even if they fall on the same date.",
+    "limit": "The example windows are local reporting rules. These checks classify retrospective records and make no recommendation about a person's care.",
+    "checks": [
+      {
+        "id": "window",
+        "operation": "at-most",
+        "observed": "Elapsed days after the anchor",
+        "criterion": "Last day included by the example rule",
+        "unit": "days",
+        "senses": [
+          "sense:hospital-care-episode/episode-boundary",
+          "sense:discharge-follow-up/follow-up-interval",
+          "sense:hospital-readmission/readmission-window",
+          "sense:provider-continuity-index/visit-denominator"
+        ]
+      },
+      {
+        "id": "event",
+        "operation": "includes",
+        "observed": "Verified features of the later record",
+        "criterion": "Feature that qualifies the event",
+        "senses": [
+          "sense:hospital-care-episode/linked-transfer",
+          "sense:discharge-follow-up/qualifying-follow-up",
+          "sense:hospital-readmission/planned-return-exclusion",
+          "sense:provider-continuity-index/provider-granularity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "neighbor-hospital",
+      "question": "Should the second stay be joined under the district's next-day transfer rule?",
+      "observations": "The same person appears at a second hospital one day after leaving the first. The district groups stays up to one day apart only with a documented transfer. The second record lists an admission without a transfer link.",
+      "proposal": "The two stays meet the local grouping rule.",
+      "rival": "The proximity of the dates alone is insufficient.",
+      "inputs": {
+        "window": {
+          "sense": "sense:hospital-care-episode/episode-boundary",
+          "observed": 1,
+          "criterion": 1,
+          "reason": "The next day is included by the stated boundary."
+        },
+        "event": {
+          "sense": "sense:hospital-care-episode/linked-transfer",
+          "observed": [
+            "admission"
+          ],
+          "criterion": "linked transfer",
+          "reason": "The rule requires a transfer relationship between the two records."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:care-handoff/handoff-communication",
+          "reason": "A handoff document can establish the connection that dates leave open."
+        }
+      ],
+      "judgment": "The timing fits, but the grouping requires evidence of transfer.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "admission",
+          "linked transfer"
+        ],
+        "evidence": "The district retrieves the matched sending and receiving transfer record.",
+        "judgment": "Join the two stays for this episode count and retain both facility histories."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "call-back",
+      "question": "Does the encounter meet the unit's seven-day reporting rule?",
+      "observations": "The discharge is eligible. A qualifying encounter was entered with an elapsed value of eight days. The unit counts through day seven and requires completed attendance.",
+      "proposal": "The encounter qualifies within the reporting window.",
+      "rival": "The encounter is complete but late for the measure.",
+      "inputs": {
+        "window": {
+          "sense": "sense:discharge-follow-up/follow-up-interval",
+          "observed": 8,
+          "criterion": 7,
+          "reason": "Elapsed days are counted from the eligible discharge."
+        },
+        "event": {
+          "sense": "sense:discharge-follow-up/qualifying-follow-up",
+          "observed": [
+            "attendance",
+            "summary"
+          ],
+          "criterion": "attendance",
+          "reason": "The record includes a completed event under the rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:care-health-service-provider-recipient-pathway-continuity/care-pathway",
+          "reason": "The discharge and encounter belong to the same care pathway."
+        }
+      ],
+      "judgment": "The encounter meets the event rule and falls one day beyond the reporting window.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": 7,
+        "evidence": "The clerk finds that eight was the filing delay. The encounter took place on day seven.",
+        "judgment": "Include the completed encounter at the inclusive edge of the window."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "planned-return",
+      "question": "Does the return belong in the unplanned thirty-day count?",
+      "observations": "An eligible discharge is followed by an inpatient admission 18 days later. The first extract classifies the admission as unplanned. The report includes only unplanned inpatient returns.",
+      "proposal": "The return qualifies under the report definition.",
+      "rival": "A planned admission would be excluded.",
+      "inputs": {
+        "window": {
+          "sense": "sense:hospital-readmission/readmission-window",
+          "observed": 18,
+          "criterion": 30,
+          "reason": "The report follows the index discharge for thirty days."
+        },
+        "event": {
+          "sense": "sense:hospital-readmission/planned-return-exclusion",
+          "observed": [
+            "inpatient",
+            "unplanned"
+          ],
+          "criterion": "unplanned",
+          "reason": "The planned status decides eligibility for this verified inpatient return."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:clinical-outcome-response-recovery-remission-quality-of-life/clinical-outcome",
+          "reason": "The recorded event is the outcome being counted, independent of its cause."
+        }
+      ],
+      "judgment": "Count the return under the first classification. The result alone says nothing about preventability.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "inpatient",
+          "planned"
+        ],
+        "evidence": "A linked schedule and review under the report's definition classify the return as planned.",
+        "judgment": "Exclude this admission from the unplanned count while retaining it in the utilization record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "roster-window",
+      "question": "Can this visit add to the designated practitioner's numerator?",
+      "observations": "The local roster follows a person for 90 elapsed days from registration. A visit on day 95 lists the usual team but lacks an individual practitioner identifier. The measure credits the named practitioner only.",
+      "proposal": "The visit adds to the usual-practitioner numerator.",
+      "rival": "The date and identity both fall short of the rule.",
+      "inputs": {
+        "window": {
+          "sense": "sense:provider-continuity-index/visit-denominator",
+          "observed": 95,
+          "criterion": 90,
+          "reason": "The visit must belong to the counted period."
+        },
+        "event": {
+          "sense": "sense:provider-continuity-index/provider-granularity",
+          "observed": [
+            "usual team"
+          ],
+          "criterion": "named practitioner",
+          "reason": "Team membership alone cannot establish practitioner identity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/fraction",
+          "reason": "The numerator is restricted to qualifying visits within the denominator."
+        }
+      ],
+      "judgment": "The visit lies outside the period and the attending practitioner is unknown.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": 89,
+        "evidence": "The encounter timestamp is corrected from the billing date to day 89.",
+        "judgment": "The visit now enters the eligible denominator. Its practitioner remains unresolved, so withhold numerator credit pending identification."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}
