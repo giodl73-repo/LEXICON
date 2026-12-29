@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-finding-aid",
+    "title": "Which part of the archive does this statement cover?",
+    "reader": "An archivist answering a question about a folder in a larger collection.",
+    "method": "Identify the level or event described. Follow the identifiers that connect the requested records to that description. Require separate evidence for an attribute that can vary within the group.",
+    "limit": "An archival description can be accurate at one level and silent at another. It does not settle access rights or ownership without the relevant records.",
+    "checks": [
+      {
+        "id": "scope",
+        "operation": "same",
+        "observed": "Scope of the statement",
+        "criterion": "Scope needed for the answer",
+        "senses": [
+          "sense:archival-series/series-basis",
+          "sense:archival-description-level/finding-aid-level",
+          "sense:archival-accession/accession-code",
+          "sense:organization-role-authority/authority"
+        ]
+      },
+      {
+        "id": "chain",
+        "operation": "covers",
+        "observed": "Links documented",
+        "criterion": "Required links",
+        "senses": [
+          "sense:archival-series/series-container",
+          "sense:archival-description-level/archival-parent",
+          "sense:archival-accession/accession-scope",
+          "sense:possession-ownership-property-interest-agreement-contract-exchange-transaction/possession"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "blue-cartons",
+      "question": "Do the blue cartons document one invoice series?",
+      "observations": "The staff inventory describes storage by box number. It maps the invoices to two cartons and gives the same uninterrupted office filing sequence for both.",
+      "proposal": "The inventory's grouping itself follows the invoice activity.",
+      "rival": "Its headings follow storage locations.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:archival-series/series-basis",
+          "observed": "box",
+          "criterion": "invoice activity",
+          "reason": "A storage label groups objects by location."
+        },
+        "chain": {
+          "sense": "sense:archival-series/series-container",
+          "observed": [
+            "carton map",
+            "filing sequence"
+          ],
+          "criterion": [
+            "carton map",
+            "filing sequence"
+          ],
+          "reason": "Both links let a reader check the relationship independently of shelf order."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-provenance/original-order",
+          "reason": "The former filing order can survive a change of container."
+        }
+      ],
+      "judgment": "The supporting records suggest continuity. The headings themselves still describe boxes.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "invoice activity",
+        "evidence": "The revised inventory groups the same mapped records under the invoicing function and retains the carton references.",
+        "judgment": "The grouping now expresses the activity while preserving retrieval by carton."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "april-folder",
+      "question": "Does the reference to April date the individual postcard?",
+      "observations": "An item description linked to the postcard and its folder gives April as the inscription month. The folder covers the whole spring.",
+      "proposal": "The April note applies to the card.",
+      "rival": "The date belongs to a larger group.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:archival-description-level/finding-aid-level",
+          "observed": "item",
+          "criterion": "item",
+          "reason": "The question asks for an individual inscription."
+        },
+        "chain": {
+          "sense": "sense:archival-description-level/archival-parent",
+          "observed": [
+            "card link",
+            "folder link"
+          ],
+          "criterion": [
+            "card link",
+            "folder link"
+          ],
+          "reason": "The reader must be able to locate the card under the matching folder."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-scope/description-inheritance",
+          "reason": "A property attached to a parent may need local corroboration."
+        }
+      ],
+      "judgment": "The labeled item and the two links support the month on this card.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "subfolder",
+        "evidence": "A corrected indentation places April beside a subfolder containing several dated and undated cards.",
+        "judgment": "The links still locate the card. The month now describes a group and cannot date this inscription."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "red-notebooks",
+      "question": "Did the red notebooks arrive with the letters in June?",
+      "observations": "A register gives a June accession number for the letters. A folder list places the notebooks in the same collection. The intake list mentions only letters.",
+      "proposal": "The June record includes both sets.",
+      "rival": "The common collection leaves the notebooks' arrival unproved.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:archival-accession/accession-code",
+          "observed": "June accession",
+          "criterion": "June accession",
+          "reason": "The date refers to an intake event."
+        },
+        "chain": {
+          "sense": "sense:archival-accession/accession-scope",
+          "observed": [
+            "letters"
+          ],
+          "criterion": [
+            "letters",
+            "notebooks"
+          ],
+          "reason": "The materials need to appear within the scope of that receipt."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-provenance/chain-of-custody",
+          "reason": "A later arrangement can conceal several changes of custody."
+        }
+      ],
+      "judgment": "Only the letters are linked to the June intake.",
+      "revision": {
+        "check": "chain",
+        "field": "observed",
+        "value": [
+          "letters",
+          "notebooks"
+        ],
+        "evidence": "A numbered attachment to the receipt lists the red notebooks in the same delivery.",
+        "judgment": "The attachment links both sets to June. Their later folder arrangement remains a separate matter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "key-custodian",
+      "question": "Does the caretaker's signed receipt show authority to lend the case?",
+      "observations": "The caretaker signed for the display case. The loan policy assigns decision authority separately. The file has a receipt and inventory number and lacks a delegation.",
+      "proposal": "The record establishes authority to lend.",
+      "rival": "The file lacks the delegation needed for this case.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:organization-role-authority/authority",
+          "observed": "custody",
+          "criterion": "loan authority",
+          "reason": "Receiving an object and deciding its use are different roles."
+        },
+        "chain": {
+          "sense": "sense:possession-ownership-property-interest-agreement-contract-exchange-transaction/possession",
+          "observed": [
+            "receipt",
+            "inventory"
+          ],
+          "criterion": [
+            "receipt",
+            "inventory",
+            "delegation"
+          ],
+          "reason": "Possession is evidenced by the receipt. It cannot supply the missing authorization."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-accession/intake-event",
+          "reason": "An intake record can document a transfer into someone's care."
+        }
+      ],
+      "judgment": "The file identifies a custodian. It supplies no lending mandate.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "loan authority",
+        "evidence": "A role description now lists loan decisions among the caretaker's duties. Policy still requires a signed delegation for this numbered case.",
+        "judgment": "The role now covers loans in general. The missing delegation still prevents the conclusion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

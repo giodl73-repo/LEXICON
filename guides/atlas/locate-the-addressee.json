@@ -1,0 +1,230 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-addressee",
+    "title": "Who is being invited or addressed?",
+    "reader": "Someone interpreting a welcome, invitation or greeting.",
+    "method": "List the people the description could concern. Decide who is actually addressed, then test the proposed reading of the words or gesture for that person. Keep those being talked about on a separate list.",
+    "limit": "A form of address supplies clues to a relationship. It rarely establishes a person's feelings, social rank or willingness to take part.",
+    "checks": [
+      {
+        "id": "party",
+        "operation": "includes",
+        "observed": "People covered by the act",
+        "criterion": "Person named in the claim",
+        "senses": [
+          "sense:interreligious-hospitality/guest-invitation",
+          "sense:japanese-honorifics/honorific-referent",
+          "sense:french-forms-of-address/intended-recipients",
+          "sense:consent-assent-refusal-withdrawal-revocation/consent"
+        ]
+      },
+      {
+        "id": "force",
+        "operation": "same",
+        "observed": "Function established in context",
+        "criterion": "Function attributed to the act",
+        "senses": [
+          "sense:interreligious-hospitality/guest-role",
+          "sense:japanese-honorifics/respectful-predicate",
+          "sense:french-forms-of-address/address-number",
+          "sense:moral-dilemma/moral-demand"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "guest-seat",
+      "question": "Was the visiting historian invited to give a reflection?",
+      "observations": "The event chair sends the historian and poet a note inviting them to listen to a reflection by the host. A seat is reserved for each guest.",
+      "proposal": "The invitation offers the historian a speaking role.",
+      "rival": "The invitation offers the historian a seat as a listener.",
+      "inputs": {
+        "party": {
+          "sense": "sense:interreligious-hospitality/guest-invitation",
+          "observed": [
+            "historian",
+            "poet"
+          ],
+          "criterion": "historian",
+          "reason": "The historian is one of the named guests."
+        },
+        "force": {
+          "sense": "sense:interreligious-hospitality/guest-role",
+          "observed": "listening",
+          "criterion": "speaking",
+          "reason": "A reserved seat is consistent with either role."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spiritual-care-request/scope-of-the-request",
+          "reason": "The scope of a request depends on the act it names."
+        }
+      ],
+      "judgment": "This note makes the historian a listener.",
+      "revision": {
+        "check": "force",
+        "field": "observed",
+        "value": "speaking",
+        "evidence": "A replacement invitation asks both named guests to give a reflection instead.",
+        "judgment": "The historian now has an explicit invitation to speak. Acceptance remains a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "talking-of-sensei",
+      "question": "Does this predicate mark respect toward the teacher?",
+      "observations": "A student speaks to a classmate about the teacher's arrival. A language tutor identifies the predicate as respectful toward its subject.",
+      "proposal": "The predicate marks respect toward the teacher.",
+      "rival": "Another person is the subject of that respectful form.",
+      "inputs": {
+        "party": {
+          "sense": "sense:japanese-honorifics/honorific-referent",
+          "observed": [
+            "teacher"
+          ],
+          "criterion": "teacher",
+          "reason": "The subject key assigns the act of arriving to the teacher."
+        },
+        "force": {
+          "sense": "sense:japanese-honorifics/respectful-predicate",
+          "observed": "referent respect",
+          "criterion": "referent respect",
+          "reason": "The annotation concerns the actor, independently of the style used with the classmate."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deixis/person-deixis",
+          "reason": "The addressee and the third person referred to can occupy different roles."
+        }
+      ],
+      "judgment": "The teacher is the person described by the respectful predicate.",
+      "revision": {
+        "check": "party",
+        "field": "observed",
+        "value": [
+          "visiting author"
+        ],
+        "evidence": "A preceding question, restored in the transcript, identifies the omitted subject as the visiting author. The teacher is mentioned only as host.",
+        "judgment": "The respectful expression concerns the visiting author. The classmate remains the listener."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "platform-call",
+      "question": "Does vous address the conductor alone?",
+      "observations": "A station announcement uses vous. A direction says the speaker turns to the conductor and the driver together.",
+      "proposal": "The conductor receives singular address.",
+      "rival": "The conductor is among several recipients.",
+      "inputs": {
+        "party": {
+          "sense": "sense:french-forms-of-address/intended-recipients",
+          "observed": [
+            "conductor"
+          ],
+          "criterion": "conductor",
+          "reason": "The conductor is included in the addressed party."
+        },
+        "force": {
+          "sense": "sense:french-forms-of-address/address-number",
+          "observed": "plural",
+          "criterion": "singular",
+          "reason": "The direction explicitly groups the two as recipients."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ambiguity-vagueness/lexical-ambiguity",
+          "reason": "A form with more than one reading can be clarified by its surroundings."
+        }
+      ],
+      "judgment": "Both people are addressed in this turn.",
+      "revision": {
+        "check": "force",
+        "field": "observed",
+        "value": null,
+        "evidence": "The stage editor retracts the number annotation. A corrected direction names the conductor as a recipient but leaves open whether the driver is included.",
+        "judgment": "The conductor remains a recipient. The pronoun alone leaves the number open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "choir-roster",
+      "question": "Does the roster show that the treasurer agreed to sing?",
+      "observations": "A committee lists the treasurer among people invited to sing. Its minutes speak of an obligation to help and record an explicit voluntary yes to singing from each listed person.",
+      "proposal": "The treasurer agreed to this performance.",
+      "rival": "The record gives an expectation without agreement.",
+      "inputs": {
+        "party": {
+          "sense": "sense:consent-assent-refusal-withdrawal-revocation/consent",
+          "observed": [
+            "treasurer",
+            "secretary"
+          ],
+          "criterion": "treasurer",
+          "reason": "The treasurer is explicitly included."
+        },
+        "force": {
+          "sense": "sense:moral-dilemma/moral-demand",
+          "observed": "voluntary agreement",
+          "criterion": "voluntary agreement",
+          "reason": "The minutes distinguish the invitation from the duty asserted by the committee."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interreligious-hospitality/voluntary-choice",
+          "reason": "Being free to decline matters when interpreting the response."
+        }
+      ],
+      "judgment": "The explicit yes supports agreement to this performance only.",
+      "revision": {
+        "check": "force",
+        "field": "observed",
+        "value": "stated duty",
+        "evidence": "The secretary corrects the record. The yes column marked those expected to help, and no responses were recorded.",
+        "judgment": "A stated obligation supplies no answer from the treasurer."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

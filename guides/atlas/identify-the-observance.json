@@ -1,0 +1,286 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-observance",
+    "title": "Which part of an observance does the account describe?",
+    "reader": "A calendar editor reconciling an event notice with a community account.",
+    "method": "Identify the community's own unit of observance. Check which event marks the relevant stage or boundary. Preserve distinctions between an appointed time, an observed act and a change of status.",
+    "limit": "The named sources describe particular traditions. The comparison classifies records under those accounts and cannot determine religious standing or obligations.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit described",
+        "criterion": "Unit needed for the label",
+        "senses": [
+          "sense:liturgical-vigil/vigil-form",
+          "sense:liturgical-octave/observance-label",
+          "sense:liminal-phase/threshold-standing",
+          "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/ceremony",
+          "sense:control-monitoring-response/monitoring-indicator"
+        ]
+      },
+      {
+        "id": "marker",
+        "operation": "includes",
+        "observed": "Events or markers reported",
+        "criterion": "Marker required by this reading",
+        "senses": [
+          "sense:liturgical-vigil/vigil-order",
+          "sense:liturgical-octave/octave-close",
+          "sense:liminal-phase/separation-marker",
+          "sense:state-event-transition-process-lifecycle/transition",
+          "sense:dependability-reliability-availability-resilience/recovery"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lamplight-watch",
+      "question": "Does the parish program document the named vigil service?",
+      "observations": "The archive uses the parish's own service key. A leaflet names the appointed vigil and lists a reading circle, but its page with the identifying opening rite is missing.",
+      "proposal": "The leaflet documents the service under the archive's rule.",
+      "rival": "The heading still needs its identifying sequence.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:liturgical-vigil/vigil-form",
+          "observed": "appointed vigil",
+          "criterion": "appointed vigil",
+          "reason": "The claim concerns a named service in this program."
+        },
+        "marker": {
+          "sense": "sense:liturgical-vigil/vigil-order",
+          "observed": [
+            "reading circle"
+          ],
+          "criterion": "opening rite",
+          "reason": "This catalog asks for a distinctive feature of the parish's own order."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:liturgical-rubric/liturgical-direction",
+          "reason": "A written direction records a prescribed form even before anyone reports performing it."
+        }
+      ],
+      "judgment": "The heading fits. The circle alone cannot identify the appointed form.",
+      "revision": {
+        "check": "marker",
+        "field": "observed",
+        "value": [
+          "reading circle",
+          "opening rite"
+        ],
+        "evidence": "A complete copy restores the specified opening rite on the next leaf.",
+        "judgment": "The service is documented in the program. Whether it occurred as planned remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "eighth-sunday",
+      "question": "Does the notice give the end of the octave?",
+      "observations": "The parish notice labels its interval the octave and marks its close on the following Sunday, with the opening Sunday as day one.",
+      "proposal": "The stated interval is the eight-day celebration.",
+      "rival": "The notice describes the wider season.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:liturgical-octave/observance-label",
+          "observed": "octave",
+          "criterion": "octave",
+          "reason": "The label fixes the scope being counted."
+        },
+        "marker": {
+          "sense": "sense:liturgical-octave/octave-close",
+          "observed": [
+            "following Sunday"
+          ],
+          "criterion": "following Sunday",
+          "reason": "The second Sunday completes this inclusive count."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-calendar/sacred-cycle",
+          "reason": "One annual cycle can contain several overlapping observances."
+        }
+      ],
+      "judgment": "The heading and endpoint agree for the octave.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "season",
+        "evidence": "The heading is corrected to season. The following Sunday remains marked as a celebration within it.",
+        "judgment": "The notice now concerns the larger span. That marked day cannot identify its close."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "summer-badge",
+      "question": "Does the summer program document an intermediate standing?",
+      "observations": "The program names a temporary role. Its history records the later welcome, but the account omits any departure from the old role. The study requires a separation marker.",
+      "proposal": "The program documents both the role and its entry point.",
+      "rival": "The start of the intermediate phase is undocumented.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:liminal-phase/threshold-standing",
+          "observed": "temporary role",
+          "criterion": "temporary role",
+          "reason": "A distinct role is required by this use of the model."
+        },
+        "marker": {
+          "sense": "sense:liminal-phase/separation-marker",
+          "observed": [
+            "welcome"
+          ],
+          "criterion": "badge returned",
+          "reason": "The local account uses return of the old badge to mark separation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conversion-initiation/membership-recognition",
+          "reason": "Recognition can occur at a later stage than the first change of role."
+        }
+      ],
+      "judgment": "The welcome cannot by itself place the earlier separation.",
+      "revision": {
+        "check": "marker",
+        "field": "observed",
+        "value": [
+          "welcome",
+          "badge returned"
+        ],
+        "evidence": "The first page records return of the learner badge and assumption of the temporary role.",
+        "judgment": "The account now documents departure from the earlier role, a temporary standing and a later welcome. Participants may describe the transition differently."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "opening-bell",
+      "question": "Does ringing the bell confer membership at the club dinner?",
+      "observations": "The dinner includes a welcome ceremony. The club records admission only upon a signed entry, which is absent from the dinner record.",
+      "proposal": "The ceremony records admission.",
+      "rival": "It records a welcome without the stated transition.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/ceremony",
+          "observed": "welcome ceremony",
+          "criterion": "welcome ceremony",
+          "reason": "The event is a formal welcome."
+        },
+        "marker": {
+          "sense": "sense:state-event-transition-process-lifecycle/transition",
+          "observed": [
+            "bell",
+            "meal"
+          ],
+          "criterion": "signed entry",
+          "reason": "The club uses the entry as its change of status."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:liminal-phase/incorporation-marker",
+          "reason": "An act of recognition needs a locally meaningful marker."
+        }
+      ],
+      "judgment": "The bell documents the ceremony. The club's change of status requires another record.",
+      "revision": {
+        "check": "marker",
+        "field": "observed",
+        "value": [
+          "bell",
+          "meal",
+          "signed entry"
+        ],
+        "evidence": "The attached page shows a signed admission at the bell.",
+        "judgment": "Admission and ceremony coincide in this record. The signature supplies the club's stated basis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "evening-reset",
+      "question": "Does the evening dashboard record service recovery before the shift ended?",
+      "observations": "The shift ends at ten. The chart tracks process availability and shows a restart at nine. Staff require a successful customer transaction during the shift as the recovery marker.",
+      "proposal": "The chart establishes service recovery.",
+      "rival": "The record shows only a process restart.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:control-monitoring-response/monitoring-indicator",
+          "observed": "process status",
+          "criterion": "service outcome",
+          "reason": "A process indicator can recover before the customer service does."
+        },
+        "marker": {
+          "sense": "sense:dependability-reliability-availability-resilience/recovery",
+          "observed": [
+            "restart"
+          ],
+          "criterion": "successful transaction",
+          "reason": "A restart may leave several dependencies unavailable."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:liturgical-octave/octave-close",
+          "reason": "An event inside a longer interval can be mistaken for its endpoint."
+        }
+      ],
+      "judgment": "The process returned. The outcome and the required marker are missing.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "service outcome",
+        "evidence": "The team opens the service outcome panel for the same interval. It lists the restart and no trial transaction.",
+        "judgment": "The right panel is now being examined. Without the transaction, recovery remains unverified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

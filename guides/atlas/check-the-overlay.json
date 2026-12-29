@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-overlay",
+    "title": "Is the overlay precise enough for the stated use?",
+    "reader": "A map librarian supervising a historical overlay exercise.",
+    "method": "Name the reference feature and identify an independent check on its location. Measure the separation in ground meters. Compare that separation with the project's inclusive maximum.",
+    "limit": "The test concerns the stated feature and tolerance. It cannot certify every location on a historical map, establish a property line or date a change on the ground.",
+    "checks": [
+      {
+        "id": "control",
+        "operation": "same",
+        "observed": "Feature used for the check",
+        "criterion": "Feature required by the comparison",
+        "senses": [
+          "sense:map-georeferencing/independent-checkpoint",
+          "sense:map-position-uncertainty/position-reference",
+          "sense:map-neatline/neatline-edge",
+          "sense:measurement-quality/measurement-error"
+        ]
+      },
+      {
+        "id": "offset",
+        "operation": "at-most",
+        "observed": "Separation on the ground",
+        "criterion": "Maximum permitted separation",
+        "unit": "meters",
+        "senses": [
+          "sense:map-georeferencing/map-tie",
+          "sense:map-position-uncertainty/location-error",
+          "sense:map-neatline/sheet-join",
+          "sense:probability-risk-uncertainty/measurement-uncertainty"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "abbey-corner",
+      "question": "Does the overlay pass the twelve-meter independent corner check?",
+      "observations": "A stable corner lies 9 m from its reference after fitting. The control sheet lists it as a point used for the fit. The exercise requires a withheld corner and allows 12 m.",
+      "proposal": "The sheet supplies an independent pass.",
+      "rival": "The fit reused the test point.",
+      "inputs": {
+        "control": {
+          "sense": "sense:map-georeferencing/independent-checkpoint",
+          "observed": "fitted corner",
+          "criterion": "withheld corner",
+          "reason": "A fitted point cannot supply the independent comparison."
+        },
+        "offset": {
+          "sense": "sense:map-georeferencing/map-tie",
+          "observed": 9,
+          "criterion": 12,
+          "reason": "The reported separation is small enough if it belongs to the right check."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/measurement-accuracy",
+          "reason": "A test of closeness needs an appropriate reference."
+        }
+      ],
+      "judgment": "The nine-meter offset falls within tolerance, but the fit used this point.",
+      "revision": {
+        "check": "control",
+        "field": "observed",
+        "value": "withheld corner",
+        "evidence": "A correction shows that a different courtyard corner was fitted. The measured one was withheld.",
+        "judgment": "The independent check passes at this corner. Other areas remain untested."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "mill-pin",
+      "question": "Does the mapped entrance to the mill meet the project's accuracy requirement?",
+      "observations": "The mapped entrance is 8 m from a surveyed doorway. The record identifies the same doorway on both sheets. The project accepts differences through 10 m.",
+      "proposal": "The location fits the local tolerance.",
+      "rival": "The measured difference exceeds it.",
+      "inputs": {
+        "control": {
+          "sense": "sense:map-position-uncertainty/position-reference",
+          "observed": "entrance",
+          "criterion": "entrance",
+          "reason": "A building centroid would test another location."
+        },
+        "offset": {
+          "sense": "sense:map-position-uncertainty/location-error",
+          "observed": 8,
+          "criterion": 10,
+          "reason": "The discrepancy must be expressed in ground distance."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:map-generalization/symbol-displacement",
+          "reason": "An offset icon may need a leader line to recover the intended location."
+        }
+      ],
+      "judgment": "The matched entrance falls within the stated tolerance.",
+      "revision": {
+        "check": "offset",
+        "field": "criterion",
+        "value": 5,
+        "evidence": "The project adopts a larger scale for the site plan and sets a five-meter tolerance for the same entrance.",
+        "judgment": "The same eight-meter difference now exceeds the project's allowance. The doorway has not moved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "margin-mile",
+      "question": "Do the neighboring sheets meet within five meters along their frames?",
+      "observations": "An overlay uses two trimmed scan edges. The apparent separation is 2 m at a grid tick. The specification calls for a comparison at the neatlines.",
+      "proposal": "The measurement checks the specified frames.",
+      "rival": "The measurement uses the wrong edges.",
+      "inputs": {
+        "control": {
+          "sense": "sense:map-neatline/neatline-edge",
+          "observed": "scan edges",
+          "criterion": "neatlines",
+          "reason": "The comparison concerns geographic frames inside the sheets."
+        },
+        "offset": {
+          "sense": "sense:map-neatline/sheet-join",
+          "observed": 2,
+          "criterion": 5,
+          "reason": "The tick supplies a local check at the join."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:preservation-surrogate/significant-property",
+          "reason": "A frame can be a significant property of a preserved map."
+        }
+      ],
+      "judgment": "The small gap is measured on the crop, which need not be the map frame.",
+      "revision": {
+        "check": "control",
+        "field": "observed",
+        "value": "neatlines",
+        "evidence": "The originals show the same 2 m gap at the identified neatlines after registration.",
+        "judgment": "The join meets the five-meter test at the tick. The rest of the seam still needs checking."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "survey-peg",
+      "question": "Does the survey put the peg within three meters of its reference?",
+      "observations": "Two readings of a peg lie one meter apart. The comparison allows a three-meter position error. The report also quotes an uncertainty of three meters. It omits a verified reference position.",
+      "proposal": "The readings establish an error within the allowance.",
+      "rival": "Only repeatability has been checked.",
+      "inputs": {
+        "control": {
+          "sense": "sense:measurement-quality/measurement-error",
+          "observed": "second reading",
+          "criterion": "verified reference",
+          "reason": "Two readings can share the same bias."
+        },
+        "offset": {
+          "sense": "sense:probability-risk-uncertainty/measurement-uncertainty",
+          "observed": 1,
+          "criterion": 3,
+          "reason": "The exercise compares an observed separation with a local tolerance. The uncertainty statement alone cannot supply the error."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:map-position-uncertainty/location-error",
+          "reason": "A reported separation needs a named reference point."
+        }
+      ],
+      "judgment": "One meter is the repeat difference. The reference error remains unknown.",
+      "revision": {
+        "check": "control",
+        "field": "observed",
+        "value": "verified reference",
+        "evidence": "A separate survey supplies the verified position. The reading is also one meter from that point.",
+        "judgment": "The one-meter error passes the stated tolerance. Uncertainty describes the spread of values attributable to the measurement, independently of that verdict."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

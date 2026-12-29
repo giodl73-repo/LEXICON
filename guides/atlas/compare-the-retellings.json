@@ -1,0 +1,303 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-the-retellings",
+    "title": "What stayed the same in the retelling?",
+    "reader": "A field editor aligning accounts recorded in different places or media.",
+    "method": "Name the unit to follow through both accounts. Check the records needed to align it, including who reported it and in which setting. Mark variation at the level where it actually occurs.",
+    "limit": "Correspondence can support a comparison without establishing direct descent, ownership or fidelity to a lost original.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit actually aligned",
+        "criterion": "Unit named in the comparison",
+        "senses": [
+          "sense:oral-formula/formula-slot",
+          "sense:ballad-variation/ballad-episode",
+          "sense:tale-type/tale-sequence",
+          "sense:language-vitality/intergenerational-transmission",
+          "sense:care-health-service-provider-recipient-pathway-continuity/care-recipient"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "covers",
+        "observed": "Documentation available",
+        "criterion": "Documentation required",
+        "senses": [
+          "sense:oral-formula/formula-wording",
+          "sense:ballad-variation/ballad-performance",
+          "sense:tale-type/type-index",
+          "sense:translation-paraphrase-equivalence-adaptation-transcreation/adaptation",
+          "sense:clinical-outcome-response-recovery-remission-quality-of-life/quality-of-life"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "departing-guest",
+      "question": "Do the two departure scenes support a formula in the same verse position?",
+      "observations": "Transcripts from two reciters preserve a shared expression for departure. The first marks its verse position. The second preserves words without lineation.",
+      "proposal": "The records support a common metrical position.",
+      "rival": "The repeated words alone leave the position open.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:oral-formula/formula-slot",
+          "observed": "verse position",
+          "criterion": "verse position",
+          "reason": "The comparison concerns the slot occupied in each line."
+        },
+        "basis": {
+          "sense": "sense:oral-formula/formula-wording",
+          "observed": [
+            "first scan"
+          ],
+          "criterion": [
+            "first scan",
+            "second scan"
+          ],
+          "reason": "Both transcripts need the phrase placed against the verse."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meter-rhythm/metrical-scheme",
+          "reason": "A metrical scheme supplies the positions used to compare phrases."
+        }
+      ],
+      "judgment": "The expression recurs. Its place in the second rendition is still unknown.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "first scan",
+          "second scan"
+        ],
+        "evidence": "A recording provides the second line division and confirms the same placement.",
+        "judgment": "These two performances support the positional comparison. They cannot establish how either reciter learned the expression."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "boatman-record",
+      "question": "Do the two field cards compare the same rescue episode?",
+      "observations": "The catalog groups two records by a rescue at a ford. Both cards identify the participant roles and performance dates. The index comparison uses a matched rescue incident.",
+      "proposal": "The comparison aligns the same incident.",
+      "rival": "The comparison rests on a shared title alone.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:ballad-variation/ballad-episode",
+          "observed": "rescue incident",
+          "criterion": "rescue incident",
+          "reason": "The key question is what the boatman does."
+        },
+        "basis": {
+          "sense": "sense:ballad-variation/ballad-performance",
+          "observed": [
+            "roles",
+            "dates"
+          ],
+          "criterion": [
+            "roles",
+            "dates"
+          ],
+          "reason": "The cards must distinguish who acted and which renditions supplied the account."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-tradition",
+          "reason": "A tradition can carry different outcomes for a recognizable episode."
+        }
+      ],
+      "judgment": "The cards support an incident-level comparison across these performances.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "title",
+        "evidence": "A review shows that one card used the rescue phrase only as a heading. Its synopsis concerns a boat sale.",
+        "judgment": "The shared title is real. The incident-level comparison fails."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "gifted-key",
+      "question": "Does the local index group both key stories under one type?",
+      "observations": "The county index groups stories by a gift followed by a test and a return. Both summaries mention a key. The comparison sheet lists only objects and omits the ending of one tale.",
+      "proposal": "The index match is documented.",
+      "rival": "The object match leaves the type uncertain.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:tale-type/tale-sequence",
+          "observed": "object",
+          "criterion": "episode sequence",
+          "reason": "The key could appear in many different actions."
+        },
+        "basis": {
+          "sense": "sense:tale-type/type-index",
+          "observed": [
+            "gift",
+            "test"
+          ],
+          "criterion": [
+            "gift",
+            "test",
+            "return"
+          ],
+          "reason": "The county pattern requires the closing return as well."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/motif",
+          "reason": "A recurring motif can cross the boundaries of a larger pattern."
+        }
+      ],
+      "judgment": "The sheet uses the wrong unit and one ending is missing.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "episode sequence",
+        "evidence": "A new analysis aligns the gift and test as actions. The end of the second tale remains lost.",
+        "judgment": "A partial sequence now matches. Keep the full type assignment open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "family-story",
+      "question": "Can this comparison of retellings establish transmission of the family language?",
+      "observations": "A grandparent tells a story in the family language. The child adapts it for a school audience. The archive aligns the plot and notes a changed setting, but leaves the language of the child's performance blank.",
+      "proposal": "The comparison tests the passage of the family language from grandparent to child.",
+      "rival": "The comparison establishes adaptation without showing how the child learned the language.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:language-vitality/intergenerational-transmission",
+          "observed": "story events",
+          "criterion": "language use",
+          "reason": "Following the plot alone cannot establish where a child acquired a language."
+        },
+        "basis": {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/adaptation",
+          "observed": [
+            "adaptation",
+            "older language"
+          ],
+          "criterion": [
+            "adaptation",
+            "older language",
+            "younger language"
+          ],
+          "reason": "The language can change while the episodes survive."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ballad-variation/ballad-episode",
+          "reason": "A narrative episode can be recognized in another language."
+        }
+      ],
+      "judgment": "The story survives a change of setting. The child's language remains unknown.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "adaptation",
+          "older language",
+          "younger language"
+        ],
+        "evidence": "The recording confirms that both used the family language.",
+        "judgment": "The recording documents two speakers of the family language. The aligned episodes establish adaptation. They leave open how the child learned the language."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "diary-visit",
+      "question": "Can the archive compare the same diarist's account of daily life at both visits?",
+      "observations": "A teaching file links two reports to one recipient. Both pages contain that person's own comments about daily activities, one before and one after a visit.",
+      "proposal": "The two self-reports can be compared descriptively.",
+      "rival": "One account belongs to another person.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:care-health-service-provider-recipient-pathway-continuity/care-recipient",
+          "observed": "same recipient",
+          "criterion": "same recipient",
+          "reason": "Pairing requires continuity of the person giving the account."
+        },
+        "basis": {
+          "sense": "sense:clinical-outcome-response-recovery-remission-quality-of-life/quality-of-life",
+          "observed": [
+            "earlier self-report",
+            "later self-report"
+          ],
+          "criterion": [
+            "earlier self-report",
+            "later self-report"
+          ],
+          "reason": "Both reports need the person's own account of daily life."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:oral-formula/formula-distribution",
+          "reason": "Comparing recurring reports requires documented occasions as well as meaningful wording."
+        }
+      ],
+      "judgment": "The two entries support a within-person description. They do not identify a cause.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "different recipients",
+        "evidence": "A restored page number assigns the later self-report to a second diarist.",
+        "judgment": "Both reports still describe daily life, but the within-person comparison fails."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

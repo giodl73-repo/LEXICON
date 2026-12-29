@@ -1,0 +1,301 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-drawing",
+    "title": "Which drawing could settle the question?",
+    "reader": "An exhibition designer comparing a model with drawings of a building.",
+    "method": "Specify the frame in which the observation must hold. Check which relationships the representation retains there. Require a drawing that actually shows the feature at issue.",
+    "limit": "A drawing documents a representation. A measured survey or site inspection may be needed to confirm what was built.",
+    "checks": [
+      {
+        "id": "frame",
+        "operation": "same",
+        "observed": "Frame of the supplied view",
+        "criterion": "Frame needed for the question",
+        "senses": [
+          "sense:building-section/section-trace",
+          "sense:architectural-elevation/elevation-datum",
+          "sense:axonometric-drawing/axonometric-axes",
+          "sense:geometric-reference-structure/reference-frame",
+          "sense:adaptive-reuse/character-defining-feature"
+        ]
+      },
+      {
+        "id": "features",
+        "operation": "covers",
+        "observed": "Relationships represented",
+        "criterion": "Relationships needed",
+        "senses": [
+          "sense:building-section/section-intersection",
+          "sense:architectural-elevation/facade-alignment",
+          "sense:axonometric-drawing/axis-scale",
+          "sense:model-representation-simulation/representation",
+          "sense:culture-subculture-heritage-tradition-cultural-practice/heritage"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "loft-flight",
+      "question": "Does the slice show a stair passing under the loft?",
+      "observations": "The sheet includes a stair and a loft. Its legend uses solid fill for cut material. The marked plane crosses the loft bay. Both features appear but only the loft is filled.",
+      "proposal": "Both intersections are documented in this slice.",
+      "rival": "The stair may be behind the slice.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:building-section/section-trace",
+          "observed": "loft bay",
+          "criterion": "loft bay",
+          "reason": "The question concerns the bay under the loft."
+        },
+        "features": {
+          "sense": "sense:building-section/section-intersection",
+          "observed": [
+            "loft"
+          ],
+          "criterion": [
+            "loft",
+            "stair"
+          ],
+          "reason": "Only filled elements count as intersecting this cut."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:architectural-representation/design-drawing",
+          "reason": "The sheet records the architect's intended arrangement."
+        }
+      ],
+      "judgment": "The stair is visible. Its intersection with this plane is missing.",
+      "revision": {
+        "check": "features",
+        "field": "observed",
+        "value": [
+          "loft",
+          "stair"
+        ],
+        "evidence": "A full resolution scan reveals the faint fill on the stair at this cut.",
+        "judgment": "The slice now shows both features at the specified bay. Clearance needs a separate dimension."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "clock-window",
+      "question": "Are both clock windows at the same height above the square?",
+      "observations": "Two elevation sheets show window centers six meters above a zero line. Both zeros are labeled plaza level. Each sheet identifies its center mark.",
+      "proposal": "The windows share a level above the square.",
+      "rival": "The two zeros refer to different levels.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:architectural-elevation/elevation-datum",
+          "observed": "plaza datum",
+          "criterion": "plaza datum",
+          "reason": "A common height requires a common zero."
+        },
+        "features": {
+          "sense": "sense:architectural-elevation/facade-alignment",
+          "observed": [
+            "east center",
+            "west center"
+          ],
+          "criterion": [
+            "east center",
+            "west center"
+          ],
+          "reason": "Each sheet must locate the same kind of point."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-viewpoint/picture-plane",
+          "reason": "The vertical comparison takes place in the projected view."
+        }
+      ],
+      "judgment": "Both centers are six meters above the same datum.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "separate floor zeros",
+        "evidence": "A correction puts the west zero on a raised floor one meter above the plaza.",
+        "judgment": "The west center is seven meters above the plaza. Matching figures hid different origins."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-beams",
+      "question": "Can the two beam lengths be compared from the pictorial sheet?",
+      "observations": "The sheet identifies beams along axes U and V. The U legend gives a scale. A second legend is cut off. There is no declaration of equal scales.",
+      "proposal": "Both lengths can be recovered.",
+      "rival": "An axis scale is missing.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:axonometric-drawing/axonometric-axes",
+          "observed": "U and V",
+          "criterion": "U and V",
+          "reason": "The two beams run in different directions."
+        },
+        "features": {
+          "sense": "sense:axonometric-drawing/axis-scale",
+          "observed": [
+            "U scale"
+          ],
+          "criterion": [
+            "U scale",
+            "V scale"
+          ],
+          "reason": "Each direction requires a scale or an explicit equivalence."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "reason": "A reference frame fixes directions independently of lengths."
+        }
+      ],
+      "judgment": "One beam is measurable. The other needs its own key.",
+      "revision": {
+        "check": "features",
+        "field": "observed",
+        "value": [
+          "U scale",
+          "V scale"
+        ],
+        "evidence": "The foldout reveals a different V scale on the same sheet.",
+        "judgment": "Convert each length with its own key before comparing them."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "orbit-view",
+      "question": "Does the diagram support a measured change of position?",
+      "observations": "Two dots occupy successive panels of a star chart. The axes rotate between panels. The legend gives the scale and the times. The comparison requires a fixed frame.",
+      "proposal": "The offsets can be compared as drawn.",
+      "rival": "Rotation mixes the two coordinate frames.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "observed": "turning axes",
+          "criterion": "fixed axes",
+          "reason": "A coordinate difference needs the same directions at both times."
+        },
+        "features": {
+          "sense": "sense:model-representation-simulation/representation",
+          "observed": [
+            "scale",
+            "times"
+          ],
+          "criterion": [
+            "scale",
+            "times"
+          ],
+          "reason": "The chart labels both distance and observation time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:axonometric-drawing/axonometric-axes",
+          "reason": "Projected axes tell a reader how to interpret displacement on the page."
+        }
+      ],
+      "judgment": "Do not subtract the two offsets directly while the axes turn.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "fixed axes",
+        "evidence": "A companion plot redraws both positions on one fixed grid at the same scale and times.",
+        "judgment": "The two plotted offsets now support a displacement in the stated frame."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "saved-truss",
+      "question": "Does the proposal show all the market hall features in the heritage brief?",
+      "observations": "The community statement names the open span and exposed trusses. A reuse drawing shows the main hall with its full span. The roof space is cropped.",
+      "proposal": "Both features are present in the proposed hall.",
+      "rival": "The visible span settles only part of the heritage question.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:adaptive-reuse/character-defining-feature",
+          "observed": "main hall",
+          "criterion": "main hall",
+          "reason": "The statement concerns the public hall itself."
+        },
+        "features": {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/heritage",
+          "observed": [
+            "open span"
+          ],
+          "criterion": [
+            "open span",
+            "exposed trusses"
+          ],
+          "reason": "The community account values both the space and the visible structure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:building-section/section-intersection",
+          "reason": "A cut through the roof can distinguish exposed structure from a hidden support."
+        }
+      ],
+      "judgment": "The span survives on paper. The visibility of the trusses remains open.",
+      "revision": {
+        "check": "features",
+        "field": "observed",
+        "value": [
+          "open span",
+          "exposed trusses"
+        ],
+        "evidence": "A roof section for the same proposal shows the trusses exposed over the open room.",
+        "judgment": "Both stated features appear in the proposal. The drawing cannot confirm the completed work."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

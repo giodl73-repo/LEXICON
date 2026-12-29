@@ -1,0 +1,229 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-social-cue",
+    "title": "What difference does that choice of words make here?",
+    "reader": "A subtitler deciding how to convey a relationship in a single line.",
+    "method": "Identify the social cue. Compare the proposed reading with a local contrast, a participant's explanation or a response to the expression. Try the wording in another relationship before turning a local effect into a general rule.",
+    "limit": "Social interpretation can be disputed among speakers. Record the voice behind an explanation. A missing response leaves uptake open.",
+    "checks": [
+      {
+        "id": "cue",
+        "operation": "includes",
+        "observed": "Forms or devices present",
+        "criterion": "Cue under discussion",
+        "senses": [
+          "sense:kin-address/kin-vocative",
+          "sense:request-mitigation/request-modifier",
+          "sense:social-deixis/social-index",
+          "sense:illocutionary-force-speech-acts/illocutionary-directive"
+        ]
+      },
+      {
+        "id": "reading",
+        "operation": "same",
+        "observed": "Locally supported interpretation",
+        "criterion": "Interpretation proposed for this line",
+        "senses": [
+          "sense:kin-address/extended-kin-use",
+          "sense:request-mitigation/request-uptake",
+          "sense:social-deixis/local-key",
+          "sense:register-style-genre-variety-idiolect/register"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "auntie-at-the-door",
+      "question": "Is Auntie used as a neighborhood courtesy in this greeting?",
+      "observations": "The transcript records Auntie followed by a personal name. The speaker explains that this is their usual respectful greeting to older neighbors.",
+      "proposal": "The form here expresses a neighborhood courtesy.",
+      "rival": "The speaker is identifying a family relation in this greeting.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:kin-address/kin-vocative",
+          "observed": [
+            "Auntie",
+            "personal name"
+          ],
+          "criterion": "Auntie",
+          "reason": "The term appears directly in the greeting."
+        },
+        "reading": {
+          "sense": "sense:kin-address/extended-kin-use",
+          "observed": "courtesy",
+          "criterion": "courtesy",
+          "reason": "The explanation comes from this speaker about this exchange."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:descent-kinship-pedigree-genealogy/genealogy",
+          "reason": "A genealogy would require independent evidence of a particular family line."
+        }
+      ],
+      "judgment": "The speaker supplies a local reading. Family ties remain an independent matter.",
+      "revision": {
+        "check": "reading",
+        "field": "observed",
+        "value": "family identification",
+        "evidence": "A corrected interview links the courtesy explanation to another greeting. For this one the speaker explicitly identifies a relative to a child.",
+        "judgment": "The speaker's explanation now supports a family introduction. It still leaves the exact genealogical path open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "another-please",
+      "question": "Did the added please soften the request for the listener?",
+      "observations": "A repeated request adds please. The speaker describes an attempt to soften the request. The listener describes the new version as more insistent.",
+      "proposal": "The recipient heard the wording as softer.",
+      "rival": "The recipient heard more pressure.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:request-mitigation/request-modifier",
+          "observed": [
+            "please",
+            "repetition"
+          ],
+          "criterion": "please",
+          "reason": "The speaker added the marker on the second turn."
+        },
+        "reading": {
+          "sense": "sense:request-mitigation/request-uptake",
+          "observed": "more pressure",
+          "criterion": "softer",
+          "reason": "The question is about uptake. The speaker's intention supplies another observation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-directive",
+          "reason": "Both turns still seek the same action."
+        }
+      ],
+      "judgment": "The intended softening did not reach this listener.",
+      "revision": {
+        "check": "reading",
+        "field": "observed",
+        "value": null,
+        "evidence": "The interviewer withdraws the response as belonging to another conversation. Only the speaker's explanation remains.",
+        "judgment": "The device and intention are documented. The listener's experience is open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "chair-for-a-day",
+      "question": "Does Chair invoke the office in this exchange?",
+      "observations": "Meeting notes record the title Chair in a formal call for a ruling. A participant confirms that this was the address used for the presiding officer.",
+      "proposal": "The turn invokes an office.",
+      "rival": "The turn playfully borrows an office title.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:social-deixis/social-index",
+          "observed": [
+            "Chair"
+          ],
+          "criterion": "Chair",
+          "reason": "The title is preserved in the transcript."
+        },
+        "reading": {
+          "sense": "sense:social-deixis/local-key",
+          "observed": "official address",
+          "criterion": "official address",
+          "reason": "The account locates the turn in a formal proceeding."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/organizational-position",
+          "reason": "The organizational position and the use of its name can be recorded separately."
+        }
+      ],
+      "judgment": "The title addresses the presiding role in this turn.",
+      "revision": {
+        "check": "reading",
+        "field": "observed",
+        "value": "playful address",
+        "evidence": "A time correction places the exchange in the rehearsal. Participants identify the mock ruling as a joke between friends.",
+        "judgment": "The same title serves a playful role here. Actual appointment would need other evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "captains-request",
+      "question": "Did the request to clear the deck sound like an order to this crew?",
+      "observations": "The skipper asks whether the crew could clear the deck. The crew describes the question as a normal command in their shipboard register. An observer hears it as a suggestion.",
+      "proposal": "The crew understood an order.",
+      "rival": "The crew heard an optional suggestion.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-directive",
+          "observed": [
+            "request for action",
+            "question form"
+          ],
+          "criterion": "request for action",
+          "reason": "An instruction can be phrased as a question."
+        },
+        "reading": {
+          "sense": "sense:register-style-genre-variety-idiolect/register",
+          "observed": "routine command",
+          "criterion": "routine command",
+          "reason": "The crew explains how a directive in this register is normally taken."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:request-mitigation/request-uptake",
+          "reason": "The listener's response can differ from an observer's account of politeness."
+        }
+      ],
+      "judgment": "The crew's explanation supports an order in this exchange. Grammar alone would not settle the matter.",
+      "revision": {
+        "check": "reading",
+        "field": "observed",
+        "value": "optional suggestion",
+        "evidence": "The interviewer clarifies that the crew was explaining the usual form. For this exchange the crew explicitly reports hearing a suggestion during a break.",
+        "judgment": "The usual register supplies a useful contrast. The listeners heard no order on this occasion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

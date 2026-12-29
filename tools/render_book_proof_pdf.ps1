@@ -98,18 +98,18 @@ function Invoke-LexiconBookPrint {
 }
 
 try {
-    if ($Edition -eq "sim-78") {
+    if ($Edition -in @("sim-78", "sim-79")) {
         # The first pass measures pagination. Keep the intermediate copy
         # and its print assets in the temporary workspace, outside the site.
         $firstPdf = Join-Path $profile "pagination.pdf"
         $indexedHtml = Join-Path $profile "book.html"
         $checker = Join-Path $PSScriptRoot "check_lexicon_atlas_books.py"
         Invoke-LexiconBookPrint $bookHtml $firstPdf
-        & python $checker --number-index $firstPdf $indexedHtml
+        & python $checker --edition $Edition --number-index $firstPdf $indexedHtml
         if ($LASTEXITCODE) { throw "Could not number the Lexicon Table index" }
         Copy-Item -LiteralPath (Join-Path $proofDirectory "assets") -Destination $profile -Recurse
         Invoke-LexiconBookPrint $indexedHtml $temporaryPdf
-        & python $checker --check-index $temporaryPdf
+        & python $checker --edition $Edition --check-index $temporaryPdf
         if ($LASTEXITCODE) { throw "The numbered index did not match final pagination" }
     }
     else {

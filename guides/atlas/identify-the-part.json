@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-part",
+    "title": "Which physical part carries the claim?",
+    "reader": "A registrar documenting a sculpture before a loan.",
+    "method": "Draw a boundary around the object named in the record. Identify the part doing the work. Check the physical or documentary links needed to assign that part to this object.",
+    "limit": "Inclusion in an inventory does not by itself decide artistic significance, title or permission to replace a part.",
+    "checks": [
+      {
+        "id": "part",
+        "operation": "same",
+        "observed": "Item named in the record",
+        "criterion": "Part the claim concerns",
+        "senses": [
+          "sense:sculptural-cast/casting-mold",
+          "sense:sculptural-relief/relief-ground",
+          "sense:sculptural-assemblage/assembly-function",
+          "sense:persistence-endurance-perdurance-continuity-replacement/continuity-evidence"
+        ]
+      },
+      {
+        "id": "joins",
+        "operation": "covers",
+        "observed": "Links documented",
+        "criterion": "Links needed to support the assignment",
+        "senses": [
+          "sense:sculptural-cast/cast-lineage",
+          "sense:sculptural-relief/relief-profile",
+          "sense:sculptural-assemblage/ensemble-record",
+          "sense:system-composition-dependency/component"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "twin-busts",
+      "question": "Do busts seven and eight come from the same mold?",
+      "observations": "A foundry card for mold K names the two pours. A tag on seven confirms K. The tag on eight is missing. A curator wants both object tags before grouping the casts.",
+      "proposal": "The two object records support K.",
+      "rival": "Only one object has the required link.",
+      "inputs": {
+        "part": {
+          "sense": "sense:sculptural-cast/casting-mold",
+          "observed": "mold K",
+          "criterion": "mold K",
+          "reason": "The common model could have supplied several molds."
+        },
+        "joins": {
+          "sense": "sense:sculptural-cast/cast-lineage",
+          "observed": [
+            "seven"
+          ],
+          "criterion": [
+            "seven",
+            "eight"
+          ],
+          "reason": "The card names pours and the tags must connect them to the surviving busts."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:workshop-production/workshop-repetition",
+          "reason": "Repeating a design need not involve reuse of a particular tool."
+        }
+      ],
+      "judgment": "The card suggests a pair. Only seven has been identified at object level.",
+      "revision": {
+        "check": "joins",
+        "field": "observed",
+        "value": [
+          "seven",
+          "eight"
+        ],
+        "evidence": "An underside photograph shows the tag for eight bearing K.",
+        "judgment": "Both object records now agree with the pour card. The surface finishes may still differ."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "carved-knee",
+      "question": "Does the knee stand six centimeters above the carved field?",
+      "observations": "A section connects the knee and local field. Both points carry survey marks. The report gives six centimeters from the field to the knee.",
+      "proposal": "Six centimeters describes the relief above the field.",
+      "rival": "The figure includes the thickness of the base.",
+      "inputs": {
+        "part": {
+          "sense": "sense:sculptural-relief/relief-ground",
+          "observed": "local field",
+          "criterion": "local field",
+          "reason": "The datum belongs to the field beside the knee."
+        },
+        "joins": {
+          "sense": "sense:sculptural-relief/relief-profile",
+          "observed": [
+            "knee mark",
+            "field mark"
+          ],
+          "criterion": [
+            "knee mark",
+            "field mark"
+          ],
+          "reason": "The section locates both endpoints on the sculpture."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/surface-area",
+          "reason": "Surface area describes extent over the form and cannot supply the projection."
+        }
+      ],
+      "judgment": "Both marks and the stated datum support six centimeters.",
+      "revision": {
+        "check": "part",
+        "field": "observed",
+        "value": "back of slab",
+        "evidence": "The surveyor corrects the datum to the back of the slab. The field rises two centimeters from that back.",
+        "judgment": "The knee stands four centimeters above the field. Six describes the full local thickness."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "blue-bracket",
+      "question": "Does the blue bracket travel as part of the work?",
+      "observations": "The loan form lists a blue bracket as a component. The artist's sketch shows its position. The registrar still needs a numbered inventory entry linking it to the work.",
+      "proposal": "The bracket qualifies for shipment with the work under this rule.",
+      "rival": "The paperwork falls short of the shipping rule.",
+      "inputs": {
+        "part": {
+          "sense": "sense:sculptural-assemblage/assembly-function",
+          "observed": "component",
+          "criterion": "component",
+          "reason": "The claim concerns the assemblage itself."
+        },
+        "joins": {
+          "sense": "sense:sculptural-assemblage/ensemble-record",
+          "observed": [
+            "sketch"
+          ],
+          "criterion": [
+            "sketch",
+            "inventory entry"
+          ],
+          "reason": "Position alone leaves open an exhibition support."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:installation-display/display-apparatus",
+          "reason": "A display device can travel alongside a work under separate instructions."
+        }
+      ],
+      "judgment": "The sketch locates a bracket without identifying this one.",
+      "revision": {
+        "check": "joins",
+        "field": "criterion",
+        "value": [
+          "sketch"
+        ],
+        "evidence": "A revised loan agreement accepts the artist's identifying sketch as sufficient documentation for this component.",
+        "judgment": "The same documents now meet the shipping requirement. The inventory still needs a separate update."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "organ-console",
+      "question": "Can the museum track the old console through an organ rebuild?",
+      "observations": "The claim concerns continuity of the console. The inventory number belongs to the complete organ. Removal and return receipts identify a console by the same serial number.",
+      "proposal": "The cited inventory identifies the console continuously.",
+      "rival": "The citation follows the instrument at the wrong level.",
+      "inputs": {
+        "part": {
+          "sense": "sense:persistence-endurance-perdurance-continuity-replacement/continuity-evidence",
+          "observed": "whole organ",
+          "criterion": "console",
+          "reason": "Continuity evidence has to follow the object under discussion."
+        },
+        "joins": {
+          "sense": "sense:system-composition-dependency/component",
+          "observed": [
+            "removal slip",
+            "return slip"
+          ],
+          "criterion": [
+            "removal slip",
+            "return slip"
+          ],
+          "reason": "The two records cover the component's journey through the shop."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sculptural-assemblage/ensemble-record",
+          "reason": "A list of the whole assembly may omit individual parts."
+        }
+      ],
+      "judgment": "The receipts agree with one another. The inventory citation still names only the organ.",
+      "revision": {
+        "check": "part",
+        "field": "observed",
+        "value": "console",
+        "evidence": "A component card links that serial number to the console before and after rebuilding.",
+        "judgment": "The card and receipts track the console through the rebuild. The identity of its internal switches remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

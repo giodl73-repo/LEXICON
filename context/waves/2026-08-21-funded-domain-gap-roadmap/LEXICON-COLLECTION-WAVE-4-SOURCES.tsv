@@ -1,0 +1,488 @@
+entry_path	label	url	link_check
+tables/entries/ocr-accuracy.md	Quality assurance, OCR-D	https://ocr-d.de/en/spec/ocrd_eval	http-200
+tables/entries/ocr-accuracy.md	Chronicling America researcher guide	https://guides.loc.gov/chronicling-america/download-and-view	http-200
+tables/entries/page-reading-order.md	ALTO technical metadata for OCR, Library of Congress	https://loc.gov/standards/alto/techcenter/structure.html	http-200
+tables/entries/page-reading-order.md	ALTO layout specifications, Library of Congress	https://www.loc.gov/standards/alto/techcenter/layout.html	http-200
+tables/entries/page-reading-order.md	Quality assurance, OCR-D	https://ocr-d.de/en/spec/ocrd_eval	http-200
+tables/entries/scan-sampling.md	Image sampling rate, FADGI	https://www.digitizationguidelines.gov/term.php?term=samplingrateimage	http-200
+tables/entries/scan-sampling.md	Pixels per inch, FADGI	https://www.digitizationguidelines.gov/term.php?term=PPI	http-200
+tables/entries/scan-sampling.md	Technical guidelines for digitizing cultural heritage materials, FADGI	https://www.digitizationguidelines.gov/guidelines/FADGI_Still_Image-Tech_Guidelines_2010-08-24.pdf#page=31	http-200
+tables/entries/archival-accession.md	SAA Dictionary: accession number	https://dictionary.archivists.org/entry/accession-number.html	http-200
+tables/entries/archival-accession.md	SAA Dictionary: accession register	https://dictionary.archivists.org/entry/accession-register.html	http-200
+tables/entries/archival-accession.md	SAA Dictionary: accession	https://dictionary.archivists.org/entry/accession.html	http-200
+tables/entries/archival-accession.md	SAA Dictionary: accretion	https://dictionary.archivists.org/entry/accretion.html	http-200
+tables/entries/archival-description-level.md	SAA Dictionary: finding aid	https://dictionary.archivists.org/entry/finding-aid.html	http-200
+tables/entries/archival-description-level.md	SAA Dictionary: multilevel description	https://dictionary.archivists.org/entry/multilevel-description.html	http-200
+tables/entries/archival-description-level.md	Finding Aid Type, National Archives	https://www.archives.gov/research/catalog/lcdrg/elements/finding-aid-type	http-200
+tables/entries/archival-series.md	SAA Dictionary: level of arrangement	https://dictionary.archivists.org/entry/level-of-arrangement.html	http-200
+tables/entries/archival-series.md	How Records are Grouped, National Archives	https://www.archives.gov/research/start/how-records-grouped.html	http-200
+tables/entries/archival-series.md	Introduction to Archival Materials and Related Elements, National Archives	https://www.archives.gov/research/catalog/lcdrg/introduction-archival-materials-related-elements	http-200
+tables/entries/multipart-monograph.md	CONSER, What is a serial?	https://www.loc.gov/aba/pcc/conser/CCM/Module2.pdf#page=6	http-200
+tables/entries/multipart-monograph.md	CONSER, serial works and finite publications	https://www.loc.gov/aba/pcc/conser/CCM/Module1.pdf#page=8	http-200
+tables/entries/multipart-monograph.md	CONSER, core elements	https://www.loc.gov/aba/pcc/conser/documents/CONSER-MARC-to-RDA.pdf#page=13	http-200
+tables/entries/serial-enumeration.md	CONSER, numbering	https://www.loc.gov/aba/pcc/conser/CCM/Module8.pdf#page=3	http-200
+tables/entries/serial-enumeration.md	MARC holdings data, Library of Congress	https://www.loc.gov/marc/holdings/hd853878.html	http-200
+tables/entries/serial-enumeration.md	Captions and pattern data, Library of Congress	https://loc.gov/aba/pcc/conser/conserhold/guidelines5.html	http-200
+tables/entries/serial-title-change.md	CONSER, introduction to serial works	https://www.loc.gov/aba/pcc/conser/CCM/Module1.pdf#page=5	http-200
+tables/entries/serial-title-change.md	Presentation guidelines for serial publications, Library of Congress	https://www.loc.gov/issn/whats.html	http-200
+tables/entries/serial-title-change.md	What is an ISSN ?, ISSN	https://www.issn.org/faq/what-is-an-issn/	http-200
+tables/entries/serial-title-change.md	ISSN Manual	https://www.issn.org/wp-content/uploads/2025/05/Manual-ISSN_ENG-marc21_May2025.pdf#page=80	http-200
+tables/entries/catchword.md	Glossary of book history terms - Folgerpedia	https://folgerpedia.folger.edu/Glossary_of_book_history_terms	http-200
+tables/entries/catchword.md	Glossary of manuscript terms - Folgerpedia	https://folgerpedia.folger.edu/Glossary_of_manuscript_terms	http-200
+tables/entries/catchword.md	Terms for describing medieval manuscripts, Winthrop University	https://faculty.winthrop.edu/kosterj/MDST300/Readings/Basic_Terms_for_Medieval_Codicology.pdf#page=3	http-200
+tables/entries/document-seal.md	Seals research guide, UK National Archives	https://www.nationalarchives.gov.uk/help-with-your-research/research-guides/seals/	http-200
+tables/entries/document-seal.md	Medieval seals, UK National Archives	https://cdn.nationalarchives.gov.uk/documents/education/medieval-seals.pdf#page=4	http-200
+tables/entries/document-seal.md	Handling seals - The National Archives	https://www.nationalarchives.gov.uk/visit/researching-here/handling-documents/handling-seals/	http-200
+tables/entries/gathering-collation.md	Glossary of book history terms - Folgerpedia	https://folgerpedia.folger.edu/Glossary_of_book_history_terms	http-200
+tables/entries/gathering-collation.md	Deciphering signature marks, Folger Shakespeare Library	https://www.folger.edu/blogs/collation/deciphering-signature-marks/	http-200
+tables/entries/gathering-collation.md	Signature statements in book cataloging, Folger Shakespeare Library	https://www.folger.edu/blogs/collation/signature-statements/	http-200
+tables/entries/gathering-collation.md	Notes on signatures, Beinecke Library	https://rbc-cataloging-manual.beinecke.library.yale.edu/notes-signatures-500	http-200
+tables/entries/historical-letterform.md	Transcribing early modern letterforms, Folger	https://www.folger.edu/blogs/collation/uv-ij-and-transcribing-other-early-modern-textual-oddities/	http-200
+tables/entries/historical-letterform.md	Practical Paleography - Folgerpedia	https://folgerpedia.folger.edu/Practical_Paleography	http-200
+tables/entries/historical-letterform.md	Transcription - Folgerpedia	https://folgerpedia.folger.edu/Transcription	http-200
+tables/entries/paper-watermark.md	Glossary of book history terms - Folgerpedia	https://folgerpedia.folger.edu/Glossary_of_book_history_terms	http-200
+tables/entries/paper-watermark.md	The business of books and watermarks, University of Utah	https://blog.lib.utah.edu/the-business-of-books-watermarks/	web-record
+tables/entries/paper-watermark.md	Glossary of manuscript terms - Folgerpedia	https://folgerpedia.folger.edu/Glossary_of_manuscript_terms	http-200
+tables/entries/scribal-hand.md	The Dering Manuscript, Folger	https://stories.folger.edu/dering-manuscript/for-further-study/	http-200
+tables/entries/scribal-hand.md	Practical Paleography - Folgerpedia	https://folgerpedia.folger.edu/Practical_Paleography	http-200
+tables/entries/scribal-hand.md	Hard hands and strange words, Folger Shakespeare Library	https://www.folger.edu/blogs/collation/hard-hands-and-strange-words/	http-200
+tables/entries/aesthetic-disagreement.md	Hume’s Aesthetics, Stanford Encyclopedia	https://plato.stanford.edu/entries/hume-aesthetics/	http-200
+tables/entries/aesthetic-disagreement.md	Aesthetic Judgment, Stanford Encyclopedia	https://plato.stanford.edu/entries/aesthetic-judgment/	http-200
+tables/entries/aesthetic-disagreement.md	Aesthetic Taste, Internet Encyclopedia of Philosophy	https://iep.utm.edu/aesthetic-taste/	http-200
+tables/entries/artistic-originality.md	The Value of Art, Internet Encyclopedia of Philosophy	https://iep.utm.edu/value-of-art/	http-200
+tables/entries/artistic-originality.md	Creativity, Stanford Encyclopedia of Philosophy	https://plato.stanford.edu/entries/creativity/	http-200
+tables/entries/authenticity-and-appearance.md	Aesthetics and Cognitive Science, Stanford Encyclopedia	https://plato.stanford.edu/entries/aesthetics-cogsci/	http-200
+tables/entries/authenticity-and-appearance.md	Goodman’s Aesthetics, Stanford Encyclopedia	https://plato.stanford.edu/entries/goodman-aesthetics/	http-200
+tables/entries/authenticity-and-appearance.md	Experimental Philosophy of Art and Aesthetics, Stanford Encyclopedia	https://plato.stanford.edu/entries/experimental-aesthetics/	http-200
+tables/entries/interpretive-charity.md	Theories of Meaning, Stanford Encyclopedia	https://plato.stanford.edu/entries/meaning/	http-200
+tables/entries/interpretive-charity.md	Donald Davidson on Language, Internet Encyclopedia	https://iep.utm.edu/donald-davidson-language/	http-200
+tables/entries/interpretive-charity.md	Donald Davidson, Stanford Encyclopedia, 2004	https://plato.stanford.edu/archives/spr2004/entries/davidson/	http-200
+tables/entries/researcher-positionality.md	Gathering and interpreting ethnographic information, University of Kansas	https://ctb.ku.edu/en/table-of-contents/evaluate/evaluate-community-interventions/ethnographic-information/main	http-200
+tables/entries/researcher-positionality.md	Positionality, UCLA Library	https://guides.library.ucla.edu/antiracistresearch/positionality	http-200
+tables/entries/researcher-positionality.md	Researcher positionality, Rutgers Open Publishing	https://openpub.libraries.rutgers.edu/qualgo2/chapter/__unknown__-27/	web-record
+tables/entries/testimonial-injustice.md	Social Epistemology, Stanford Encyclopedia of Philosophy	https://plato.stanford.edu/entries/epistemology-social/	http-200
+tables/entries/testimonial-injustice.md	Feminist Social Epistemology, Stanford Encyclopedia	https://plato.stanford.edu/entries/feminist-social-epistemology/	http-200
+tables/entries/testimonial-injustice.md	Epistemic Injustice, Internet Encyclopedia of Philosophy	https://iep.utm.edu/epistemic-injustice/	http-200
+tables/entries/moral-relativism.md	Relativism, Stanford Encyclopedia	https://plato.stanford.edu/entries/relativism/	http-200
+tables/entries/moral-relativism.md	Moral Relativism, Stanford Encyclopedia	https://plato.stanford.edu/entries/moral-relativism/	http-200
+tables/entries/moral-relativism.md	Moral Relativism, Internet Encyclopedia of Philosophy	https://iep.utm.edu/moral-re/	http-200
+tables/entries/interreligious-hospitality.md	Guidelines for dialogue and relations, World Council of Churches	https://www.oikoumene.org/resources/documents/guidelines-for-dialogue-and-relations-with-people-of-other-religions	http-200
+tables/entries/interreligious-hospitality.md	On the interreligious meeting at Assisi, Benedict XVI	https://www.vatican.va/content/benedict-xvi/en/letters/2006/documents/hf_ben-xvi_let_20060902_xx-incontro-assisi.html	http-200
+tables/entries/interreligious-hospitality.md	Hosting interfaith events, Interfaith America	https://www.interfaithamerica.org/resources/guide-to-hosting-interfaith-friendly-events/	web-record
+tables/entries/liminal-phase.md	Rituals of transition, OpenStax Anthropology	https://openstax.org/books/introduction-anthropology/pages/13-4-rituals-of-transition-and-conformity	http-200
+tables/entries/liminal-phase.md	The Rites of Passage, University of Chicago Press	https://press.uchicago.edu/dam/ucp/books/pdf/course_intro/978-0-226-62949-0_course_intro.pdf#page=15	web-record
+tables/entries/liminal-phase.md	Rites of passage, Hartford Institute	https://hirr.hartfordinternational.edu/articles/4553/	http-200
+tables/entries/lived-religion.md	Lived Religion, Faith and Practice in Everyday Life	https://academic.oup.com/book/3374/1000	web-record
+tables/entries/lived-religion.md	Studying lived religion, Rice University	https://boniuk.rice.edu/studying-lived-religion-contexts-and-practices	web-record
+tables/entries/lived-religion.md	Everyday Religion, Observing Modern Religious Lives	https://academic.oup.com/book/25763	web-record
+tables/entries/religious-identification.md	How Pew Research Center surveys religion	https://www.pewresearch.org/religious-landscape-study/2018/07/05/how-does-pew-research-center-measure-the-religious-composition-of-the-u-s-answers-to-frequently-asked-questions/	http-200
+tables/entries/religious-identification.md	The global religious landscape, Pew Research Center	https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-exec/?trk=article-ssr-frontend-pulse_little-text-block	http-200
+tables/entries/religious-identification.md	Religion survey methodology, Pew Research Center	https://www.pewresearch.org/religion/2012/12/18/global-religious-landscape-methodology/	http-200
+tables/entries/scholastic-disputation.md	Wisdom’s Workshop, chapter 1	https://assets.press.princeton.edu/chapters/s10680.pdf#page=25	http-200
+tables/entries/scholastic-disputation.md	Literary Forms of Medieval Philosophy	https://plato.stanford.edu/archives/Spr2016/entries/medieval-literary/	http-200
+tables/entries/scholastic-disputation.md	Argumentation in the history of philosophy, Stanford Encyclopedia	https://plato.stanford.edu/entries/argument/supplement.html	http-200
+tables/entries/biblical-gloss.md	The Glossa Ordinaria on the Song of Songs	https://scholarworks.wmich.edu/mip_teamscs/13/	http-200
+tables/entries/biblical-gloss.md	Romans with interlinear and marginal glosses, BiblioPhilly	https://bibliophilly.library.upenn.edu/viewer.php?id=Ms.+Coll.+591+Folder+16	http-200
+tables/entries/scripture-translation.md	Translation as communication, The Bible Translator	https://translation.bible/wp-content/uploads/2024/06/omanson-1996-translation-as-communication.pdf#page=2	http-200
+tables/entries/scripture-translation.md	Bases and models in Bible translations, The Bible Translator	https://translation.bible/wp-content/uploads/2024/06/fehderau-1979-the-role-of-bases-and-models-in-bible-translations.pdf#page=3	http-200
+tables/entries/profession-of-faith.md	The Nicene Creed, USCCB	https://www.usccb.org/beliefs-and-teachings/what-we-believe	web-record
+tables/entries/profession-of-faith.md	The Credo, Catechism of the Catholic Church	https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_three/article_2/the_credo.html	http-200
+tables/entries/profession-of-faith.md	Parts of the Mass, USCCB	https://www.usccb.org/resources/parts-of-the-mass.pdf#page=1	http-200
+tables/entries/spiritual-retreat.md	Retreats - IgnatianSpirituality.com	https://www.ignatianspirituality.com/ignatian-prayer/retreats/	http-200
+tables/entries/spiritual-retreat.md	The 19th Annotation, Ignatian Spirituality	https://www.ignatianspirituality.com/what-is-19th-annotation-what-can-you-expect/	http-200
+tables/entries/spiritual-retreat.md	Spiritual Exercises - Jesuits.org	https://www.jesuits.org/glossary/spiritual-exercises/	http-200
+tables/entries/daily-office.md	Evening Prayer (Vespers), USCCB	https://www.usccb.org/prayer-and-worship/liturgy-of-the-hours/evening-prayer	http-200
+tables/entries/daily-office.md	Other Liturgical Celebrations	https://www.usccb.org/resources/guidelines-publication-liturgical-books.pdf#page=41	http-200
+tables/entries/devotional-icon.md	Icons and iconoclasm in Byzantium, The Met	https://www.metmuseum.org/fr/essays/icons-and-iconoclasm-in-byzantium	web-record
+tables/entries/devotional-icon.md	Panel from a cover for an icon, The Met	https://www.metmuseum.org/art/collection/search/464515	web-record
+tables/entries/devotional-icon.md	Saints in Medieval Christian Art - The Metropolitan Museum of Art	https://www.metmuseum.org/essays/saints-in-medieval-christian-art	web-record
+tables/entries/liturgical-language.md	Sacrosanctum Concilium, section 36	https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_lt.html	http-200
+tables/entries/liturgical-language.md	Liturgiam authenticam, 2001	https://www.vatican.va/content/dam/wss/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20010507_liturgiam-authenticam_en.html	http-200
+tables/entries/liturgical-language.md	Liturgical translations and canon 838	https://www.vatican.va/content/dam/wss/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20211022_decreto-can838-cdc_en.html	http-200
+tables/entries/liturgical-octave.md	Liturgical Year and Calendar, USCCB	https://www.usccb.org/prayer-worship/liturgical-year	http-200
+tables/entries/liturgical-octave.md	Easter, USCCB	https://www.usccb.org/prayer-worship/liturgical-year/easter	web-record
+tables/entries/liturgical-vigil.md	Liturgical Year and Calendar, USCCB	https://www.usccb.org/prayer-worship/liturgical-year	http-200
+tables/entries/liturgical-vigil.md	Evening Prayer (Vespers), USCCB	https://www.usccb.org/prayer-and-worship/liturgy-of-the-hours/evening-prayer	http-200
+tables/entries/liturgical-vigil.md	Questions on the Sacred Paschal Triduum, USCCB	https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/triduum/questions-and-answers	http-200
+tables/entries/relic-reliquary.md	Relics and reliquaries in medieval Christianity, The Met	https://www.metmuseum.org/essays/relics-and-reliquaries-in-medieval-christianity	web-record
+tables/entries/relic-reliquary.md	Arm reliquary, The Met	https://www.metmuseum.org/art/collection/search/471270	web-record
+tables/entries/religious-dispensation.md	Code of Canon Law, singular administrative acts, canons 85–93	https://www.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann35-93_en.html	http-200
+tables/entries/religious-dispensation.md	Code of Canon Law, ecclesiastical laws	https://press.vatican.va/archive/cod-iuris-canonici/eng/documents/cic_lib1-cann7-22_en.html	http-200
+tables/entries/monastic-common-life.md	Rule of Saint Benedict — Saint John's Abbey	https://saintjohnsabbey.org/rule	http-200
+tables/entries/monastic-common-life.md	Benedictine Life: A Model for Synodality - Saint Benedict's Monastery	https://sbm.osb.org/2024/07/04/benedictine-life-a-model-for-synodality/	http-200
+tables/entries/circumambulation.md	Why do Buddhists walk around stupas? Smithsonian	https://asia-archive.si.edu/wp-content/uploads/2017/07/ETB-LargePrintLabels.pdf#page=38	http-200
+tables/entries/circumambulation.md	The Buddhist stupa, Asian Art Museum	https://education.asianart.org/wp-content/uploads/sites/6/2020/01/Sacred-Arts-of-Tibet.pdf#page=36	http-200
+tables/entries/kosher-designation.md	Glossary of certification terms, OU Kosher	https://oukosher.org/kosher-overview/kosher-certification-terms/	http-200
+tables/entries/kosher-designation.md	Symbols explained, OU Kosher	https://oukosher.org/blog/industrial-kosher/all-ou-symbols-explained/	http-200
+tables/entries/kosher-designation.md	Dairy designation and equipment, OU Kosher	https://oukosher.org/blog/consumer-kosher/why-would-a-non-dairy-product-have-a-d-for-dairy-kosher-certification-can-it-be-eaten-with-meat/	http-200
+tables/entries/qibla-orientation.md	The mosque, The Met	https://www.metmuseum.org/fr/learn/educators/curriculum-resources/art-of-the-islamic-world/unit-one/the-mosque	web-record
+tables/entries/qibla-orientation.md	Qibla in the Mosques of Nablus City, An-Najah University	https://journals.najah.edu/journal/anujr-b/issue/anujr-b-v20-i2/article/737/	http-200
+tables/entries/quran-recitation.md	Qur’an and revelation, Pluralism Project	https://pluralism.org/qur%E2%80%99an-the-word-of-god	http-200
+tables/entries/quran-recitation.md	Qur’anic recitation, Pluralism Project	https://pluralism.org/qur%E2%80%99an-and-qur%E2%80%99anic-recitation	http-200
+tables/entries/quran-recitation.md	The Holy Koran, Library of Congress	https://blogs.loc.gov/international-collections/2016/08/the-holy-koran-in-the-library-of-congress/	http-200
+tables/entries/ritual-purity.md	Introduction to Jewish rules of purity, My Jewish Learning	https://www.myjewishlearning.com/article/introduction-to-the-jewish-rules-of-purity-and-impurity/	http-200
+tables/entries/ritual-purity.md	Seder Toharot, My Jewish Learning	https://www.myjewishlearning.com/article/seder-toharot-ritual-purities/	http-200
+tables/entries/ritual-purity.md	Impurity and Sin in Ancient Judaism	https://academic.oup.com/book/6122	web-record
+tables/entries/ritual-scroll.md	Writing the Scroll for Ourselves, My Jewish Learning	https://www.myjewishlearning.com/article/writing-the-scroll-for-ourselves/	http-200
+tables/entries/ritual-scroll.md	Shabbat morning synagogue service, My Jewish Learning	https://www.myjewishlearning.com/article/highlights-of-the-shabbat-morning-synagogue-service/	http-200
+tables/entries/ritual-scroll.md	Jewish ritual objects, My Jewish Learning	https://www.myjewishlearning.com/article/jewish-ritual-objects-guide/	http-200
+tables/entries/ritual-scroll.md	The Torah, My Jewish Learning	https://www.myjewishlearning.com/article/the-torah/	http-200
+tables/entries/shrine-threshold.md	Q&A│Jinja Honcho	https://jinjahoncho.or.jp/en/faq/	http-200
+tables/entries/shrine-threshold.md	Architecture and sacred spaces in Shinto, UC Berkeley	https://orias.berkeley.edu/node/219	http-200
+tables/entries/shrine-threshold.md	Entering a jinja, Jinja Honcho	https://jinjahoncho.or.jp/en/assets/pdf/pamphlet/jinja_EN.pdf#page=4	http-200
+tables/entries/emic-etic.md	Doing Fieldwork, Methods in Cultural Anthropology	https://pressbooks.pub/perspectives/chapter/doing-fieldwork-methods-in-cultural-anthropology/	web-record
+tables/entries/emic-etic.md	What Exactly Is Anthropological Fieldwork?	https://rotel.pressbooks.pub/culturalanthropology/chapter/what-exactly-is-anthropological-fieldwork/	http-200
+tables/entries/emic-etic.md	Ethnography and Ethnology, OpenStax	https://openstax.org/books/introduction-anthropology/pages/2-3-ethnography-and-ethnology	http-200
+tables/entries/ethnographic-fieldnote.md	Gathering and interpreting ethnographic information, University of Kansas	https://ctb.ku.edu/en/table-of-contents/evaluate/evaluate-community-interventions/ethnographic-information/main	http-200
+tables/entries/ethnographic-fieldnote.md	Qualitative Data, Part 2, University of Northern Iowa	https://researchmethods.uni.edu/chapter-five-qualitative-methods/chapter-five-qualitative-data-part-2	http-200
+tables/entries/ethnographic-fieldnote.md	Workbook for Ethnographic Observations, Whitehead	https://faculty.trinity.edu/mbrown/whatisreligion/PDF%20readings/Whitehead-FieldResearchGuidelines.pdf#page=4	web-record
+tables/entries/ceremonial-dress.md	Renaissance Fashion and Dress Codes - The Metropolitan Museum of Art	https://www.metmuseum.org/it/perspectives/renaissance-fashion-and-dress-codes	web-record
+tables/entries/ceremonial-dress.md	Ceremonial waist cloth from Central Thailand, The Met	https://www.metmuseum.org/art/collection/search/931797	web-record
+tables/entries/ceremonial-dress.md	Ceremonial shoulder cloth, The Met	https://www.metmuseum.org/art/collection/search/931800	web-record
+tables/entries/material-culture-categories.md	Anthropology collections, Natural History Museum of Utah	https://nhmu.utah.edu/articles/nhmus-anthropology-collections-whats-here-why	http-200
+tables/entries/material-culture-categories.md	Object Collections, National Museum of the American Indian	https://americanindian.si.edu/explore/collections/object-collections	web-record
+tables/entries/material-culture-categories.md	Outline of Cultural Materials, HRAF	https://hraf.yale.edu/wp-content/uploads/2026/03/ocm-2025.pdf#page=16	http-200
+tables/entries/material-culture-categories.md	Ethnography, Natural History Museum of Utah	https://nhmu.utah.edu/science/collections/ethnography?page=1	http-200
+tables/entries/processional-precedence.md	Social practices, rituals and festive events, UNESCO	https://ich.unesco.org/en/social-practices-rituals-and-festive-events-00055	http-200
+tables/entries/processional-precedence.md	Exploring cultural festivals, Library of Congress	https://blogs.loc.gov/families/2024/07/reflecting-on-your-culture-by-exploring-cultural-festivals-close-looking-questions-activities/	http-200
+tables/entries/bidirectional-text.md	Internationalization glossary, W3C	https://www.w3.org/TR/2022/DNOTE-i18n-glossary-20220126/	http-200
+tables/entries/bidirectional-text.md	Visual vs. logical ordering of text, W3C	https://www.w3.org/International/questions/qa-visual-vs-logical.var	http-200
+tables/entries/bidirectional-text.md	Handling right-to-left scripts in HTML, W3C	https://www.w3.org/TR/2014/NOTE-i18n-html-tech-bidi-20140603/	http-200
+tables/entries/catalog-romanization.md	ALA-LC Romanization Tables, Library of Congress	https://catdir.loc.gov/catdir/cpso/roman.html	http-200
+tables/entries/catalog-romanization.md	Chinese romanization, Library of Congress	https://www.loc.gov/catdir/pinyin/romx110.pdf#page=1	http-200
+tables/entries/catalog-romanization.md	Policies for cataloging Chinese material, Library of Congress	https://www.loc.gov/catdir/pinyin/romx311.pdf#page=1	http-200
+tables/entries/color-naming.md	Universal Foci and Varying Boundaries in Linguistic Color Categories	https://linguistics.berkeley.edu/kay/cogsci05.pdf#page=1	http-200
+tables/entries/color-naming.md	World Color Survey, Paul Kay	https://linguistics.berkeley.edu/kay/color.ency.pdf#page=1	http-200
+tables/entries/color-naming.md	World Color Survey, Berkeley archive	https://linguistics.berkeley.edu/wcs/	http-200
+tables/entries/kin-address.md	Kinship terminology, University of California eScholarship	https://escholarship.org/content/qt1rn2f5pm/qt1rn2f5pm.pdf?t=prhww1#page=3	http-200
+tables/entries/kin-address.md	Relationality and the Fictive Use of Kinship Terms in Chinese, Korean and Japanese	https://www.academia.edu/167760650/Relationality_and_the_Fictive_Use_of_Kinship_Terms_in_Chinese_Korean_and_Japanese	web-record
+tables/entries/request-mitigation.md	Requests and politeness, Dubinina and Malamud	https://www.cs.brandeis.edu/~birch/req.pdf#page=6	http-200
+tables/entries/request-mitigation.md	Making Requests, Baruch College	https://tfcs.baruch.cuny.edu/making-requests-2/	http-200
+tables/entries/request-mitigation.md	Please and thank you, Cambridge Dictionary	https://dictionary.cambridge.org/grammar/british-grammar/please-and-	http-200
+tables/entries/social-deixis.md	Absolute social deixis, SIL	https://glossary.sil.org/term/absolute-social-deixis	http-200
+tables/entries/social-deixis.md	The development of social deictics	https://www.cambridge.org/core/books/abs/regularity-in-semantic-change/development-of-social-deictics/9DE2F377333945E3AF9FDDA64A2C7DC8	http-200
+tables/entries/social-deixis.md	Person forms and social deixis, Cambridge University Press	https://www.cambridge.org/core/books/abs/person/person-forms-and-social-deixis/2D22530BC0005E146B4A75FAAA083DAF	http-200
+tables/entries/spatial-language-frames.md	Perspective Taking and Ellipsis in Spatial Descriptions	https://www.mpi.nl/world/materials/publications/Levelt/1996_Levelt_Perspective.pdf#page=28	http-200
+tables/entries/spatial-language-frames.md	Some Notorious Pitfalls in the Analysis of Spatial Expressions, Klein	https://www.mpi.nl/world/materials/publications/Klein/097_1993_Some_notorious_pitfalls.pdf#page=6	http-200
+tables/entries/spatial-language-frames.md	Frames of spatial reference and ontologies of space, Max Planck Institute	https://www.mpi.nl/publications/item57476/language-culture-and-cognition-frames-spatial-reference-and-why-we-need	web-record
+tables/entries/transliteration.md	Unicode Transliteration Guidelines	https://cldr.unicode.org/index/cldr-spec/transliteration-guidelines	http-200
+tables/entries/transliteration.md	CLDR Transforms, Unicode	https://cldr.unicode.org/translation/transforms	http-200
+tables/entries/transliteration.md	Transliteration, Unicode ICU	https://icu4c-demos.unicode.org/icu-bin/locexp/ebu_EH/_/transliteration.html	http-200
+tables/entries/french-forms-of-address.md	Les pronoms personnels, Grammaire ouverte	https://open.byu.edu/grammaire_ouverte/pro_p	http-200
+tables/entries/french-forms-of-address.md	Subject pronouns, Tex’s French Grammar	https://www.laits.utexas.edu/tex/gr/pro2.html	http-200
+tables/entries/japanese-counters.md	Japanese counters by category, University of Texas	https://www.laits.utexas.edu/japanese/joshu/counters/counters_category.php	http-200
+tables/entries/japanese-counters.md	Classifier categories and reference, UCLA	https://rett.humspace.ucla.edu/classifiers2.pdf#page=3	http-200
+tables/entries/japanese-counters.md	Beginning Japanese for Professionals, Portland State	https://content.library.pdx.edu/files/PDXScholar/japanese-prof/files/assets/common/downloads/whole-book_remediated.pdf?uni=b46f1837ac11db099da3d3bad963a1e7#page=107	http-200
+tables/entries/japanese-honorifics.md	Japanese Honorific Use as Indexical of the Speaker’s Situational Stance, Dunn	https://asol.ling.utexas.edu/salsa/proceedings/2004/Dunn.pdf#page=1	http-200
+tables/entries/japanese-honorifics.md	Japanese honorifics, Kokugakuin University	https://www.kokugakuin.ac.jp/en/article/11125	http-200
+tables/entries/japanese-honorifics.md	Addressee and participant honorifics, Waseda University	https://waseda.repo.nii.ac.jp/record/2005865/files/Honbun-9772.pdf#page=179	http-200
+tables/entries/mandarin-classifiers.md	The Syntax of Classifiers in Mandarin Chinese, Cambridge University Press	https://www.cambridge.org/core/books/abs/cambridge-handbook-of-chinese-linguistics/syntax-of-classifiers-in-mandarin-chinese/BD518EAED830F90E79A3C24D3E0431F2	http-200
+tables/entries/mandarin-classifiers.md	Syntactic-semantic analysis of classifiers, University of Rochester	https://www.sas.rochester.edu/cls/assets/pdf/working/fall-20/4yupaper.pdf#page=1	http-200
+tables/entries/mandarin-classifiers.md	Measure words in Mandarin Chinese, SUD guidelines	https://guidelines.surfacesyntacticud.org/docs/language/mandarin_chinese/syntaxic/measure_words/	http-200
+tables/entries/correlated-color-temperature.md	LED Lighting in Museums and Art Galleries, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/led-lighting-museums.html	http-200
+tables/entries/correlated-color-temperature.md	Correlated colour temperature, CIE International Lighting Vocabulary	https://cie.co.at/eilvterm/17-23-068	http-200
+tables/entries/correlated-color-temperature.md	LED Color Characteristics, US Department of Energy	https://www.energy.gov/sites/default/files/2016/08/f33/led-color-characteristics-factsheet.pdf#page=2	http-200
+tables/entries/illuminance.md	Light, ultraviolet and infrared, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html?wbdisable=true	http-200
+tables/entries/illuminance.md	Lux, NIST	https://www.nist.gov/glossary-term/26871	http-200
+tables/entries/illuminance.md	Lux, CIE International Lighting Vocabulary	https://cie.co.at/eilvterm/17-21-085	http-200
+tables/entries/illuminance.md	SI derived units with special names, NIST	https://www.nist.gov/system/files/documents/2017/03/29/si-base-units.pdf#page=1	http-200
+tables/entries/luminous-exposure.md	Light, ultraviolet and infrared, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/agents-deterioration/light.html?wbdisable=true	http-200
+tables/entries/luminous-exposure.md	Textiles and the Environment, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/canadian-conservation-institute-notes/textiles-environment.html	http-200
+tables/entries/contour-interval.md	What is a topographic map?, U.S. Geological Survey	https://www.usgs.gov/faqs/what-a-topographic-map?items_per_page=6&page=1	http-200
+tables/entries/contour-interval.md	Topographic map symbols, USGS	https://pubs.usgs.gov/gip/TopographicMapSymbols/topomapsymbols.pdf#page=1	http-200
+tables/entries/contour-interval.md	Elevation, National Geographic	https://education.nationalgeographic.org/resource/elevation/	http-200
+tables/entries/hillshade.md	How hillshade works, Esri	https://pro.arcgis.com/en/pro-app/3.4/tool-reference/spatial-analyst/how-hillshade-works.htm	http-200
+tables/entries/hillshade.md	Shaded relief, Esri	https://pro.arcgis.com/en/pro-app/2.6/help/data/imagery/shaded-relief-function.htm	http-200
+tables/entries/terrain-gradient.md	How slope works, Esri	https://pro.arcgis.com/en/pro-app/2.7/tool-reference/spatial-analyst/how-slope-works.htm	http-200
+tables/entries/terrain-gradient.md	Understanding slope, Esri	https://pro.arcgis.com/en/pro-app/3.4/tool-reference/3d-analyst/understanding-slope.htm	http-200
+tables/entries/terrain-gradient.md	Topographic mapping, USGS	https://pubs.usgs.gov/gip/topomapping/topo.html	http-200
+tables/entries/clearance-fit.md	ISO 286-1, basis of tolerances, deviations and fits	https://www.iso.org/standard/45975.html	web-record
+tables/entries/clearance-fit.md	ISO 286-2, tables of tolerance classes and deviations	https://www.iso.org/obp/ui/?_escaped_fragment_=iso%3Astd%3A54915%3Aen	web-record
+tables/entries/clearance-fit.md	Dimensioning and Tolerancing - ASME	https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing	http-200
+tables/entries/dimensional-tolerance.md	ISO 286-1, basis of tolerances, deviations and fits	https://www.iso.org/standard/45975.html	web-record
+tables/entries/dimensional-tolerance.md	Dimensioning and Tolerancing - ASME	https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing	http-200
+tables/entries/dimensional-tolerance.md	Engineering Drawing and Sketching, MIT	https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/pages/related-resources/drawing_and_sketching/	http-200
+tables/entries/exhibit-mount.md	Reusable Book Mount System, Getty	https://www.getty.edu/projects/reusable-book-mount-system/	http-200
+tables/entries/exhibit-mount.md	Mount-making, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/learning-activities/mount-making.html	http-200
+tables/entries/exhibit-mount.md	Displaying an ancient crown, Getty	https://www.getty.edu/news/routsi-headdress-crown-mount-museum-display/	http-200
+tables/entries/surface-roughness.md	Surface Finish Metrology Tutorial	https://www.nist.gov/system/files/documents/calibrations/89-4088.pdf#page=7	http-200
+tables/entries/surface-roughness.md	Methods of Characterizing Surface Topography	https://www.nist.gov/sites/default/files/documents/calibrations/osa-92.pdf#page=5	http-200
+tables/entries/surface-roughness.md	NIST surface roughness and step height calibrations	https://www.nist.gov/publications/nist-surface-roughness-and-step-height-calibrations-measurement-conditions-and-sources	http-200
+tables/entries/detail-dimension.md	Understanding Historic Buildings, Historic England	https://historicengland.org.uk/images-books/publications/understanding-historic-buildings/heag099-understanding-historic-buildings/#page=19	web-record
+tables/entries/detail-dimension.md	Historic American Buildings Survey (HABS) Drawing Guidelines	https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf#page=6	http-200
+tables/entries/detail-dimension.md	Drawing for Understanding, Historic England	https://historicengland.org.uk/images-books/publications/drawing-for-understanding/	web-record
+tables/entries/drawing-scale.md	Historic American Buildings Survey (HABS) Drawing Guidelines	https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf#page=3	http-200
+tables/entries/drawing-scale.md	Drawing for Understanding, Historic England	https://historicengland.org.uk/images-books/publications/drawing-for-understanding/	web-record
+tables/entries/exhibit-enclosure.md	Design considerations for preventive conservation, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/preventive-conservation/design-considerations.html	http-200
+tables/entries/exhibit-enclosure.md	Airtightness measurement of display cases, Canadian Conservation Institute	https://www.canada.ca/en/conservation-institute/services/conservation-preservation-publications/technical-bulletins/airtightness-measurement-display-cases.html	http-200
+tables/entries/survey-closure.md	Historic American Buildings Survey (HABS) Drawing Guidelines	https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf#page=6	http-200
+tables/entries/survey-closure.md	Drawing for Understanding, Historic England	https://historicengland.org.uk/images-books/publications/drawing-for-understanding/	web-record
+tables/entries/allegorical-attribute.md	Allegories, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/allegories	http-200
+tables/entries/allegorical-attribute.md	Attribute, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/attribute	http-200
+tables/entries/allegorical-attribute.md	Recognising saints by objects, National Gallery	https://www.nationalgallery.org.uk/paintings/learn-about-art/paintings-in-depth/painting-saints/recognising-saints-objects/	http-200
+tables/entries/iconographic-identification.md	Iconography in Raphael, National Gallery	https://www.nationalgallery.org.uk/research/publications/studying-raphael/studying-raphael-iconography	http-200
+tables/entries/iconographic-identification.md	Identifying Saints in Art Works, University of North Texas	https://guides.library.unt.edu/arth4805/saints_identification	http-200
+tables/entries/iconographic-identification.md	Iconography, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/iconography	http-200
+tables/entries/designed-vista.md	Cultural Landscapes 101 (U.S. National Park Service)	https://www.nps.gov/articles/cultural-landscapes-101.htm	http-200
+tables/entries/designed-vista.md	Historic England, Garden of Great Ruffins	https://historicengland.org.uk/listing/the-list/list-entry/1492442	web-record
+tables/entries/garden-circulation.md	Cultural Landscapes 101 (U.S. National Park Service)	https://www.nps.gov/articles/cultural-landscapes-101.htm	http-200
+tables/entries/garden-circulation.md	Cultural landscapes inventory procedures, National Park Service	https://irma.nps.gov/DataStore/FileSource/Get/2307417?filename=2025+NPS+CLI+Professional+Procedures+Guide_508.pdf#page=95	http-200
+tables/entries/garden-circulation.md	Historic England, Garden of Great Ruffins	https://historicengland.org.uk/listing/the-list/list-entry/1492442	web-record
+tables/entries/garden-enclosure.md	Principles of Garden Design	https://extension.psu.edu/principles-of-garden-design	http-200
+tables/entries/garden-enclosure.md	Historic England, Garden of Great Ruffins	https://historicengland.org.uk/listing/the-list/list-entry/1492442	web-record
+tables/entries/architectural-elevation.md	Architectural drawings, plan, section and elevation, CUNY	https://openlab.citytech.cuny.edu/christo-arch1101-fall-2020/files/2020/09/Architectural-Drawings_Plan-Section-Elevation.pdf#page=14	http-200
+tables/entries/architectural-elevation.md	Historic American Buildings Survey drawing guidelines	https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf#page=18	http-200
+tables/entries/architectural-elevation.md	Louis Kahn buildings in the Historic American Buildings Survey	https://blogs.loc.gov/picturethis/2021/05/exploring-buildings-by-louis-i-kahn-in-the-historic-american-buildings-survey/?loclr=ealn	http-200
+tables/entries/axonometric-drawing.md	Axonometric projection, CUNY	https://openlab.citytech.cuny.edu/christo-arch1101-fall2022/files/2022/10/01_Axons.pdf#page=2	http-200
+tables/entries/axonometric-drawing.md	Architectural drawings in three dimensions, CUNY	https://openlab.citytech.cuny.edu/architecture-oer/course-by-week/lesson-4-introduction-to-architectural-drawings-plans-and-elevations/	http-200
+tables/entries/axonometric-drawing.md	Axonometric drawings of buildings, ArchDaily	https://www.archdaily.com/866964/20-beautiful-axonometric-drawings-of-iconic-buildings	http-200
+tables/entries/building-section.md	Historic American Buildings Survey drawing guidelines	https://www.nps.gov/subjects/heritagedocumentation/upload/HABS-Guidelines-Measured-Drawings_508.pdf#page=11	http-200
+tables/entries/building-section.md	Section drawing - Designing Buildings	https://www.designingbuildings.co.uk/wiki/Section_drawing	http-200
+tables/entries/building-section.md	Architectural drawings, plan, section and elevation, CUNY	https://openlab.citytech.cuny.edu/christo-arch1101-fall-2020/files/2020/09/Architectural-Drawings_Plan-Section-Elevation.pdf#page=14	http-200
+tables/entries/sculptural-assemblage.md	MoMA, Glossary of Art Terms	https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/glossary/	web-record
+tables/entries/sculptural-assemblage.md	MoMA, Surrealist Objects and Assemblage	https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/themes/surrealism/surrealist-objects-and-assemblage/	web-record
+tables/entries/sculptural-assemblage.md	The art of assemblage, Museum of Modern Art	https://www.moma.org/documents/moma_catalogue_1880_300062228.pdf#page=92	http-200
+tables/entries/sculptural-cast.md	Sculpture techniques, V&A	https://www.vam.ac.uk/articles/sculpture-techniques	http-200
+tables/entries/sculptural-cast.md	Bronze statuary techniques in ancient Greece, The Met	https://www.metmuseum.org/es/essays/the-technique-of-bronze-statuary-in-ancient-greece	web-record
+tables/entries/sculptural-cast.md	French gilt bronze, The Met	https://www.metmuseum.org/essays/the-art-form-and-function-of-gilt-bronze-in-the-french-interior	web-record
+tables/entries/sculptural-relief.md	Sculpture techniques, V&A	https://www.vam.ac.uk/articles/sculpture-techniques	http-200
+tables/entries/sculptural-relief.md	Relief, MoMA	https://www.moma.org/collection/terms/relief	web-record
+tables/entries/embroidery-ground.md	Materials and techniques of English embroidery, The Met	https://www.metmuseum.org/ja/essays/the-materials-and-techniques-of-english-embroidery-of-the-late-tudor-and-stuart-eras	web-record
+tables/entries/embroidery-ground.md	Embroidery styles, V&A	https://www.vam.ac.uk/articles/embroidery-styles-an-illustrated-guide	http-200
+tables/entries/embroidery-ground.md	Making medieval embroidery, V&A	https://www.vam.ac.uk/articles/the-making-of-medieval-embroidery	http-200
+tables/entries/figure-ground.md	5.6 Gestalt Principles of Perception - Psychology 2e, OpenStax	https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception	http-200
+tables/entries/figure-ground.md	5 Principles of Visual Design in UX - NN/G	https://www.nngroup.com/articles/principles-visual-design/?lm=persuasive-emotional-design&pt=course	http-200
+tables/entries/figure-ground.md	The law of figure and ground, Interaction Design Foundation	https://assets.interaction-design.org/literature/topics/law-of-figure	http-200
+tables/entries/resist-dyeing.md	Àdìrẹ – 'tied and dyed' indigo textiles, V&A	https://www.vam.ac.uk/articles/adire-tied-and-dyed-indigo-textiles	http-200
+tables/entries/resist-dyeing.md	Textiles in Island Southeast Asia - The Metropolitan Museum of Art	https://www.metmuseum.org/ja/essays/textiles-island-southeast-asia	web-record
+tables/entries/resist-dyeing.md	Ikat Textile Fragment - The Metropolitan Museum of Art	https://www.metmuseum.org/art/collection/search/443604	web-record
+tables/entries/visual-grouping.md	Proximity Principle in Visual Design - NN/G	https://www.nngroup.com/articles/gestalt-proximity/	http-200
+tables/entries/visual-grouping.md	5.6 Gestalt Principles of Perception - Psychology 2e, OpenStax	https://openstax.org/books/psychology-2e/pages/5-6-gestalt-principles-of-perception	http-200
+tables/entries/visual-hierarchy.md	5 Principles of Visual Design in UX - NN/G	https://www.nngroup.com/articles/principles-visual-design/?lm=persuasive-emotional-design&pt=course	http-200
+tables/entries/visual-hierarchy.md	Visual Design Principles	https://media.nngroup.com/media/articles/attachments/Principles_Visual_Design-A4.pdf#page=1	http-200
+tables/entries/visual-hierarchy.md	Visual Design: Glossary - NN/G	https://www.nngroup.com/articles/visual-design-cheat-sheet/	http-200
+tables/entries/weave-structure.md	Making a Tapestry, The Met	https://www.metmuseum.org/perspectives/making-a-tapestry	web-record
+tables/entries/weave-structure.md	Medieval and Renaissance tapestry, The Met	https://www.metmuseum.org/essays/how-medieval-and-renaissance-tapestries-were-made	web-record
+tables/entries/weave-structure.md	Weaving Techniques, The Met	https://www.metmuseum.org/exhibitions/listings/2017/portable-storage/weaving-techniques	web-record
+tables/entries/narrative-cycle.md	Stories to Watch, Narrative in Medieval Manuscripts, Getty	https://www.getty.edu/art/exhibitions/stories_watch/	http-200
+tables/entries/narrative-cycle.md	Continuous narration, Getty Art and Architecture Thesaurus	https://www.getty.edu/vow/AATFullDisplay?find=jug&logic=AND&note=&subjectid=300056330	http-200
+tables/entries/narrative-cycle.md	Florence at the Dawn of the Renaissance, Getty	https://www.getty.edu/art/exhibitions/florence/narrative.html	http-200
+tables/entries/painting-glaze.md	Glaze, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/glaze	http-200
+tables/entries/painting-glaze.md	Technical Glossary, National Gallery of Art	https://www.nga.gov/research/publications/technical-glossary	web-record
+tables/entries/painting-glaze.md	Scumble, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/scumble	http-200
+tables/entries/pentimento.md	Pentimento, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/pentimento	http-200
+tables/entries/pentimento.md	How We Use the Naked Eye and Other Tools to Understand a Painting	https://www.getty.edu/news/how-we-use-the-naked-eye-and-other-good-tools-for-close-looking/	http-200
+tables/entries/underdrawing.md	Infrared, Glossary, National Gallery, London	https://www.nationalgallery.org.uk/paintings/glossary/infrared	http-200
+tables/entries/underdrawing.md	IN SEARCH OF REMBRANDT’S UNDERDRAWING	https://www.nationalgallery.org.uk/media/5t0bre5n/rembrandt-now-online-pdf-170322.pdf#page=24	http-200
+tables/entries/underdrawing.md	How We Use the Naked Eye and Other Tools to Understand a Painting	https://www.getty.edu/news/how-we-use-the-naked-eye-and-other-good-tools-for-close-looking/	http-200
+tables/entries/intaglio-mark.md	Etching - The Metropolitan Museum of Art	https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-etching	web-record
+tables/entries/intaglio-mark.md	The printed image in the West, history and techniques	https://www.metmuseum.org/essays/the-printed-image-in-the-west-history-and-techniques	web-record
+tables/entries/intaglio-mark.md	Prints and their matrices, National Gallery of Art	https://www.nga.gov/topics/prints	web-record
+tables/entries/planographic-printing.md	Lithograph - The Metropolitan Museum of Art	https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-lithograph	web-record
+tables/entries/planographic-printing.md	The printed image in the West, history and techniques	https://www.metmuseum.org/essays/the-printed-image-in-the-west-history-and-techniques	web-record
+tables/entries/planographic-printing.md	Prints and their matrices, National Gallery of Art	https://www.nga.gov/topics/prints	web-record
+tables/entries/relief-printing.md	Woodcut - The Metropolitan Museum of Art	https://www.metmuseum.org/perspectives/materials-and-techniques-printmaking-woodcut	web-record
+tables/entries/relief-printing.md	The Printed Image in the West: Woodcut - The Metropolitan Museum of Art	https://www.metmuseum.org/essays/the-printed-image-in-the-west-woodcut	web-record
+tables/entries/relief-printing.md	Prints and their matrices, National Gallery of Art	https://www.nga.gov/topics/prints	web-record
+tables/entries/camera-exposure.md	Aperture and shutter speed	https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/shutter/index.html	http-200
+tables/entries/camera-exposure.md	Understanding Shutter Speed: Capturing Time in Photography	https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed	http-200
+tables/entries/camera-exposure.md	Aperture, shutter speed and ISO, Sony	https://www.sony.com/electronics/support/cameras-camcorders/articles/00025973	http-200
+tables/entries/contact-sheet.md	Magnum Contact Sheets, International Center of Photography	https://www.icp.org/exhibitions/magnum-contact-sheets	http-200
+tables/entries/contact-sheet.md	Materials: Glossary, Object:Photo, MoMA	https://www.moma.org/interactives/objectphoto/materials/glossary.html	web-record
+tables/entries/depth-of-field.md	Understanding Maximum Aperture	https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-maximum-aperture	http-200
+tables/entries/depth-of-field.md	Aperture and shutter speed	https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/shutter/index.html	http-200
+tables/entries/depth-of-field.md	Aperture and depth of field, Sony	https://www.sony.com/za/electronics/what-is-aperture-depth-of-field	http-200
+tables/entries/motion-blur.md	Aperture and shutter speed	https://files.canon-europe.com/files/webcontent/rf-lens-world/knowledge/shutter/index.html	http-200
+tables/entries/motion-blur.md	Understanding Shutter Speed: Capturing Time in Photography	https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/understanding-shutter-speed	http-200
+tables/entries/motion-blur.md	Photographing Sports Indoors and Out	https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/photographing-sports-indoors-and-out	http-200
+tables/entries/photographic-crop.md	Photography and cropping, Georgia Tech	https://comm.gatech.edu/campus-resources/photo-tips	http-200
+tables/entries/photographic-crop.md	How people crop photographs, Penn State	https://www.psu.edu/news/research/story/new-computer-model-automatically-aesthetically-crops-photos	http-200
+tables/entries/photographic-crop.md	Magnum Contact Sheets, International Center of Photography	https://www.icp.org/exhibitions/magnum-contact-sheets	http-200
+tables/entries/photographic-polarity.md	Photographic negatives, University of Illinois PSAP	https://psap.library.illinois.edu/collection-id-guide/negative	http-200
+tables/entries/photographic-polarity.md	Materials: Glossary, Object:Photo, MoMA	https://www.moma.org/interactives/objectphoto/materials/glossary.html	web-record
+tables/entries/instrument-transposition.md	Transposing instruments, Texas A&M	https://odp.library.tamu.edu/stepstomusictheory/chapter/transposing-instruments/	http-200
+tables/entries/instrument-transposition.md	Instrument transpositions, University of Texas at El Paso	https://utminers.utep.edu/charlesl/transpose.html	http-200
+tables/entries/instrumental-register.md	Register and Frequency Ranges	https://uen.pressbooks.pub/auralskills/chapter/register-and-frequency-ranges/	web-record
+tables/entries/instrumental-register.md	Flute, Philharmonia	https://philharmonia.co.uk/resources/instruments/flute/	http-200
+tables/entries/instrumental-register.md	Core Principles of Orchestration	https://viva.pressbooks.pub/openmusictheory/chapter/core-principles-of-orchestration/	http-200
+tables/entries/melodic-contour.md	Contour and Shape	https://uen.pressbooks.pub/auralskills/chapter/countour-and-shape/	http-200
+tables/entries/melodic-contour.md	Range and interval structure, Iowa State University	https://iastate.pressbooks.pub/comprehensivemusicianship/chapter/7-1-melodic-material-sight-singing-exercises/	http-200
+tables/entries/melodic-contour.md	Modified Repetition	https://uen.pressbooks.pub/auralskills/chapter/modified-repition/	http-200
+tables/entries/musical-meter.md	Meter, Music Theory for the 21st-Century Classroom	https://musictheory.pugetsound.edu/mt21c/meter.html	http-200
+tables/entries/musical-meter.md	1.2 Basics of Meter: Tutorial	https://iastate.pressbooks.pub/comprehensivemusicianship/chapter/1-2-basics-of-meter-tutorial/	http-200
+tables/entries/musical-meter.md	Choosing a Meter	https://uen.pressbooks.pub/auralskills/chapter/choosing-a-meter/	http-200
+tables/entries/musical-pulse.md	Finding the Beat	https://uen.pressbooks.pub/auralskills/chapter/finding-the-beat/	http-200
+tables/entries/musical-pulse.md	1.2 Basics of Meter: Tutorial	https://iastate.pressbooks.pub/comprehensivemusicianship/chapter/1-2-basics-of-meter-tutorial/	http-200
+tables/entries/musical-pulse.md	Rhythm and Meter Through Protonotation	https://uen.pressbooks.pub/auralskills/chapter/protonotation/	http-200
+tables/entries/musical-tempo.md	Finding the Beat	https://uen.pressbooks.pub/auralskills/chapter/finding-the-beat/	http-200
+tables/entries/musical-tempo.md	Rhythm, Meter, and Pacing	https://uen.pressbooks.pub/auralskills/chapter/rhythm-meter-pacing/	http-200
+tables/entries/musical-tempo.md	1.2 Basics of Meter: Tutorial	https://iastate.pressbooks.pub/comprehensivemusicianship/chapter/1-2-basics-of-meter-tutorial/	http-200
+tables/entries/musical-texture.md	Parsing a Texture	https://uen.pressbooks.pub/auralskills/chapter/parsing-a-texture/	web-record
+tables/entries/musical-texture.md	Chapter 4 – Timbre and Texture	https://uen.pressbooks.pub/auralskills/part/timbre-texture/	http-200
+tables/entries/musical-texture.md	The Elements of Music	https://musictheory.pugetsound.edu/mt21c/The-Elements-of-Music.html	http-200
+tables/entries/timbre.md	Timbre as an Expressive Tool	https://uen.pressbooks.pub/auralskills/chapter/timbre-as-an-expressive-tool/	http-200
+tables/entries/timbre.md	Chapter 4 – Timbre and Texture	https://uen.pressbooks.pub/auralskills/part/timbre-texture/	http-200
+tables/entries/timbre.md	Identifying Instruments	https://uen.pressbooks.pub/auralskills/chapter/identifying-instruments/	http-200
+tables/entries/tuning-reference.md	A Note on Pitch and Frequency, UC San Diego	https://musicweb.ucsd.edu/~trsmyth/am171/Note_on_Pitch.html	http-200
+tables/entries/tuning-reference.md	Psychoacoustics, Carnegie Mellon University	https://www.cs.cmu.edu/~15322/book/ch15/01.html	http-200
+tables/entries/elimination-bracket.md	Tournament draws and outcomes, Stanford	https://theory.stanford.edu/~virgi/tournament3.pdf#page=1	http-200
+tables/entries/elimination-bracket.md	Who can win a single-elimination tournament?	https://www.cs.cornell.edu/~mpkim/pubs/siam2017-tournaments.pdf#page=1	web-record
+tables/entries/elimination-bracket.md	MIT tournament procedure	https://ocw.mit.edu/ans7870/6/6.370/contestants/procedure.htm	http-200
+tables/entries/game-scoring.md	FIDE Arbiters’ Manual, team scores	https://arbiters.fide.com/wp-content/uploads/Publications/Manual/Arbiters_Manual_2025.pdf#page=351	http-200
+tables/entries/game-scoring.md	FIDE Laws of Chess, scoring	https://handbook.fide.com/chapter/E012023	http-200
+tables/entries/game-scoring.md	Chess Olympiad competition regulations, 2024	https://handbook.fide.com/files/handbook/Olympiad2024.pdf#page=4	http-200
+tables/entries/offscreen-space.md	Sound and the story world, Mt. San Antonio College	https://instruction2.mtsac.edu/bvigano/cinema2/Vocabulary/sound.htm	http-200
+tables/entries/offscreen-space.md	Sound I, Close-Ups, Ohio State	https://ohiostate.pressbooks.pub/introfilm/chapter/sound/	http-200
+tables/entries/offscreen-space.md	Sound and Editing, Ohio State	https://ohiostate.pressbooks.pub/introfilm/chapter/sound-editing/	http-200
+tables/entries/opening-advantage.md	Move-by-move dynamics of advantage in chess, research manuscript	https://arxiv.org/abs/1212.2787	http-200
+tables/entries/opening-advantage.md	Quantifying human performance in chess	https://arxiv.org/abs/2207.07780	http-200
+tables/entries/opening-advantage.md	FIDE, pairing and color assignments	https://handbook.fide.com/chapter/C040403202602	http-200
+tables/entries/prompt-book.md	Theatrecrafts - Prompt Book	https://theatrecrafts.com/pages/home/topics/stage-management/the-prompt-book/	http-200
+tables/entries/prompt-book.md	Stage Manager's Handbook, UAF Department of Theatre & Film, Theatre & Film	https://www.uaf.edu/theatrefilm/stage-managers-handbook.php	web-record
+tables/entries/prompt-book.md	The Prompt Book	https://www.wiu.edu/cofac/theatre/pdf/handbook_stagemanager.pdf#page=10	http-200
+tables/entries/screen-direction.md	The 180-degree rule in film, Harvard Library Innovation Lab	https://lil.law.harvard.edu/blog/2017/06/09/lil-talks-the-180-degree-rule-in-film/	http-200
+tables/entries/screen-direction.md	Film editing and eyeline matches, Cal State Northridge	https://www.csun.edu/~med61203/Film%20Art%20Editing.pdf#page=22	http-200
+tables/entries/screen-direction.md	Columbia Film Language Glossary: 180-Degree Rule	https://filmglossary.ccnmtl.columbia.edu/term/180-degree-rule/	web-record
+tables/entries/shot-scale.md	Language of film, Pitzer College	https://pzacad.pitzer.edu/~mma/teaching/MS50/MS50_keyterms.html	http-200
+tables/entries/shot-scale.md	Glossary of Film Terms, UWG	https://www.westga.edu/academics/university-college/writing/glossary_of_film_terms.php	http-200
+tables/entries/stage-crossing.md	Theatrecrafts - Prompt Book	https://theatrecrafts.com/pages/home/topics/stage-management/the-prompt-book/	http-200
+tables/entries/stage-crossing.md	Theatrecrafts - Glossary of Terms - Stage Management	https://theatrecrafts.com/pages/home/topics/stage-management/glossary/	http-200
+tables/entries/stage-crossing.md	Stage Manager's Handbook, UAF Department of Theatre & Film, Theatre & Film	https://www.uaf.edu/theatrefilm/stage-managers-handbook.php	web-record
+tables/entries/theatre-sightline.md	Theatrecrafts - Glossary of Terms - Scenic Design	https://theatrecrafts.com/pages/home/topics/scenic-stage-design/glossary/	http-200
+tables/entries/theatre-sightline.md	Theatrecrafts - Glossary of Terms - Theatre Buildings	https://theatrecrafts.com/pages/home/topics/theatre-space-design/glossary/	http-200
+tables/entries/apparatus-silence.md	TEI Guidelines, critical apparatus	https://tei-c.org/release/doc/tei-p5-doc/en/Guidelines.pdf#page=516	http-200
+tables/entries/apparatus-silence.md	Handbook of Stemmatology, editions	https://www.degruyterbrill.com/document/doi/10.1515/9783110684384-007/html	web-record
+tables/entries/ballad-variation.md	Variants in oral tradition, East Tennessee State University	https://libraries.etsu.edu/c.php?g=1085035&p=7910110	http-200
+tables/entries/ballad-variation.md	Haunting Songs for Halloween 2020, Folklife Today	https://blogs.loc.gov/folklife/2020/10/haunting-songs-for-halloween-2020/	http-200
+tables/entries/book-dedication.md	Shakespeare’s name on title pages and dedicatory leaves, Folger	https://shakespearedocumented.folger.edu/highlights/shakespeares-name-printed-title-page-or-dedicatory-leaf-his-work-his-lifetime	http-200
+tables/entries/book-dedication.md	Venus and Adonis, first edition, Shakespeare Documented	https://shakespearedocumented.folger.edu/node/114/	http-200
+tables/entries/book-dedication.md	First Folio facsimile, University of Kansas	https://exhibits.lib.ku.edu/exhibits/show/shakespearesfirstfolio/shakespeare-first-folio-facsim	http-200
+tables/entries/caesura.md	Caesura, The Poetry Foundation	https://www.poetryfoundation.org/education/glossary/Caesura	http-200
+tables/entries/caesura.md	Caesura, Academy of American Poets	https://poets.org/glossary/caesura	http-200
+tables/entries/caesura.md	Learning the Poetic Line, The Poetry Foundation	https://www.poetryfoundation.org/articles/70144/learning-the-poetic-line	http-200
+tables/entries/dramatic-aside.md	Approaching plays: 7.2 Asides, OpenLearn - Open University	https://www.open.edu/openlearn/history-the-arts/literature/approaching-plays/content-section-7.2	web-record
+tables/entries/dramatic-aside.md	Dramatic Conventions	https://open.baypath.edu/eng134/chapter/dramatic-conventions/	http-200
+tables/entries/dramatic-irony.md	Analyzing Plays	https://writingcenter.tamu.edu/guides/resources/analyzing-plays.html	http-200
+tables/entries/dramatic-irony.md	What Is Irony? Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-irony	http-200
+tables/entries/dramatic-irony.md	Dramatic Conventions	https://open.baypath.edu/eng134/chapter/dramatic-conventions/	http-200
+tables/entries/enjambment.md	Enjambment, The Poetry Foundation	https://www.poetryfoundation.org/education/glossary/enjambment	http-200
+tables/entries/enjambment.md	Learning the Poetic Line, The Poetry Foundation	https://www.poetryfoundation.org/articles/70144/learning-the-poetic-line	http-200
+tables/entries/enjambment.md	Enjambment, Academy of American Poets	https://poets.org/glossary/enjambment	http-200
+tables/entries/epistolary-time.md	Epistolary fiction, Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-epistolary-novel	http-200
+tables/entries/epistolary-time.md	Epistolary Novel, Literature and Writing, Research Starters, EBSCOhost	https://www.ebsco.com/research-starters/literature-and-writing/epistolary-novel/	http-200
+tables/entries/fable-moral.md	Definition of a fable, Creighton University	https://www.creighton.edu/aesop/intro/definition/	http-200
+tables/entries/fable-moral.md	Aesop’s Fables, Internet Encyclopedia of Philosophy	https://iep.utm.edu/aesop/	http-200
+tables/entries/foreshadowing.md	Foreshadowing, Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-foreshadowing	http-200
+tables/entries/foreshadowing.md	Plot and narrative, Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-difference-between-plot-and-narrative	http-200
+tables/entries/found-manuscript.md	From Found Manuscripts to Found Footage Aesthetics	https://dspace.uni.lodz.pl/xmlui/bitstream/handle/11089/38744/8673-Article_Text-22529-1-10-20201124.pdf?isAllowed=y&sequence=1#page=3	http-200
+tables/entries/found-manuscript.md	Walpole, preface to the first edition of The Castle of Otranto	https://etc.usf.edu/lit2go/155/the-castle-of-otranto/2728/preface-to-the-first-edition/	http-200
+tables/entries/found-manuscript.md	The Castle of Otranto, CSUN University Library	https://library.csun.edu/sca/peek-stacks/castle-otranto	http-200
+tables/entries/literary-epigraph.md	Epigraph, The Poetry Foundation	https://www.poetryfoundation.org/education/glossary/epigraph	http-200
+tables/entries/literary-epigraph.md	Epigraphs - James Branch Cabell	https://jamesbranchcabell.library.vcu.edu/cabells-writing/epigraphs/	http-200
+tables/entries/literary-epigraph.md	Allusion, The Poetry Foundation	https://www.poetryfoundation.org/education/glossary/allusion	http-200
+tables/entries/literary-pseudonym.md	Women writers, anonymity and pseudonyms, British Library	https://www.britishlibrary.cn/en/articles/women-writers-anonymity-and-pseudonyms/	http-200
+tables/entries/literary-pseudonym.md	Inventing Michael Field, The Poetry Foundation	https://www.poetryfoundation.org/articles/69465/inventing-michael-field	http-200
+tables/entries/literary-pseudonym.md	Michael Field, The Poetry Foundation	https://www.poetryfoundation.org/poets/michael-field	http-200
+tables/entries/manuscript-stemma.md	Handbook of Stemmatology, genealogical method	https://www.degruyterbrill.com/document/doi/10.1515/9783110684384-003/pdf?licenseType=open-access#page=26	web-record
+tables/entries/manuscript-stemma.md	Handbook of Stemmatology, text-critical analysis	https://www.degruyterbrill.com/document/doi/10.1515/9783110684384-007/pdf#page=29	web-record
+tables/entries/manuscript-stemma.md	Stemmaweb guide to witness alignment	https://stemmaweb.net/2014/09/18/a-howto-for-using-stemmaweb/	http-200
+tables/entries/multiple-correspondents.md	Epistolary fiction, Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-epistolary-novel	http-200
+tables/entries/multiple-correspondents.md	Multiperspectivity, Living Handbook of Narratology	https://www-archiv.fdm.uni-hamburg.de/lhn/node/37.html	http-200
+tables/entries/narrative-closure.md	Fiction - Plot and Theme, Writing Center	https://writing-center.phsc.edu/writing/literature/fiction/fiction-plot-and-theme	http-200
+tables/entries/narrative-closure.md	Plot and narrative, Oregon State University	https://liberalarts.oregonstate.edu/wlf/what-difference-between-plot-and-narrative	http-200
+tables/entries/narrative-closure.md	Endings are created by interpretations, Literary Universals Project	https://literary-universals.uconn.edu/2024/07/06/endings-are-created-by-interpretations/	web-record
+tables/entries/narrative-recognition.md	Aristotle's Poetics, University of Hawai‘i	https://english.hawaii.edu/criticalink/aristotle/terms/anagnorisis.html	http-200
+tables/entries/narrative-recognition.md	Aristotle's Poetics, Internet Classics Archive	https://classics.mit.edu/Aristotle/poetics.1.1.html	http-200
+tables/entries/oral-formula.md	Epic technique and oral poetry, Center for Hellenic Studies	https://chs.harvard.edu/curated-article/milman-parry-studies-in-the-epic-technique-of-oral-verse-making-ii-the-homeric-language-as-the-language-of-an-oral-poetry/	http-200
+tables/entries/oral-formula.md	Epic technique and Homeric style, Center for Hellenic Studies	https://chs.harvard.edu/curated-article/milman-parry-studies-in-the-epic-technique-of-oral-verse-making-i-homer-and-homeric-style/	http-200
+tables/entries/oral-formula.md	Oral traditions, written texts and authorship, Harvard	https://www-current.chs.harvard.edu/curated-article/gregory-nagy-oral-traditions-written-texts-and-questions-of-authorship/	http-200
+tables/entries/parable-comparison.md	Parables and interpretation, Saint Leo University	https://slulibrary.saintleo.edu/Parables	http-200
+tables/entries/parable-comparison.md	Fiction Terms	https://public.archive.wsu.edu/campbelld/public_html/amlit/ficterms.htm	http-200
+tables/entries/parable-comparison.md	Allegory - Del Mar College	https://delmar.edu/offices/swc/elements-of-literature/allegory.html	http-200
+tables/entries/refrain-variation.md	Refrain, The Poetry Foundation	https://www.poetryfoundation.org/education/glossary/refrain	http-200
+tables/entries/refrain-variation.md	Glossary of Poetic Terms, Academy of American Poets	https://poets.org/glossary	http-200
+tables/entries/refrain-variation.md	Learning the Poetic Line, The Poetry Foundation	https://www.poetryfoundation.org/articles/70144/learning-the-poetic-line	http-200
+tables/entries/rhetorical-exemplum.md	Exemplum, Dictionnaire de l’argumentation	https://icar.cnrs.fr/dicoplantin/exemplum-2/	http-200
+tables/entries/rhetorical-exemplum.md	6.2 The Pardoner's Prologue and Tale, Harvard's Geoffrey Chaucer Website	https://chaucer.fas.harvard.edu/pages/pardoners-tale	http-200
+tables/entries/soliloquy.md	Ian McKellen on Playing Hamlet, Folger Shakespeare Library	https://www.folger.edu/podcasts/shakespeare-unlimited/ian-mckellen-hamlet/	http-200
+tables/entries/soliloquy.md	Analyzing Plays	https://writingcenter.tamu.edu/guides/resources/analyzing-plays.html	http-200
+tables/entries/soliloquy.md	Dramatic Conventions	https://open.baypath.edu/eng134/chapter/dramatic-conventions/	http-200
+tables/entries/tale-type.md	Folklore indexes, Harvard Library	https://guides.library.harvard.edu/folk_and_myth/indices	http-200
+tables/entries/tale-type.md	Fairy tale structure, Harvard Library	https://guides.library.harvard.edu/fairytales/structure	http-200
+tables/entries/tale-type.md	Approaches to studying folktales, Yale	https://teachers.yale.edu/download/units/06_03_09.pdf#page=5	http-200
+tables/entries/tale-type.md	Library Guides: ATU-AT-Motif: Explanation of pages	https://libraryguides.missouri.edu/c.php?g=1039894	http-200
+tables/entries/textual-supplement.md	TEI Guidelines, correction and conjecture	https://tei-c.org/release/doc/tei-p5-doc/en/Guidelines.pdf#page=495	http-200
+tables/entries/textual-supplement.md	Textual Criticism and Early Chinese Manuscripts	https://www.degruyterbrill.com/de/document/doi/10.1515/9783110753301-041/html	web-record
+tables/entries/expedition-log.md	Polar exploration manuscripts, Library of Congress	https://guides.loc.gov/polar-exploration/manuscript-collections	http-200
+tables/entries/expedition-log.md	East India Company logbooks, NOAA	https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc%3AC00785	http-200
+tables/entries/expedition-log.md	The ship’s log as a medium, Stanford Humanities Center	https://shc.stanford.edu/arcade/interventions/logging-ships-log-medium-0	http-200
+tables/entries/first-attestation.md	Dating of sources and entries, Wordorigins	https://www.wordorigins.org/harmless-drudge/dates-and-dating-of-sources-and-entries	http-200
+tables/entries/first-attestation.md	Lexicographic anniversaries, Jeffrey Aronson	https://blogs.bmj.com/bmj/2020/01/10/jeffrey-aronson-when-i-use-a-word-lexicographic-anniversaries-in-2020/	http-200
+tables/entries/historical-itinerary.md	Visualization, mapping and the history of mobility	https://jtorgerson.faculty.wesleyan.edu/files/2024/04/2023-Torgerson-et-al-Visualization-Mapping-History-of-Mobility.pdf#page=16	http-200
+tables/entries/historical-itinerary.md	Analysis of toponyms in a Marco Polo manuscript	https://www.journals.uchicago.edu/doi/10.1086/694170	web-record
+tables/entries/historical-measures.md	bushel - Yorkshire Historical Dictionary	https://yorkshiredictionary.york.ac.uk/words/bushel	http-200
+tables/entries/historical-measures.md	Local units in Ottoman tax registers, University of Connecticut	https://ottoman.uconn.edu/units/tahrir-units/	web-record
+tables/entries/historical-measures.md	Volumes or capacity, University of Nottingham	https://www.nottingham.ac.uk/manuscriptsandspecialcollections/researchguidance/weightsandmeasures/volumes.aspx	http-200
+tables/entries/historical-wage-equivalent.md	MeasuringWorth user guide	https://measuringworth.com/guide.php	http-200
+tables/entries/historical-wage-equivalent.md	Measures of worth, MeasuringWorth	https://measuringworth.com/indicator.php	http-200
+tables/entries/historical-wage-equivalent.md	Living in the nineteenth century, UK National Archives	https://www.nationalarchives.gov.uk/currency-converter/living-in-the-19th-century/	http-200
+tables/entries/historical-worth.md	MeasuringWorth user guide	https://measuringworth.com/guide.php	http-200
+tables/entries/historical-worth.md	Measures of worth, MeasuringWorth	https://measuringworth.com/indicator.php	http-200
+tables/entries/historical-worth.md	Living in the eighteenth century, UK National Archives	https://www.nationalarchives.gov.uk/currency-converter/living-in-the-18th-century/	http-200
+tables/entries/record-survival-bias.md	Silences and bias, UMBC Special Collections	https://lib.guides.umbc.edu/specialcollections/archivalsilences	http-200
+tables/entries/record-survival-bias.md	Gaps and silences in archives, Cal Poly	https://guides.lib.calpoly.edu/archives/critical	http-200
+tables/entries/record-survival-bias.md	Researching archival collections, Ohio University	https://libguides.library.ohio.edu/archives-speccollections/silences	http-200
+tables/entries/travel-testimony.md	Travel accounts in world history, George Mason University	https://journals.gmu.edu/whc/article/download/4593/2553	web-record
+tables/entries/travel-testimony.md	Travel Narratives, World History Sources	https://chnm.gmu.edu/worldhistorysources/unpacking/travelmain.html	http-200
+tables/entries/boundary-crossing.md	Border Crossing and Entry Data, Bureau of Transportation Statistics	https://www.bts.gov/browse-statistical-products-and-data/statistical-products/border-crossingentry-data-faq	http-200
+tables/entries/boundary-crossing.md	Measuring international travel, United Nations	https://millenniumindicators.un.org/wiki/spaces/IRTSCG/pages/5310002/C.1.%2BPhase%2Bone%2Bmeasuring%2Bthe%2Btotal%2Bnumber%2Bof%2Binternational%2Btravellers%2Band%2Bvisitors	http-200
+tables/entries/boundary-crossing.md	Types of international borders, SIUE	https://www.siue.edu/GEOGRAPHY/ONLINE/Vogeler/	http-200
+tables/entries/conformal-projection.md	Guide to selecting map projections, USGS	https://pubs.usgs.gov/pp/1453/report.pdf#page=15	http-200
+tables/entries/conformal-projection.md	Mercator projection, Esri	https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm	http-200
+tables/entries/conformal-projection.md	Supported map projections—ArcGIS Pro, Documentation	https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/list-of-supported-map-projections.htm	http-200
+tables/entries/distance-buffer.md	Vector spatial analysis and buffers, QGIS	https://docs.qgis.org/3.44/en/docs/gentle_gis_introduction/vector_spatial_analysis_buffers.html	http-200
+tables/entries/distance-buffer.md	How buffers work, Esri	https://pro.arcgis.com/en/pro-app/3.5/tool-reference/analysis/how-buffer-analysis-works.htm	http-200
+tables/entries/distance-buffer.md	Geodesic and planar distance, Esri	https://pro.arcgis.com/en/pro-app/2.8/tool-reference/spatial-analyst/geodesic-versus-planar-distance.htm	http-200
+tables/entries/enclave-exclave.md	Enclaves and Exclaves, The Engines of Our Ingenuity	https://engines.egr.uh.edu/episode/2993	http-200
+tables/entries/enclave-exclave.md	Enclosed territories, UC Riverside	https://math.ucr.edu/home/baez/puzzles/26.html	http-200
+tables/entries/equal-area-projection.md	Guide to selecting map projections, USGS	https://pubs.usgs.gov/pp/1453/report.pdf#page=15	http-200
+tables/entries/equal-area-projection.md	Uses of map projections, USGS	https://www.usgs.gov/faqs/how-are-different-map-projections-used?qt-news_science_products=0	http-200
+tables/entries/equal-area-projection.md	Map projections, Cal Poly Humboldt	https://gsp.humboldt.edu/olm/Activities/GSP_270/Lab_FunWithProjections/USGS%20Map%20Projections.pdf#page=2	http-200
+tables/entries/geographic-hierarchy.md	Handbook on geospatial infrastructure in support of census activities, UN	https://unstats.un.org/unsd/demographic/meetings/wshops/Jordan_21Nov10/Manuals/UN_Geospatial_Infrastructure.pdf#page=47	http-200
+tables/entries/geographic-hierarchy.md	Geographic concepts, US Census Bureau	https://www.census.gov/programs-surveys/acs/geography-acs/concepts-definitions.html	http-200
+tables/entries/geographic-hierarchy.md	Geographic hierarchy diagram, US Census Bureau	https://www2.census.gov/geo/pdfs/reference/geodiagram.pdf#page=1	http-200
+tables/entries/map-georeferencing.md	Overview of georeferencing, Esri	https://pro.arcgis.com/en/pro-app/3.4/help/data/imagery/overview-of-georeferencing.htm	http-200
+tables/entries/map-georeferencing.md	Georeferencing guide, Smith College	https://www.science.smith.edu/wp-content/uploads/sites/87/2015/03/Georeferencing-Guide.pdf#page=1	http-200
+tables/entries/map-georeferencing.md	Georeferencing a historical map, Michigan Tech	https://libguides.lib.mtu.edu/georeferencing-historical-maps	http-200
+tables/entries/map-neatline.md	Beyond the neat line, Library of Congress	https://blogs.loc.gov/maps/2019/08/beyond-the-neat-line-cartographys-hidden-dimension/	http-200
+tables/entries/map-neatline.md	Map margin, USGS	https://www.usgs.gov/media/files/map-margin	http-200
+tables/entries/map-neatline.md	Topographic standards and specifications, USGS	https://www.usgs.gov/ngp-standards-and-specifications/topographic-maps-standards-and-specifications	http-200
+tables/entries/map-position-uncertainty.md	Accuracy of US Topo maps, USGS	https://www.usgs.gov/faqs/how-accurate-are-us-topo-maps-and-why-dont-they-have-accuracy-statement?items_per_page=6&page=1&qt-news_science_products=4&tltagv_gid=466	http-200
+tables/entries/map-position-uncertainty.md	Data quality, USGS	https://pubs.usgs.gov/tm/tm11b2/downloads/TM11-B2.pdf#page=13	http-200
+tables/entries/map-position-uncertainty.md	Topographic standards and specifications, USGS	https://www.usgs.gov/ngp-standards-and-specifications/topographic-maps-standards-and-specifications	http-200
+tables/entries/migration-interval.md	Measuring migration in a census, US Census Bureau	https://www.census.gov/content/dam/Census/library/working-papers/2019/demo/measuring-migration.pdf#page=1	http-200
+tables/entries/migration-interval.md	Population and housing census recommendations, United Nations	https://unstats.un.org/unsd/demographic/meetings/egm/censusegm06/docs/P%26R.2.pdf#page=97	http-200
+tables/entries/migration-interval.md	Census 2021 origin-destination user guide, ONS	https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/methodologies/userguidetocensus2021origindestinationdataenglandandwales	http-200
+tables/entries/migration-matrix.md	Metro-to-metro migration flows, US Census Bureau	https://www.census.gov/topics/population/migration/guidance/metro-to-metro-migration-flows.html	http-200
+tables/entries/migration-matrix.md	American Community Survey migration flows, US Census Bureau	https://www.census.gov/data/developers/data-sets/acs-migration-flows.2022.html	http-200
+tables/entries/migration-matrix.md	Census 2021 origin-destination user guide, ONS	https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/methodologies/userguidetocensus2021origindestinationdataenglandandwales	http-200
+tables/entries/network-direction.md	Service area direction, Esri	https://pro.arcgis.com/en/pro-app/3.6/tool-reference/network-analyst/make-service-area-analysis-layer.htm	http-200
+tables/entries/network-direction.md	Network analysis, QGIS	https://docs.qgis.org/3.44/en/docs/user_manual/processing_algs/qgis/networkanalysis.html	http-200
+tables/entries/network-direction.md	Network analysis lesson, QGIS	https://docs.qgis.org/testing/en/docs/training_manual/vector_analysis/network_analysis.html	http-200
+tables/entries/network-junction.md	Connectivity, Esri	https://pro.arcgis.com/en/pro-app/3.4/help/analysis/networks/understanding-connectivity.htm	http-200
+tables/entries/network-junction.md	Understanding connectivity, Esri	https://pro.arcgis.com/en/pro-app/2.6/help/analysis/networks/understanding-connectivity.htm	http-200
+tables/entries/network-junction.md	Network analysis lesson, QGIS	https://docs.qgis.org/testing/en/docs/training_manual/vector_analysis/network_analysis.html	http-200
+tables/entries/rhumb-line.md	Mercator projection, Esri	https://pro.arcgis.com/en/pro-app/3.5/help/mapping/properties/mercator.htm	http-200
+tables/entries/rhumb-line.md	Guide to selecting map projections, USGS	https://pubs.usgs.gov/pp/1453/report.pdf#page=15	http-200
+tables/entries/rhumb-line.md	Map projections, Cal Poly Humboldt	https://gsp.humboldt.edu/olm/Activities/GSP_270/Lab_FunWithProjections/USGS%20Map%20Projections.pdf#page=2	http-200
+tables/entries/genealogical-linkage.md	Introduction to Genealogy at the National Archives	https://www.archives.gov/files/dc-metro/know-your-records/genealogy-fair/2010/handouts/intro-to-genealogy.pdf#page=1	http-200
+tables/entries/genealogical-linkage.md	20 Tips for Census Research Success, National Archives	https://www.archives.gov/research/census/20-tips-for-census-research-success	http-200
+tables/entries/genealogical-linkage.md	Clues in Census Records, 1850-1950, National Archives	https://www.archives.gov/research/census/1850-1950	http-200
+tables/entries/life-writing.md	What is Life-Writing?, The Oxford Centre for Life-Writing	https://oclw.web.ox.ac.uk/what-life-writing	http-200
+tables/entries/life-writing.md	Writing lives, University of Oxford	https://writersinspire-new.it.ox.ac.uk/themes/writing-lives-biography-autobiography-memoir-life-writing	web-record
+tables/entries/life-writing.md	Differences in biographical methods, Oxford Education	https://www.education.ox.ac.uk/event/reflections-on-the-differences-in-biographical-methods-in-the-social-sciences-and-the-humanities-2/	http-200
+tables/entries/prosopography.md	Prosopography Portal, University of Oxford	https://prosopography.history.ox.ac.uk/prosopdefinition.htm	http-200
+tables/entries/prosopography.md	Biography, Identity and Names, University of Oxford	https://prosopography.history.ox.ac.uk/images/06%20KKR.pdf.pdf#page=5	http-200
+tables/entries/prosopography.md	Prosopography of Anglo-Saxon England	https://embi.site.ox.ac.uk/prosopography-anglo-saxon-england-pase	http-200
+tables/entries/archaeological-deposit-date.md	Dating an archaeological site, National Park Service	https://www.nps.gov/articles/000/how-do-archeologists-know-how-old-a-site-is.htm	http-200
+tables/entries/archaeological-deposit-date.md	Relative dating, William & Mary	https://media.wm.edu/content/as/ihb/NYABG.vol2.part1.archaeologyofthenyabg.pdf#page=124	http-200

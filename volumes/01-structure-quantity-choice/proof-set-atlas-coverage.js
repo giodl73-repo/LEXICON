@@ -12,10 +12,13 @@
   const rows = [...field("rows").children].map(li => ({
     li, code: li.dataset.division, recent: li.dataset.new === "true",
     tested: li.dataset.tested === "true", recovered: li.dataset.recovered === "true",
+    promoted: li.dataset.new === "false" && li.dataset.firstTest === "4",
+    context: !!li.querySelector('[data-role="context"]'),
     unused: !!li.querySelector('[data-role="unused"]'), links: [...li.querySelectorAll(".cv-uses a")],
-    names: [...li.querySelectorAll("[data-role]")].map(span => normal(span.lastChild.textContent)),
+    names: [...li.querySelectorAll("[data-role]")].map(span =>
+      normal(span.querySelector("em").textContent + " " + span.querySelector("small").textContent)),
     detail: li.querySelector("details"),
-    text: normal([...li.querySelectorAll("a")].map(a => a.lastChild.textContent).join(" ")),
+    text: normal([...li.querySelectorAll(".cv-title, .cv-caption, .cv-uses a")].map(a => a.lastChild.textContent).join(" ")),
   }));
   const bars = document.querySelectorAll(".cv-range");
   function update() {
@@ -27,16 +30,19 @@
         && (!division.value || division.value === row.code)
         && (scope.value !== "new" || row.recent)
         && (scope.value !== "earlier" || !row.recent)
+        && (scope.value !== "promoted" || row.promoted)
         && (scope.value !== "recovered" || row.recovered)
         && (use.value !== "tested" || row.tested)
-        && (use.value !== "context" || !row.tested)
+        && (use.value !== "context" || row.context)
         && (use.value !== "unused" || row.unused)
         && words.every(word => row.text.includes(word) || row.names.some(name => name.includes(word)));
       row.li.hidden = !selected;
       if (selected) {
         visible++;
         for (const a of row.links) cases.add(a.hash);
-        if (use.value === "unused" || words.some(word => !row.text.includes(word))) row.detail.open = true;
+        const senseMatch = words.length && row.names.some(name => words.every(word => name.includes(word)));
+        if (use.value === "unused" || use.value === "context" || senseMatch ||
+            words.some(word => !row.text.includes(word))) row.detail.open = true;
       }
     }
     field("total").textContent = visible ?
@@ -72,5 +78,15 @@
   search.addEventListener("input", update);
   field("clear").addEventListener("click", () => { reset(""); group.focus(); });
   document.querySelector(".cv-filter").hidden = false;
+  const params = new URLSearchParams(location.search);
+  const pick = (select, key) => {
+    if ([...select.options].some(o => !o.disabled && o.value === params.get(key))) select.value = params.get(key);
+  };
+  pick(scope, "set");
+  pick(use, "use");
+  pick(group, "class");
+  if (group.value) chooseClass(group.value);
+  pick(division, "division");
+  search.value = params.get("q") || "";
   update();
 })();

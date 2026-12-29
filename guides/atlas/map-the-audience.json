@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "map-the-audience",
+    "title": "Who can hear the words and who knows what they mean?",
+    "reader": "A director comparing two readings of a dramatic speech.",
+    "method": "Identify the dramatic speaker or role. List the people the scene allows to know the fact in question. Check separately for a listener whose knowledge would defeat the reading.",
+    "limit": "Hearing words, believing them and knowing their implications can differ. A staging convention supplies only the access it actually establishes.",
+    "checks": [
+      {
+        "id": "speaker",
+        "operation": "same",
+        "observed": "Role in the scene",
+        "criterion": "Role assumed in the interpretation",
+        "senses": [
+          "sense:dramatic-irony/ironic-speaker",
+          "sense:soliloquy/reflecting-role",
+          "sense:dramatic-aside/aside-source",
+          "sense:persona-self-presentation-mask-disguise-avatar/persona"
+        ]
+      },
+      {
+        "id": "access",
+        "operation": "disjoint",
+        "observed": "Parties with access",
+        "criterion": "Parties the reading excludes",
+        "senses": [
+          "sense:dramatic-irony/character-access",
+          "sense:soliloquy/soliloquy-access",
+          "sense:dramatic-aside/excluded-hearer",
+          "sense:illocutionary-force-speech-acts/illocutionary-commissive"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "empty-chest",
+      "question": "Does the captain's boast rely on dramatic irony?",
+      "observations": "The audience watches a chest emptied. The captain, absent during the act, later boasts about the treasure inside. Only the audience and a porter know it is gone.",
+      "proposal": "The captain speaks in ignorance of the loss.",
+      "rival": "The captain already knows the chest is empty.",
+      "inputs": {
+        "speaker": {
+          "sense": "sense:dramatic-irony/ironic-speaker",
+          "observed": "captain",
+          "criterion": "captain",
+          "reason": "The relevant knowledge belongs to the person making the boast."
+        },
+        "access": {
+          "sense": "sense:dramatic-irony/character-access",
+          "observed": [
+            "audience",
+            "porter"
+          ],
+          "criterion": [
+            "captain"
+          ],
+          "reason": "The proposed irony requires the captain to lack the fact already shown."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:plot-function/narrative-disclosure",
+          "reason": "An earlier disclosure can color a later speech."
+        }
+      ],
+      "judgment": "The audience has a reason to hear the boast differently from its speaker.",
+      "revision": {
+        "check": "access",
+        "field": "observed",
+        "value": [
+          "audience",
+          "porter",
+          "captain"
+        ],
+        "evidence": "A restored scene shows the porter warning the captain before the boast.",
+        "judgment": "The gap about the chest has closed. A deliberate bluff is now possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "open-council",
+      "question": "Can the queen's calculation be played as private thought in this version?",
+      "observations": "The queen weighs two courses aloud. The audience and council hear her and a councilor answers. The proposed staging requires the council to have no access.",
+      "proposal": "The scene keeps the calculation private from the council.",
+      "rival": "The council hears it as part of the debate.",
+      "inputs": {
+        "speaker": {
+          "sense": "sense:soliloquy/reflecting-role",
+          "observed": "queen",
+          "criterion": "queen",
+          "reason": "The staging concerns the queen's calculation."
+        },
+        "access": {
+          "sense": "sense:soliloquy/soliloquy-access",
+          "observed": [
+            "audience",
+            "council"
+          ],
+          "criterion": [
+            "council"
+          ],
+          "reason": "The response acknowledges that the council heard the alternatives."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:characterization/indirect-characterization",
+          "reason": "The way a speaker weighs options helps characterize the role."
+        }
+      ],
+      "judgment": "The answer places the words within the debate.",
+      "revision": {
+        "check": "access",
+        "field": "observed",
+        "value": [
+          "audience"
+        ],
+        "evidence": "A rehearsal revision moves the council's entrance and reply to a later exchange after the calculation.",
+        "judgment": "The revised staging allows the calculation to be heard as private deliberation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "covered-cup",
+      "question": "Does the aside keep the warning from the guest?",
+      "observations": "The cook turns to a page and warns about a covered cup. The director wants the guest excluded. The script gives no hearing convention and the actors have not fixed it.",
+      "proposal": "The guest misses the warning.",
+      "rival": "The guest hears the warning.",
+      "inputs": {
+        "speaker": {
+          "sense": "sense:dramatic-aside/aside-source",
+          "observed": "cook",
+          "criterion": "cook",
+          "reason": "The warning belongs to the cook's turn."
+        },
+        "access": {
+          "sense": "sense:dramatic-aside/excluded-hearer",
+          "observed": null,
+          "criterion": [
+            "guest"
+          ],
+          "reason": "Presence in the scene cannot decide access."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-directive",
+          "reason": "A warning can direct one listener's action while others remain unaware."
+        }
+      ],
+      "judgment": "Leave both readings open until the production resolves the direction.",
+      "revision": {
+        "check": "access",
+        "field": "observed",
+        "value": [
+          "page",
+          "audience"
+        ],
+        "evidence": "The director marks the remark for the page and the audience only.",
+        "judgment": "This staging excludes the guest. The page can act on the warning."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "painted-envoy",
+      "question": "Does the promise bind the fictional envoy in the private scene?",
+      "observations": "A performer discusses the envoy's promise with a friend outside the council's hearing. The transcript labels the words as a rehearsal comment in the performer's own voice. The disputed reading puts the promise inside the scene.",
+      "proposal": "The scene presents the envoy making the private promise.",
+      "rival": "The rehearsal comment describes a possible promise.",
+      "inputs": {
+        "speaker": {
+          "sense": "sense:persona-self-presentation-mask-disguise-avatar/persona",
+          "observed": "performer",
+          "criterion": "envoy",
+          "reason": "The public identity of the actor and the role in the scene differ."
+        },
+        "access": {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-commissive",
+          "observed": [
+            "friend"
+          ],
+          "criterion": [
+            "council"
+          ],
+          "reason": "This reading locates the commitment in a private exchange."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dramatic-aside/aside-addressee",
+          "reason": "A designated listener helps distinguish a personal remark from an announcement."
+        }
+      ],
+      "judgment": "The exclusion fits. The performer is still discussing the line outside the role.",
+      "revision": {
+        "check": "speaker",
+        "field": "observed",
+        "value": "envoy",
+        "evidence": "A direction places the same words in character as the envoy speaking to the friend.",
+        "judgment": "The fictional commitment is now addressed to the friend. It gives no evidence of the actor's intentions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

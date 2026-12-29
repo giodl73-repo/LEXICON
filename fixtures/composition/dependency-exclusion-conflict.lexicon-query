@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query dependency-exclusion-conflict
 problem Can a report generator retain a required service dependency while subtracting its interface contract from the review?
-source aefb2c53d35f27a16c5c87da6ca9bf877b818d2467e2ae24186b4f7fb05ce112 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source bd98f335191b622417b11e0f5cd6f414d8fdb6d66dda92a53bf6833893ca85e5 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context synthetic-system-review | boundary=declared-system,reference-frame=not-applicable
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=3,work=10

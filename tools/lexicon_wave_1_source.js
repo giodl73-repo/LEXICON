@@ -19,9 +19,14 @@ const editions = new Map([
     ledgerDigest: "a5dc32e656bd79293d99de8011aee33012ec8faa21694265e6a95d196d4820f0",
     wave: 2, traces: 550,
   }],
+  [78, {
+    previous: "aea7f7fd8e8af52bbe62ce0c4e5deffd2c11e3e7",
+    ledgerDigest: "bc3c84f31f0886d90673bcceba9b92efcb64b643831eea90e17bee573924bc88",
+    wave: 3, traces: 1000,
+  }],
 ]);
 function editionFor(number) {
-  assert(editions.has(number), "expected edition 76 or 77");
+  assert(editions.has(number), "expected edition 76, 77 or 78");
   return editions.get(number);
 }
 const git = (...args) => execFileSync("git", args, {
@@ -35,7 +40,7 @@ function compare(edition = 76, restore) {
   const first = JSON.parse(source);
   const second = JSON.parse(read("guides/atlas/ledger.json"));
   assert.equal(first.wave, wave);
-  assert.equal(second.wave, 3);
+  assert.equal(second.wave, 4);
   const { reference: before, ...priorPins } = first.pins;
   const { reference: after, ...pins } = second.pins;
   assert.notEqual(before, after);
@@ -89,9 +94,9 @@ function historical(action, args = [], edition = 76) {
       const index = args.indexOf("--dewey");
       if (index !== -1) args[index + 1] = path.resolve(root, args[index + 1]);
       fs.cpSync(path.join(root, site), path.join(tree, site), { recursive: true });
-      // The Wave 2 checker also reconstructs Wave 1. Supply the original
+      // Later checkers also reconstruct previous editions. Supply the original
       // trace bytes after verifying them against the pinned historical ledger.
-      if (wave === 2) {
+      if (wave >= 2) {
         const dir = path.join(tree, "target", "lexicon-atlas", "traces");
         fs.mkdirSync(dir, { recursive: true });
         compare(edition, (id, bytes) => {

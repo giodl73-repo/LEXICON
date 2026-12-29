@@ -1,14 +1,15 @@
 "use strict";
 
 const assert = require("node:assert/strict");
+const { fragment } = require("./link_lexicon_atlas_senses");
 const { read } = require("./lexicon_atlas");
 
 const prefix = "context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-";
 
 // Each row is a primary placement. A concept can contribute multiple senses
 // and still gets only one link to any particular worked question.
-function renderCoverage({ catalog, ledger, esc, href, usage }) {
-  const plan = read(prefix + "WAVE-3-PLAN.md");
+function renderCoverage({ catalog, ledger, esc, href, usage, questions, orientations }) {
+  const plan = read(prefix + "WAVE-4-PLAN.md");
   const targets = [...plan.matchAll(/^\| (\d00) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|/gm)];
   const names = ["General works and computing", "Philosophy and psychology", "Religion",
     "Social sciences", "Language", "Natural sciences and mathematics", "Technology and applied sciences",
@@ -16,11 +17,13 @@ function renderCoverage({ catalog, ledger, esc, href, usage }) {
   assert.equal(targets.length, names.length);
   const uses = [...usage.owners.values()];
   const tested = uses.filter(o => o.tested).length;
-  const recovered = o => o.wave < 3 && !o.prior && o.links.size > 0;
+  const recovered = o => o.wave < 3 && o.firstUse === 3;
+  const newlyTested = o => o.wave < 4 && o.firstTest === 4;
+  const withRole = role => [...catalog.entries.values()].filter(e => e.senses.some(s => usage.use(s) === role)).length;
   const senseCount = kind => [...usage.senses.keys()].filter(s => usage.use(s) === kind).length;
   const totals = { tested: senseCount("tested"), context: senseCount("context"), unused: senseCount("unused") };
   const paths = new Map([...catalog.entries.values()].map(e => [e.file, e]));
-  const lines = read(prefix + "WAVE-3-DEWEY.tsv").trimEnd().split(/\r?\n/).slice(1);
+  const lines = read(prefix + "WAVE-4-DEWEY.tsv").trimEnd().split(/\r?\n/).slice(1);
   const rows = lines.map(line => {
     const [division, group, file, , name] = line.split("\t");
     const owner = paths.get(file);
@@ -28,7 +31,7 @@ function renderCoverage({ catalog, ledger, esc, href, usage }) {
     assert.equal(group, division[0] + "00");
     assert(paths.delete(file));
     const use = usage.owners.get(owner.id);
-    return { division, group, file, name, recent: use.wave === 3, use, senses: owner.senses };
+    return { division, group, file, name, recent: use.wave === 4, use, senses: owner.senses };
   }).sort((a, b) => a.division.localeCompare(b.division) || a.name.localeCompare(b.name, "en"));
   assert.equal(paths.size, 0);
   assert.equal(rows.length, ledger.counts.entries);
@@ -54,16 +57,21 @@ function renderCoverage({ catalog, ledger, esc, href, usage }) {
   });
   const entries = rows.map(r => {
     const { links, tested, wave } = r.use;
+    const question = orientations.get(catalog.senses.get(r.senses[0]).owner.id);
     const cases = [...links].map(([id, link]) =>
       `<a href="atlas.html#${id}" data-use="${link.tests.length ? "test" : "context"}"><b>${link.tests.length ? "Test" : "Context"}</b> ${esc(link.question)}</a>`).join("");
     const roles = r.senses.map(ref => {
       const use = usage.use(ref);
-      return `<span data-role="${use}"><b>${{ tested: "Test", context: "Context", unused: "Unused" }[use]}</b> ${esc(catalog.senses.get(ref).title)}</span>`;
+      const { tests, context } = usage.senses.get(ref);
+      const linksTo = (ids, action) => ids.map((id, i) =>
+        `<a href="atlas.html#${id}" title="${esc(usage.cases.get(id).question)}">${action}${ids.length > 1 ? " " + (i + 1) : ""} ↗</a>`).join("");
+      return `<span data-role="${use}"><b>${{ tested: "Test", context: "Context", unused: "Unused" }[use]}</b> <a href="${href(r.file)}${fragment(ref)}"><em>${esc(catalog.senses.get(ref).title)}</em></a><small>${esc(questions.get(ref))}</small>${linksTo(tests, "Check")}${linksTo(context, "Note")}</span>`;
     });
     const qty = r.senses.filter(ref => usage.use(ref) === "tested").length;
-    return `<li data-division="${r.division}" data-new="${r.recent}" data-used="${!!links.size}" data-wave="${wave}" data-tested="${tested}" data-recovered="${recovered(r.use)}">
+    return `<li data-division="${r.division}" data-new="${r.recent}" data-used="${!!links.size}" data-wave="${wave}" data-tested="${tested}" data-recovered="${recovered(r.use)}" data-first-test="${r.use.firstTest}">
 <span class="cv-code">${r.division}${r.recent ? "<small>New</small>" : ""}</span>
 <div class="cv-owner"><a href="${href(r.file)}" class="cv-title">${esc(r.name)}</a>
+${question ? `<span class="cv-caption">${esc(question)}</span>` : ""}
 <details><summary>${qty} of ${roles.length} senses tested</summary>${roles.join("")}</details></div>
 <div class="cv-uses">${cases || "<span>No case yet</span>"}</div></li>`;
   });
@@ -80,12 +88,13 @@ function renderCoverage({ catalog, ledger, esc, href, usage }) {
 </div></header>
 <div class="site-main cv-main">
 <main id="main-content" tabindex="-1">
-<div class="cv-intro"><p class="site-kicker">Collection Wave 3 &nbsp; / &nbsp; Provisional Dewey placements</p>
+<div class="cv-intro"><p class="site-kicker">Collection Wave 4 &nbsp; / &nbsp; Provisional Dewey placements</p>
 <h1>Coverage by subject</h1>
 <p>${rows.length} of 1,000 planned concepts across ${divisions.size} divisions.
-All ${ledger.counts.entriesUsed} appear in the ${ledger.counts.cases} cases. Choose a class to explore its Tables and comparisons.</p></div>
+All ${tested} have a direct test in at least one of ${ledger.counts.cases} cases. Choose a class to explore its Tables.</p>
+<p><a href="?set=promoted#concepts">${uses.filter(newlyTested).length} earlier Tables get their first test</a> in the <a href="atlas.html?scope=transfer-4">Wave 4 transfers</a>.</p></div>
 <nav class="cv-bars" aria-label="Concepts by Dewey class">
-<div class="cv-key"><span>Class</span><span>Earlier &nbsp; <b>+ Wave 3</b></span><span>Now / goal</span><span>Added</span><span>Gap</span></div>
+<div class="cv-key"><span>Class</span><span>Earlier &nbsp; <b>+ Wave 4</b></span><span>Now / goal</span><span>Added</span><span>Gap</span></div>
 ${bars.join("\n")}
 </nav>
 <p class="cv-note">Bars show each class as a share of its own goal. Each concept counts once. The primary placement reflects its main question and awaits independent review.</p>
@@ -95,15 +104,17 @@ ${bars.join("\n")}
 <label>Class<select id="cv-class"><option value="">All classes</option>${names.map((n, i) => `<option value="${i}00">${i}00 · ${n}</option>`).join("")}</select></label>
 <label>Division<select id="cv-division"><option value="">All divisions</option>${options.join("")}</select></label>
 <label>Collection<select id="cv-set"><option value="">All concepts</option>
-<option value="new">Wave 3 · ${uses.filter(o => o.wave === 3).length}</option>
+<option value="new">Wave 4 · ${uses.filter(o => o.wave === 4).length}</option>
+<option value="promoted">Earlier, first test in Wave 4 · ${uses.filter(newlyTested).length}</option>
 <option value="recovered">First case in Wave 3 · ${uses.filter(recovered).length}</option>
-<option value="earlier">Before Wave 3 · ${uses.filter(o => o.wave < 3).length}</option></select></label>
-<label>Use<select id="cv-use"><option value="">Any use</option><option value="tested">Tested · ${tested}</option><option value="context">Context only · ${rows.length - tested}</option>
-<option value="unused">Has unused senses</option></select></label>
+<option value="earlier">Before Wave 4 · ${uses.filter(o => o.wave < 4).length}</option></select></label>
+<label>Senses<select id="cv-use"><option value="">Any use</option><option value="tested">Has tests · ${tested}</option>
+<option value="context">Context only · ${withRole("context")}</option>
+<option value="unused">Has unused · ${withRole("unused")}</option></select></label>
 <label>Search<input type="search" id="cv-search" autocomplete="off" placeholder="Concept, sense or case"></label>
 <button type="button" id="cv-clear">Clear</button>
 </div>
-<p class="cv-note">A test uses a sense in a comparison, even if the evidence falls short. Context explains a connection. Expand a Table’s sense count to see each role. Search covers names, senses and questions.</p>
+<p class="cv-note">A test uses a sense in a comparison, even if the evidence falls short. Context explains a connection. Filter for Tables with at least one sense in a given role. Expand a sense count to see the question it answers. Its name opens the exact Table row. Check and Note open the cases. Search includes the wording of the questions.</p>
 <p class="cv-keyline"><span><b>${totals.tested.toLocaleString("en-US")}</b> senses tested</span><span><b>${totals.context.toLocaleString("en-US")}</b> context only</span><span><b>${totals.unused.toLocaleString("en-US")}</b> unused</span></p>
 <output aria-live="polite" id="cv-total">${rows.length} concepts</output>
 <ol id="cv-rows">${entries.join("\n")}</ol>

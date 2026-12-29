@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "ask-what-was-reported",
+    "title": "What did the respondent actually report?",
+    "reader": "A researcher preparing a caption for a survey or interview.",
+    "method": "Identify the kind of statement being summarized. Compare the reporting unit and the recorded qualifications with the caption. Keep a participant's words distinct from an observer's interpretation.",
+    "limit": "A survey item or interview excerpt is bounded by its question and setting. Leave a person's other affiliations, inner commitments and judgments open.",
+    "checks": [
+      {
+        "id": "statement",
+        "operation": "same",
+        "observed": "Kind of statement supplied",
+        "criterion": "Kind of statement claimed",
+        "senses": [
+          "sense:religious-identification/self-identification",
+          "sense:lived-religion/participant-meaning",
+          "sense:proxy-construct-validity/target-construct",
+          "sense:moral-dilemma/moral-remainder"
+        ]
+      },
+      {
+        "id": "limits",
+        "operation": "covers",
+        "observed": "Qualifications retained",
+        "criterion": "Qualifications needed",
+        "senses": [
+          "sense:religious-identification/response-options",
+          "sense:lived-religion/practice-context",
+          "sense:person-individual-social-actor-group-community-society/social-group",
+          "sense:motive-desire-intention-rationale/rationale"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-boxes",
+      "question": "Does the table document people choosing two religious labels?",
+      "observations": "The respondents describe themselves. The printed table counts selections by category and gives the sample size. The questionnaire allowed multiple responses. The report lacks paired answers.",
+      "proposal": "The table identifies dual selections.",
+      "rival": "Category totals leave the overlap unknown.",
+      "inputs": {
+        "statement": {
+          "sense": "sense:religious-identification/self-identification",
+          "observed": "self-report",
+          "criterion": "self-report",
+          "reason": "These categories come from respondents."
+        },
+        "limits": {
+          "sense": "sense:religious-identification/response-options",
+          "observed": [
+            "multiple allowed",
+            "sample size"
+          ],
+          "criterion": [
+            "multiple allowed",
+            "paired answers"
+          ],
+          "reason": "Permitting two answers differs from observing two answers for one person."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:secularization/personal-religiosity",
+          "reason": "A category label cannot measure the strength of personal commitment."
+        }
+      ],
+      "judgment": "The response rule allows overlap. Marginal totals alone leave its extent open.",
+      "revision": {
+        "check": "limits",
+        "field": "observed",
+        "value": [
+          "multiple allowed",
+          "sample size",
+          "paired answers"
+        ],
+        "evidence": "An anonymized cross-tabulation records the number selecting this exact pair.",
+        "judgment": "The report can count the paired choices. It cannot infer formal membership in either group."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "kitchen-light",
+      "question": "Can the exhibit attribute the morning light to the participant's own devotional practice?",
+      "observations": "An interview identifies the speaker and describes a kitchen routine. The participant calls lighting the lamp a form of prayer.",
+      "proposal": "The description comes from the participant.",
+      "rival": "The religious interpretation comes from the researcher alone.",
+      "inputs": {
+        "statement": {
+          "sense": "sense:lived-religion/participant-meaning",
+          "observed": "participant account",
+          "criterion": "participant account",
+          "reason": "The caption explicitly attributes the meaning to the participant."
+        },
+        "limits": {
+          "sense": "sense:lived-religion/practice-context",
+          "observed": [
+            "speaker",
+            "kitchen routine"
+          ],
+          "criterion": [
+            "speaker",
+            "kitchen routine"
+          ],
+          "reason": "Both the source and setting of the claim are identified."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "reason": "A household action can have more than one meaning."
+        }
+      ],
+      "judgment": "The interview supports a caption limited to that participant and routine.",
+      "revision": {
+        "check": "statement",
+        "field": "observed",
+        "value": "researcher's note",
+        "evidence": "A transcript key identifies the phrase about prayer as a researcher's annotation. The participant described the lamp and kitchen only.",
+        "judgment": "Attribute the religious interpretation to the researcher. The participant's own interpretation is open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "hall-visit",
+      "question": "Can a visitor count support the statement that the neighborhood feels welcome?",
+      "observations": "A community hall logs visits and identifies the neighborhood served. The survey caption claims a feeling of welcome among residents. Repeat visits and visitors from elsewhere are possible.",
+      "proposal": "The record directly measures the caption's claim.",
+      "rival": "The records cannot support a claim about residents as a group.",
+      "inputs": {
+        "statement": {
+          "sense": "sense:proxy-construct-validity/target-construct",
+          "observed": "visits",
+          "criterion": "reported welcome",
+          "reason": "The target is an experience, which a visit count cannot directly express."
+        },
+        "limits": {
+          "sense": "sense:person-individual-social-actor-group-community-society/social-group",
+          "observed": [
+            "service area"
+          ],
+          "criterion": [
+            "service area",
+            "resident sample"
+          ],
+          "reason": "A group-level statement needs observations tied to the group."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lived-religion/researcher-frame",
+          "reason": "An observer's interpretation can differ from the explanation a participant supplies."
+        }
+      ],
+      "judgment": "The count describes traffic at a hall without identifying the resident sample.",
+      "revision": {
+        "check": "statement",
+        "field": "observed",
+        "value": "reported welcome",
+        "evidence": "A comment box now asks how welcome each visitor felt. The returns still omit residence.",
+        "judgment": "The question matches the experience. The sample still cannot support a claim about the neighborhood."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-promises",
+      "question": "Did the volunteer report regret about the duty left undone?",
+      "observations": "An interview asks why the volunteer kept one of two conflicting promises. A note identifies the unfulfilled commitment. The volunteer also expresses regret and explains why the other duty came first.",
+      "proposal": "The account explicitly reports a remaining moral concern.",
+      "rival": "The account gives a reason for acting without reporting regret.",
+      "inputs": {
+        "statement": {
+          "sense": "sense:moral-dilemma/moral-remainder",
+          "observed": "expressed regret",
+          "criterion": "expressed regret",
+          "reason": "A reasoned choice can leave a concern about the other commitment."
+        },
+        "limits": {
+          "sense": "sense:motive-desire-intention-rationale/rationale",
+          "observed": [
+            "choice reason",
+            "unfulfilled promise"
+          ],
+          "criterion": [
+            "choice reason",
+            "unfulfilled promise"
+          ],
+          "reason": "The rationale concerns a decision between identified demands."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lived-religion/participant-meaning",
+          "reason": "The participant's description is the basis for the attribution."
+        }
+      ],
+      "judgment": "The explanation and explicit regret coexist in the account.",
+      "revision": {
+        "check": "statement",
+        "field": "observed",
+        "value": "choice explanation",
+        "evidence": "A corrected transcript shows the interviewer suggested regret. The volunteer gave only the reason for choosing.",
+        "judgment": "The volunteer's rationale is recorded. Regret remains possible but cannot be attributed from this exchange."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

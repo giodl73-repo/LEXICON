@@ -28,8 +28,10 @@ h3 { margin:23px 0 9px; }
 .contents b,.route b { color:var(--ink); font-weight:550; }
 .contents em { font-size:10pt; font-style:normal; color:var(--dim); text-align:right; }
 strong { text-align:right; }
-.direction { margin-top:22px; display:flex; justify-content:space-between; align-items:center; font-size:10pt; }
-.direction b { background:var(--light); padding:4px 6px; }
+.direction { margin-top:20px; display:grid; grid-template-columns:auto repeat(7, 1fr); align-items:center; text-align:center; gap:2px 4px; font-size:10pt; font-variant-numeric:tabular-nums; }
+.direction span { grid-row:1 / span 2; color:var(--dim); }
+.direction b { background:var(--light); padding:4px 3px; }
+.transfer { color:var(--accent); font-size:9pt; font-weight:650; font-style:normal; margin-right:4px; }
 .senses p span { color:var(--accent); font-weight:600; font-size:9pt; display:inline-block; margin-right:5px; }
 .route a { grid-template-columns:8% 1fr 7%; padding:11px 0; }
 .methodtext { margin:18px 0 28px; font-size:12pt; }
@@ -42,6 +44,7 @@ thead th { background:var(--light); color:var(--green); }
 .case h2 { font-size:20pt; margin:8px 0 10px; }
 .observation { margin-bottom:15px; }
 .case table { margin:9px 0; }
+.case th small { display:block; color:var(--dim); font-size:8.5pt; font-weight:400; margin-top:2px; }
 .pass,.decision b,.change b { color:var(--green); }
 .fail,.unresolved { font-weight:600; color:var(--accent); }
 .decision { margin:13px 0; }

@@ -1,0 +1,249 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reconcile-the-run",
+    "title": "Does the catalog account for this publication run?",
+    "reader": "A librarian explaining a gap in a publication sequence.",
+    "method": "Name the series or cycle and the convention used to count its parts. Check the designation against evidence of what was issued and held. Keep combined and unissued numbers visible.",
+    "limit": "Sequence checks can expose a gap in the record. They do not recover a lost item or decide the significance of a title change by themselves.",
+    "checks": [
+      {
+        "id": "sequence",
+        "operation": "same",
+        "observed": "Sequence represented",
+        "criterion": "Sequence requested",
+        "senses": [
+          "sense:serial-title-change/serial-identity",
+          "sense:serial-enumeration/numbering-run",
+          "sense:multipart-monograph/multipart-level",
+          "sense:control-monitoring-response/monitoring-indicator"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Evidence for the count",
+        "criterion": "Evidence needed",
+        "senses": [
+          "sense:serial-title-change/title-source",
+          "sense:serial-enumeration/combined-issue",
+          "sense:multipart-monograph/completion-plan",
+          "sense:stock-flow-balance/flow"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "red-banner",
+      "question": "Does the new banner establish a change under the library's title-page rule?",
+      "observations": "The library checks title pages before and after a change. The same run has two new covers. Only the earlier title page has been inspected.",
+      "proposal": "The evidence meets the rule for documenting a change.",
+      "rival": "The new title page still needs checking.",
+      "inputs": {
+        "sequence": {
+          "sense": "sense:serial-title-change/serial-identity",
+          "observed": "same run",
+          "criterion": "same run",
+          "reason": "The claim concerns successive issues of the same bulletin."
+        },
+        "evidence": {
+          "sense": "sense:serial-title-change/title-source",
+          "observed": [
+            "earlier page",
+            "covers"
+          ],
+          "criterion": [
+            "earlier page",
+            "later page"
+          ],
+          "reason": "The banner is a lead under this rule. The two pages govern the comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:name-authority-control/variant-access-point",
+          "reason": "Variant forms can remain useful for retrieval even if the main title stays fixed."
+        }
+      ],
+      "judgment": "The later cover leaves the controlling title unknown.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "earlier page",
+          "covers",
+          "later page"
+        ],
+        "evidence": "The new title page confirms the change in wording seen on the cover.",
+        "judgment": "Record the wording change. The decision to open a separate record still depends on the library's change rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "double-june",
+      "question": "Does one June issue account for numbers five and six?",
+      "observations": "The publisher's first series combines five and six under one cover. The library holds that cover and an issue list identifying both positions. The inquiry concerns series one.",
+      "proposal": "The combined copy covers both requested numbers.",
+      "rival": "The combined copy belongs to a different sequence.",
+      "inputs": {
+        "sequence": {
+          "sense": "sense:serial-enumeration/numbering-run",
+          "observed": "series one",
+          "criterion": "series one",
+          "reason": "Issue numbers repeat after a restart."
+        },
+        "evidence": {
+          "sense": "sense:serial-enumeration/combined-issue",
+          "observed": [
+            "cover",
+            "issue list"
+          ],
+          "criterion": [
+            "cover",
+            "issue list"
+          ],
+          "reason": "The printed range and the publication record must agree."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:serialization/publication-installment",
+          "reason": "An installment of a story can extend over several issue designations."
+        }
+      ],
+      "judgment": "The single object accounts for both numbers in series one.",
+      "revision": {
+        "check": "sequence",
+        "field": "observed",
+        "value": "series two",
+        "evidence": "A restored series line puts the paired cover and its issue list in series two.",
+        "judgment": "The pair remains genuine. It cannot account for the gap in series one."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "atlas-part",
+      "question": "Was the city atlas planned as a closed set?",
+      "observations": "The city atlas appears in an annual series. A plan announces three parts and lists their territories. The heading identifying the planned work is torn off.",
+      "proposal": "The plan establishes a finite atlas.",
+      "rival": "It may refer to another publication.",
+      "inputs": {
+        "sequence": {
+          "sense": "sense:multipart-monograph/multipart-level",
+          "observed": null,
+          "criterion": "city atlas",
+          "reason": "The completion plan must apply to the atlas itself."
+        },
+        "evidence": {
+          "sense": "sense:multipart-monograph/completion-plan",
+          "observed": [
+            "part count",
+            "territories"
+          ],
+          "criterion": [
+            "part count",
+            "territories"
+          ],
+          "reason": "The plan supplies a finite count and a scope."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-scope/description-target",
+          "reason": "Descriptions of a parent series may have different subjects from its component works."
+        }
+      ],
+      "judgment": "Three parts would be finite. Their subject is still unconfirmed.",
+      "revision": {
+        "check": "sequence",
+        "field": "observed",
+        "value": "city atlas",
+        "evidence": "An office copy restores the heading and identifies the city atlas.",
+        "judgment": "The plan identifies a three-part work within the annual series. Delivery of the last part remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "deposit-cycles",
+      "question": "Can the stockroom monitor monthly arrivals from the receipt log?",
+      "observations": "The indicator calls for units arriving during June. One consignment covered two invoices. The log records June, invoice numbers and actual units received.",
+      "proposal": "The log supports a June count of arriving units.",
+      "rival": "It confuses invoice totals with arriving stock.",
+      "inputs": {
+        "sequence": {
+          "sense": "sense:control-monitoring-response/monitoring-indicator",
+          "observed": "June units",
+          "criterion": "June units",
+          "reason": "The monitoring indicator counts units in a stated period."
+        },
+        "evidence": {
+          "sense": "sense:stock-flow-balance/flow",
+          "observed": [
+            "receipt dates",
+            "unit totals"
+          ],
+          "criterion": [
+            "receipt dates",
+            "unit totals"
+          ],
+          "reason": "A flow counts units crossing the boundary even when one delivery has two labels."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:serial-enumeration/combined-issue",
+          "reason": "Several designations can refer to one physical arrival."
+        }
+      ],
+      "judgment": "The log records the units and their arrival dates. Count the consignment once.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "receipt dates",
+          "invoice totals"
+        ],
+        "evidence": "A correction shows the totals column counts invoices. Numbers of received items were never entered.",
+        "judgment": "The dates still fit. Invoice counts cannot recover the flow of physical units."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

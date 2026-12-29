@@ -1,0 +1,300 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-break",
+    "title": "Does the break belong to the verse or to this copy?",
+    "reader": "A poetry editor comparing a typeset page with a reading copy.",
+    "method": "Identify the unit whose boundary matters. Locate the mark in a witness that preserves that unit. Look for the relation between the words on either side before classifying the break.",
+    "limit": "A layout can support more than one performance. A recording can document a pause without proving a line break in the text.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit examined",
+        "criterion": "Unit in the proposed reading",
+        "senses": [
+          "sense:enjambment/verse-edge",
+          "sense:caesura/caesural-position",
+          "sense:refrain-variation/refrain-unit",
+          "sense:lexeme-word-phrase-clause-sentence-utterance/phrase",
+          "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Relations visible",
+        "criterion": "Relations needed for classification",
+        "senses": [
+          "sense:enjambment/open-syntax",
+          "sense:caesura/performed-pause",
+          "sense:refrain-variation/refrain-core",
+          "sense:pattern-regularity-motif-template-pattern-formation/template",
+          "sense:proxy-construct-validity/construct-underrepresentation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "folded-line",
+      "question": "Does the poet leave the adjective hanging at the line end?",
+      "observations": "On a phone the adjective is the last word on a row. Its noun starts the next. The transcription wraps automatically. The edition preserves the dependency in this wording.",
+      "proposal": "The break is a documented enjambment.",
+      "rival": "The visible break may be a display effect.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:enjambment/verse-edge",
+          "observed": "screen row",
+          "criterion": "verse line",
+          "reason": "The claim depends on lineation in the edition."
+        },
+        "support": {
+          "sense": "sense:enjambment/open-syntax",
+          "observed": [
+            "adjective",
+            "noun"
+          ],
+          "criterion": [
+            "adjective",
+            "noun"
+          ],
+          "reason": "The noun completes the adjective's phrase across the apparent break."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stanza-form/verse-line",
+          "reason": "An individual line needs a stable boundary before it can be grouped."
+        }
+      ],
+      "judgment": "The grammar fits. The screen cannot settle the verse boundary.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "verse line",
+        "evidence": "The page proof shows an intentional line end after the adjective at exactly this point.",
+        "judgment": "The line break now has textual support and interrupts a connected phrase."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "middle-breath",
+      "question": "Is the recorded pause inside the sixth line?",
+      "observations": "A marked reading copy places a full clause and a measured pause midway through the sixth line. The proposed annotation requires both a phrase ending and a pause.",
+      "proposal": "The annotation identifies an internal break.",
+      "rival": "The pause occurs at a line end.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:caesura/caesural-position",
+          "observed": "within line",
+          "criterion": "within line",
+          "reason": "An internal division must fall between the verse boundaries."
+        },
+        "support": {
+          "sense": "sense:caesura/performed-pause",
+          "observed": [
+            "clause end",
+            "pause"
+          ],
+          "criterion": [
+            "clause end",
+            "pause"
+          ],
+          "reason": "Both are required by this performance annotation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meter-rhythm/prosodic-boundary",
+          "reason": "A prosodic boundary can coincide with a change in phrasing."
+        }
+      ],
+      "judgment": "The copy supports a performed caesura at the clause ending.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "line end",
+        "evidence": "An original layout shows the reading copy had run two lines together. The pause separates them.",
+        "judgment": "Keep the measured pause. Reclassify its location as a verse boundary."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "harbor-return",
+      "question": "Does the harbor passage qualify as a third return under the editor's rule?",
+      "observations": "The index allows a new port name inside a fixed question at the end of a stanza. Two returns are complete. The third ends with the question but its opening words are smudged.",
+      "proposal": "A third return has been demonstrated.",
+      "rival": "Only two returns can be verified.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:refrain-variation/refrain-unit",
+          "observed": "question frame",
+          "criterion": "question frame",
+          "reason": "The index permits a name to vary inside that frame."
+        },
+        "support": {
+          "sense": "sense:refrain-variation/refrain-core",
+          "observed": [
+            "final position"
+          ],
+          "criterion": [
+            "final position",
+            "stable opening"
+          ],
+          "reason": "The opening is part of the invariant wording."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:textual-variant/textual-witness",
+          "reason": "Differences in a witness can change what an editor can compare."
+        }
+      ],
+      "judgment": "The third placement fits. Its core wording needs a clearer witness.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "final position",
+          "stable opening"
+        ],
+        "evidence": "A sharper scan restores the fixed opening before the new port name.",
+        "judgment": "The third return satisfies this rule. It remains a verbal variant."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "review-template",
+      "question": "Do three review cards use the same request template?",
+      "observations": "The archivist compares the request phrase on each card. All three share the introductory phrase and the open slot for an object required by the rule. Their closing words differ.",
+      "proposal": "The cards share the request template.",
+      "rival": "The cards fall short of the common pattern the rule requires.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/phrase",
+          "observed": "phrase",
+          "criterion": "phrase",
+          "reason": "The comparison concerns a phrase within a longer message."
+        },
+        "support": {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/template",
+          "observed": [
+            "introduction",
+            "object slot"
+          ],
+          "criterion": [
+            "introduction",
+            "object slot"
+          ],
+          "reason": "Both a stable part and a variable position define this template."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:refrain-variation/refrain-core",
+          "reason": "Verbal recurrence can survive replacement inside a slot."
+        }
+      ],
+      "judgment": "The three requests have the required common structure.",
+      "revision": {
+        "check": "support",
+        "field": "criterion",
+        "value": [
+          "introduction",
+          "object slot",
+          "closing formula"
+        ],
+        "evidence": "The catalog introduces a stricter template with a shared closing formula. The three cards still end differently.",
+        "judgment": "Under the stricter rule the three cards share a beginning and a slot, but no longer count as one template."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "lesson-break",
+      "question": "Can the marking sheet assess both parts of a reading objective?",
+      "observations": "The objective asks pupils to locate a clause boundary and explain the pause. The sheet scores only the location. Its heading names the full two-part objective.",
+      "proposal": "The marks cover both parts of the curriculum objective.",
+      "rival": "An explanation can go unassessed.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective",
+          "observed": "location and reason",
+          "criterion": "location and reason",
+          "reason": "The sheet's heading can claim to assess the whole objective or only a part."
+        },
+        "support": {
+          "sense": "sense:proxy-construct-validity/construct-underrepresentation",
+          "observed": [
+            "location"
+          ],
+          "criterion": [
+            "location",
+            "reason"
+          ],
+          "reason": "Leaving out the explanation narrows the construct being assessed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:caesura/phrase-juncture",
+          "reason": "A clause ending can support an explanation for a pause."
+        }
+      ],
+      "judgment": "A learner can earn every available mark without explaining anything.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "location only",
+        "evidence": "The teacher changes the sheet's heading to location only. The curriculum objective stays in force.",
+        "judgment": "The new heading states the limited task accurately. It still cannot represent the full objective."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

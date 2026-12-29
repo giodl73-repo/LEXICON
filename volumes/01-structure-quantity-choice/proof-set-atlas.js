@@ -3,6 +3,7 @@
 (() => {
   const query = document.getElementById("at-query");
   const count = document.getElementById("at-count");
+  const result = document.getElementById("at-result");
   const scope = document.getElementById("at-scope");
   const directory = document.getElementById("at-browser");
   const nav = document.getElementById("at-links");
@@ -52,8 +53,8 @@
     const words = normalize(query.value).split(" ").filter(Boolean);
     links.forEach((a, i) => {
       const matches = !scope.value || a.dataset.wave === scope.value || a.dataset.topic === scope.value ||
-        (scope.value === "transfer" && a.dataset.transfer === "true");
-      a.hidden = !matches || !words.every(word => terms[i].includes(word));
+        (a.dataset.transfer === "true" && (scope.value === "transfer" || scope.value === "transfer-" + a.dataset.wave));
+      a.hidden = !matches || (result.value && a.dataset.result !== result.value) || !words.every(word => terms[i].includes(word));
     });
     nav.querySelectorAll(".at-group, .at-topic").forEach(group => {
       group.hidden = !group.querySelector("a:not([hidden])");
@@ -64,6 +65,7 @@
   }
 
   scope.addEventListener("change", filter);
+  result.addEventListener("change", filter);
   query.addEventListener("input", filter);
   query.addEventListener("keydown", e => {
     if (e.key === "Enter") nav.querySelector("a:not([hidden])")?.click();
@@ -71,6 +73,7 @@
   document.getElementById("at-reset").addEventListener("click", () => {
     query.value = "";
     scope.value = "";
+    result.value = "";
     filter();
     query.focus();
   });
@@ -95,9 +98,11 @@
   window.addEventListener("hashchange", () => displayCase(false));
   mobile.addEventListener("change", () => { directory.open = !mobile.matches; });
   document.documentElement.classList.add("at-ready");
-  const initialScope = new URLSearchParams(location.search).get("scope");
-  if ([...scope.options].some(option => option.value === initialScope)) {
-    scope.value = initialScope;
+  const params = new URLSearchParams(location.search);
+  for (const [select, key] of [[scope, "scope"], [result, "result"]]) {
+    if ([...select.options].some(option => option.value === params.get(key))) select.value = params.get(key);
+  }
+  if (scope.value || result.value) {
     filter();
     if (!byId.has(location.hash.slice(1))) {
       const first = links.find(a => !a.hidden);

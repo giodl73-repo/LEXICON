@@ -1,12 +1,14 @@
 # Lexicon Atlas
 
-One hundred and twenty-five ways to compare two readings of a question. In each of the 500 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.
+Use 185 recipes to compare two readings of a question. In each of the 750 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.
 
 Start with [road safety](who-is-counted.md#road-safety), transfer the checks to [program effectiveness](who-is-counted.md#program-effectiveness), then find their limit in [rule fairness](who-is-counted.md#rule-fairness).
 
 For Wave 2, compare [a waiting-time claim](align-the-care-clock.md#earlier-offer), [shared electricity reserves](stress-a-shared-power-budget.md#library-and-studio) and [what an exhibition catalog proves](follow-a-museum-object.md#second-stop). Follow a case back to the exact senses used in its checks.
 
 For Wave 3, try [a missing reservation](confirm-service-continuity.md#lost-seat), [the order of two events](confirm-service-continuity.md#closed-too-soon) and [a reply without a booking](confirm-service-continuity.md#booking-reply). The last case in each new guide transfers the question to earlier Tables. A comparison tests an input. A context note explains a connection without deciding the result.
+
+For Wave 4, ask [which part of a block printed the river](read-the-matrix.md#inked-ridge). Try the same checks on [a stamp in wax](read-the-matrix.md#wax-letter) or [a stencil on tiles](read-the-matrix.md#repeat-tile). The 60 new guides include 75 transfers. Every concept now has a direct test in at least one case.
 
 A selected reading has support for the stated purpose. A retained option stays plausible. A rejected reading fails on the stated evidence, an unresolved one needs information, and a reading outside a changed question is marked not applicable.
 
@@ -801,3 +803,393 @@ A selected reading has support for the stated purpose. A retained option stays p
     - [Did the evening desk accept the rebooking task?](confirm-service-continuity.md#blue-shift)
     - [Does the K6 trace conform to the closure rule?](confirm-service-continuity.md#closed-too-soon)
     - [Does a successful reply prove the booking service met its contract for this request?](confirm-service-continuity.md#booking-reply)
+
+## Images and their making
+
+126. [Which surface made this mark?](read-the-matrix.md)
+    - [Did the raised edge print the black river?](read-the-matrix.md#inked-ridge)
+    - [Is the blue stripe evidence of an intaglio pass?](read-the-matrix.md#blue-furrow)
+    - [Can the workshop explain the clean margin by selective wetting?](read-the-matrix.md#chalk-margin)
+    - [Was the letter on the wax seal impressed by the brass stamp?](read-the-matrix.md#wax-letter)
+    - [Does the border tile reproduce the stencil's broken corner?](read-the-matrix.md#repeat-tile)
+
+127. [When did this feature enter the work?](place-the-layer.md)
+    - [Is the line beside the sleeve part of the first layout?](place-the-layer.md#second-sleeve)
+    - [Did the hand move while the portrait was being painted?](place-the-layer.md#shifting-hand)
+    - [Does the amber film belong to the original painted shadows?](place-the-layer.md#amber-film)
+    - [Did the scorch mark enter the ledger in the warehouse fire?](place-the-layer.md#margin-smoke)
+
+128. [What did the photographic record leave out?](account-for-the-frame.md)
+    - [Does the contact sheet show all three attempts at the leap?](account-for-the-frame.md#missing-leap)
+    - [Can the editor place the drummer outside the printed crop?](account-for-the-frame.md#vanished-drummer)
+    - [Does the archive have enough evidence to label the film as a negative?](account-for-the-frame.md#snow-card)
+    - [Can a scan prove that the correspondence file has every enclosure?](account-for-the-frame.md#torn-envelope)
+
+129. [How far does a visual clue carry the identification?](read-the-emblem.md)
+    - [Does the bird name the ferry legend?](read-the-emblem.md#silver-heron)
+    - [Can the catalog name the woman with a branch as Peace?](read-the-emblem.md#branch-ledger)
+    - [Do the scenes continue clockwise from the entry?](read-the-emblem.md#reversed-cloister)
+    - [Does the word bank in a shipping note mean the river edge?](read-the-emblem.md#bank-mark)
+
+130. [Which physical part carries the claim?](identify-the-part.md)
+    - [Do busts seven and eight come from the same mold?](identify-the-part.md#twin-busts)
+    - [Does the knee stand six centimeters above the carved field?](identify-the-part.md#carved-knee)
+    - [Does the blue bracket travel as part of the work?](identify-the-part.md#blue-bracket)
+    - [Can the museum track the old console through an organ rebuild?](identify-the-part.md#organ-console)
+
+131. [Does the photograph pass the agreed image test?](test-image-tolerance.md)
+    - [Can the archive accept the bright arch on the capture test?](test-image-tolerance.md#white-arch)
+    - [Does the rear row still pass at poster size?](test-image-tolerance.md#back-row)
+    - [Is the lane number sharp enough for the finish strip?](test-image-tolerance.md#finish-tape)
+    - [Can a screen animation tick serve as a single position sample?](test-image-tolerance.md#moving-pointer)
+
+## Places, objects and design
+
+132. [Which drawing could settle the question?](read-the-drawing.md)
+    - [Does the slice show a stair passing under the loft?](read-the-drawing.md#loft-flight)
+    - [Are both clock windows at the same height above the square?](read-the-drawing.md#clock-window)
+    - [Can the two beam lengths be compared from the pictorial sheet?](read-the-drawing.md#two-beams)
+    - [Does the diagram support a measured change of position?](read-the-drawing.md#orbit-view)
+    - [Does the proposal show all the market hall features in the heritage brief?](read-the-drawing.md#saved-truss)
+
+133. [Where along the route can a visitor have this experience?](walk-the-garden.md)
+    - [Can someone at the summer gate see the bell tower?](walk-the-garden.md#hedge-window)
+    - [Is the pool hidden all the way to the bend on the upper fork?](walk-the-garden.md#pool-bend)
+    - [Does the trellis screen the bench from the road?](walk-the-garden.md#trellis-seat)
+    - [Is the marsh spur passable for the survey cart this morning?](walk-the-garden.md#marsh-spur)
+
+134. [Does the layout show what the designer says it shows?](read-the-layout.md)
+    - [Did the reader assign the border to the white leaf?](read-the-layout.md#black-birds)
+    - [Does the copy support a size explanation for noticing the room number first?](read-the-layout.md#small-door)
+    - [Did a reader group each price with the item to its left?](read-the-layout.md#pair-prices)
+    - [Can the critic attribute a judgment of calm to muted contrast?](read-the-layout.md#quiet-room)
+
+135. [Where in the textile did the pattern enter?](follow-the-thread.md)
+    - [Does the blue band change the crossing pattern?](follow-the-thread.md#sixth-pick)
+    - [Did the workshop protect the yarn before weaving the scarf?](follow-the-thread.md#tied-bundle)
+    - [Is the red petal an added stitched motif?](follow-the-thread.md#red-petal)
+    - [Does the sample card support thirty percent wool by dry mass?](follow-the-thread.md#fleece-fraction)
+
+136. [Can these dimensions be reconciled?](reconcile-the-survey.md)
+    - [Do the measured bays close within the drawing's four-millimeter allowance?](reconcile-the-survey.md#three-bays)
+    - [Do the drawing and schedule agree on the finished opening?](reconcile-the-survey.md#paired-liners)
+    - [Can the reduced sheet support the north wall length?](reconcile-the-survey.md#short-bar)
+    - [Does the fabric border length match the converted tape reading?](reconcile-the-survey.md#perimeter-tape)
+
+137. [Does a workshop result address the specification?](match-the-specification.md)
+    - [Does the hinge study bound the largest possible clearance?](match-the-specification.md#loose-hinge)
+    - [Does the rim pass the workshop's arithmetic roughness screen?](match-the-specification.md#matte-rim)
+    - [Does the slot drawing keep its entire tolerance within a 70 micrometer budget?](match-the-specification.md#unequal-slot)
+    - [Is the microscope scale fine enough for the demonstration?](match-the-specification.md#scale-division)
+
+## Sound, performance and play
+
+138. [Are two people counting the same thing?](agree-on-the-count.md)
+    - [Did the second listener rush through the exercise?](agree-on-the-count.md#twice-the-taps)
+    - [Does the report support a pace of ninety large beats per minute over the entire test?](agree-on-the-count.md#slow-ending)
+    - [Do the dancers use the requested two groups of three?](agree-on-the-count.md#two-sweeps)
+    - [Can two observers compare their count of buoy oscillations?](agree-on-the-count.md#buoy-bell)
+    - [Can a reader compare electrical input power with mechanical output power for this hour?](agree-on-the-count.md#motor-hour)
+
+139. [Which part of the sound has changed?](compare-the-sound.md)
+    - [Did the demonstration isolate the difference in tone color?](compare-the-sound.md#reed-pair)
+    - [Did the tutor compare two registers on one flute?](compare-the-sound.md#two-flutes)
+    - [Does the new desk add an independent strand here?](compare-the-sound.md#extra-desk)
+    - [Do both performances meet the critic's conditions for comparing an entrance?](compare-the-sound.md#same-directions)
+
+140. [Can someone reconstruct this stage moment from the record?](call-the-scene.md)
+    - [Can the understudy reconstruct the cross to the blue stool?](call-the-scene.md#blue-stool)
+    - [Does the prompt note tell the operator when to change the lamp?](call-the-scene.md#lamp-call)
+    - [Does the box study document masking during the bow?](call-the-scene.md#side-box)
+    - [Can the workshop hand a shared desk to the second team at signoff?](call-the-scene.md#shift-desk)
+
+141. [What can the spectator infer across the cut?](locate-the-cut.md)
+    - [Can a change of camera side explain the ferry's reversal on screen?](locate-the-cut.md#opposite-banks)
+    - [Can the editor describe the second view as a closer shot of the same watch?](locate-the-cut.md#watch-face)
+    - [Does the sequence present the chime as coming from the hall?](locate-the-cut.md#hall-chime)
+    - [Does the second account establish why the gate closed?](locate-the-cut.md#locked-letter)
+
+142. [Does the competition record support this comparison?](audit-the-tournament.md)
+    - [Does the printed table identify the match winner?](audit-the-tournament.md#swept-board)
+    - [Did the league observe both starting roles for the same pair?](audit-the-tournament.md#switch-sides)
+    - [Does the draw rule out a semifinal between the two captains?](audit-the-tournament.md#opposite-halves)
+    - [Does the club's rain estimate apply to outdoor fixtures?](audit-the-tournament.md#rain-odds)
+
+143. [What survives a change of musical notation or tuning?](state-the-invariant.md)
+    - [Does the copyist's test establish exact unison?](state-the-invariant.md#octave-desk)
+    - [Do the two presets specify the same tuning across the range?](state-the-invariant.md#shared-anchor)
+    - [Do the two analyses agree on the coarse contour?](state-the-invariant.md#wider-leap)
+    - [Can the translated invitation count as equivalent for the ceremony?](state-the-invariant.md#formal-invite)
+
+## Reading across forms
+
+144. [Does the break belong to the verse or to this copy?](locate-the-break.md)
+    - [Does the poet leave the adjective hanging at the line end?](locate-the-break.md#folded-line)
+    - [Is the recorded pause inside the sixth line?](locate-the-break.md#middle-breath)
+    - [Does the harbor passage qualify as a third return under the editor's rule?](locate-the-break.md#harbor-return)
+    - [Do three review cards use the same request template?](locate-the-break.md#review-template)
+    - [Can the marking sheet assess both parts of a reading objective?](locate-the-break.md#lesson-break)
+
+145. [Who can hear the words and who knows what they mean?](map-the-audience.md)
+    - [Does the captain's boast rely on dramatic irony?](map-the-audience.md#empty-chest)
+    - [Can the queen's calculation be played as private thought in this version?](map-the-audience.md#open-council)
+    - [Does the aside keep the warning from the guest?](map-the-audience.md#covered-cup)
+    - [Does the promise bind the fictional envoy in the private scene?](map-the-audience.md#painted-envoy)
+
+146. [Could this person have known what the document says?](trace-the-letter.md)
+    - [Could Ada's Tuesday note answer the warning in the packet?](trace-the-letter.md#unopened-post)
+    - [Does the opening editor claim a continuous path from trunk to printer?](trace-the-letter.md#trunk-claim)
+    - [Does Len's letter add a second eyewitness to the departure?](trace-the-letter.md#roof-report)
+    - [Does the file support a claim about the manager's reasoning at the time?](trace-the-letter.md#late-reason)
+
+147. [How much can a small story establish?](test-the-lesson.md)
+    - [Does the student's use of the lantern story fit its evidence?](test-the-lesson.md#borrowed-lantern)
+    - [May the class call thrift the narrator's explicit lesson?](test-the-lesson.md#margin-fox)
+    - [Does the speaker use the broken gate as a warning?](test-the-lesson.md#gate-story)
+    - [Can one odd example refute the claim that every listed size is even?](test-the-lesson.md#single-square)
+
+148. [Whose words are these at the front of the book?](read-the-title-leaf.md)
+    - [Can this edition credit the opening words to the traveler?](read-the-title-leaf.md#traveler-heading)
+    - [Was the harbor guild a funder of this edition?](read-the-title-leaf.md#guild-letter)
+    - [Can the catalog record joint use of North for this book?](read-the-title-leaf.md#shared-north)
+    - [Can the program name the household as this year's feast host?](read-the-title-leaf.md#feast-host)
+
+149. [When does the story answer its own question?](follow-the-disclosure.md)
+    - [Does the ending settle whether the appeal arrived?](follow-the-disclosure.md#last-envelope)
+    - [Does the captain recognize her brother at the quay?](follow-the-disclosure.md#scar-and-name)
+    - [Can the torn corner foreshadow the failed inspection in this edition?](follow-the-disclosure.md#torn-ticket)
+    - [Does the report tell the listener when the pump actually stopped?](follow-the-disclosure.md#quiet-alarm)
+
+## Books and archives
+
+150. [What stayed the same in the retelling?](compare-the-retellings.md)
+    - [Do the two departure scenes support a formula in the same verse position?](compare-the-retellings.md#departing-guest)
+    - [Do the two field cards compare the same rescue episode?](compare-the-retellings.md#boatman-record)
+    - [Does the local index group both key stories under one type?](compare-the-retellings.md#gifted-key)
+    - [Can this comparison of retellings establish transmission of the family language?](compare-the-retellings.md#family-story)
+    - [Can the archive compare the same diarist's account of daily life at both visits?](compare-the-retellings.md#diary-visit)
+
+151. [How much agreement does the apparatus establish?](weigh-the-witnesses.md)
+    - [Can the editor count the unlisted copy L with the printed verb?](weigh-the-witnesses.md#missing-siglum)
+    - [Is the port name supplied from a matching witness?](weigh-the-witnesses.md#missing-port)
+    - [Does the shared omission distinguish a family of copies?](weigh-the-witnesses.md#double-omission)
+    - [Do two indexers disagree only about what to call a copy?](weigh-the-witnesses.md#two-indexers)
+
+152. [Does this leaf belong here?](follow-the-leaf.md)
+    - [Can the librarian confirm that the eight-leaf gathering is intact?](follow-the-leaf.md#unsigned-leaves)
+    - [Does the footer support placing G immediately after F?](follow-the-leaf.md#footer-sail)
+    - [Do the pot marks justify comparing the two leaves as candidates for one mold?](follow-the-leaf.md#twin-pots)
+    - [Does an inventory stamp put this card in the artist's original set?](follow-the-leaf.md#drawer-stamp)
+
+153. [Which quality claim does the digital copy pass?](test-the-digital-copy.md)
+    - [Did the sample meet the native capture target on nine pages out of ten?](test-the-digital-copy.md#wide-atlas)
+    - [Does the newspaper column meet the exact-word requirement?](test-the-digital-copy.md#news-column)
+    - [Does the export preserve at least four of five expected jumps?](test-the-digital-copy.md#crossed-gutter)
+    - [Does the reading terminal meet its opening-hours availability target?](test-the-digital-copy.md#library-hours)
+
+154. [Which part of the archive does this statement cover?](read-the-finding-aid.md)
+    - [Do the blue cartons document one invoice series?](read-the-finding-aid.md#blue-cartons)
+    - [Does the reference to April date the individual postcard?](read-the-finding-aid.md#april-folder)
+    - [Did the red notebooks arrive with the letters in June?](read-the-finding-aid.md#red-notebooks)
+    - [Does the caretaker's signed receipt show authority to lend the case?](read-the-finding-aid.md#key-custodian)
+
+155. [Does the catalog account for this publication run?](reconcile-the-run.md)
+    - [Does the new banner establish a change under the library's title-page rule?](reconcile-the-run.md#red-banner)
+    - [Does one June issue account for numbers five and six?](reconcile-the-run.md#double-june)
+    - [Was the city atlas planned as a closed set?](reconcile-the-run.md#atlas-part)
+    - [Can the stockroom monitor monthly arrivals from the receipt log?](reconcile-the-run.md#deposit-cycles)
+
+## Historical evidence
+
+156. [What exactly does the dated trace put before the cutoff?](date-the-trace.md)
+    - [Can the archive document the bridge nickname before 1900?](date-the-trace.md#bridge-name)
+    - [Could the recorded flood explain a shortage in this inventory?](date-the-trace.md#lost-rent-rolls)
+    - [Does the token supply a secure lower bound earlier than 1850 for the yard fill?](date-the-trace.md#yard-token)
+    - [Can this stamp place a copy in the guild archive before 1920?](date-the-trace.md#contract-stamp)
+    - [Does the field book place an individual heron in the reed bed before 1960?](date-the-trace.md#heron-island)
+
+157. [Which life does the record describe?](follow-the-person.md)
+    - [Does the dock register connect the younger Ellen to the recorded parent?](follow-the-person.md#two-ellen)
+    - [Can the society report the number of distinct chairs from its table?](follow-the-person.md#eight-chairs)
+    - [Did the apprentice describe the fair as a turning point that season?](follow-the-person.md#apprentice-note)
+    - [Does the register count individual residents on the census date?](follow-the-person.md#resident-roll)
+
+158. [What could this historical sum buy?](price-the-past.md)
+    - [Could the town gift buy fifty standard loaves at that market?](price-the-past.md#bakers-gift)
+    - [Does the saw cost six paid days at the yard?](price-the-past.md#six-shifts)
+    - [Can the mill's six baskets be converted to ninety liters?](price-the-past.md#mill-basket)
+    - [Can a price of eight be called the market's median sale price?](price-the-past.md#three-stalls)
+
+159. [Which leg of the journey can the source establish?](retrace-the-journey.md)
+    - [Did the visitor personally see the flags rise on the quay?](retrace-the-journey.md#quay-flags)
+    - [Is the sighting recorded in a surviving field entry for the north leg?](retrace-the-journey.md#ice-log)
+    - [Does the docket place the party on the ferry route between Elm and Bay?](retrace-the-journey.md#ferry-docket)
+    - [Does the old name Reed End put the runner on the marsh trail?](retrace-the-journey.md#two-marshes)
+
+160. [What can this feature of the manuscript identify?](inspect-the-document.md)
+    - [Can the catalog associate this office seal with grant six?](inspect-the-document.md#ribbon-end)
+    - [Does the comparison support reading the loop as the clerk's final letter?](inspect-the-document.md#looped-tail)
+    - [Can the editor compare two ordinary text samples across the quire break?](inspect-the-document.md#new-quire)
+    - [Does a reading-room pass permit publication under this archive's stated rule?](inspect-the-document.md#permission-slip)
+
+161. [Whose convention explains a place in this procession?](read-the-procession.md)
+    - [Does the striped cord identify a timekeeper in the harbor walk?](read-the-procession.md#striped-cord)
+    - [Does leading the anniversary parade mark seniority this year?](read-the-procession.md#blue-drum)
+    - [Does the blank banner represent mourning for this neighborhood?](read-the-procession.md#empty-banner)
+    - [Is there evidence beyond the front seat that the mayor directs the festival program?](read-the-procession.md#mayor-seat)
+
+## Maps and movement
+
+162. [Which property can the map preserve for this comparison?](choose-a-projection.md)
+    - [Can the atlas compare the islands by counting shaded squares?](choose-a-projection.md#larger-island)
+    - [Can the map support a right angle at this junction?](choose-a-projection.md#square-junction)
+    - [Does the straight line satisfy a brief for the shortest route between the ports?](choose-a-projection.md#polar-curve)
+    - [Can two position readings establish a return to the starting point?](choose-a-projection.md#track-loop)
+    - [Can the town compare the two air temperatures as simultaneous weather observations?](choose-a-projection.md#shade-panel)
+
+163. [Which connection does the map actually allow?](test-the-path.md)
+    - [Does the school map identify a strip on both sides of the orchard fence?](test-the-path.md#orchard-strip)
+    - [Does the model allow a turn from Mill Street onto Dock Road?](test-the-path.md#turn-at-mill)
+    - [Can the library van use the direct link to return from the school?](test-the-path.md#book-van)
+    - [Can the gallery use the booked booth for a remote talk?](test-the-path.md#shared-booth)
+
+164. [Is the overlay precise enough for the stated use?](check-the-overlay.md)
+    - [Does the overlay pass the twelve-meter independent corner check?](check-the-overlay.md#abbey-corner)
+    - [Does the mapped entrance to the mill meet the project's accuracy requirement?](check-the-overlay.md#mill-pin)
+    - [Do the neighboring sheets meet within five meters along their frames?](check-the-overlay.md#margin-mile)
+    - [Does the survey put the peg within three meters of its reference?](check-the-overlay.md#survey-peg)
+
+165. [Which part of a terrain image records height?](read-the-relief.md)
+    - [Is the upper line twenty meters above the lower one?](read-the-relief.md#ridge-five)
+    - [Can the opposite shading be attributed to a change of modeled light direction?](read-the-relief.md#two-suns)
+    - [Does a five-meter rise establish a twenty-five percent grade here?](read-the-relief.md#half-rise)
+    - [Does the survey use the right multiplier to convert square paces into square meters?](read-the-relief.md#square-paces)
+
+166. [What does this line separate?](test-the-boundary.md)
+    - [Does the recorded journey cross the county line?](test-the-boundary.md#river-bus)
+    - [Is the detached ward surrounded by a single municipality?](test-the-boundary.md#island-ward)
+    - [Can the analyst assign district seven's entire count to North County?](test-the-boundary.md#two-counties)
+    - [Does residence in the museum district define the members who elect the board?](test-the-boundary.md#ward-seat)
+
+167. [Who moved between these two places?](align-two-places.md)
+    - [Does the table establish that forty people moved from Mill to Grove?](align-two-places.md#mill-to-grove)
+    - [Can the label say the same person lived in West at both winter dates?](align-two-places.md#winter-rooms)
+    - [Can the depot report net deliveries between the two branches this month?](align-two-places.md#monthly-supply)
+    - [Can a change of club address establish a member's change of residence?](align-two-places.md#change-of-club)
+
+## Living traditions
+
+168. [Which part of an observance does the account describe?](identify-the-observance.md)
+    - [Does the parish program document the named vigil service?](identify-the-observance.md#lamplight-watch)
+    - [Does the notice give the end of the octave?](identify-the-observance.md#eighth-sunday)
+    - [Does the summer program document an intermediate standing?](identify-the-observance.md#summer-badge)
+    - [Does ringing the bell confer membership at the club dinner?](identify-the-observance.md#opening-bell)
+    - [Does the evening dashboard record service recovery before the shift ended?](identify-the-observance.md#evening-reset)
+
+169. [How far does this religious classification reach?](limit-the-ruling.md)
+    - [May the class label this passage an accusation of misconduct?](limit-the-ruling.md#temporary-state)
+    - [Does the wrapper file document the certifier's classification for this item?](limit-the-ruling.md#blue-wrapper)
+    - [Does the letter describe an exception for this year's travelers?](limit-the-ruling.md#journey-letter)
+    - [Does the costume waiver in the studio file cover the matinee?](limit-the-ruling.md#costume-waiver)
+
+170. [What does the schedule tell us about the practice?](read-the-rule-of-life.md)
+    - [Does the record document weekly rotation in the guest house?](read-the-rule-of-life.md#guest-week)
+    - [Does this program document the named evening office?](read-the-rule-of-life.md#dusk-book)
+    - [Does the archive identify one retreat in daily life across the term?](read-the-rule-of-life.md#home-sequence)
+    - [Did the museum name someone to carry out its weekly inventory duty?](read-the-rule-of-life.md#shared-steward)
+
+171. [What supports the description of this sacred object?](attribute-the-use.md)
+    - [Does the diary document devotional use of the small icon?](attribute-the-use.md#silver-cover)
+    - [Does the exhibition file identify scroll two as the reading copy?](attribute-the-use.md#scroll-number)
+    - [Does the loan record show the reported relic returned with the vessel?](attribute-the-use.md#empty-arm)
+    - [Can the exhibit call this folded bird a sign of welcome?](attribute-the-use.md#paper-bird)
+
+172. [Which spatial relationship matters to the practice?](locate-the-practice.md)
+    - [Does the exhibition arrow show the direction identified by the mosque guide?](locate-the-practice.md#turned-hall)
+    - [Can the archive call this recorded circuit devotional?](locate-the-practice.md#garden-circuit)
+    - [Does the notice cover entry to the inner court for this event?](locate-the-practice.md#two-courts)
+    - [Does a visitor's release cover this portrait in the traveling show?](locate-the-practice.md#gallery-image)
+
+173. [What did the respondent actually report?](ask-what-was-reported.md)
+    - [Does the table document people choosing two religious labels?](ask-what-was-reported.md#two-boxes)
+    - [Can the exhibit attribute the morning light to the participant's own devotional practice?](ask-what-was-reported.md#kitchen-light)
+    - [Can a visitor count support the statement that the neighborhood feels welcome?](ask-what-was-reported.md#hall-visit)
+    - [Did the volunteer report regret about the duty left undone?](ask-what-was-reported.md#two-promises)
+
+## Languages and interpretation
+
+174. [What role does this language play in the gathering?](identify-the-voice.md)
+    - [Does the study note justify the wording as a choice for new readers?](identify-the-voice.md#two-baskets)
+    - [Can the archive describe the lesson as read aloud in French?](identify-the-voice.md#booklet-voice)
+    - [Does the file establish a pause by the named reciter at the exhibition?](identify-the-voice.md#pause-mark)
+    - [Do the records document the heritage language in household conversation?](identify-the-voice.md#home-announcement)
+    - [Was the visiting delegate authorized to announce a final decision?](identify-the-voice.md#delegation-mic)
+
+175. [Whose position does this sentence express?](locate-the-claim.md)
+    - [Can the caption call the small word an explanation of the final noun?](locate-the-claim.md#little-word)
+    - [Does the article present the denial as an objection answered later?](locate-the-claim.md#opening-denial)
+    - [Does the recording document a communal profession at this service?](locate-the-claim.md#two-recitals)
+    - [Did the exchange actually challenge the claim that every exhibit has a date?](locate-the-claim.md#counterexample)
+
+176. [Who is being invited or addressed?](locate-the-addressee.md)
+    - [Was the visiting historian invited to give a reflection?](locate-the-addressee.md#guest-seat)
+    - [Does this predicate mark respect toward the teacher?](locate-the-addressee.md#talking-of-sensei)
+    - [Does vous address the conductor alone?](locate-the-addressee.md#platform-call)
+    - [Does the roster show that the treasurer agreed to sing?](locate-the-addressee.md#choir-roster)
+
+177. [What changed between these two written forms?](name-the-transformation.md)
+    - [Does extracting the heading preserve the order of the year?](name-the-transformation.md#year-in-heading)
+    - [Does the script conversion keep the two names distinguishable?](name-the-transformation.md#marked-pair)
+    - [Does the export of this romanized title keep the distinctions the project requires?](name-the-transformation.md#joined-title)
+    - [Can the new dictionary key distinguish the two headwords?](name-the-transformation.md#same-name)
+
+178. [What difference does that choice of words make here?](read-the-social-cue.md)
+    - [Is Auntie used as a neighborhood courtesy in this greeting?](read-the-social-cue.md#auntie-at-the-door)
+    - [Did the added please soften the request for the listener?](read-the-social-cue.md#another-please)
+    - [Does Chair invoke the office in this exchange?](read-the-social-cue.md#chair-for-a-day)
+    - [Did the request to clear the deck sound like an order to this crew?](read-the-social-cue.md#captains-request)
+
+179. [Are these two answers about the same thing?](change-the-point-of-view.md)
+    - [Do the two reports give comparable naming responses to chip 7?](change-the-point-of-view.md#one-blue)
+    - [Do both speakers locate the basket using the bench's own back?](change-the-point-of-view.md#at-the-back)
+    - [Does the second paint description use the viewing conditions the comparison requires?](change-the-point-of-view.md#paint-label)
+    - [Can the two teams compare their ratings of the same performance under an equivalent rubric?](change-the-point-of-view.md#two-ratings)
+
+## Comparing cultures and collections
+
+180. [Are there enough examples of the kind the lesson promises?](find-the-counting-unit.md)
+    - [Does the note establish at least five individual pens for the exercise?](find-the-counting-unit.md#two-boxes-of-pens)
+    - [Does the recording give three spoken forms of one counter?](find-the-counting-unit.md#three-pencils)
+    - [Can the curator meet the display requirement for documented examples of grain measures?](find-the-counting-unit.md#grain-baskets)
+    - [Does the archive contain four separate impressions of the motif?](find-the-counting-unit.md#tokens-in-the-file)
+    - [Does the course outline provide at least two distinct learning objectives?](find-the-counting-unit.md#activities-or-aims)
+
+181. [How did the observer come to know that?](separate-the-observer.md)
+    - [Does the record show a host distinguishing a return gift from a first gift?](separate-the-observer.md#return-gift)
+    - [Can the editor say the observer noted repetition during the meeting?](separate-the-observer.md#evening-page)
+    - [Has the observer checked whether a staff role restricted the range of views heard?](separate-the-observer.md#back-room)
+    - [Is the chair a firsthand witness to the bridge closure?](separate-the-observer.md#bridge-report)
+
+182. [What would make this stronger interpretation follow?](find-the-extra-premise.md)
+    - [Does the record support an explanation in terms of identity prejudice?](find-the-extra-premise.md#same-window)
+    - [Does the writer endorse a framework-relative view of moral correctness?](find-the-extra-premise.md#priority-in-line)
+    - [Is a booking interpretation supported for the visitor's word full?](find-the-extra-premise.md#empty-house)
+    - [Does the bell itself put the members under a duty to vote?](find-the-extra-premise.md#club-bell)
+
+183. [What exactly is the critic asking us to accept?](specify-the-artistic-claim.md)
+    - [Is there a reason to include this impression among pulls from the original block?](specify-the-artistic-claim.md#same-black-line)
+    - [Does this review investigate priority across the entire workshop series?](specify-the-artistic-claim.md#first-fold)
+    - [Do the critics give opposing verdicts on the crowded corner?](specify-the-artistic-claim.md#busy-corner)
+    - [Does the prize notice give an artistic reason for recognizing the staging?](specify-the-artistic-claim.md#audience-vote)
+
+184. [Does the recorded lighting match the reference display?](compare-like-readings.md)
+    - [Do the recorded readings establish a match at page center within five percent?](compare-like-readings.md#sloping-page)
+    - [Does the second day's total fall within ten percent of 200 lux-hours?](compare-like-readings.md#late-opening)
+    - [Does the second lamp meet the study's tolerance for correlated color temperature?](compare-like-readings.md#three-thousand)
+    - [Does the report establish that the two lamp housings match in temperature within one percent?](compare-like-readings.md#power-to-temperature)
+
+185. [Does this record describe the display that visitors saw?](check-the-display-record.md)
+    - [Does the chart document conditions inside cabinet six while it was shut on opening day?](check-the-display-record.md#cabinet-six)
+    - [Did the book rest on the two-part cradle shown in the design?](check-the-display-record.md#hidden-cradle)
+    - [Can the editor place the recorded change at the edge of the painting after the frame adjustment?](check-the-display-record.md#frame-edge)
+    - [Was an inspection flag raised for this gallery recorder after its check result departed from the control range?](check-the-display-record.md#service-flag)

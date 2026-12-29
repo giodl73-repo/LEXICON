@@ -1,0 +1,1059 @@
+{
+  "contract": "lexicon-collection-wave-4-admissions-v1",
+  "date": "2026-12-29",
+  "maturity": "candidate",
+  "admission_review": "signals/roles/check/lexicon-collection-wave-4-content-review.md",
+  "literature_review": "signals/discover/literature/lexicon-collection-wave-4-sources.md",
+  "entries": [
+    {
+      "id": "ocr-accuracy",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "a2bfc359e7ce848b194e370b4c75e50d6d81025f86ce32f260739490a94eafaf"
+    },
+    {
+      "id": "page-reading-order",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "f604aa36bea6457d3e78f7364ba9a9c2fd806fba9d9103e5925e235942b4927b"
+    },
+    {
+      "id": "scan-sampling",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "6cfafdd9e29cddef9e9f5fe4c7079fb14ed9edb134d39af43686ca5096736ee7"
+    },
+    {
+      "id": "archival-accession",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "912fbcdd97ad39c14407ce6b597ae9517fe5a07c30578ffa084669441aacbd35"
+    },
+    {
+      "id": "archival-description-level",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "eaa2f2805159b037858bd26f684014bfea81c717b5d81d015d7a3952ad36f314"
+    },
+    {
+      "id": "archival-series",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "e1fcb76b1a90437e6d3a5088f3597b47457855bdb017676f40eedb60f0cdc664"
+    },
+    {
+      "id": "multipart-monograph",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "913abc6f8842b9f5c06e096ee353c14ebce892a81dd02be494a144393ad2b543"
+    },
+    {
+      "id": "serial-enumeration",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "be5921abee853b1e7379181e751f320eaec9b85f5ed9e4b325dcf3349998097f"
+    },
+    {
+      "id": "serial-title-change",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "ca04b98e421745e7ada5a5cbd653b48f446c7e13589123ac359b1c0eb4088a21"
+    },
+    {
+      "id": "catchword",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "7b79c9a92c87c0b81c55d715a5c80712a02c01da8c0538b6107c3a4cbe09c4a2"
+    },
+    {
+      "id": "document-seal",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "f58aa3e337e1260a43cc5c5f9a846d1ab5a1add6367b6527000d5253c8de4314"
+    },
+    {
+      "id": "gathering-collation",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "5eff63054fbf7471481f3f25178f252e86a5557a74f58b1870d9989f32c9c6e4"
+    },
+    {
+      "id": "historical-letterform",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "625f24d9149ccf5d31986d6c07f4bf05add04ad47c730aab53191d26a75158d1"
+    },
+    {
+      "id": "paper-watermark",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "195155e55dca4213c8daf87bdc444cfef990c342f61340b02bf4aaa0062efafc"
+    },
+    {
+      "id": "scribal-hand",
+      "domain": "information",
+      "division": "090",
+      "source_sha256": "873465dafb5897d663a8d30dbb11950c15dd023dd1117830724d96f51a931a9a"
+    },
+    {
+      "id": "aesthetic-disagreement",
+      "domain": "philosophy",
+      "division": "110",
+      "source_sha256": "0a115e35bcef647d363f652af185e48ec9121759be8d1beb5f28549f9e810298"
+    },
+    {
+      "id": "artistic-originality",
+      "domain": "philosophy",
+      "division": "110",
+      "source_sha256": "4305edcf61bffd38b39cdf390c1d6385e7b4e4c7990c6839e8f1f8480a519d4b"
+    },
+    {
+      "id": "authenticity-and-appearance",
+      "domain": "philosophy",
+      "division": "110",
+      "source_sha256": "9808f6f76228c6e8f42061af6788847016b1a03e5bc9bc8044b9ff87fa073778"
+    },
+    {
+      "id": "interpretive-charity",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "668fde0953fb74864d20873a0458c2b0db777b18931bc2cf3f3a1c2c2dad8c25"
+    },
+    {
+      "id": "researcher-positionality",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "140f7eff1796d787c216c1108659c803fb2aa227fa2f888ecb64df887b478357"
+    },
+    {
+      "id": "testimonial-injustice",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "a526f586950c9fc7c0fd2b90581cf7fb9f309fc4ebe40d007e1efcb9985289c0"
+    },
+    {
+      "id": "moral-relativism",
+      "domain": "philosophy",
+      "division": "170",
+      "source_sha256": "542c249c17e7ef3ef84f744958f079142c61e0c82a1d66e3bc40452c7feca590"
+    },
+    {
+      "id": "interreligious-hospitality",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "19bb8dda8d15035461b41dd6fb72cae70c63661273a21f733c5c98c3c10cf723"
+    },
+    {
+      "id": "liminal-phase",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "a7917df9ee9808e1adaaeec23a3935afc92c92de70def2afb62502488082a2f3"
+    },
+    {
+      "id": "lived-religion",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "6b4bfc9b2dd7431461a6cf81b1ce9343b9fe5cdd3e475ed71987ff670228caa4"
+    },
+    {
+      "id": "religious-identification",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "703d1afb7d3a72faf8776820b767f734ea1b57e75c0678b55342401804588a32"
+    },
+    {
+      "id": "scholastic-disputation",
+      "domain": "religion",
+      "division": "210",
+      "source_sha256": "9b8c0065e81ef678117799c58c21877bc9e26f881badf452766a9fe514a7b6e0"
+    },
+    {
+      "id": "biblical-gloss",
+      "domain": "religion",
+      "division": "220",
+      "source_sha256": "1d644f96f03eee590703159fd559c5af5e1171bd2b1db23d6ff8fb19564ed9c9"
+    },
+    {
+      "id": "scripture-translation",
+      "domain": "religion",
+      "division": "220",
+      "source_sha256": "16176308f2a9ee0b443b3351749d43486aa6734e70cba85389c87befcc893a23"
+    },
+    {
+      "id": "profession-of-faith",
+      "domain": "religion",
+      "division": "230",
+      "source_sha256": "83aff48d5e730054a1cd7ee81e9483839602a3edeb59c2ded652610cffa0e7d1"
+    },
+    {
+      "id": "spiritual-retreat",
+      "domain": "religion",
+      "division": "240",
+      "source_sha256": "124234d75af2e3fee4e0dfd12541dfcaa03806dfbe05339d7c7788c73f825a1a"
+    },
+    {
+      "id": "daily-office",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "c6a36ca40cd57350e684561ca23910400e1a3e9a41178319db55963b05504994"
+    },
+    {
+      "id": "devotional-icon",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "825df38d428772bbaa506eeaeb90b3adc4826d13345f64642861cb96b4a5a0b8"
+    },
+    {
+      "id": "liturgical-language",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "3bdf824d55173ab81c44ec5a3fa82f2e35ecd5325ed3cfea30ab4f88c8ee8869"
+    },
+    {
+      "id": "liturgical-octave",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "b23f1bc430f66e7b13f2a863f84bc09c784c1d4eb740cf77298999d5acf2a4c0"
+    },
+    {
+      "id": "liturgical-vigil",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "dc64f18cc8e3fd0882b88e8b20893a3127427facede7180ee86c2b0c1815a8a9"
+    },
+    {
+      "id": "relic-reliquary",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "7c0e9ef8ba53b77cd28ff42c36fef98609d714391390e01ace76423f5e2b1b05"
+    },
+    {
+      "id": "religious-dispensation",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "29a6e3eb23c079843a2c2b0df2516c384963d84f3aba8f5541672a37d26d25d6"
+    },
+    {
+      "id": "monastic-common-life",
+      "domain": "religion",
+      "division": "270",
+      "source_sha256": "20dc779976a942494464f87151ba20b9cd26abb43bde711275782161fa5ef734"
+    },
+    {
+      "id": "circumambulation",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "1e933bee3c3a34d7e02d31cea91d2548c6348a8b29498c8ea4c0a5c7f51bc4d1"
+    },
+    {
+      "id": "kosher-designation",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "c53054808822549bac4431cadb08a003875510ea1cea8b634ef52190f761acc8"
+    },
+    {
+      "id": "qibla-orientation",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "681f620f3fe56c3eb12e4ed8dd422c6a8c8eb23e0bba78d2f14b395c82da2594"
+    },
+    {
+      "id": "quran-recitation",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "e516e4173a1f3e7cd8a1799ad2149e0e1accd522131298a3f499b121011a0ad3"
+    },
+    {
+      "id": "ritual-purity",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "54852fefcb24beb45937588751adaf4d6fa25072bc395d8edfe2752b41494606"
+    },
+    {
+      "id": "ritual-scroll",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "3a1ccfa010e47a8c73117dc74db71e09f1d50f2dd66b6e151a0ba83b873d4477"
+    },
+    {
+      "id": "shrine-threshold",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "811f5e47af6a87f2c8cc04563b6a776112fab6be8b2361f36b4594cf082e3719"
+    },
+    {
+      "id": "emic-etic",
+      "domain": "social",
+      "division": "300",
+      "source_sha256": "8e1a551f178bc3f921e8f05c5ec06f2c2cf4811b7d48c01f6bc7f03245ed03ac"
+    },
+    {
+      "id": "ethnographic-fieldnote",
+      "domain": "social",
+      "division": "300",
+      "source_sha256": "3cbcee191eb54e2bf13932e07d968788d132deb025129ecef7b9507bfbf49db7"
+    },
+    {
+      "id": "ceremonial-dress",
+      "domain": "social",
+      "division": "390",
+      "source_sha256": "5e07ac8ba311a8e52bbd23dbd2ad0089a90685de3913f39c80bcbecd26bf7b60"
+    },
+    {
+      "id": "material-culture-categories",
+      "domain": "social",
+      "division": "390",
+      "source_sha256": "400d7762dd316232cfa3f10324a2e06cb17de6c1a7cd475d4b02c437c7ea4cb2"
+    },
+    {
+      "id": "processional-precedence",
+      "domain": "social",
+      "division": "390",
+      "source_sha256": "320a8bb319d4cf0e8ab385bf5c0c43c00d5a762742a2c5e5070575c563c9ef06"
+    },
+    {
+      "id": "bidirectional-text",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "c65a597ac7fbd97e5c5c138b01a5f20f2b28898d3780ddb9edddb3788abcaba5"
+    },
+    {
+      "id": "catalog-romanization",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "7c6ba2df782a425a90126e718772ecfd5ae253d21fb4692adb3d746a9a87626c"
+    },
+    {
+      "id": "color-naming",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "9c1e3cc1b7c131371c3933804b22ee66bc65b3e95358bbd0220f4acb2f3657f8"
+    },
+    {
+      "id": "kin-address",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "147a79006ab3950f55965ad412536c6e81ce02068f7c9fc89e1c20d960ea5335"
+    },
+    {
+      "id": "request-mitigation",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "7bc62bf78dd006bab7cb7452fc7680992bfba04409a7ea0a32a05084315f4345"
+    },
+    {
+      "id": "social-deixis",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "253708954ad0f94d53da58948615f13e62dc463b4336db1487ce6ad7b463588b"
+    },
+    {
+      "id": "spatial-language-frames",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "8885b9efdfbcb60f4c71b54b0bc658537e4ab72dbb0d1eb969215aa28a84e487"
+    },
+    {
+      "id": "transliteration",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "17685e20380da863c53997869caeff5326d262f0dbd8a903e04fa5ef443f5735"
+    },
+    {
+      "id": "french-forms-of-address",
+      "domain": "language",
+      "division": "440",
+      "source_sha256": "40357793ec690e40fe4b58f830577f0859742f8238c097286c494fad771b3b33"
+    },
+    {
+      "id": "japanese-counters",
+      "domain": "language",
+      "division": "490",
+      "source_sha256": "73f4744376da59a6be3abeb2df4a8d3feaaaf4bcb587ae9f3a92127694cd65ad"
+    },
+    {
+      "id": "japanese-honorifics",
+      "domain": "language",
+      "division": "490",
+      "source_sha256": "490e7187f2b553f3251975d8f3f35ee110f46dbda7ba5de92d7424c93369974a"
+    },
+    {
+      "id": "mandarin-classifiers",
+      "domain": "language",
+      "division": "490",
+      "source_sha256": "2d72c14a4579276227b5f45a5d122bb4c403212da8ba72a783bf153a7ee0f7e1"
+    },
+    {
+      "id": "correlated-color-temperature",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "e90760c130aa061098d614a5c21e7c382158d98466e2e8999fd61c93b5f5804d"
+    },
+    {
+      "id": "illuminance",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "33d020605f3b6e8474b9b8ec7bbc4835020f0fdefdbf678470c71b54fc7e8d24"
+    },
+    {
+      "id": "luminous-exposure",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "ffb931a60fec6e58f5db5cd7d49d9f1b3432445aabe4e4780ef74aad6d9eeb47"
+    },
+    {
+      "id": "contour-interval",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "28942a4052592af9241edb7967daf16d2e5d0129b28f0c742283d64c044aa9d2"
+    },
+    {
+      "id": "hillshade",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "6c8b701120d59f19ca52206ec9cb5208ddb05d148897d7349ed182597933f247"
+    },
+    {
+      "id": "terrain-gradient",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "5dc6b01481e2608786c27a7b079c868a773f306647543930a31bea06868ef1c4"
+    },
+    {
+      "id": "clearance-fit",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "24b91df2a2718f623ebdfb926ee38b3234f42fed8a3c5eea8bdb37d527a2fc18"
+    },
+    {
+      "id": "dimensional-tolerance",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "1fc106c2bc41cf564981ffa5dd75edfc4062f390f8e640fa3b6b5842532d40fb"
+    },
+    {
+      "id": "exhibit-mount",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "a4f910c10f14821788a95525975ea4b8f622beaec9af4100ea3b85549b1ea8ab"
+    },
+    {
+      "id": "surface-roughness",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "3bfabd21c457852e7ac91bb522020904b4112ce4b7073707901bbb63b64fc42e"
+    },
+    {
+      "id": "detail-dimension",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "155d1f7d87bfda1bc632534369816913919dc2bf51f284d04d1319187e91bbc8"
+    },
+    {
+      "id": "drawing-scale",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "5ca537266d2ba7f09b465e159f91ddfa3220529f3170fa3a33e14359284a7f45"
+    },
+    {
+      "id": "exhibit-enclosure",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "82d1c0f3b683e9bf734e16622a2ffc28d6a1e0368fe70abcb8e78810068eb9bc"
+    },
+    {
+      "id": "survey-closure",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "bfbd7c272c81fc266a0a31817235970a0e7e38e7be36649d794b95fc8aaa0b0c"
+    },
+    {
+      "id": "allegorical-attribute",
+      "domain": "arts",
+      "division": "700",
+      "source_sha256": "6b5b76456e7bb17449df9e713653c9962edf5a22461e62242a2a037f4ffe607d"
+    },
+    {
+      "id": "iconographic-identification",
+      "domain": "arts",
+      "division": "700",
+      "source_sha256": "1f79b1d3e089551384252256121df97b2b1f4cbb42146b265a1c7bcebde14812"
+    },
+    {
+      "id": "designed-vista",
+      "domain": "arts",
+      "division": "710",
+      "source_sha256": "e24d25cc24edccf890b57b5c9f19ad56e2a0ba667547c018a1624dd9b117d1a2"
+    },
+    {
+      "id": "garden-circulation",
+      "domain": "arts",
+      "division": "710",
+      "source_sha256": "514122d806a4e7c43177374455487b0fab122e9e56ebdb3ca24525884aa6b7f3"
+    },
+    {
+      "id": "garden-enclosure",
+      "domain": "arts",
+      "division": "710",
+      "source_sha256": "c96f8dc90e0b3f3e570a2c83c2d14802f4d43efc35c4148b9fbf90a3943f6942"
+    },
+    {
+      "id": "architectural-elevation",
+      "domain": "arts",
+      "division": "720",
+      "source_sha256": "b993becdb1f5f7485d773dadf1e846f87427d9bb637a75150f6e3d7f84e6b814"
+    },
+    {
+      "id": "axonometric-drawing",
+      "domain": "arts",
+      "division": "720",
+      "source_sha256": "d80b455c1568f08e6a6a8afc8ca421a9281d4794bcf0a18cb0d05687146c4b80"
+    },
+    {
+      "id": "building-section",
+      "domain": "arts",
+      "division": "720",
+      "source_sha256": "784fb437c1b26d7944cb3fd4cbb81f740c00499be7e8d7e646eb4decc53123df"
+    },
+    {
+      "id": "sculptural-assemblage",
+      "domain": "arts",
+      "division": "730",
+      "source_sha256": "8fe7879e6e94a87bb5d79bf3fe02668f4a32967696c34b8f35ea12e54da410ae"
+    },
+    {
+      "id": "sculptural-cast",
+      "domain": "arts",
+      "division": "730",
+      "source_sha256": "462c5e20a06e28c8fafbc07e3785c671f9c02082ef37dcbd1151a7766b8a47b5"
+    },
+    {
+      "id": "sculptural-relief",
+      "domain": "arts",
+      "division": "730",
+      "source_sha256": "26416811f88cdbe7e16dcc3c7b2f99efe505f367b9b91e357ba5b362000590a0"
+    },
+    {
+      "id": "embroidery-ground",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "a602d344d40a34a769ddbfa140329bdec39122a969ec8fcabdd9a5bc043557a1"
+    },
+    {
+      "id": "figure-ground",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "a3b9347f65adc89d7a9ed2c04073bb800be0ad7937ce7f48ed8cab9877354472"
+    },
+    {
+      "id": "resist-dyeing",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "6f99dc17a90f7780d903d783d0658f97a416f1da66ed5bad9c956133f7009b1a"
+    },
+    {
+      "id": "visual-grouping",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "14b5fd064e30c2c35773dc1796f51c83cdcac3f9238bef8207d0e5d63fe0f85f"
+    },
+    {
+      "id": "visual-hierarchy",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "b939c749a5ae4374aaf6ec2ed43d8209672082cb10fac7db9bbfecc692cd7f73"
+    },
+    {
+      "id": "weave-structure",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "c7ad4b0c45d72ffc3949d37143759092acc795e5bac12d1386d5e1f4d9162c40"
+    },
+    {
+      "id": "narrative-cycle",
+      "domain": "arts",
+      "division": "750",
+      "source_sha256": "2a80c0960da7497fa531ee3fb5fb6408f97b54adf2588674e28da9b850fbd821"
+    },
+    {
+      "id": "painting-glaze",
+      "domain": "arts",
+      "division": "750",
+      "source_sha256": "eab355e8ca435235eee4c315834b6a8796479b8eec10742fa935691c5cf685d3"
+    },
+    {
+      "id": "pentimento",
+      "domain": "arts",
+      "division": "750",
+      "source_sha256": "94f9198b3b58f3f80f0b5c81a9301aa3242240b158859b33a01d53fb9c528107"
+    },
+    {
+      "id": "underdrawing",
+      "domain": "arts",
+      "division": "750",
+      "source_sha256": "01fb3d8c42ab4d174b767c92f9d0960cd3207f2276ea02bfa471287a6baa9437"
+    },
+    {
+      "id": "intaglio-mark",
+      "domain": "arts",
+      "division": "760",
+      "source_sha256": "1ac12f92f075938634fc5cfe2ef6fc9e98e1c582b489f395511ff3cb7c0896a7"
+    },
+    {
+      "id": "planographic-printing",
+      "domain": "arts",
+      "division": "760",
+      "source_sha256": "6f2ee14012a20d7dcaa349f51b71edcfd955f321ca40353514643a19cf7a8a37"
+    },
+    {
+      "id": "relief-printing",
+      "domain": "arts",
+      "division": "760",
+      "source_sha256": "22ac04c3b204365fa45451f33846af0b1f3d8dc48506bc39b8044de27ad82212"
+    },
+    {
+      "id": "camera-exposure",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "5bb313892c4005c4cf2c9e272fa40c419de56d9d2e661fb91f3a7aefb0c4f8d8"
+    },
+    {
+      "id": "contact-sheet",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "ba8604cd70a94ac4bc502139c056bdfbaad5b98bb9e4ddb3e26c4acd70740998"
+    },
+    {
+      "id": "depth-of-field",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "1f9a8ca5e6e5e832a2812fc78e26cbea597833f476ca153c9fef058dd0ff4e39"
+    },
+    {
+      "id": "motion-blur",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "fdb3a9902feb675a23feae56157872f838705e878ce7e5978697917eeeaf2476"
+    },
+    {
+      "id": "photographic-crop",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "150d6bf904e9df793ca7ea3b1b72ffcb99b3eeac5ffefe20de6c9808dec75e3a"
+    },
+    {
+      "id": "photographic-polarity",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "a3e406b443067ed2029df67abf2e3b1a88e8ae85a886662aeb105f226db09b0f"
+    },
+    {
+      "id": "instrument-transposition",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "ad5cddbbdf68c68c5d787ac9e6fec36c417ef10022db8dde91fd2c0ae651fe28"
+    },
+    {
+      "id": "instrumental-register",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "92fd5b69087542019ad72f2c51320ec5cf044803664c99d21c45ce0c87a59375"
+    },
+    {
+      "id": "melodic-contour",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "e8da0df3475326d2d49da141008d89c0a27bee42a9f018954a750df1a1f4f85a"
+    },
+    {
+      "id": "musical-meter",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "72d4a7a945d7caa73e9f2880c598b00311ca40a4f121b72b8dfdc92c5b859dbc"
+    },
+    {
+      "id": "musical-pulse",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "c9f6e6540830ddeca1bcf820f28bd96cb0ddbb9e6110b2623122c0d201173fe5"
+    },
+    {
+      "id": "musical-tempo",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "ede5837757d2300f53f1f02bba389e4cc86aafee89c49eb96c89a9c9598ad9fe"
+    },
+    {
+      "id": "musical-texture",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "b615c2e774e8a307b2f79388bdaca78fc7ad7632cb9ef902ef18b2875f6f0193"
+    },
+    {
+      "id": "timbre",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "8c215fc1a952dbf03d38c823bc0ccc450a2eb6c2564980a52e75602339ef981d"
+    },
+    {
+      "id": "tuning-reference",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "03c980bb58c7c6804e122e6e341a5fa0fc2acdc90c596cdc3a6b32b87ba4599d"
+    },
+    {
+      "id": "elimination-bracket",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "f4797cb29947f6ccc66050b6ed6879bde15b05fc568d9242d896e130538c32df"
+    },
+    {
+      "id": "game-scoring",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "5d35c3750646ebc091b36105bdded4866620186904c01f67db63b134acefa62a"
+    },
+    {
+      "id": "offscreen-space",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "f9261149277fa11df9bed1b91bfb462a2412328877dcd5ac4bdeb7a1890d295f"
+    },
+    {
+      "id": "opening-advantage",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "9a3cd2facb4bb7ffc684ff0a654c7835e8ea1fb21e5a83bfffc4c9210260f4d1"
+    },
+    {
+      "id": "prompt-book",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "dcdc35ee79a896da13472f72061ce860f579537a515b490952c7109d51cb3b8e"
+    },
+    {
+      "id": "screen-direction",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "c56ef09e508427b3eb6146cc5713a6363f2cbbec18ee256c297b85957f0d5e74"
+    },
+    {
+      "id": "shot-scale",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "e299be4698b23039fddb4793d7800e226f3037eff6795431a7470beea48f7cfb"
+    },
+    {
+      "id": "stage-crossing",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "53c2b00fa7015e4f2f7dee0b3ef7b0ba02541b1d726e35da567a711d5aeecaab"
+    },
+    {
+      "id": "theatre-sightline",
+      "domain": "arts",
+      "division": "790",
+      "source_sha256": "6d60beda8772cc1f76c7c8e850cdca1dac7d00f92b77ad9a3ba3fba522f7ae8a"
+    },
+    {
+      "id": "apparatus-silence",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "cd2df05ef96e7b5a457d7137e0a61f1adfe010915a5867349e5c01ad94e09010"
+    },
+    {
+      "id": "ballad-variation",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "269e9e932ea31439bfcea30d71df185d79fcb6f346abdce4ccccc508812e8288"
+    },
+    {
+      "id": "book-dedication",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "3d9b2fff0736f82007c1b222cd044742a2bb15b3a3930bb719f663fddd08d87d"
+    },
+    {
+      "id": "caesura",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "df09e039d33af4070eac7cafa2f0f487ae6b5603fabd5fa2320b0960e39fe8f8"
+    },
+    {
+      "id": "dramatic-aside",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "3e0f3456d1a19feb00c37eb459829bfda45c57963444ec41c5162514ca019afd"
+    },
+    {
+      "id": "dramatic-irony",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "8f967e9dabb744b916e17a953f7662da3da766b2def406278106e6719117c095"
+    },
+    {
+      "id": "enjambment",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "8be988a6f736479b1ead5f1d4fc8b263fec5b3b3f20bb6a5e9254d6b179c57c5"
+    },
+    {
+      "id": "epistolary-time",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "564fc9e7b19e290fe9d0ac6c5dbe3d3ceb37b7795865ad607707a2e1ce015152"
+    },
+    {
+      "id": "fable-moral",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "7aba1b65a1e5d8057e3dbc0d86ebefef8034b7ad17575cd1c2bd870097b23a03"
+    },
+    {
+      "id": "foreshadowing",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "73516baf9bb8d6d7a80f93c670b4d2adff54ec3f1401c505de15f26581ecad95"
+    },
+    {
+      "id": "found-manuscript",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "fc495c6de63a2f2358a24799c91bdae0c2f972249852b9996d964fb780954e09"
+    },
+    {
+      "id": "literary-epigraph",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "7dcfba2a27bb15995322f7fe434b4f8aa3ab5f5cc4fe0c005764018fd6daba49"
+    },
+    {
+      "id": "literary-pseudonym",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "4043e3956d91490e15d72c37f9b58f93736fe060906a1776312210f8472d8cfa"
+    },
+    {
+      "id": "manuscript-stemma",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "1c595865ee46386c515f135f13cd1d2c5298a8ae8b9bb1342a19e80f08e40c39"
+    },
+    {
+      "id": "multiple-correspondents",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "6eca141183f56a3f97ff109b401b4d7d05c42d58d66ee3042aaa788b3adbc531"
+    },
+    {
+      "id": "narrative-closure",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "9ae54c0e8c6fad24b746c050b719647b1a2f6f3080143dd9d2896c1579943e17"
+    },
+    {
+      "id": "narrative-recognition",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "e8a54d67de46ca2e3a9a678f7c3470589acfa17432bffdd3a24619b24430c299"
+    },
+    {
+      "id": "oral-formula",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "fa1e8452f45cb2a9f8adba4ad4db82fc5a914fecb6bcb84c53c5be1a2943e105"
+    },
+    {
+      "id": "parable-comparison",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "084f0a6a0a8844111a4b13f09b9adbfa966a86806afd98446876e00d38b7a837"
+    },
+    {
+      "id": "refrain-variation",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "0737cb7445b46a53a42e719d3844461e431a93186cf3e56f254c33ec9babc45a"
+    },
+    {
+      "id": "rhetorical-exemplum",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "b9b1f72f10eb65c83735a3778fe53c68d91566277df6a9aa091be58c52c8d54d"
+    },
+    {
+      "id": "soliloquy",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "76ef40341522d706d111a3a9f6e5efa7ec4f99cf44a8dd87efdc34497cea43ca"
+    },
+    {
+      "id": "tale-type",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "ef809fdd5e07c0b66423bbc935bf7f2044b43ad78a1ab6471aece41646435718"
+    },
+    {
+      "id": "textual-supplement",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "83d2570f27a3e041a94af3c800f57bb61e9604b4fac8d8329c5eef7be30dd5f8"
+    },
+    {
+      "id": "expedition-log",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "e944e747ff35a30df4a973b91b2c6e3a7fb25cb530092e257bf40487888273fc"
+    },
+    {
+      "id": "first-attestation",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "5b3883053969e0581663fb4bc132ca5009c1c0179a4eee587338c3cedef9904c"
+    },
+    {
+      "id": "historical-itinerary",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "5b5742de0c4c812242e7980f20920cd18ed7b8f4ef93b238bc4a13dc0b43610f"
+    },
+    {
+      "id": "historical-measures",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "4e56eee4b9db6ec1a35550782bf01343720c7d1fbf672613d3859095ece0d9ec"
+    },
+    {
+      "id": "historical-wage-equivalent",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "d1d1768ff1dfb05ce69bdc0df3dbca5b0dbba9a03e117a5367243cf5540b132f"
+    },
+    {
+      "id": "historical-worth",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "5294cd72055c8c3c79dbe789a2e7b769c60a78b5eecb88065eb40595232c3ee0"
+    },
+    {
+      "id": "record-survival-bias",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "e162c7c745f93186ed120e772406ca3052e1232e2598a96e05d40fbb25a40c55"
+    },
+    {
+      "id": "travel-testimony",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "bcdac1544914b5e6227be0918f4530a7b1b08ffa8fc2ca4bb4ab26344f2b17dc"
+    },
+    {
+      "id": "boundary-crossing",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "2e13104632c98e3db82da3af37d2d1c8193de9e9b4734c7ae9e191a9ae4435ff"
+    },
+    {
+      "id": "conformal-projection",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "bc54187ca6291c620a526b162b798d78f1cf655c157988a9cd3ea27936263877"
+    },
+    {
+      "id": "distance-buffer",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "99be4c9a6c9920ad9d7e906ceba7e68797bb6b8ec8ae752dafda27d5059e4147"
+    },
+    {
+      "id": "enclave-exclave",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "5bab4c8bd15afb5773db3a103dfbaf5fa721b3b4d24706a11065d2a0196db0c0"
+    },
+    {
+      "id": "equal-area-projection",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "0f7a9122d0b3172f606d98599e680b93fd7a35e90aba89e78e046039cdd2ef7f"
+    },
+    {
+      "id": "geographic-hierarchy",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "3a50d43737bf51666639c7c9624ed1f743d1382d0ffecd666f1b8d83c3f6ecce"
+    },
+    {
+      "id": "map-georeferencing",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "af72072f6d99a128e769ebaaa416a57d5f94c04c85783752a44349bd1ef73f2b"
+    },
+    {
+      "id": "map-neatline",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "b6616e9557bcb3d98ad1265bd5728cfb7b7f91ce8e5d9917272a71d3de3e7b1f"
+    },
+    {
+      "id": "map-position-uncertainty",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "24ad3dd078ac32c0c7df43f052064c9811d8785a81198b74a0227e9cf2c74618"
+    },
+    {
+      "id": "migration-interval",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "72d0f5fdb13d7a5e4d7912eee17f42607bcc3d9099216729538ff59897245302"
+    },
+    {
+      "id": "migration-matrix",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "86cb836ac36d4ba889562708c499de06809cf645bbbaabd04c835d61546499db"
+    },
+    {
+      "id": "network-direction",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "b5344c661e61d24e9067e1d295fe94dc7bb81754de3870b387cfc84f381a2902"
+    },
+    {
+      "id": "network-junction",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "e75f59e1047df91047f6a1fc4254a2e0eca4161c249ad936374c1c81204cfb01"
+    },
+    {
+      "id": "rhumb-line",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "6d74dcaecb6b4881366628f0aa2be5c36a5e4a8ab4605df6d0b7d697fb47ff66"
+    },
+    {
+      "id": "genealogical-linkage",
+      "domain": "history",
+      "division": "920",
+      "source_sha256": "e910bca63cc99730c374d084288216051468802f2ce9f154750cd2fdd0b5bea4"
+    },
+    {
+      "id": "life-writing",
+      "domain": "history",
+      "division": "920",
+      "source_sha256": "63abd34f0c230677172be860a5acc2b476d92fb03c13e8c431a3a32da0c4c9f8"
+    },
+    {
+      "id": "prosopography",
+      "domain": "history",
+      "division": "920",
+      "source_sha256": "8cea6b85eeae22bc1663c8a4d5bb42d8275acaca05fd5c8956446047932de058"
+    },
+    {
+      "id": "archaeological-deposit-date",
+      "domain": "history",
+      "division": "930",
+      "source_sha256": "3c501fb0fb780e79fede5e25c510992bb2755693d874220c0afdd8822db9c815"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-rule-of-life",
+    "title": "What does the schedule tell us about the practice?",
+    "reader": "A docent comparing a community rule with the daily records of one house.",
+    "method": "Identify the practice named by the community. Compare the particular arrangement with its description. Separate a general model, a local schedule and an account of actual participation.",
+    "limit": "The stated sources are examples from particular Christian communities. The inquiry concerns documented arrangements and leaves personal experience and spiritual standing open.",
+    "checks": [
+      {
+        "id": "practice",
+        "operation": "same",
+        "observed": "Practice identified in the record",
+        "criterion": "Practice in the description",
+        "senses": [
+          "sense:monastic-common-life/common-task",
+          "sense:daily-office/office-name",
+          "sense:spiritual-retreat/retreat-framework",
+          "sense:governance-obligation-compliance/obligation"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "includes",
+        "observed": "Details documented",
+        "criterion": "Detail needed for the claim",
+        "senses": [
+          "sense:monastic-common-life/work-rotation",
+          "sense:daily-office/office-order",
+          "sense:spiritual-retreat/retreat-continuity",
+          "sense:organization-role-authority/responsibility"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "guest-week",
+      "question": "Does the record document weekly rotation in the guest house?",
+      "observations": "The house describes hospitality as shared work. Its general rule mentions guests. An undated list names two hosts but gives no turns.",
+      "proposal": "The evidence shows weekly rotation.",
+      "rival": "The evidence shows a duty without a rotation.",
+      "inputs": {
+        "practice": {
+          "sense": "sense:monastic-common-life/common-task",
+          "observed": "guest service",
+          "criterion": "guest service",
+          "reason": "The assignment must belong to the guest house."
+        },
+        "evidence": {
+          "sense": "sense:monastic-common-life/work-rotation",
+          "observed": [
+            "host names",
+            "rule"
+          ],
+          "criterion": "weekly roster",
+          "reason": "Named hosts alone do not establish the interval."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:vocation-rule-of-life/rule-of-life",
+          "reason": "A rule of life can organize a practice without allocating each turn."
+        }
+      ],
+      "judgment": "The documents support guest service. The frequency remains open.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "host names",
+          "rule",
+          "weekly roster"
+        ],
+        "evidence": "A dated house roster assigns different hosts for three successive weeks.",
+        "judgment": "Rotation is documented for those weeks. Later practice needs its own record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "dusk-book",
+      "question": "Does this program document the named evening office?",
+      "observations": "The schedule calls the service Vespers. Its page supplies the order the local catalog uses to distinguish the office from a meditation. A prayer circle meets afterward.",
+      "proposal": "The schedule documents the evening office.",
+      "rival": "The heading belongs to an independent devotion.",
+      "inputs": {
+        "practice": {
+          "sense": "sense:daily-office/office-name",
+          "observed": "Vespers",
+          "criterion": "Vespers",
+          "reason": "The catalog describes a named part of the cycle."
+        },
+        "evidence": {
+          "sense": "sense:daily-office/office-order",
+          "observed": [
+            "office order",
+            "late meeting"
+          ],
+          "criterion": "office order",
+          "reason": "The form separates two services close in time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prayer-devotional-address/devotional-address",
+          "reason": "Prayerful address occurs in more than one gathering."
+        }
+      ],
+      "judgment": "The heading and order agree in the program. Attendance is a separate matter.",
+      "revision": {
+        "check": "practice",
+        "field": "observed",
+        "value": "independent devotion",
+        "evidence": "A revised heading identifies an independent devotion that borrows the office order.",
+        "judgment": "The borrowed pattern remains visible. The organizers identify a different gathering."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "home-sequence",
+      "question": "Does the archive identify one retreat in daily life across the term?",
+      "observations": "A brochure names a guided retreat in daily life. Its meeting sheets are not linked to the term plan. The archive looks for a shared program identifier across the meetings.",
+      "proposal": "A single sequence is established.",
+      "rival": "The meetings may belong to unrelated programs.",
+      "inputs": {
+        "practice": {
+          "sense": "sense:spiritual-retreat/retreat-framework",
+          "observed": "daily-life retreat",
+          "criterion": "daily-life retreat",
+          "reason": "The named arrangement allows participants to remain home."
+        },
+        "evidence": {
+          "sense": "sense:spiritual-retreat/retreat-continuity",
+          "observed": [
+            "meeting dates"
+          ],
+          "criterion": "common identifier",
+          "reason": "Dates alone cannot distinguish several concurrent groups."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/schedule",
+          "reason": "A schedule gives dates without necessarily showing what binds the events."
+        }
+      ],
+      "judgment": "The brochure names the practice. The archival link remains missing.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "meeting dates",
+          "common identifier"
+        ],
+        "evidence": "A register ties the entire sequence to one program identifier.",
+        "judgment": "The file documents a single scheduled retreat. It has no record of individual completion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shared-steward",
+      "question": "Did the museum name someone to carry out its weekly inventory duty?",
+      "observations": "The museum charter requires a weekly inventory. Minutes name a steward but list only keys and room bookings among the steward's duties.",
+      "proposal": "The duty has a documented assignee.",
+      "rival": "The obligation is recorded without an assignment.",
+      "inputs": {
+        "practice": {
+          "sense": "sense:governance-obligation-compliance/obligation",
+          "observed": "weekly inventory",
+          "criterion": "weekly inventory",
+          "reason": "The requested evidence concerns this particular duty."
+        },
+        "evidence": {
+          "sense": "sense:organization-role-authority/responsibility",
+          "observed": [
+            "keys",
+            "bookings"
+          ],
+          "criterion": "inventory assignment",
+          "reason": "An office title alone cannot allocate a specific responsibility."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:monastic-common-life/monastic-office",
+          "reason": "A formal role needs a link to its assigned work."
+        }
+      ],
+      "judgment": "The charter establishes a duty. The minutes leave its assignment open.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "keys",
+          "bookings",
+          "inventory assignment"
+        ],
+        "evidence": "An attached instruction assigns weekly inventory to the named steward.",
+        "judgment": "The duty and assignment now align. A completed register would be needed to show performance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

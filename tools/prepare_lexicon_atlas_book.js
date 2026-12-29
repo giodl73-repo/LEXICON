@@ -65,7 +65,9 @@ function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
       assert(id && !routed.has(id) && !table.includes("</article>"), "bad Table route " + head);
       routed.add(id);
       const links = [...usage.owners.get(id).links];
-      const [example, { question }] = links.find(([, l]) => l.tests.length) || links[0];
+      const tested = links.find(([, l]) => l.tests.length);
+      assert(tested, "missing tested example " + id);
+      const [example, { question }] = tested;
       featured.set(id, casePages.get(example));
       const list = (role, tested) => {
         const matches = links.filter(([, l]) => !!l.tests.length === tested);
@@ -106,10 +108,10 @@ ${slice.map(line).join("\n")}
 <h2>Find a Table</h2><p class="at-print-letters">${letters}</p>
 <p>Choose a letter, then a title. The index gives a page in each book. From a Table, follow the index link beside the worked question to return.</p>
 <h2>Four ways into the collection</h2><ul>
-<li>${visit("voter-turnout", "Voter turnout")} · Whose votes and which population count?</li>
-<li>${visit("french-elision", "French elision")} · Why does the article change before some silent initials?</li>
-<li>${visit("percentile-rank", "Percentile ranks")} · What happens to the students who tie?</li>
-<li>${visit("service-recovery", "Service recovery")} · Did the visitor get the promised seat?</li>
+<li>${visit("relief-printing", "Relief printing")} · Which face printed the river?</li>
+<li>${visit("enjambment", "Enjambment")} · Where did the poet end the line?</li>
+<li>${visit("equal-area-projection", "Equal-area maps")} · Which island is bigger?</li>
+<li>${visit("kin-address", "Kin words")} · Does Auntie signal kinship or courtesy?</li>
 </ul>
 <p>For related concepts, explore the <a href="#${target("print-pointer-heading")}">pointer index</a>.
 Each Table lists pages in the companion <strong>Lexicon Reader</strong>. Test marks a comparison and Context marks a supporting use.

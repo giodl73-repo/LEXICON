@@ -1,0 +1,237 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "weigh-the-witnesses",
+    "title": "How much agreement does the apparatus establish?",
+    "reader": "An editor reconstructing how competing readings reached the page.",
+    "method": "Name the relationship claimed for the witnesses. Check for evidence that can separate it from coincidental agreement or editorial intervention. Keep the inference distinct from the transcribed words.",
+    "limit": "An apparatus represents an editor's selection and conventions. Absent entries may need explicit interpretation and a family tree remains a hypothesis.",
+    "checks": [
+      {
+        "id": "relation",
+        "operation": "same",
+        "observed": "Relationship recorded",
+        "criterion": "Relationship claimed",
+        "senses": [
+          "sense:apparatus-silence/reporting-convention",
+          "sense:textual-supplement/supply-basis",
+          "sense:manuscript-stemma/witness-filiation",
+          "sense:conceptual-dispute/verbal-dispute"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "includes",
+        "observed": "Clues in the record",
+        "criterion": "Evidence distinguishing the claim",
+        "senses": [
+          "sense:apparatus-silence/witness-extent",
+          "sense:textual-supplement/parallel-fit",
+          "sense:manuscript-stemma/shared-innovation",
+          "sense:ambiguity-vagueness/contextual-standard"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "missing-siglum",
+      "question": "Can the editor count the unlisted copy L with the printed verb?",
+      "observations": "The notes list every dissenting verb and leave agreement implicit. L belongs to the collation but its only record here is a cover image.",
+      "proposal": "Omission supports agreement by L.",
+      "rival": "The surviving extent still needs checking.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:apparatus-silence/reporting-convention",
+          "observed": "departures only",
+          "criterion": "departures only",
+          "reason": "The key says that a present witness is named here only when its verb differs."
+        },
+        "basis": {
+          "sense": "sense:apparatus-silence/witness-extent",
+          "observed": [
+            "cover"
+          ],
+          "criterion": "passage present",
+          "reason": "Coverage of this line determines whether silence has a meaning."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:textual-variant/lacuna",
+          "reason": "A gap can remove a witness from a comparison at a single place."
+        }
+      ],
+      "judgment": "The convention fits. A cover does not establish the survival of this line.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "cover",
+          "passage present"
+        ],
+        "evidence": "A folio inventory confirms the verb survives and was included in the editor's comparison.",
+        "judgment": "Under this key L can be counted provisionally with the printed verb."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "missing-port",
+      "question": "Is the port name supplied from a matching witness?",
+      "observations": "The apparatus credits a second copy for the port name. Its words immediately before and after the gap match. The printed list of abbreviations assigns the note to that witness.",
+      "proposal": "The editor used another witness at this passage.",
+      "rival": "The name comes from a conjecture.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:textual-supplement/supply-basis",
+          "observed": "parallel witness",
+          "criterion": "parallel witness",
+          "reason": "The annotation should name a source of the actual reading."
+        },
+        "basis": {
+          "sense": "sense:textual-supplement/parallel-fit",
+          "observed": [
+            "matching flanks"
+          ],
+          "criterion": "matching flanks",
+          "reason": "Corresponding neighbors locate the passage in both copies."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:critical-edition/conjectural-emendation",
+          "reason": "An editorial conjecture can be persuasive even without an attested reading."
+        }
+      ],
+      "judgment": "The citation and alignment support a witness-based supplement.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "conjecture",
+        "evidence": "An erratum to the list of abbreviations identifies the sign as a conjecture. The second copy has the same flanking words but no port name.",
+        "judgment": "The parallel locates the gap. The proposed port name is editorial."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "double-omission",
+      "question": "Does the shared omission distinguish a family of copies?",
+      "observations": "Two damaged texts appear to share a copying ancestor. Both skip between identical endings. The project requires a distinctive change unlikely to occur independently.",
+      "proposal": "The branch has a diagnostic innovation.",
+      "rival": "Independent skipping remains a ready explanation.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:manuscript-stemma/witness-filiation",
+          "observed": "common source",
+          "criterion": "common source",
+          "reason": "The catalog proposes an intermediate source for both."
+        },
+        "basis": {
+          "sense": "sense:manuscript-stemma/shared-innovation",
+          "observed": [
+            "repeated ending"
+          ],
+          "criterion": "rare shared addition",
+          "reason": "An easily repeated omission fails the project's stricter test."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:testimony-dependence/transmission-chain",
+          "reason": "Several reports can descend from one chain of transmission."
+        }
+      ],
+      "judgment": "The omission alone is a weak diagnostic under the stated test.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "repeated ending",
+          "rare shared addition"
+        ],
+        "evidence": "A second locus reveals the same unusual added sentence in both copies and nowhere else in the collation.",
+        "judgment": "The additional reading supports a common branch. Borrowing between exemplars remains possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-indexers",
+      "question": "Do two indexers disagree only about what to call a copy?",
+      "observations": "One indexer says complete and another says fragment. The first counts surviving text and the second surviving leaves. Here a purely verbal dispute requires one test and different labels. The review asks for a glossary to compare their terms.",
+      "proposal": "They use different names for the same judgment.",
+      "rival": "They apply different coverage standards.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:conceptual-dispute/verbal-dispute",
+          "observed": "different rules",
+          "criterion": "common rule",
+          "reason": "A verbal dispute depends on agreement about the underlying case."
+        },
+        "basis": {
+          "sense": "sense:ambiguity-vagueness/contextual-standard",
+          "observed": [
+            "text rule",
+            "leaf rule"
+          ],
+          "criterion": "shared glossary",
+          "reason": "A shared glossary makes it possible to compare the stated meanings."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:apparatus-silence/reporting-convention",
+          "reason": "An unspoken reporting rule can turn an apparent agreement into a disagreement."
+        }
+      ],
+      "judgment": "The labels refer to different tests. The discrepancy goes beyond wording.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "text rule",
+          "leaf rule",
+          "shared glossary"
+        ],
+        "evidence": "A shared glossary is found. It describes both tests as separate options without prescribing one.",
+        "judgment": "The common document clarifies the choice. The indexers still use different rules."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

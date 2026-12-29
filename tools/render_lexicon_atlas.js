@@ -5,6 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { loadCollection, clause } = require("./build_lexicon_atlas");
 const { atlasUsage, readerOrder } = require("./lexicon_atlas_usage");
+const { fragment, linkSenses } = require("./link_lexicon_atlas_senses");
 const { renderCoverage } = require("./render_lexicon_atlas_coverage");
 const { prepareCollectionBook } = require("./prepare_lexicon_atlas_book");
 const { read, sha, digest, loadReference } = require("./lexicon_atlas");
@@ -33,7 +34,7 @@ function render(directory) {
 
   const sense = ({ sense: ref, reason }) => {
     const entry = catalog.senses.get(ref);
-    return `<li><a href="${href(entry.owner.file)}" title="${esc(entry.owner.title)}" data-sense="${esc(ref)}">${esc(title(entry.title))}</a> ${esc(reason)}</li>`;
+    return `<li><a href="${href(entry.owner.file)}${fragment(ref)}" title="${esc(entry.owner.title)}" data-sense="${esc(ref)}">${esc(title(entry.title))}</a> ${esc(reason)}</li>`;
   };
   function trace(t, name) {
     return `<details class="at-trace"><summary>${name} trace · ${t.state}</summary>
@@ -45,7 +46,9 @@ function render(directory) {
   const sidebar = [];
   const articles = [];
   const usage = atlasUsage(catalog, guides);
+  const captions = linkSenses({ directory, catalog, usage, href, title, esc });
   const waveCount = number => [...usage.cases.values()].filter(c => c.wave === number).length;
+  const transferCount = wave => [...usage.transfers].filter(id => usage.cases.get(id).wave === wave).length;
   const topics = collection.sections.map(s => {
     const count = s.guides.reduce((n, id) => n + guides.get(id).results.length, 0);
     return `<option value="topic-${collection.sections.indexOf(s)}">${esc(s.title)} · ${count}</option>`;
@@ -61,7 +64,7 @@ function render(directory) {
       assert.equal(receipt.reading, sha(read(`guides/atlas/${id}.md`)));
       const guidePage = href(`guides/atlas/${id}.md`);
       const items = [];
-      const transferCase = results.find(r => usage.transfers.has(r.item.id))?.item;
+      const transfers = results.filter(r => usage.transfers.has(r.item.id)).map(r => r.item);
       for (const { item, base, revision, senses } of results) {
         const saved = receipt.cases.find(c => c.id === item.id);
         assert.equal(base.sha256, saved.initial.sha256);
@@ -80,7 +83,7 @@ function render(directory) {
           const field = key => marker && changed === key ?
             `<span class="at-old">${esc(label(c[key]))}</span><span class="at-revised"><span class="at-arrow"> → </span><strong>${esc(label(rev[key]))}</strong></span>` :
             esc(label(c[key]));
-          return `<tr${marker ? ' class="at-affected"' : ""}><th scope="row">${title(rule.id)}<small>${esc(clause(rule)[1])}</small></th>
+          return `<tr${marker ? ' class="at-affected"' : ""}><th scope="row">${title(rule.id)}<small>${esc(clause(rule)[1])}${rule.unit ? " · " + esc(rule.unit) : ""}</small></th>
 <td data-column="Observed">${field("observed")}</td><td data-column="Required">${field("criterion")}</td>
 <td data-column="Result">${state(c.outcome)}${marker ? `<span class="at-revised"> → ${state(rev.outcome)}</span>` : ""}</td></tr>`;
         }).join("");
@@ -88,15 +91,15 @@ function render(directory) {
           const [input, test, criterion, unit] = clause(r);
           return `<tr><th scope="row">${title(r.id)}</th><td>${esc(input)}</td><td>${test}</td><td>${esc(criterion)}</td><td>${esc(unit)}</td></tr>`;
         }).join("");
-        const isTransfer = transferCase?.id === item.id;
-        const route = !transferCase ? "" : isTransfer ?
-          `<span class="at-bridge">Transfer case · Checks use earlier Tables</span>` :
-          `<a class="at-bridge" href="#${transferCase.id}">Try the transfer case →</a>`;
+        const isTransfer = usage.transfers.has(item.id);
+        const route = (isTransfer ? `<span class="at-bridge">Transfer case · Checks use earlier Tables</span>` : "") +
+          transfers.filter(t => t.id !== item.id).map(t =>
+            `<a class="at-bridge" href="#${t.id}">${transfers.length === 1 ? "Try the transfer case" : "Transfer · " + esc(title(t.id))} →</a>`).join("");
         const transfer = results.filter(row => row.item.id !== item.id).map(row =>
           `<li><a href="#${row.item.id}">${esc(row.item.question)}</a></li>`).join("");
         const search = [section.title, recipe.title, item.question, item.observations, item.proposal, item.rival,
-          ...senses.flatMap(ref => [ref, catalog.senses.get(ref).title, catalog.senses.get(ref).owner.title])].join(" ");
-        items.push(`<a href="#${item.id}" data-case="${item.id}" data-wave="${usage.waveOf.get(id)}" data-transfer="${isTransfer}" data-topic="topic-${collection.sections.indexOf(section)}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
+          ...senses.flatMap(ref => [ref, catalog.senses.get(ref).title, catalog.senses.get(ref).owner.title, captions.questions.get(ref)])].join(" ");
+        items.push(`<a href="#${item.id}" data-case="${item.id}" data-wave="${usage.waveOf.get(id)}" data-transfer="${isTransfer}" data-result="${base.state}-${revision.state}" data-topic="topic-${collection.sections.indexOf(section)}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
         articles.push(`<article class="at-case" id="${item.id}" tabindex="-1" aria-labelledby="q-${item.id}">
 <div class="at-path"><span>${esc(section.title)}</span><span>${esc(name)} · ${index} / ${all.length}</span></div>
 <h2 id="q-${item.id}">${esc(item.question)}</h2>
@@ -155,13 +158,23 @@ ${index < all.length ? `<a href="#${all[index].item.id}">${title(all[index].item
 <input id="at-query" type="search" autocomplete="off" placeholder="Search the Atlas">
 <select id="at-scope" aria-label="Filter cases by wave or subject">
 <option value="">All collections · ${all.length}</option>
-<option value="3">New in Wave 3 · ${waveCount(3)}</option>
-<option value="transfer">Wave 3 transfer cases · ${usage.transfers.size}</option>
+<option value="4">New in Wave 4 · ${waveCount(4)}</option>
+<option value="transfer-4">Wave 4 transfers · ${transferCount(4)}</option>
+<option value="transfer">All transfers · ${usage.transfers.size}</option>
+<option value="transfer-3">Wave 3 transfers · ${transferCount(3)}</option>
+<option value="3">Wave 3 · ${waveCount(3)}</option>
 <option value="2">Wave 2 · ${waveCount(2)}</option>
 <option value="1">Wave 1 · ${waveCount(1)}</option>
 <optgroup label="By subject">${topics.join("")}</optgroup>
 </select>
-<div><output for="at-query at-scope" id="at-count" aria-live="polite">${all.length} cases</output> <button type="button" id="at-reset">Clear</button></div></div>
+<select id="at-result" aria-label="Filter cases by check results">
+<option value="">Any check results</option>
+<option value="incomplete-complete">All checks pass after the change</option>
+<option value="complete-incomplete">Lose support after the change</option>
+<option value="incomplete-incomplete">Stay incomplete</option>
+${all.some(r => r.base.state === "complete" && r.revision.state === "complete") ? '<option value="complete-complete">All checks pass both times</option>' : ""}
+</select>
+<div><output for="at-query at-scope at-result" id="at-count" aria-live="polite">${all.length} cases</output> <button type="button" id="at-reset">Clear</button></div></div>
 <nav aria-label="Cases by recipe" id="at-links">${sidebar.join("")}</nav></details>
 <a class="at-all" href="${indexPage}">Read the complete index →</a>
 </aside>
@@ -179,7 +192,7 @@ ${articles.join("\n")}
   fs.writeFileSync(path.join(directory, "atlas.html"), body);
   fs.writeFileSync(path.join(directory, "assets", "atlas-coverage.js"),
     read("volumes/01-structure-quantity-choice/proof-set-atlas-coverage.js").replace(/\r\n/g, "\n"));
-  fs.writeFileSync(path.join(directory, "coverage.html"), renderCoverage({ catalog, ledger, esc, href, usage }));
+  fs.writeFileSync(path.join(directory, "coverage.html"), renderCoverage({ catalog, ledger, esc, href, usage, ...captions }));
   const book = path.join(directory, "book.html");
   fs.writeFileSync(book, prepareCollectionBook(fs.readFileSync(book, "utf8").replace(/\r\n/g, "\n"), catalog, ledger.counts,
     usage, readerOrder(guides).casePages, esc));

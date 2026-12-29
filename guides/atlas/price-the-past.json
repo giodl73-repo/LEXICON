@@ -1,0 +1,250 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "price-the-past",
+    "title": "What could this historical sum buy?",
+    "reader": "A local historian explaining an old account without a misleading modern equivalent.",
+    "method": "State what one unit represents in this place and period. Require a matched quotation and the conversion information appropriate to the question. Report the comparison with its original unit.",
+    "limit": "These illustrations concern invented historical accounts. They recover specific ratios under the stated assumptions. A present-day valuation would need a new question and evidence.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis of the supplied value",
+        "criterion": "Basis requested",
+        "senses": [
+          "sense:historical-worth/worth-question",
+          "sense:historical-wage-equivalent/historical-day",
+          "sense:historical-measures/measure-commodity",
+          "sense:cost-price-value-return/price"
+        ]
+      },
+      {
+        "id": "inputs",
+        "operation": "covers",
+        "observed": "Information supplied",
+        "criterion": "Information needed for the comparison",
+        "senses": [
+          "sense:historical-worth/historical-benchmark",
+          "sense:historical-wage-equivalent/workday-price",
+          "sense:historical-measures/measure-equivalent",
+          "sense:statistical-summary-interval/median"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "bakers-gift",
+      "question": "Could the town gift buy fifty standard loaves at that market?",
+      "observations": "The gift was 100 tokens. A loaf quotation of two tokens comes from a wholesale market in the same week. The label asks about the local retail counter.",
+      "proposal": "The quotation supports fifty retail loaves.",
+      "rival": "The price belongs to another market level.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:historical-worth/worth-question",
+          "observed": "wholesale",
+          "criterion": "retail",
+          "reason": "The intended equivalent concerns a consumer purchase."
+        },
+        "inputs": {
+          "sense": "sense:historical-worth/historical-benchmark",
+          "observed": [
+            "gift",
+            "loaf price",
+            "week"
+          ],
+          "criterion": [
+            "gift",
+            "loaf price",
+            "week"
+          ],
+          "reason": "A matched item, period and sum support the division."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:consumer-price-basket/consumer-coverage",
+          "reason": "The relevant buyers determine which prices belong in a comparison."
+        }
+      ],
+      "judgment": "The arithmetic gives fifty at the wholesale price. Retail access remains open.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "retail",
+        "evidence": "A shop register confirms a retail price of two tokens for the same loaf that week.",
+        "judgment": "The gift equaled fifty such loaves at that counter. The result does not price the whole household budget."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "six-shifts",
+      "question": "Does the saw cost six paid days at the yard?",
+      "observations": "The yard pays five coins per day in cash. The saw is priced at thirty. The dated yard list and tool bill concern the same season.",
+      "proposal": "Six paid days match the price.",
+      "rival": "The quotation describes a longer pay period.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:historical-wage-equivalent/historical-day",
+          "observed": "day",
+          "criterion": "day",
+          "reason": "The rate must cover the stated labor unit."
+        },
+        "inputs": {
+          "sense": "sense:historical-wage-equivalent/workday-price",
+          "observed": [
+            "cash rate",
+            "tool price",
+            "season"
+          ],
+          "criterion": [
+            "cash rate",
+            "tool price",
+            "season"
+          ],
+          "reason": "The calculation needs matched pay and price records."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hours-actually-worked/actual-work-interval",
+          "reason": "A paid unit can include time outside actual work."
+        }
+      ],
+      "judgment": "Thirty divided by five gives six paid days.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "half week",
+        "evidence": "A missing heading shows that five coins covered half a week of work.",
+        "judgment": "The price equals six half-week payments. The number of paid days per half week is missing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "mill-basket",
+      "question": "Can the mill's six baskets be converted to ninety liters?",
+      "observations": "A dated grain entry names six baskets. The account is local. A glossary gives 15 liters but no record connects that value to the mill's market.",
+      "proposal": "The evidence supports ninety liters.",
+      "rival": "The conversion still lacks a local basis.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:historical-measures/measure-commodity",
+          "observed": "grain",
+          "criterion": "grain",
+          "reason": "The mill uses a different convention for fruit."
+        },
+        "inputs": {
+          "sense": "sense:historical-measures/measure-equivalent",
+          "observed": [
+            "date",
+            "glossary"
+          ],
+          "criterion": [
+            "date",
+            "market rule"
+          ],
+          "reason": "The proposed factor needs a source for this market and period."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantity-value-unit-conversion/conversion-factor",
+          "reason": "The multiplier has meaning only after the source unit is identified."
+        }
+      ],
+      "judgment": "The product is ninety under the proposed factor. Its applicability is unproved.",
+      "revision": {
+        "check": "inputs",
+        "field": "observed",
+        "value": [
+          "date",
+          "glossary",
+          "market rule"
+        ],
+        "evidence": "A market schedule for that year gives the same 15-liter capacity for a grain basket.",
+        "judgment": "Six local baskets now support ninety liters under the recorded rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "three-stalls",
+      "question": "Can a price of eight be called the market's median sale price?",
+      "observations": "Three stalls report completed sales at five, eight and twenty tokens for the same unit. The summary assumes one sale from each stall.",
+      "proposal": "Eight is the median of the three sales.",
+      "rival": "The number describes posted offers.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:cost-price-value-return/price",
+          "observed": "completed sales",
+          "criterion": "completed sales",
+          "reason": "Only realized prices enter this question."
+        },
+        "inputs": {
+          "sense": "sense:statistical-summary-interval/median",
+          "observed": [
+            "three amounts",
+            "common unit"
+          ],
+          "criterion": [
+            "three amounts",
+            "common unit"
+          ],
+          "reason": "Sorting the three comparable observations identifies the middle one."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-worth/historical-benchmark",
+          "reason": "A historical yardstick needs a defined kind of price."
+        }
+      ],
+      "judgment": "The middle of five, eight and twenty is eight. The mean is eleven.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "asking prices",
+        "evidence": "A key to the ledger identifies all three as posted offers with no transaction recorded.",
+        "judgment": "Eight remains the median asking price. The median sale price is unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

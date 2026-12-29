@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-tournament",
+    "title": "Does the competition record support this comparison?",
+    "reader": "A tournament secretary reviewing a result before posting it.",
+    "method": "Specify the unit of contest and the convention for advancement or credit. Require the records needed to apply that convention to every contestant named in the claim.",
+    "limit": "This audit can reproduce a result under supplied rules. It cannot infer inherent skill or an advantage caused by the format.",
+    "checks": [
+      {
+        "id": "contest",
+        "operation": "same",
+        "observed": "Basis used in the ledger",
+        "criterion": "Basis in the announced comparison",
+        "senses": [
+          "sense:game-scoring/scoring-unit",
+          "sense:opening-advantage/opponent-pair",
+          "sense:elimination-bracket/advance-rule",
+          "sense:probability-risk-uncertainty/conditional-probability"
+        ]
+      },
+      {
+        "id": "returns",
+        "operation": "covers",
+        "observed": "Records available",
+        "criterion": "Records required",
+        "senses": [
+          "sense:game-scoring/score-ledger",
+          "sense:opening-advantage/return-game",
+          "sense:elimination-bracket/meeting-node",
+          "sense:scenario-assumption-condition-case/assumption"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "swept-board",
+      "question": "Does the printed table identify the match winner?",
+      "observations": "North wins one encounter 5 to 0. South wins the next two 3 to 2. The series ranks by match wins, but the table adds games from all three cards.",
+      "proposal": "The table follows the series rule.",
+      "rival": "The table rewards the wrong unit.",
+      "inputs": {
+        "contest": {
+          "sense": "sense:game-scoring/scoring-unit",
+          "observed": "game wins",
+          "criterion": "match wins",
+          "reason": "The league gives one credit per won encounter."
+        },
+        "returns": {
+          "sense": "sense:game-scoring/score-ledger",
+          "observed": [
+            "first",
+            "second",
+            "third"
+          ],
+          "criterion": [
+            "first",
+            "second",
+            "third"
+          ],
+          "reason": "All three results are needed to reconstruct the standings."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:game-convention/constitutive-game-rule",
+          "reason": "The competition supplies the rule that gives a result its consequence."
+        }
+      ],
+      "judgment": "North leads nine games to six. South won two matches and earns the series.",
+      "revision": {
+        "check": "contest",
+        "field": "observed",
+        "value": "match wins",
+        "evidence": "The secretary groups the same cards by match and counts one win for each majority.",
+        "judgment": "The corrected table now gives South the series by two matches to one."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "switch-sides",
+      "question": "Did the league observe both starting roles for the same pair?",
+      "observations": "The results book names two players and records a first game and a return with roles reversed. The audit requires the same opponents throughout.",
+      "proposal": "The pair exchanged roles.",
+      "rival": "The return involved a different opponent.",
+      "inputs": {
+        "contest": {
+          "sense": "sense:opening-advantage/opponent-pair",
+          "observed": "same pair",
+          "criterion": "same pair",
+          "reason": "A new opponent changes the comparison."
+        },
+        "returns": {
+          "sense": "sense:opening-advantage/return-game",
+          "observed": [
+            "first game",
+            "return game"
+          ],
+          "criterion": [
+            "first game",
+            "return game"
+          ],
+          "reason": "The league needs one record in each order."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/experimental-manipulation",
+          "reason": "A comparison specifies what stays fixed while the focal condition changes."
+        }
+      ],
+      "judgment": "The records meet the crossover requirement. Two results cannot settle a general advantage.",
+      "revision": {
+        "check": "contest",
+        "field": "observed",
+        "value": "substitute opponent",
+        "evidence": "The return card identifies a substitute playing under the same team name.",
+        "judgment": "The team swapped positions. The two individuals did not exchange roles against one another."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "opposite-halves",
+      "question": "Does the draw rule out a semifinal between the two captains?",
+      "observations": "The event uses a fixed bracket. The top captain's route is printed. A second page with the other captain's slot and route is missing.",
+      "proposal": "The draw proves they cannot meet until the final.",
+      "rival": "The available path is insufficient.",
+      "inputs": {
+        "contest": {
+          "sense": "sense:elimination-bracket/advance-rule",
+          "observed": "fixed bracket",
+          "criterion": "fixed bracket",
+          "reason": "Redrawing after each round would invalidate fixed routes."
+        },
+        "returns": {
+          "sense": "sense:elimination-bracket/meeting-node",
+          "observed": [
+            "top path"
+          ],
+          "criterion": [
+            "top path",
+            "other path"
+          ],
+          "reason": "Their earliest common contest depends on both starting slots."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:skill-chance-strategy/opponent-uncertainty",
+          "reason": "The rules can constrain opponents even while results remain uncertain."
+        }
+      ],
+      "judgment": "One path cannot rule out a shared semifinal.",
+      "revision": {
+        "check": "returns",
+        "field": "observed",
+        "value": [
+          "top path",
+          "other path"
+        ],
+        "evidence": "The second page places the other captain in the opposite half with no earlier shared slot.",
+        "judgment": "They can first meet in the final, conditional on both advancing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "rain-odds",
+      "question": "Does the club's rain estimate apply to outdoor fixtures?",
+      "observations": "The secretary counts rainy days among all fixture dates. The question asks about outdoor dates only. The calendar identifies venue and weather for every match.",
+      "proposal": "The estimate already uses the outdoor condition.",
+      "rival": "Indoor dates are still in the base.",
+      "inputs": {
+        "contest": {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "observed": "all fixtures",
+          "criterion": "outdoor fixtures",
+          "reason": "Changing the conditioning event can change the rate."
+        },
+        "returns": {
+          "sense": "sense:scenario-assumption-condition-case/assumption",
+          "observed": [
+            "venue",
+            "weather"
+          ],
+          "criterion": [
+            "venue",
+            "weather"
+          ],
+          "reason": "The club assumes the venue label and weather belong to the same fixture."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:opening-advantage/opponent-pair",
+          "reason": "Matching a comparison set matters even if the final percentages coincide."
+        }
+      ],
+      "judgment": "The records allow the calculation. The published base is too broad.",
+      "revision": {
+        "check": "contest",
+        "field": "observed",
+        "value": "outdoor fixtures",
+        "evidence": "The secretary restricts both the rainy count and the total to dates with outdoor fixtures.",
+        "judgment": "The result now describes that subset. It need not predict next season."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

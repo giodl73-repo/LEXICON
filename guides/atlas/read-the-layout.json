@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-layout",
+    "title": "Does the layout show what the designer says it shows?",
+    "reader": "A design critic comparing a proposed reading with a viewer's report.",
+    "method": "Name the relation the design should convey. Check the visible cue in the final format, then compare a recorded response with that prediction. Distinguish the designer's goal from the reader's experience.",
+    "limit": "A single response can contradict a universal claim. It supplies little evidence for how often a reading occurs in a larger audience.",
+    "checks": [
+      {
+        "id": "cue",
+        "operation": "includes",
+        "observed": "Cues visible in the reproduction",
+        "criterion": "Cue proposed as operative",
+        "senses": [
+          "sense:figure-ground/shared-contour",
+          "sense:visual-hierarchy/prominence-cue",
+          "sense:visual-grouping/proximity-cue",
+          "sense:perception-sensation-appearance-illusion-hallucination/appearance"
+        ]
+      },
+      {
+        "id": "response",
+        "operation": "same",
+        "observed": "Reported organization",
+        "criterion": "Predicted organization",
+        "senses": [
+          "sense:figure-ground/border-ownership",
+          "sense:visual-hierarchy/first-notice",
+          "sense:visual-grouping/reported-group",
+          "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-judgment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "black-birds",
+      "question": "Did the reader assign the border to the white leaf?",
+      "observations": "A printed mark has black birds around a white leaf. The critic predicts that the shared outline will appear to belong to the leaf at first glance. The reader first assigns the edge to a bird.",
+      "proposal": "The predicted first reading occurred.",
+      "rival": "The first report gives the edge to the birds.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:figure-ground/shared-contour",
+          "observed": [
+            "shared outline",
+            "contrast"
+          ],
+          "criterion": "shared outline",
+          "reason": "The proposed cue survives in print."
+        },
+        "response": {
+          "sense": "sense:figure-ground/border-ownership",
+          "observed": "birds",
+          "criterion": "leaf",
+          "reason": "The question concerns the reader's first organization of the border."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/perceptual-organization",
+          "reason": "A single stimulus can support several organizations."
+        }
+      ],
+      "judgment": "The cue is present but the first report favors the birds.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "leaf",
+        "evidence": "A corrected transcript puts the edge with the leaf initially. The reader assigns it to the birds after a pause.",
+        "judgment": "This report matches the prediction. The later switch still matters."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "small-door",
+      "question": "Does the copy support a size explanation for noticing the room number first?",
+      "observations": "A full poster puts the room number in larger type than the event name. A visitor shown that poster reports the room first. The designer attributes the result to size.",
+      "proposal": "The report and layout fit the proposed size cue.",
+      "rival": "The copy lacks the difference in size needed for that explanation.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:visual-hierarchy/prominence-cue",
+          "observed": [
+            "larger number",
+            "red ink"
+          ],
+          "criterion": "larger number",
+          "reason": "Relative type size is the cue under review."
+        },
+        "response": {
+          "sense": "sense:visual-hierarchy/first-notice",
+          "observed": "room",
+          "criterion": "room",
+          "reason": "The first notice is the outcome claimed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:selective-attention/orienting-cue",
+          "reason": "A cue can orient attention without explaining the whole response."
+        }
+      ],
+      "judgment": "This report fits the suggestion. Color would also be worth testing before attributing the effect to size.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "red ink"
+        ],
+        "evidence": "The test copy turns out to have equalized type sizes while retaining red ink on the room number.",
+        "judgment": "The visitor still noticed the room. Relative size cannot explain this copy."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "pair-prices",
+      "question": "Did a reader group each price with the item to its left?",
+      "observations": "The proof leaves tight horizontal gaps and larger vertical gaps. The tester records row pairs. A second note describes the colors without discussing grouping.",
+      "proposal": "The first report confirms row grouping.",
+      "rival": "The first report confirms column grouping.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:visual-grouping/proximity-cue",
+          "observed": [
+            "small horizontal gap",
+            "alternating colors"
+          ],
+          "criterion": "small horizontal gap",
+          "reason": "Proximity favors pairs along a row in this layout."
+        },
+        "response": {
+          "sense": "sense:visual-grouping/reported-group",
+          "observed": "rows",
+          "criterion": "rows",
+          "reason": "The test asks what the reader grouped."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:color-scale/palette-discriminability",
+          "reason": "Color differences may supply a competing signal."
+        }
+      ],
+      "judgment": "The recorded pairs agree with the row prediction.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": null,
+        "evidence": "The tester withdraws the pairing note as a copy from another trial. Only the color note survives.",
+        "judgment": "Spacing still suggests rows. The actual grouping in this trial is unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "quiet-room",
+      "question": "Can the critic attribute a judgment of calm to muted contrast?",
+      "observations": "A reviewer calls an interior calm. The proposed explanation invokes muted contrast. The reviewer's description mentions a bright checkerboard and sharp boundaries.",
+      "proposal": "The described appearance and the judgment fit the explanation.",
+      "rival": "The judgment is recorded without the proposed visual basis.",
+      "inputs": {
+        "cue": {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/appearance",
+          "observed": [
+            "sharp edges",
+            "checkerboard"
+          ],
+          "criterion": "muted contrast",
+          "reason": "The account requires a particular appearance in the reviewed room."
+        },
+        "response": {
+          "sense": "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-judgment",
+          "observed": "calm",
+          "criterion": "calm",
+          "reason": "The response concerns the quality attributed to the room."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-hierarchy/prominence-cue",
+          "reason": "A proposed emphasis needs an observable cue to support it."
+        }
+      ],
+      "judgment": "The judgment stands. The reported contrast does not fit the explanation.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "muted contrast"
+        ],
+        "evidence": "A transcription correction assigns the checkerboard to the lobby. The reviewer describes muted contrast in the room itself.",
+        "judgment": "Appearance and judgment now agree with the explanation. The report cannot establish causation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

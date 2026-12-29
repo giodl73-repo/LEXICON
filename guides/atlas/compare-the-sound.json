@@ -1,0 +1,256 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-the-sound",
+    "title": "Which part of the sound has changed?",
+    "reader": "A listening teacher checking a student's description of two performances.",
+    "method": "Name the audible feature the comparison concerns. Check for a direct observation of that feature, then exclude specified differences that would confound the particular comparison.",
+    "limit": "A listening report concerns this demonstration. Explaining the cause or generalizing across listeners requires additional evidence.",
+    "checks": [
+      {
+        "id": "feature",
+        "operation": "includes",
+        "observed": "Features documented",
+        "criterion": "Feature under comparison",
+        "senses": [
+          "sense:timbre/timbre-description",
+          "sense:instrumental-register/register-region",
+          "sense:musical-texture/part-independence",
+          "sense:abstract-work-notational-specification-performance-instance-compliance-condition-autographic-allographic/notational-specification"
+        ]
+      },
+      {
+        "id": "confounds",
+        "operation": "disjoint",
+        "observed": "Other changes",
+        "criterion": "Changes excluded by the exercise",
+        "senses": [
+          "sense:timbre/timbre-control",
+          "sense:instrumental-register/register-comparison",
+          "sense:musical-texture/doubling",
+          "sense:creation-authorship-performance-interpretation-reception/art-performance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "reed-pair",
+      "question": "Did the demonstration isolate the difference in tone color?",
+      "observations": "A listener calls the second sound grainier. The two examples match in pitch. The second sounds louder. The exercise requires matched pitch and loudness.",
+      "proposal": "The comparison meets the listening control.",
+      "rival": "Loudness remains an alternative explanation.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:timbre/timbre-description",
+          "observed": [
+            "grain"
+          ],
+          "criterion": "grain",
+          "reason": "The listener names a texture of sound."
+        },
+        "confounds": {
+          "sense": "sense:timbre/timbre-control",
+          "observed": [
+            "loudness"
+          ],
+          "criterion": [
+            "pitch",
+            "loudness"
+          ],
+          "reason": "Either difference would weaken this test of timbre."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/auditory-impression",
+          "reason": "The report belongs to this listening comparison."
+        }
+      ],
+      "judgment": "Grain was reported, but the two sounds also differed in loudness.",
+      "revision": {
+        "check": "confounds",
+        "field": "observed",
+        "value": [],
+        "evidence": "On a matched replay the listener still reports grain and hears no difference in pitch or loudness.",
+        "judgment": "The matched demonstration supports a timbre contrast for this listener."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-flutes",
+      "question": "Did the tutor compare two registers on one flute?",
+      "observations": "The tutor marks lower and upper regions in a class chart. The recording log names the same flute and the same player. The room changed.",
+      "proposal": "The demonstration keeps the instrument and player fixed.",
+      "rival": "The register change accompanies a change of instrument.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:instrumental-register/register-region",
+          "observed": [
+            "upper and lower"
+          ],
+          "criterion": "upper and lower",
+          "reason": "The chart identifies two regions."
+        },
+        "confounds": {
+          "sense": "sense:instrumental-register/register-comparison",
+          "observed": [
+            "room"
+          ],
+          "criterion": [
+            "instrument",
+            "player"
+          ],
+          "reason": "The exercise controls the performer and instrument, leaving the room outside its claim."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:performance-arrangement/performing-forces",
+          "reason": "Instrumentation fixes which sound source a register belongs to."
+        }
+      ],
+      "judgment": "The records satisfy the narrow exercise. Acoustics still vary.",
+      "revision": {
+        "check": "confounds",
+        "field": "observed",
+        "value": [
+          "room",
+          "instrument"
+        ],
+        "evidence": "The second session log names a different flute as well as another room.",
+        "judgment": "The chart still distinguishes regions. This recording cannot isolate the move on a single instrument."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "extra-desk",
+      "question": "Does the new desk add an independent strand here?",
+      "observations": "The rehearsal note lists an extra desk and a louder passage. The exercise needs a distinct movement and excludes exact doubling. No doubling is recorded.",
+      "proposal": "The note demonstrates an independent strand.",
+      "rival": "The extra desk alone leaves the claim open.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:musical-texture/part-independence",
+          "observed": [
+            "loudness",
+            "extra desk"
+          ],
+          "criterion": "distinct movement",
+          "reason": "Independence requires something audible beyond headcount."
+        },
+        "confounds": {
+          "sense": "sense:musical-texture/doubling",
+          "observed": [
+            "loudness"
+          ],
+          "criterion": [
+            "exact doubling"
+          ],
+          "reason": "An exact double would reinforce the original part."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:improvisation-convention/ensemble-coordination",
+          "reason": "Coordination can include either shared or independent movement."
+        }
+      ],
+      "judgment": "The note establishes a larger ensemble. It says too little about the added part.",
+      "revision": {
+        "check": "feature",
+        "field": "observed",
+        "value": [
+          "loudness",
+          "extra desk",
+          "distinct movement"
+        ],
+        "evidence": "A listening note follows the new desk moving separately while the original strand continues.",
+        "judgment": "The two movements establish a second strand in this span."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "same-directions",
+      "question": "Do both performances meet the critic's conditions for comparing an entrance?",
+      "observations": "Two actors perform the same entrance from two editions that give exactly the same entrance direction. The sets are different. The critic allows a different set but originally requires the same edition.",
+      "proposal": "The variations are allowed by the critic's comparison.",
+      "rival": "The edition change falls outside the brief.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:abstract-work-notational-specification-performance-instance-compliance-condition-autographic-allographic/notational-specification",
+          "observed": [
+            "entrance direction",
+            "script"
+          ],
+          "criterion": "entrance direction",
+          "reason": "The direction must be identifiable in each specification."
+        },
+        "confounds": {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/art-performance",
+          "observed": [
+            "set",
+            "edition"
+          ],
+          "criterion": [
+            "edition"
+          ],
+          "reason": "The two events can vary in staging under the same text."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:instrumental-register/register-comparison",
+          "reason": "A comparison depends on what else changed with the feature of interest."
+        }
+      ],
+      "judgment": "The entrance is identifiable, but the edition also changed.",
+      "revision": {
+        "check": "confounds",
+        "field": "criterion",
+        "value": [
+          "changed wording"
+        ],
+        "evidence": "The critic now requires only identical wording of the entrance direction. A change of edition is allowed.",
+        "judgment": "The performances pass the narrower textual test. Differences elsewhere in the editions could still matter to a wider interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

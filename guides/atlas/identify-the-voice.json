@@ -1,0 +1,301 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-voice",
+    "title": "What role does this language play in the gathering?",
+    "reader": "An interpreter describing a multilingual service to visitors.",
+    "method": "Name the function performed in the language being described. Match the record to the audience, setting and part of the gathering named in the claim. A whole meeting can contain several language choices.",
+    "limit": "The exercise distinguishes uses and sources of authority. It cannot determine a community's preferred wording or the validity of a religious act.",
+    "checks": [
+      {
+        "id": "role",
+        "operation": "same",
+        "observed": "Function of the words",
+        "criterion": "Function in the claim",
+        "senses": [
+          "sense:scripture-translation/translation-brief",
+          "sense:liturgical-language/service-language",
+          "sense:quran-recitation/reading-marks",
+          "sense:norm-convention-custom-practice-tradition/convention",
+          "sense:political-representation-constituency-mandate-delegation-election/political-mandate"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Context on record",
+        "criterion": "Context needed for the attribution",
+        "senses": [
+          "sense:scripture-translation/audience-comprehension",
+          "sense:liturgical-language/service-evidence",
+          "sense:quran-recitation/recitation-witness",
+          "sense:language-vitality/domain-of-use",
+          "sense:political-power-authority-legitimacy-influence-coercion/political-authority"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-baskets",
+      "question": "Does the study note justify the wording as a choice for new readers?",
+      "observations": "Two translations use different words for one image. A note calls the second a reading aid. The archive has the source passage but no audience statement.",
+      "proposal": "The project explicitly connects the choice to new readers.",
+      "rival": "The audience is still unspecified.",
+      "inputs": {
+        "role": {
+          "sense": "sense:scripture-translation/translation-brief",
+          "observed": "reading aid",
+          "criterion": "reading aid",
+          "reason": "The claim is about explaining an image."
+        },
+        "record": {
+          "sense": "sense:scripture-translation/audience-comprehension",
+          "observed": [
+            "source passage"
+          ],
+          "criterion": [
+            "source passage",
+            "new readers"
+          ],
+          "reason": "The intended audience must appear in the project's own account."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation-equivalence",
+          "reason": "Equivalence can be judged against the intended function of a rendering."
+        }
+      ],
+      "judgment": "The note documents a purpose without naming whom it serves.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "source passage",
+          "new readers"
+        ],
+        "evidence": "The preface identifies new readers as the intended audience for exactly this series of aids.",
+        "judgment": "The editorial intention is documented. Actual comprehension remains untested."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "booklet-voice",
+      "question": "Can the archive describe the lesson as read aloud in French?",
+      "observations": "A dated report identifies the reader and records French under spoken lesson. A bilingual leaflet survives for the same gathering.",
+      "proposal": "The record attributes French to the public reading.",
+      "rival": "French is documented only as a reading aid.",
+      "inputs": {
+        "role": {
+          "sense": "sense:liturgical-language/service-language",
+          "observed": "spoken lesson",
+          "criterion": "spoken lesson",
+          "reason": "The claim concerns delivery aloud."
+        },
+        "record": {
+          "sense": "sense:liturgical-language/service-evidence",
+          "observed": [
+            "reader",
+            "event date"
+          ],
+          "criterion": [
+            "reader",
+            "event date"
+          ],
+          "reason": "The report identifies the role and the particular event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interpreting-translation/target-modality",
+          "reason": "A written rendering and spoken delivery have different target forms."
+        }
+      ],
+      "judgment": "The field explicitly names French for the lesson. The rest of the service is outside the claim.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "printed aid",
+        "evidence": "The reporter corrects the heading. French accompanied the printed aid, while the public language was left blank.",
+        "judgment": "Only the aid can be described in French from this record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "pause-mark",
+      "question": "Does the file establish a pause by the named reciter at the exhibition?",
+      "observations": "The exhibition catalog links a written pause mark to a passage and names the event. The file contains no account of the delivery.",
+      "proposal": "The file documents the reciter's pause.",
+      "rival": "Only guidance on the page is established.",
+      "inputs": {
+        "role": {
+          "sense": "sense:quran-recitation/reading-marks",
+          "observed": "written cue",
+          "criterion": "performed pause",
+          "reason": "A sign can indicate a place for a pause without reporting a performance."
+        },
+        "record": {
+          "sense": "sense:quran-recitation/recitation-witness",
+          "observed": [
+            "event",
+            "passage"
+          ],
+          "criterion": [
+            "event",
+            "passage",
+            "witness"
+          ],
+          "reason": "An observation must tie the delivery to this occasion."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:revelation-transmission/oral-transmission",
+          "reason": "Learning by hearing can preserve features a page does not fully specify."
+        }
+      ],
+      "judgment": "The event and passage match. Both the role of the sign and the missing witness limit the inference.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "event",
+          "passage",
+          "witness"
+        ],
+        "evidence": "An attendee confirms the recitation of the passage but gives no account of a pause.",
+        "judgment": "The witness confirms the event. The pause remains a written cue in this file."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "home-announcement",
+      "question": "Do the records document the heritage language in household conversation?",
+      "observations": "An announcer follows a station convention of greeting listeners in a heritage language. The log includes a greeting in each show and a household survey noting the station is heard at home.",
+      "proposal": "The record documents household conversation in the language.",
+      "rival": "Only use in broadcasting is documented.",
+      "inputs": {
+        "role": {
+          "sense": "sense:norm-convention-custom-practice-tradition/convention",
+          "observed": "broadcast greeting",
+          "criterion": "household conversation",
+          "reason": "A convention on air can be familiar without entering conversation."
+        },
+        "record": {
+          "sense": "sense:language-vitality/domain-of-use",
+          "observed": [
+            "station log",
+            "home reception"
+          ],
+          "criterion": [
+            "station log",
+            "home reception"
+          ],
+          "reason": "The place of reception alone cannot identify the domain of active use."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:liturgical-language/language-scope",
+          "reason": "A language choice in one part of an event need not describe the rest."
+        }
+      ],
+      "judgment": "Listening at home establishes exposure to the greeting only.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "household conversation",
+        "evidence": "An interview linked to the same log documents family members repeating the greeting in conversation with one another.",
+        "judgment": "Household use is now attested for this family. The sample leaves community prevalence open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "delegation-mic",
+      "question": "Was the visiting delegate authorized to announce a final decision?",
+      "observations": "A letter empowers the delegate to report negotiations. The meeting minutes contain the delegation's name and omit the final decision authority required by its charter.",
+      "proposal": "The delegate could announce the final decision under this record.",
+      "rival": "The record lacks the authorization needed for the announcement.",
+      "inputs": {
+        "role": {
+          "sense": "sense:political-representation-constituency-mandate-delegation-election/political-mandate",
+          "observed": "reporting",
+          "criterion": "decision announcement",
+          "reason": "A mandate to report negotiations can be narrower than a decision role."
+        },
+        "record": {
+          "sense": "sense:political-power-authority-legitimacy-influence-coercion/political-authority",
+          "observed": [
+            "delegation"
+          ],
+          "criterion": [
+            "delegation",
+            "authority record"
+          ],
+          "reason": "The charter identifies a separate source for that authority."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:liturgical-language/language-authorization",
+          "reason": "The right to speak in one role need not extend to all roles."
+        }
+      ],
+      "judgment": "The file supports reporting only.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "decision announcement",
+        "evidence": "The letter is expanded to include announcement of a decision once authorized. No decision authority record is supplied.",
+        "judgment": "The speaking role now fits. The decision itself still lacks its required authorization."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

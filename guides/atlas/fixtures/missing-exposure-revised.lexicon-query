@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query missing-exposure-revised
 problem Can the yard report three near misses per thousand cart passages?
-source aefb2c53d35f27a16c5c87da6ca9bf877b818d2467e2ae24186b4f7fb05ce112 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source bd98f335191b622417b11e0f5cd6f414d8fdb6d66dda92a53bf6833893ca85e5 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-7042e43bf7e14df2d1acae3073baa2ca5daaf54519bebdb832765db9c9ec0322,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=7,work=24

@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "walk-the-garden",
+    "title": "Where along the route can a visitor have this experience?",
+    "reader": "A landscape historian testing the claims in a garden guide.",
+    "method": "Stand at the specified point on the intended route. List the barriers present under the same conditions. Check for a conflict with the particular view or passage the account promises.",
+    "limit": "An open route or view today establishes a possibility. Its historical design and the experience of individual visitors need separate evidence.",
+    "checks": [
+      {
+        "id": "station",
+        "operation": "same",
+        "observed": "Place of observation",
+        "criterion": "Place named in the account",
+        "senses": [
+          "sense:designed-vista/vista-station",
+          "sense:garden-circulation/walk-branch",
+          "sense:garden-enclosure/enclosure-interior",
+          "sense:spatial-operating-context/route"
+        ]
+      },
+      {
+        "id": "obstruction",
+        "operation": "disjoint",
+        "observed": "Conditions observed",
+        "criterion": "Conditions that defeat the claim",
+        "senses": [
+          "sense:designed-vista/vista-screen",
+          "sense:garden-circulation/concealment-stretch",
+          "sense:garden-enclosure/edge-porosity",
+          "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/environment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "hedge-window",
+      "question": "Can someone at the summer gate see the bell tower?",
+      "observations": "The guide promises a view from the gate at eye level. A July photograph from that spot shows a low rail and an unbroken leafy hedge across the tower.",
+      "proposal": "The July route delivers the promised view.",
+      "rival": "The hedge blocks the view at the stated point.",
+      "inputs": {
+        "station": {
+          "sense": "sense:designed-vista/vista-station",
+          "observed": "gate",
+          "criterion": "gate",
+          "reason": "A photograph from the terrace would test a different promise."
+        },
+        "obstruction": {
+          "sense": "sense:designed-vista/vista-screen",
+          "observed": [
+            "rail",
+            "leaf screen"
+          ],
+          "criterion": [
+            "leaf screen",
+            "solid wall"
+          ],
+          "reason": "The rail is below the sightline. The hedge covers the target."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-viewpoint/viewing-station",
+          "reason": "A viewing station anchors a claim about which objects can be seen."
+        }
+      ],
+      "judgment": "The hedge crosses the sightline at the right spot and season.",
+      "revision": {
+        "check": "obstruction",
+        "field": "observed",
+        "value": [
+          "rail"
+        ],
+        "evidence": "A second July survey after pruning records the rail and an unobstructed view through the opening.",
+        "judgment": "The view is available after pruning. The observation does not date the original design."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pool-bend",
+      "question": "Is the pool hidden all the way to the bend on the upper fork?",
+      "observations": "An observer walks the upper fork and records a high bank and dense shrubs before a first view at the bend. An earlier opening would defeat the guide's description.",
+      "proposal": "The pool stays hidden until the bend.",
+      "rival": "An earlier gap gives it away.",
+      "inputs": {
+        "station": {
+          "sense": "sense:garden-circulation/walk-branch",
+          "observed": "upper fork",
+          "criterion": "upper fork",
+          "reason": "The low path has a different order."
+        },
+        "obstruction": {
+          "sense": "sense:garden-circulation/concealment-stretch",
+          "observed": [
+            "high bank",
+            "shrubs"
+          ],
+          "criterion": [
+            "early gap"
+          ],
+          "reason": "One opening before the bend would suffice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-operating-context/route",
+          "reason": "The path taken fixes the order in which places are reached."
+        }
+      ],
+      "judgment": "This walk supports the guide's sequence.",
+      "revision": {
+        "check": "obstruction",
+        "field": "observed",
+        "value": [
+          "high bank",
+          "early gap"
+        ],
+        "evidence": "A return visit finds an opening in the shrubs halfway up the fork with a clear view of the pool.",
+        "judgment": "The reveal now comes before the bend on the same route."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "trellis-seat",
+      "question": "Does the trellis screen the bench from the road?",
+      "observations": "A report from the path behind the bench lists a low wall and a gap toward the road. Screening requires no road-facing gap at the seated position.",
+      "proposal": "The file establishes screening at the bench.",
+      "rival": "The file leaves screening unproved.",
+      "inputs": {
+        "station": {
+          "sense": "sense:garden-enclosure/enclosure-interior",
+          "observed": "rear path",
+          "criterion": "bench",
+          "reason": "The path has a different sightline."
+        },
+        "obstruction": {
+          "sense": "sense:garden-enclosure/edge-porosity",
+          "observed": [
+            "wall",
+            "road gap"
+          ],
+          "criterion": [
+            "road gap"
+          ],
+          "reason": "A road-facing opening defeats the specified screen."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-operating-context/containment",
+          "reason": "Being inside a perimeter says little about what is visible through it."
+        }
+      ],
+      "judgment": "The observer stood elsewhere and also saw a potential opening.",
+      "revision": {
+        "check": "station",
+        "field": "observed",
+        "value": "bench",
+        "evidence": "A seated observer confirms exactly the same wall and road-facing gap.",
+        "judgment": "The relevant position now confirms a break in the screen. The trellis does not meet the brief."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "marsh-spur",
+      "question": "Is the marsh spur passable for the survey cart this morning?",
+      "observations": "The field log describes the east spur. The cart is assigned to the west spur. The recorded surface has gravel and dew. Standing water or a fallen tree would stop the cart under the team's route rule.",
+      "proposal": "The log clears the assigned spur under the rule.",
+      "rival": "The log concerns a different route.",
+      "inputs": {
+        "station": {
+          "sense": "sense:spatial-operating-context/route",
+          "observed": "east spur",
+          "criterion": "west spur",
+          "reason": "The cart needs a continuous passage on the chosen branch."
+        },
+        "obstruction": {
+          "sense": "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/environment",
+          "observed": [
+            "gravel",
+            "dew"
+          ],
+          "criterion": [
+            "standing water",
+            "fallen tree"
+          ],
+          "reason": "The comparison asks about stated environmental obstacles."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:garden-circulation/walk-branch",
+          "reason": "A branch leads to its own sequence of conditions."
+        }
+      ],
+      "judgment": "The surface description would pass on the east. The west remains unchecked.",
+      "revision": {
+        "check": "station",
+        "field": "observed",
+        "value": "west spur",
+        "evidence": "A corrected GPS tag places the entire inspection on the west spur.",
+        "judgment": "The west log now passes the stated screen for this morning. Later conditions remain open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

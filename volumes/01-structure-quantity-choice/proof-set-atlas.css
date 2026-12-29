@@ -22,7 +22,7 @@ body.atlas {
 .at-frame a, .at-frame h3, .at-frame summary { color: var(--proof-accent); }
 .at-frame button, .at-frame input, .at-frame select { font: inherit; color: inherit; }
 .at-frame button, .at-frame summary { cursor: pointer; }
-.at-frame button, #at-query, #at-scope {
+.at-frame button, #at-query, #at-scope, #at-result {
   border: 1px solid var(--at-line);
   border-radius: .42rem;
   padding: .5rem .9rem;
@@ -51,14 +51,14 @@ body.atlas {
 }
 .at-filter { padding: 1.25rem 0 .7rem; }
 .at-filter label { font-weight: 650; }
-#at-scope { max-width: 100%; text-overflow: ellipsis; cursor: pointer; margin: 0 0 .35rem; width: 100%; }
+#at-scope, #at-result { max-width: 100%; text-overflow: ellipsis; cursor: pointer; margin: 0 0 .35rem; width: 100%; }
 #at-query { margin-block: .4rem; width: 100%; min-height: 2.65rem; }
 .at-filter div, .at-path, .at-toolbar, .at-sequence {
   display: flex; justify-content: space-between; gap: .5rem; align-items: center;
 }
 #at-reset { border: 0; padding: .2rem .3rem; background: transparent; color: var(--proof-accent); text-decoration: underline; }
 #at-links {
-  max-height: max(12rem, calc(100dvh - 26rem));
+  max-height: max(12rem, calc(100dvh - 29rem));
   overflow-y: auto;
   scrollbar-width: thin;
   padding: .2rem .75rem .3rem .3rem;
@@ -314,7 +314,7 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
 .cv-gap, .cv-note, #cv-rows li div span { color: var(--proof-ink-soft); font-size: .9rem; font-weight: 400; }
 .cv-note { line-height: 1.55; }
 #concepts { margin-top: 2rem; scroll-margin-top: 6rem; }
-.cv-filter { display: grid; grid-template-columns: 1fr .68fr 1fr .9fr 1fr auto; gap: .7rem; align-items: end; margin: 1.25rem 0; }
+.cv-filter { display: grid; grid-template-columns: 1fr .68fr 1.2fr 1.15fr 1fr auto; gap: .7rem; align-items: end; margin: 1.25rem 0; }
 .cv-filter label, #cv-total { font-size: .9rem; font-weight: 650; }
 .cv-filter :is(button, select, input) {
   display: block;
@@ -343,6 +343,46 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
 #cv-rows .cv-uses a { display: block; font-size: .94rem; }
 #cv-rows div a + a { margin-top: .6rem; }
 .at-bridge { display: inline-block; margin: .25rem 0 0 .6rem; padding: .25rem .5rem; font-size: .86rem; background: var(--proof-accent-soft); border-radius: .25rem; }
+.cv-owner [data-role] a { font-size: .84rem; }
+.cv-owner [data-role] a[href^="atlas."] { margin-right: .6rem; }
+.cv-owner [data-role] small { display: block; font-size: .88rem; line-height: 1.45; }
+.cv-owner .cv-caption { line-height: 1.45; }
+.cv-owner [data-role] { padding: .45rem 0; border-top: 1px solid var(--at-line); }
+.at-sense-row { scroll-margin-block: 7rem; }
+.at-sense-row:target, .at-sense-row:target td {
+  background: var(--proof-accent-soft);
+  color: inherit;
+}
+.at-sense-row:target td:first-child { box-shadow: inset .22rem 0 0 var(--proof-accent); }
+.at-sense-cases { display: flex; flex-wrap: wrap; gap: .25rem .8rem; margin-top: .35rem; font-size: .83rem; }
+.at-sense-cases a { color: var(--proof-accent); text-underline-offset: .18em; }
+@media (max-width: 42rem) {
+  .at-sense-table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .at-sense-table colgroup { display: none; }
+  .at-sense-table + h2 + pre.text, .at-sense-table + h2 + pre.text code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: .88rem;
+  }
+  .at-sense-table, .at-sense-table tbody, .at-sense-table .at-sense-row, .at-sense-table .at-sense-row td {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+  }
+  .at-sense-table .at-sense-row { border: 1px solid #8886; margin: .55rem 0; padding: .4rem 0; }
+  .at-sense-table .at-sense-row td { text-align: left !important; border: none; padding: .32rem .8rem; }
+  .at-sense-table .at-sense-row td:first-child { font-weight: 700; color: var(--proof-accent); }
+  .at-sense-table .at-sense-row td:not(:first-child)::before {
+    content: attr(data-column);
+    display: block;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--proof-ink-soft);
+  }
+  .at-sense-table .at-sense-row:target { border-color: var(--proof-accent); outline-offset: -.12rem; }
+  .at-sense-cases { gap: .45rem .9rem; margin: .6rem 0 .15rem; font-size: .9rem; }
+}
 .cv-keyline { display: flex; flex-wrap: wrap; gap: .65rem 1.6rem; margin: .85rem 0; font-variant-numeric: tabular-nums; }
 .cv-keyline b, #cv-rows [data-use="test"] b, #cv-rows [data-role="tested"] b { color: var(--cv-earlier); }
 #cv-rows [data-use] b, #cv-rows [data-role] b { font-size: .78rem; margin-right: .25rem; }

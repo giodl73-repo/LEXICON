@@ -1,0 +1,247 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-the-letter",
+    "title": "Could this person have known what the document says?",
+    "reader": "A seminar reader comparing two accounts in a story told through documents.",
+    "method": "Identify the person making the statement. Trace access to the claimed information through writing, delivery, copying or direct observation. Require every link needed at that point in the story.",
+    "limit": "Access makes a report possible. Veracity, intention and historical existence remain separate questions.",
+    "checks": [
+      {
+        "id": "voice",
+        "operation": "same",
+        "observed": "Source of the statement",
+        "criterion": "Source named by the reading",
+        "senses": [
+          "sense:epistolary-time/fictional-writer",
+          "sense:found-manuscript/finder-voice",
+          "sense:multiple-correspondents/correspondent-identity",
+          "sense:trust-credibility-reputation-legitimacy-reliance/credibility"
+        ]
+      },
+      {
+        "id": "links",
+        "operation": "covers",
+        "observed": "Documented access",
+        "criterion": "Links needed at this point",
+        "senses": [
+          "sense:epistolary-time/letter-delivery",
+          "sense:found-manuscript/editorial-chain",
+          "sense:multiple-correspondents/witness-position",
+          "sense:motive-desire-intention-rationale/rationale"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "unopened-post",
+      "question": "Could Ada's Tuesday note answer the warning in the packet?",
+      "observations": "The novel prints a warning before Ada's Tuesday note. A postmark shows dispatch on Monday. A delivery page is missing. The proposed reading needs receipt before the note.",
+      "proposal": "The surviving account establishes that Ada could reply.",
+      "rival": "The packet's arrival is still undocumented.",
+      "inputs": {
+        "voice": {
+          "sense": "sense:epistolary-time/fictional-writer",
+          "observed": "Ada",
+          "criterion": "Ada",
+          "reason": "The timing question belongs to the writer of the reply."
+        },
+        "links": {
+          "sense": "sense:epistolary-time/letter-delivery",
+          "observed": [
+            "dispatch"
+          ],
+          "criterion": [
+            "dispatch",
+            "early receipt"
+          ],
+          "reason": "The postmark records only the start of the transmission."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-time/story-chronology",
+          "reason": "A story can present events in an order different from their occurrence."
+        }
+      ],
+      "judgment": "The printed order suggests a connection. The delivery link is missing.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "dispatch",
+          "early receipt"
+        ],
+        "evidence": "An inserted receipt signed by Ada records the packet's contents and an arrival before she wrote.",
+        "judgment": "The timing now permits a reply. It cannot prove she had the warning in mind."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "trunk-claim",
+      "question": "Does the opening editor claim a continuous path from trunk to printer?",
+      "observations": "The opening editor describes finding a notebook, copying it and delivering the copy. The volume also includes a fictional printer's note.",
+      "proposal": "The editor claims all three steps.",
+      "rival": "Another voice makes the custody claim.",
+      "inputs": {
+        "voice": {
+          "sense": "sense:found-manuscript/finder-voice",
+          "observed": "opening editor",
+          "criterion": "opening editor",
+          "reason": "The question is about a claim made by one particular voice."
+        },
+        "links": {
+          "sense": "sense:found-manuscript/editorial-chain",
+          "observed": [
+            "finding",
+            "copying",
+            "delivery"
+          ],
+          "criterion": [
+            "finding",
+            "copying",
+            "delivery"
+          ],
+          "reason": "A break would leave the editorial account incomplete."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:implied-author/authorial-persona",
+          "reason": "A speaking persona can be part of the fiction."
+        }
+      ],
+      "judgment": "The sequence belongs to the editor's account. It remains a story about a source.",
+      "revision": {
+        "check": "voice",
+        "field": "observed",
+        "value": "fictional printer",
+        "evidence": "An untrimmed heading assigns the whole passage to the fictional printer.",
+        "judgment": "The steps are present. The printer now claims them."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "roof-report",
+      "question": "Does Len's letter add a second eyewitness to the departure?",
+      "observations": "A first witness saw the coach leave. A separate letter signed by Len mentions the coach, but gives no place from which he watched.",
+      "proposal": "The second letter adds an eyewitness.",
+      "rival": "The second signature alone leaves the source unclear.",
+      "inputs": {
+        "voice": {
+          "sense": "sense:multiple-correspondents/correspondent-identity",
+          "observed": "Len",
+          "criterion": "Len",
+          "reason": "The letter must be attributable to a writer distinct from the first."
+        },
+        "links": {
+          "sense": "sense:multiple-correspondents/witness-position",
+          "observed": [
+            "departure"
+          ],
+          "criterion": [
+            "departure",
+            "own view"
+          ],
+          "reason": "The event must be linked to the writer's own position."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:testimony-dependence/transmission-chain",
+          "reason": "A report can travel through several people while retaining one origin."
+        }
+      ],
+      "judgment": "The signature separates the accounts. It supplies no vantage point.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "departure",
+          "own view"
+        ],
+        "evidence": "An omitted sentence puts Len at the south window watching the departing coach himself.",
+        "judgment": "The narrative now gives Len a separate view. The two accounts can still disagree."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "late-reason",
+      "question": "Does the file support a claim about the manager's reasoning at the time?",
+      "observations": "A later biography attributes a delay to a shortage. The decision date is known. The historian wants the manager's own account and evidence that the manager had a shortage report before deciding.",
+      "proposal": "The file supports a contemporaneous rationale by the manager.",
+      "rival": "There is only a retrospective basis for the attribution.",
+      "inputs": {
+        "voice": {
+          "sense": "sense:trust-credibility-reputation-legitimacy-reliance/credibility",
+          "observed": "biographer",
+          "criterion": "manager",
+          "reason": "An attributed reconstruction has a different basis from the decision maker's own words."
+        },
+        "links": {
+          "sense": "sense:motive-desire-intention-rationale/rationale",
+          "observed": [
+            "decision date"
+          ],
+          "criterion": [
+            "decision date",
+            "early report"
+          ],
+          "reason": "A reason offered later may draw on information unavailable at the time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:epistolary-time/letter-inscription",
+          "reason": "Time of writing limits the information a writer could have used."
+        }
+      ],
+      "judgment": "The attribution and date of access both need support.",
+      "revision": {
+        "check": "voice",
+        "field": "observed",
+        "value": "manager",
+        "evidence": "A signed memo places the same reason in the manager's own account. It was written after the decision.",
+        "judgment": "The manager did offer that explanation. The record still lacks an early report showing it was available when the choice was made."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

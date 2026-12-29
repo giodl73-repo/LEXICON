@@ -1,0 +1,265 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "separate-the-observer",
+    "title": "How did the observer come to know that?",
+    "reader": "A reader checking the chain from a field notebook to a published account.",
+    "method": "Locate the source responsible for a claim. Reconstruct how that source could know it and which parts of the chain survive. Mark the point where a participant's explanation, a direct observation or an inference enters the account.",
+    "limit": "The route to a claim can be well documented even when the claim is mistaken. Treat silence and restricted access as limits on what this record can show.",
+    "checks": [
+      {
+        "id": "source",
+        "operation": "includes",
+        "observed": "Voices actually documented",
+        "criterion": "Voice the claim depends on",
+        "senses": [
+          "sense:emic-etic/category-speaker",
+          "sense:ethnographic-fieldnote/field-jotting",
+          "sense:researcher-positionality/access-condition",
+          "sense:trust-credibility-reputation-legitimacy-reliance/credibility"
+        ]
+      },
+      {
+        "id": "path",
+        "operation": "covers",
+        "observed": "Links recorded from encounter to claim",
+        "criterion": "Links the inference needs",
+        "senses": [
+          "sense:emic-etic/category-elicitation",
+          "sense:ethnographic-fieldnote/note-lineage",
+          "sense:researcher-positionality/reflexive-check",
+          "sense:claim-evidence/observation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "return-gift",
+      "question": "Does the record show a host distinguishing a return gift from a first gift?",
+      "observations": "The field report gives the analyst's two codes and examples of both visits. A host interview is listed but the relevant explanation has not been transcribed.",
+      "proposal": "A host's explanation documents this distinction.",
+      "rival": "The present record shows only the analyst's distinction.",
+      "inputs": {
+        "source": {
+          "sense": "sense:emic-etic/category-speaker",
+          "observed": [
+            "analyst"
+          ],
+          "criterion": "host",
+          "reason": "The interview listing supplies no words from a host."
+        },
+        "path": {
+          "sense": "sense:emic-etic/category-elicitation",
+          "observed": [
+            "both visits",
+            "contrast explained"
+          ],
+          "criterion": [
+            "both visits",
+            "contrast explained"
+          ],
+          "reason": "The analyst gives a reason for separating the examples."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "reason": "The activity can be compared under several descriptions."
+        }
+      ],
+      "judgment": "The record explains the codes. It has yet to document the hosts making the contrast.",
+      "revision": {
+        "check": "source",
+        "field": "observed",
+        "value": [
+          "analyst",
+          "host"
+        ],
+        "evidence": "The interview transcript adds a host's explanation of the very same contrast in these two visits.",
+        "judgment": "The contrast is attested for this host. Others may describe the visits differently."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "evening-page",
+      "question": "Can the editor say the observer noted repetition during the meeting?",
+      "observations": "A dated pocket entry by the observer records the question twice and marks it as repeated. Its page number is cited in the evening expansion.",
+      "proposal": "The earlier note already records repetition.",
+      "rival": "Repetition is documented only in the expansion.",
+      "inputs": {
+        "source": {
+          "sense": "sense:ethnographic-fieldnote/field-jotting",
+          "observed": [
+            "observer"
+          ],
+          "criterion": "observer",
+          "reason": "The jotting and expansion have the same author."
+        },
+        "path": {
+          "sense": "sense:ethnographic-fieldnote/note-lineage",
+          "observed": [
+            "pocket entry",
+            "meeting date",
+            "repetition mark"
+          ],
+          "criterion": [
+            "pocket entry",
+            "meeting date",
+            "repetition mark"
+          ],
+          "reason": "These features connect the observation to the earlier page."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:reported-speech/quotation-verification",
+          "reason": "A claim about exact wording would need a stronger comparison."
+        }
+      ],
+      "judgment": "The early entry supports a limited claim about repetition.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "pocket entry",
+          "meeting date"
+        ],
+        "evidence": "An image of the original shows the question once with no mark. The annotated copy was prepared that evening.",
+        "judgment": "The repetition now appears only in the evening account. Its occurrence during the meeting is still possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "back-room",
+      "question": "Has the observer checked whether a staff role restricted the range of views heard?",
+      "observations": "The observer interviewed colleagues as their supervisor. A second interviewer working independently compared responses to the same prompt from the same volunteers.",
+      "proposal": "The report examines a possible effect of the observer's role.",
+      "rival": "It discloses the role without a matched comparison.",
+      "inputs": {
+        "source": {
+          "sense": "sense:researcher-positionality/access-condition",
+          "observed": [
+            "supervisor",
+            "independent interviewer"
+          ],
+          "criterion": "independent interviewer",
+          "reason": "The second interviewer supplies a different relationship."
+        },
+        "path": {
+          "sense": "sense:researcher-positionality/reflexive-check",
+          "observed": [
+            "same volunteers",
+            "same prompt"
+          ],
+          "criterion": [
+            "same volunteers",
+            "same prompt"
+          ],
+          "reason": "These features make a comparison of responses more informative."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-source-role/source-perspective",
+          "reason": "The standpoint of a source matters when interpreting what it can report."
+        }
+      ],
+      "judgment": "The matched comparison examines a specific concern. It cannot isolate the role from every other difference.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "same prompt"
+        ],
+        "evidence": "The second interviewer confirms that only a different group was available.",
+        "judgment": "The project still offers two perspectives. It lacks the matched check claimed for these volunteers."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "bridge-report",
+      "question": "Is the chair a firsthand witness to the bridge closure?",
+      "observations": "A respected chair reports that the footbridge was closed at noon. An event diary places the chair at the bridge and records the barrier in the chair's own notes.",
+      "proposal": "The record establishes a firsthand account.",
+      "rival": "The chair is relaying another person's report.",
+      "inputs": {
+        "source": {
+          "sense": "sense:trust-credibility-reputation-legitimacy-reliance/credibility",
+          "observed": [
+            "chair"
+          ],
+          "criterion": "chair",
+          "reason": "Standing in the community may affect credibility but does not establish presence."
+        },
+        "path": {
+          "sense": "sense:claim-evidence/observation",
+          "observed": [
+            "at bridge",
+            "noon",
+            "barrier seen"
+          ],
+          "criterion": [
+            "at bridge",
+            "noon",
+            "barrier seen"
+          ],
+          "reason": "The observation must connect the person, time and event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ethnographic-fieldnote/field-encounter",
+          "reason": "The setting of an encounter limits what it can establish."
+        }
+      ],
+      "judgment": "This diary supplies more than the chair's reputation. It records a direct observation at noon.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "noon"
+        ],
+        "evidence": "A corrected diary places the chair across town at noon and attributes the information to a caller.",
+        "judgment": "The chair remains the source of this report. The observation belongs to someone else."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

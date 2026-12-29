@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-like-readings",
+    "title": "Does the recorded lighting match the reference display?",
+    "reader": "An exhibition researcher comparing two measurement sheets.",
+    "method": "Verify that each number describes the requested quantity under comparable conditions. Check the absolute percentage difference from the stated positive reference against the study's tolerance. A close number cannot rescue a comparison of unlike quantities.",
+    "limit": "The examples use invented tolerances for matching records. They supply no preservation limits, predictions of damage or recommendations for lighting an object. Recompute a reported percentage if the reference changes.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Quantity and measurement basis documented",
+        "criterion": "Basis specified in the comparison",
+        "senses": [
+          "sense:illuminance/receiving-plane",
+          "sense:luminous-exposure/photometric-interval",
+          "sense:correlated-color-temperature/color-temperature-rating",
+          "sense:electrical-quantity/electrical-power"
+        ]
+      },
+      {
+        "id": "gap",
+        "operation": "at-most",
+        "observed": "Reported absolute difference from reference",
+        "criterion": "Largest difference accepted in this study",
+        "unit": "percent",
+        "senses": [
+          "sense:illuminance/lux-reading",
+          "sense:luminous-exposure/lux-hour-total",
+          "sense:correlated-color-temperature/spectral-comparison",
+          "sense:thermal-quantity/temperature"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sloping-page",
+      "question": "Do the recorded readings establish a match at page center within five percent?",
+      "observations": "The reference is 100 lux at the page center. A second sheet gives 104 lux and a four percent difference. Both measurements are marked as taken in the plane of the page.",
+      "proposal": "The second measurement meets the study's matching rule.",
+      "rival": "The readings were taken in different planes.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:illuminance/receiving-plane",
+          "observed": "page center in page plane",
+          "criterion": "page center in page plane",
+          "reason": "The orientation and location belong to the comparison."
+        },
+        "gap": {
+          "sense": "sense:illuminance/lux-reading",
+          "observed": 4,
+          "criterion": 5,
+          "reason": "The difference of four lux is four percent of the reference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:architectural-daylighting/task-illumination",
+          "reason": "The relevant illumination is the light arriving at the reading surface."
+        }
+      ],
+      "judgment": "The reported gap is within tolerance on the same basis.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "horizontal desk",
+        "evidence": "A photograph of the second measurement shows the sensor on the horizontal desk beside the inclined page.",
+        "judgment": "The arithmetic remains correct for the two recorded numbers. The second location cannot establish a match at the page."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "late-opening",
+      "question": "Does the second day's total fall within ten percent of 200 lux-hours?",
+      "observations": "The comparison covers a full day at the same surface. The second log records 40 lux for five hours, 20 lux for one more and zero for the rest. Its total is 220 lux-hours.",
+      "proposal": "The full-day total meets the matching rule.",
+      "rival": "The total exceeds the stated tolerance.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:luminous-exposure/photometric-interval",
+          "observed": "same surface and full day",
+          "criterion": "same surface and full day",
+          "reason": "The comparison includes all intervals in each day."
+        },
+        "gap": {
+          "sense": "sense:luminous-exposure/lux-hour-total",
+          "observed": 10,
+          "criterion": 10,
+          "reason": "The additional 20 lux-hours amount to exactly ten percent of 200."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:observation-grain/aggregation-grain",
+          "reason": "The grain of a daily total differs from that of a spot reading."
+        }
+      ],
+      "judgment": "Equality at the upper bound qualifies under the study rule.",
+      "revision": {
+        "check": "gap",
+        "field": "observed",
+        "value": 20,
+        "evidence": "A late opening replaces an hour of darkness with another hour at 20 lux. The revised total is 240 lux-hours, a difference of 40 from 200.",
+        "judgment": "The full-day difference is now twenty percent, outside this matching rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "three-thousand",
+      "question": "Does the second lamp meet the study's tolerance for correlated color temperature?",
+      "observations": "The first report gives 3000 K. The second reports 3090 K by the same colorimetric method. Both include separate spectral plots. The study initially allows a two percent gap.",
+      "proposal": "The ratings agree within the given tolerance.",
+      "rival": "The difference in the ratings is too large.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:correlated-color-temperature/color-temperature-rating",
+          "observed": "correlated color temperature",
+          "criterion": "correlated color temperature",
+          "reason": "The comparison uses the rating only, independently of the richer spectral plots."
+        },
+        "gap": {
+          "sense": "sense:correlated-color-temperature/spectral-comparison",
+          "observed": 3,
+          "criterion": 2,
+          "reason": "The difference of 90 K is three percent of 3000 K."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/spectrum",
+          "reason": "The full spectrum can differ even when two summary values coincide."
+        }
+      ],
+      "judgment": "The three percent gap exceeds the study tolerance.",
+      "revision": {
+        "check": "gap",
+        "field": "criterion",
+        "value": 3,
+        "evidence": "The researchers widen the tolerance to three percent and leave both ratings unchanged.",
+        "judgment": "The same difference now qualifies at the boundary. The relaxed rule provides no evidence of identical spectra."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "power-to-temperature",
+      "question": "Does the report establish that the two lamp housings match in temperature within one percent?",
+      "observations": "The study requests housing temperatures in kelvin. A sheet headed input power gives 300 W and 303 W. Its calculated numerical difference is one percent of the first reading.",
+      "proposal": "The report supports a temperature match.",
+      "rival": "The reported difference concerns electrical input.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:electrical-quantity/electrical-power",
+          "observed": "electrical input power",
+          "criterion": "housing temperature",
+          "reason": "The recorded quantity is a rate of energy transfer."
+        },
+        "gap": {
+          "sense": "sense:thermal-quantity/temperature",
+          "observed": 1,
+          "criterion": 1,
+          "reason": "A one percent gap is at the numerical boundary. It needs to refer to temperatures on the specified scale."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:correlated-color-temperature/color-temperature-rating",
+          "reason": "A color temperature rating would introduce yet another quantity."
+        }
+      ],
+      "judgment": "The figures compare input powers. The housing temperatures remain unknown.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "housing temperature",
+        "evidence": "The technician supplies the correct sheet. It gives measured housing temperatures of 300 K and 303 K under matched conditions and the same one percent difference.",
+        "judgment": "The actual temperature readings now establish the requested match. The power figures alone did not."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

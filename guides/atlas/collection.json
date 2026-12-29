@@ -1,7 +1,7 @@
 {
   "schema": "lexicon.atlas-collection.v1",
   "name": "Lexicon Atlas",
-  "wave": 3,
+  "wave": 4,
   "sections": [
     {
       "title": "Evidence and records",
@@ -231,6 +231,116 @@
         "what-the-record-counts",
         "check-the-reasons",
         "confirm-service-continuity"
+      ]
+    },
+    {
+      "title": "Images and their making",
+      "guides": [
+        "read-the-matrix",
+        "place-the-layer",
+        "account-for-the-frame",
+        "read-the-emblem",
+        "identify-the-part",
+        "test-image-tolerance"
+      ]
+    },
+    {
+      "title": "Places, objects and design",
+      "guides": [
+        "read-the-drawing",
+        "walk-the-garden",
+        "read-the-layout",
+        "follow-the-thread",
+        "reconcile-the-survey",
+        "match-the-specification"
+      ]
+    },
+    {
+      "title": "Sound, performance and play",
+      "guides": [
+        "agree-on-the-count",
+        "compare-the-sound",
+        "call-the-scene",
+        "locate-the-cut",
+        "audit-the-tournament",
+        "state-the-invariant"
+      ]
+    },
+    {
+      "title": "Reading across forms",
+      "guides": [
+        "locate-the-break",
+        "map-the-audience",
+        "trace-the-letter",
+        "test-the-lesson",
+        "read-the-title-leaf",
+        "follow-the-disclosure"
+      ]
+    },
+    {
+      "title": "Books and archives",
+      "guides": [
+        "compare-the-retellings",
+        "weigh-the-witnesses",
+        "follow-the-leaf",
+        "test-the-digital-copy",
+        "read-the-finding-aid",
+        "reconcile-the-run"
+      ]
+    },
+    {
+      "title": "Historical evidence",
+      "guides": [
+        "date-the-trace",
+        "follow-the-person",
+        "price-the-past",
+        "retrace-the-journey",
+        "inspect-the-document",
+        "read-the-procession"
+      ]
+    },
+    {
+      "title": "Maps and movement",
+      "guides": [
+        "choose-a-projection",
+        "test-the-path",
+        "check-the-overlay",
+        "read-the-relief",
+        "test-the-boundary",
+        "align-two-places"
+      ]
+    },
+    {
+      "title": "Living traditions",
+      "guides": [
+        "identify-the-observance",
+        "limit-the-ruling",
+        "read-the-rule-of-life",
+        "attribute-the-use",
+        "locate-the-practice",
+        "ask-what-was-reported"
+      ]
+    },
+    {
+      "title": "Languages and interpretation",
+      "guides": [
+        "identify-the-voice",
+        "locate-the-claim",
+        "locate-the-addressee",
+        "name-the-transformation",
+        "read-the-social-cue",
+        "change-the-point-of-view"
+      ]
+    },
+    {
+      "title": "Comparing cultures and collections",
+      "guides": [
+        "find-the-counting-unit",
+        "separate-the-observer",
+        "find-the-extra-premise",
+        "specify-the-artistic-claim",
+        "compare-like-readings",
+        "check-the-display-record"
       ]
     }
   ]

@@ -1,0 +1,238 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-emblem",
+    "title": "How far does a visual clue carry the identification?",
+    "reader": "A museum writer preparing a short label for an unfamiliar audience.",
+    "method": "Identify the convention that supplies the proposed meaning. Compare the clues in the object with those needed to distinguish a rival. Allow different audiences to recognize different subjects.",
+    "limit": "The comparison tests an interpretation within its stated setting. A viewer may bring another tradition or miss the reference entirely.",
+    "checks": [
+      {
+        "id": "setting",
+        "operation": "same",
+        "observed": "Setting of the comparison",
+        "criterion": "Setting needed for the reading",
+        "senses": [
+          "sense:iconographic-identification/reference-tradition",
+          "sense:allegorical-attribute/attribute-key",
+          "sense:narrative-cycle/cycle-route",
+          "sense:meaning-reference-interpretation-use/use-context"
+        ]
+      },
+      {
+        "id": "clues",
+        "operation": "includes",
+        "observed": "Clues present",
+        "criterion": "Feature that separates the readings",
+        "senses": [
+          "sense:iconographic-identification/subject-diagnostic",
+          "sense:allegorical-attribute/companion-attribute",
+          "sense:narrative-cycle/scene-transition",
+          "sense:ambiguity-vagueness/lexical-ambiguity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "silver-heron",
+      "question": "Does the bird name the ferry legend?",
+      "observations": "Two tales in a town's painted cycle share a silver heron. A dated key for that cycle gives a double oar only to the ferry story. The sketch records a bird and reeds.",
+      "proposal": "The ferry story is distinguishable.",
+      "rival": "Both stories fit the surviving clues.",
+      "inputs": {
+        "setting": {
+          "sense": "sense:iconographic-identification/reference-tradition",
+          "observed": "town cycle",
+          "criterion": "town cycle",
+          "reason": "The guide belongs to these panels."
+        },
+        "clues": {
+          "sense": "sense:iconographic-identification/subject-diagnostic",
+          "observed": [
+            "heron",
+            "reeds"
+          ],
+          "criterion": "double oar",
+          "reason": "The bird occurs in both scenes. The oar separates them."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/motif",
+          "reason": "A motif can recur even when the subject changes."
+        }
+      ],
+      "judgment": "The heron supports both candidates. Keep the title general.",
+      "revision": {
+        "check": "clues",
+        "field": "observed",
+        "value": [
+          "heron",
+          "reeds",
+          "double oar"
+        ],
+        "evidence": "A wider photograph includes the paired blades of a double oar.",
+        "judgment": "Within the town cycle the oar supports the ferry legend. It has no automatic meaning elsewhere."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "branch-ledger",
+      "question": "Can the catalog name the woman with a branch as Peace?",
+      "observations": "The panel shows a branch and a closed ledger. The companion book for the series pairs Peace with both. Plenty shares the branch alone.",
+      "proposal": "The local key favors Peace.",
+      "rival": "The local key favors Plenty.",
+      "inputs": {
+        "setting": {
+          "sense": "sense:allegorical-attribute/attribute-key",
+          "observed": "series handbook",
+          "criterion": "series handbook",
+          "reason": "The relevant code belongs to the commissioned series."
+        },
+        "clues": {
+          "sense": "sense:allegorical-attribute/companion-attribute",
+          "observed": [
+            "branch",
+            "closed ledger"
+          ],
+          "criterion": "closed ledger",
+          "reason": "The ledger distinguishes the two entries in the handbook."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metaphor-metonymy-symbol-allegory-allusion/allegory",
+          "reason": "Naming one figure leaves the allegory's larger argument open."
+        }
+      ],
+      "judgment": "The combination supports Peace under this key.",
+      "revision": {
+        "check": "setting",
+        "field": "observed",
+        "value": "later schoolbook",
+        "evidence": "The binding proves the key came from a later schoolbook that borrowed the design. The original key is missing.",
+        "judgment": "Set aside the identification based on that key. There is no positive case for Plenty either."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "reversed-cloister",
+      "question": "Do the scenes continue clockwise from the entry?",
+      "observations": "A room has a signed plan for the original doorway. The first scene shows a courier leaving. The route study calls for a numbered continuation. A later diagram omits all numbers.",
+      "proposal": "The clockwise continuation has documentary support.",
+      "rival": "The route is still conjectural.",
+      "inputs": {
+        "setting": {
+          "sense": "sense:narrative-cycle/cycle-route",
+          "observed": "original entrance",
+          "criterion": "original entrance",
+          "reason": "The route starts at the historical access point."
+        },
+        "clues": {
+          "sense": "sense:narrative-cycle/scene-transition",
+          "observed": [
+            "courier"
+          ],
+          "criterion": "next number clockwise",
+          "reason": "A repeated costume could mark a different visit by the courier."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:plot-function/plot-dependency",
+          "reason": "A causal dependency can suggest an order without locating a scene."
+        }
+      ],
+      "judgment": "The proposed start is defensible. The direction still needs evidence.",
+      "revision": {
+        "check": "clues",
+        "field": "observed",
+        "value": [
+          "courier",
+          "next number clockwise"
+        ],
+        "evidence": "A photograph shows the next original number on the clockwise panel.",
+        "judgment": "Numbering now supports the proposed path. It cannot establish how every visitor walked."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bank-mark",
+      "question": "Does the word bank in a shipping note mean the river edge?",
+      "observations": "The note comes from harbor operations. Both river landings and payments occur in the file. A local abbreviation for the eastern mooring appears beside the word.",
+      "proposal": "The location sense fits this line.",
+      "rival": "The note records a financial transaction.",
+      "inputs": {
+        "setting": {
+          "sense": "sense:meaning-reference-interpretation-use/use-context",
+          "observed": "harbor operations",
+          "criterion": "harbor operations",
+          "reason": "The comparison uses the harbor's own usage."
+        },
+        "clues": {
+          "sense": "sense:ambiguity-vagueness/lexical-ambiguity",
+          "observed": [
+            "eastern mooring",
+            "shipping note"
+          ],
+          "criterion": "eastern mooring",
+          "reason": "The local place abbreviation helps resolve the two readings."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:iconographic-identification/subject-diagnostic",
+          "reason": "A discriminating detail can identify one subject even when the main clue is shared."
+        }
+      ],
+      "judgment": "The mooring reference supports the location reading.",
+      "revision": {
+        "check": "clues",
+        "field": "observed",
+        "value": [
+          "shipping note"
+        ],
+        "evidence": "An uncropped scan puts the mooring code on the next entry instead.",
+        "judgment": "The page still concerns shipping. Keep both readings in play until a closer cue identifies the sense."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

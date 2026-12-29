@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reconcile-the-survey",
+    "title": "Can these dimensions be reconciled?",
+    "reader": "A building historian checking dimensions copied from a survey.",
+    "method": "Fix the endpoints and units before comparing two routes to the same dimension. Compute their absolute difference in millimeters. Apply the tolerance stated for this drawing.",
+    "limit": "Agreement can hide a shared error. A drawing check cannot clear a building for construction or certify its condition.",
+    "checks": [
+      {
+        "id": "span",
+        "operation": "same",
+        "observed": "Span represented",
+        "criterion": "Span being checked",
+        "senses": [
+          "sense:survey-closure/survey-baseline",
+          "sense:detail-dimension/dimension-endpoints",
+          "sense:drawing-scale/scale-direction",
+          "sense:geometric-measure/perimeter"
+        ]
+      },
+      {
+        "id": "difference",
+        "operation": "at-most",
+        "observed": "Absolute difference",
+        "criterion": "Permitted difference",
+        "unit": "millimeters",
+        "senses": [
+          "sense:survey-closure/closure-discrepancy",
+          "sense:detail-dimension/joint-difference",
+          "sense:drawing-scale/scale-residual",
+          "sense:quantity-value-unit-conversion/unit-conversion"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "three-bays",
+      "question": "Do the measured bays close within the drawing's four-millimeter allowance?",
+      "observations": "The complete run is 6,000 mm. Three adjacent bays between the same marks total 5,994 mm. The survey plan sets a maximum difference of 4 mm.",
+      "proposal": "The bay chain closes under the plan.",
+      "rival": "The difference exceeds the allowance.",
+      "inputs": {
+        "span": {
+          "sense": "sense:survey-closure/survey-baseline",
+          "observed": "outer marks",
+          "criterion": "outer marks",
+          "reason": "Both routes must end at the same marks."
+        },
+        "difference": {
+          "sense": "sense:survey-closure/closure-discrepancy",
+          "observed": 6,
+          "criterion": 4,
+          "reason": "The sum falls six millimeters short."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:architectural-representation/as-built-survey",
+          "reason": "The measured survey supplies dimensions for the building as found."
+        }
+      ],
+      "judgment": "Six exceeds four. Keep the mismatch on the drawing.",
+      "revision": {
+        "check": "difference",
+        "field": "observed",
+        "value": 3,
+        "evidence": "A field-book correction brings the chain total to 5,997 mm.",
+        "judgment": "The remaining 3 mm fits this plan. Shared measurement bias is still possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "paired-liners",
+      "question": "Do the drawing and schedule agree on the finished opening?",
+      "observations": "The detail appears to show 810 mm between finishes. The schedule gives 808 mm. The job allows a difference of 2 mm for the same span.",
+      "proposal": "The two finished dimensions agree within the stated limit.",
+      "rival": "They describe different spans.",
+      "inputs": {
+        "span": {
+          "sense": "sense:detail-dimension/dimension-endpoints",
+          "observed": "finished faces",
+          "criterion": "finished faces",
+          "reason": "The schedule refers to the space after lining."
+        },
+        "difference": {
+          "sense": "sense:detail-dimension/joint-difference",
+          "observed": 2,
+          "criterion": 2,
+          "reason": "The absolute numerical difference is two."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/specification",
+          "reason": "The schedule supplies the specified span for comparison."
+        }
+      ],
+      "judgment": "The difference is on the boundary, which the rule permits.",
+      "revision": {
+        "check": "span",
+        "field": "observed",
+        "value": "frame faces",
+        "evidence": "A clear copy shows the 810 mm dimension ends at the frame faces before lining.",
+        "judgment": "The two numbers still differ by two. The comparison no longer checks finished clearance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "short-bar",
+      "question": "Can the reduced sheet support the north wall length?",
+      "observations": "The wall runs vertically on the page. A horizontal test recovers a known dimension with 1 mm error. The brief permits 3 mm. The vertical test has no result.",
+      "proposal": "The north wall scale has been confirmed.",
+      "rival": "The sheet is stretched vertically.",
+      "inputs": {
+        "span": {
+          "sense": "sense:drawing-scale/scale-direction",
+          "observed": "horizontal",
+          "criterion": "vertical",
+          "reason": "A check along the wall is needed to detect distortion in that direction."
+        },
+        "difference": {
+          "sense": "sense:drawing-scale/scale-residual",
+          "observed": null,
+          "criterion": 3,
+          "reason": "The vertical residual has to be measured separately."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:facsimile-reproduction/scale-fidelity",
+          "reason": "A copy can preserve shape along one axis better than the other."
+        }
+      ],
+      "judgment": "The horizontal test supplies no evidence of the vertical error.",
+      "revision": {
+        "check": "span",
+        "field": "observed",
+        "value": "vertical",
+        "evidence": "The correct vertical control points are located, but the image cuts off the end of the bar.",
+        "judgment": "The control now has the right direction. Neither the scale nor a distortion magnitude can be established."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "perimeter-tape",
+      "question": "Does the fabric border length match the converted tape reading?",
+      "observations": "A pattern lists 2.40 meters around the entire cloth. A transcribed tape reading gives 2,398 mm for the same boundary. The maker allows 2 mm.",
+      "proposal": "The readings agree within the allowance.",
+      "rival": "The converted difference exceeds it.",
+      "inputs": {
+        "span": {
+          "sense": "sense:geometric-measure/perimeter",
+          "observed": "whole boundary",
+          "criterion": "whole boundary",
+          "reason": "A perimeter uses the complete edge circuit."
+        },
+        "difference": {
+          "sense": "sense:quantity-value-unit-conversion/unit-conversion",
+          "observed": 2,
+          "criterion": 2,
+          "reason": "Converting 2.40 meters gives 2,400 millimeters before subtraction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:survey-closure/survey-baseline",
+          "reason": "A survey baseline also needs an explicit start and finish, even if they coincide."
+        }
+      ],
+      "judgment": "Both readings refer to the same circuit and differ by two millimeters.",
+      "revision": {
+        "check": "difference",
+        "field": "criterion",
+        "value": 1,
+        "evidence": "The maker switches to a border pattern requiring agreement within 1 mm. Both length records stay fixed.",
+        "judgment": "A two-millimeter discrepancy falls outside the tighter allowance. The change in the verdict comes from the brief."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

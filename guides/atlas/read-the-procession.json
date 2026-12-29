@@ -1,0 +1,236 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-procession",
+    "title": "Whose convention explains a place in this procession?",
+    "reader": "A local historian preparing an exhibit about a public celebration.",
+    "method": "Name the group whose practice or authority is at issue. Identify the rule or testimony that links a visible sign to a role. Check that the source applies to this occasion.",
+    "limit": "A visible pattern can fit a convention without proving that all participants accepted it. Disagreement and overlapping memberships can persist.",
+    "checks": [
+      {
+        "id": "group",
+        "operation": "same",
+        "observed": "Group supplying the evidence",
+        "criterion": "Group named in the interpretation",
+        "senses": [
+          "sense:ceremonial-dress/dress-community",
+          "sense:processional-precedence/organizing-group",
+          "sense:collective-memory/commemorating-group",
+          "sense:public-policy-program-service-regulation-implementation/public-program"
+        ]
+      },
+      {
+        "id": "key",
+        "operation": "includes",
+        "observed": "Links documented for the occasion",
+        "criterion": "Link required",
+        "senses": [
+          "sense:ceremonial-dress/dress-testimony",
+          "sense:processional-precedence/order-rule",
+          "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "sense:political-power-authority-legitimacy-influence-coercion/political-authority"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "striped-cord",
+      "question": "Does the striped cord identify a timekeeper in the harbor walk?",
+      "observations": "A photograph shows one striped cord. The harbor organizers identify timekeepers by that cord in a note for this year's walk. A visiting club uses similar cords at its own event.",
+      "proposal": "The local role reading has support.",
+      "rival": "The note concerns another group's practice.",
+      "inputs": {
+        "group": {
+          "sense": "sense:ceremonial-dress/dress-community",
+          "observed": "harbor organizers",
+          "criterion": "harbor organizers",
+          "reason": "The sign must be interpreted within the event that used it."
+        },
+        "key": {
+          "sense": "sense:ceremonial-dress/dress-testimony",
+          "observed": [
+            "cord key",
+            "walk date"
+          ],
+          "criterion": "cord key",
+          "reason": "The key connects the visible sign to a duty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:norm-convention-custom-practice-tradition/custom",
+          "reason": "A customary sign can carry a different meaning in another group."
+        }
+      ],
+      "judgment": "The organizers' dated key supports a timekeeper reading for this walk.",
+      "revision": {
+        "check": "group",
+        "field": "observed",
+        "value": "visiting club",
+        "evidence": "A corrected credit assigns the note and its key to the visiting club's own procession.",
+        "judgment": "The key may explain the visitors' practice. The local role now needs its own source."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "blue-drum",
+      "question": "Does leading the anniversary parade mark seniority this year?",
+      "observations": "The anniversary committee places the blue drum first. The program lists the order and says nothing about seniority. A local explanation requires a current precedence rule.",
+      "proposal": "The lead position expresses seniority.",
+      "rival": "The running order alone leaves its meaning open.",
+      "inputs": {
+        "group": {
+          "sense": "sense:processional-precedence/organizing-group",
+          "observed": "anniversary committee",
+          "criterion": "anniversary committee",
+          "reason": "The order belongs to this anniversary."
+        },
+        "key": {
+          "sense": "sense:processional-precedence/order-rule",
+          "observed": [
+            "program"
+          ],
+          "criterion": "seniority rule",
+          "reason": "The parade sequence can also arise from rotation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:collective-memory/commemorating-group",
+          "reason": "A commemorating group selects how the event represents its members."
+        }
+      ],
+      "judgment": "The program establishes who leads. The meaning is still open.",
+      "revision": {
+        "check": "key",
+        "field": "observed",
+        "value": [
+          "program",
+          "seniority rule"
+        ],
+        "evidence": "A dated committee minute assigns first place to the oldest association and identifies the blue drum as its emblem.",
+        "judgment": "The minute supports the seniority reading on this occasion. A later parade may use another rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "empty-banner",
+      "question": "Does the blank banner represent mourning for this neighborhood?",
+      "observations": "A tour guide calls it mourning. The custom is attributed to the riverside neighborhood. The file includes a riverside association's statement about the march but no explanation of the banner.",
+      "proposal": "The association has documented a mourning practice.",
+      "rival": "The interpretation still needs a local explanation.",
+      "inputs": {
+        "group": {
+          "sense": "sense:collective-memory/commemorating-group",
+          "observed": "riverside association",
+          "criterion": "riverside association",
+          "reason": "The statement needs to come from the group doing the remembering."
+        },
+        "key": {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "observed": [
+            "march statement"
+          ],
+          "criterion": "banner explanation",
+          "reason": "Participation alone cannot establish what the blank surface meant."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ceremonial-dress/dress-testimony",
+          "reason": "An attributed explanation connects a visible detail to its use."
+        }
+      ],
+      "judgment": "The association confirms the event, leaving the banner's meaning open.",
+      "revision": {
+        "check": "key",
+        "field": "observed",
+        "value": [
+          "march statement",
+          "banner explanation"
+        ],
+        "evidence": "Its illustrated account describes carrying an unlettered banner for neighbors lost that winter.",
+        "judgment": "Attribute this reading to the association and the named winter. Other participants may describe it differently."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "mayor-seat",
+      "question": "Is there evidence beyond the front seat that the mayor directs the festival program?",
+      "observations": "The printed order belongs to the city program. A signed resolution gives direction of that program to the mayor. A seating plan also shows the mayor in front.",
+      "proposal": "There is a separate record of the mayor's authority.",
+      "rival": "The claim rests only on ceremonial placement.",
+      "inputs": {
+        "group": {
+          "sense": "sense:public-policy-program-service-regulation-implementation/public-program",
+          "observed": "city program",
+          "criterion": "city program",
+          "reason": "The record must concern the program being administered."
+        },
+        "key": {
+          "sense": "sense:political-power-authority-legitimacy-influence-coercion/political-authority",
+          "observed": [
+            "resolution",
+            "seating"
+          ],
+          "criterion": "resolution",
+          "reason": "A mandate can allocate authority independently of public rank."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:processional-precedence/order-rule",
+          "reason": "Precedence at a ceremony does not itself confer authority."
+        }
+      ],
+      "judgment": "The resolution supports the claim. The seat alone would say little.",
+      "revision": {
+        "check": "key",
+        "field": "observed",
+        "value": [
+          "seating"
+        ],
+        "evidence": "The apparent resolution is identified as an unsigned seating proposal, leaving only the order of seats.",
+        "judgment": "The mayor still sits in front. The program's direction remains unverified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

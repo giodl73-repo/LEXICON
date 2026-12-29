@@ -13,7 +13,7 @@ const { esc, title, label, disposition } = require("./render_lexicon_atlas");
 
 const { atlasUsage, readerOrder } = require("./lexicon_atlas_usage");
 
-const site = "target/proof-set-sim-78/";
+const site = "target/proof-set-sim-79/";
 const css = "volumes/01-structure-quantity-choice/proof-set-atlas-reader.css";
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true }).trim();
 const pad = n => String(n).padStart(2, "0");
@@ -58,20 +58,20 @@ function layout(proof, ledger) {
 <footer><span>${jump(currentIndex, "Contents")}&emsp;${foot}</span><b>${pages.length + 1}</b></footer></article>`);
   }
   const visits = [
-    ["smaller-roll", "The shrinking roll", "Can turnout rise when fewer people vote?"],
-    ["four-equals", "Four tied scores", "How much credit does each tie get?"],
-    ["lost-seat", "A lost reservation", "The portal works again. Does the visitor have a seat?"],
-    ["hidden-dependency", "Two measures", "Do speed and delay tell us two different things?"],
+    ["inked-ridge", "The black river", "Did a raised edge leave this mark?"],
+    ["folded-line", "The unfinished phrase", "Where did the poet end the line?"],
+    ["larger-island", "A map of two islands", "Can we compare areas by counting squares?"],
+    ["auntie-at-the-door", "A greeting at the door", "Does calling someone Auntie make her a relative?"],
   ];
-  add("start", "cover", "Collection 03", `
+  add("start", "cover", "Collection 04", `
 <div class="stripe"></div><p class="kicker">A collection of worked questions</p>
 <h1>Lexicon Atlas</h1>
-<p class="lead">125 recipes for comparing explanations<br>500 cases that turn on a single change</p>
+<p class="lead">185 recipes for comparing explanations<br>750 cases that turn on a single change</p>
 <div class="intro">Take a side. Check what it would require.<br>Change one fact and see what still holds.</div>
 <h3>Four places to start</h3>
 ${visits.map(([id, name, q]) => jump(id, `<b>${name}</b><span>${q}</span>`)).join("")}
 <p class="notice">Internal candidate · All cases are synthetic.<br>
-${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 125 recipes")} &ensp; / &ensp; ${jump("contents-6", "New in Wave 3")}</p>`,
+${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 185 recipes")} &ensp; / &ensp; ${jump("contents-10", "New in Wave 4")}</p>`,
   "Gio Della-Libera &ensp; · &ensp; 2026");
   const contents = ranges.map(([start, end, name], i) => {
     const groups = sections.slice(start, end);
@@ -107,7 +107,7 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <tbody>${recipe.checks.map(c => `<tr><th>${esc(title(c.id))}</th>${clause(c).map(t => `<td>${esc(t)}</td>`).join("")}</tr>`).join("")}</tbody></table>
 <div class="stop"><h3>Where to stop</h3><p>${esc(recipe.limit)}</p></div>
 <h3>Take the method to another case</h3>
-<div class="route">${group.map(c => jump(c.item.id, `<span>${String(c.n).padStart(3, "0")}</span><b>${esc(c.item.question)}</b><strong>${c.page}</strong>`)).join("")}</div>`,
+<div class="route">${group.map(c => jump(c.item.id, `<span>${String(c.n).padStart(3, "0")}</span><b>${transfers.has(c.item.id) ? '<i class="transfer">Transfer</i> ' : ""}${esc(c.item.question)}</b><strong>${c.page}</strong>`)).join("")}</div>`,
       jump(currentIndex, method) + " &ensp; · &ensp; " + esc(name));
       for (const { item, n, base, revision, page: casePage } of group) {
         assert.equal(casePage, pages.length + 1);
@@ -116,6 +116,8 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
         const c = base.checks.find(check => check.id === rev.check);
         const changed = recipe.checks.find(rule => rule.id === rev.check);
         const other = cases[n];
+        const routes = group.filter(g => g.item.id !== item.id && transfers.has(g.item.id))
+          .map(g => jump(g.item.id, "Transfer p. " + g.page)).join(" &ensp; ");
         const row = key => `<tr><td>${esc(item[key])}</td><td>${disposition(item.readings.initial[key])}</td><td>${disposition(item.readings.revised[key])}</td></tr>`;
         const explain = (ref, use) => `<p><span>${use}</span> <b>${esc(title(catalog.senses.get(ref.sense).title))}</b> ${esc(ref.reason)}</p>`;
         add(item.id, "case", jump(recipe.id, method + " &ensp; / &ensp; " + esc(name)), `
@@ -127,13 +129,13 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <tbody>${row("proposal")}${row("rival")}</tbody></table>
 <table><colgroup><col style="width:16%"><col style="width:26%"><col style="width:28%"><col></colgroup>
 <thead><tr><th>Check</th><th>Observed</th><th>Required</th><th>Initial → revised</th></tr></thead>
-<tbody>${base.checks.map((check, i) => `<tr><th>${esc(title(check.id))}</th><td>${value(check.observed)}</td><td>${value(check.criterion)}</td><td>${states(check.outcome)}${check.id === c.id ? " → " + states(revision.checks[i].outcome) : " · unchanged"}</td></tr>`).join("")}</tbody></table>
+<tbody>${base.checks.map((check, i) => `<tr><th>${esc(title(check.id))}${recipe.checks[i].unit ? `<small>${esc(recipe.checks[i].unit)}</small>` : ""}</th><td>${value(check.observed)}</td><td>${value(check.criterion)}</td><td>${states(check.outcome)}${check.id === c.id ? " → " + states(revision.checks[i].outcome) : " · unchanged"}</td></tr>`).join("")}</tbody></table>
 <p class="decision"><b>Initially</b> ${esc(item.judgment)}</p>
 <div class="change"><p><b>Change one input</b> ${esc(rev.evidence)}</p>
 <p>${esc(changed[rev.field])} &ensp; ${value(c[rev.field])} → ${value(rev.value)}</p></div>
 <p class="decision"><b>After the change</b> ${esc(rev.judgment)}</p>
 <div class="senses"><h3>What the concepts contribute</h3>${base.checks.map(ref => explain(ref, "Test")).join("")}${(item.context || []).map(ref => explain(ref, "Context")).join("")}</div>
-<p class="small">${jump(recipe.id, "See the recipe")} &emsp; ${esc(item.id)} &ensp; · &ensp; ${base.state} → ${revision.state}</p>`,
+<p class="small">${jump(recipe.id, "See the recipe")} &emsp; ${esc(item.id)} &ensp; · &ensp; ${base.state} → ${revision.state}${routes ? " &emsp; " + routes : ""}</p>`,
         jump(recipe.id, method) + " &ensp; · &ensp; " + (other ? jump(other.item.id, "Next case →") : jump("notes", "Edition and method →")));
       }
     }
@@ -144,31 +146,31 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <p class="lead">A new fact can settle a check while leaving the original disagreement very much alive.</p>
 <h3>Read a case</h3>
 <p>Start with the two readings and the observations. The first two columns of evidence show what was known and what the claim required. Predict whether the proposed change could reverse a check. The recipe explains how each comparison works and where it stops.</p>
-<p>Tests compare evidence with a criterion. Context explains the question. In the ${transfers.size} transfer cases the same checks apply to concepts from earlier waves. Try ${jump("booking-reply", "the booking reply")}.</p>
+<p>Tests compare evidence with a criterion. Context explains the question. In the ${transfers.size} transfer cases the same checks apply to concepts from earlier waves. Compare ${jump("inked-ridge", "a printed line")}, ${jump("wax-letter", "a seal in wax")} and ${jump("repeat-tile", "a tile border")}.</p>
 <p>A supported reading has a stated reason. A plausible one remains in play. Rejected means the evidence rules it out, open means information is missing, and outside scope means the question has changed.</p>
 <h3>Follow a trace</h3>
 <p>The trace is complete if the listed checks pass. A mismatch or unknown leaves it incomplete. The check results and the editorial reading answer different questions. Consider ${jump("rule-fairness", "the timed application")}. A full roster documents equal minutes but cannot choose the fairest rule.</p>
 <p>The companion’s <b>atlas.html</b> contains each query. Search for a case by its title or ID, follow the sense links to the reference and download the original and revised traces. Both travel with the case under one ID.</p>
 <h3>Edition record</h3>
-<p>Collection Wave 3 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
-All ${nc} cases are synthetic. The ${nr} recipes use ${ledger.counts.entriesUsed} of the reference’s ${catalog.entries.size} entries. The internal checks establish no observed reader outcome.</p>
+<p>Collection Wave 4 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
+All ${nc} cases are synthetic. Across ${nr} recipes, each of the ${catalog.entries.size} Tables supplies a tested input. Some senses remain unused. These checks do not establish reader outcomes.</p>
 <p class="pin">Source &ensp; ${esc(proof.source_commit)}${proof.workspace_dirty_at_render ? " (working copy)" : ""}<br>Ledger &ensp; ${proof.site_checks.atlas_ledger_sha256}</p>
 <p class="legal">Lexicon by Gio Della-Libera &ensp; · &ensp; © 2026 Gio Della-Libera<br>Content licensed under CC BY-NC 4.0 &ensp; · &ensp; Software licensed under MIT<br>github.com/giodl73-repo/LEXICON</p>`, "Internal proof");
   assert.equal(nr, ledger.counts.recipes);
   assert.equal(nc, ledger.counts.cases);
   assert.equal(pages.length, 2 + contents.length + nr + nc);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 03</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 04</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
 }
 
 async function run() {
   const proof = JSON.parse(read(site + "manifest.json"));
   const ledger = read("guides/atlas/ledger.json");
   const clean = process.argv.includes("--require-clean-source");
-  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-78 from the current commit");
+  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-79 from the current commit");
   const dirty = () => !!git("status", "--porcelain");
-  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-78 from the current checkout");
+  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-79 from the current checkout");
   if (clean) assert(!proof.workspace_dirty_at_render, "a clean checkout is required");
-  assert.equal(proof.edition, "sim-78");
+  assert.equal(proof.edition, "sim-79");
   assert.equal(proof.site_checks.atlas_ledger_sha256, sha(ledger));
   const html = layout(proof, JSON.parse(ledger));
   const browser = await chromium.launch({ headless: true });
@@ -203,16 +205,16 @@ async function run() {
       }
       return { pages: pages.length, cases: all(".case").length, recipes: all(".method").length, links: links.length, dense };
     });
-    assert.equal(stats.pages, 636);
-    assert.equal(stats.cases, 500);
-    assert.equal(stats.recipes, 125);
+    assert.equal(stats.pages, 951);
+    assert.equal(stats.cases, 750);
+    assert.equal(stats.recipes, 185);
     const data = await page.pdf({ printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
     const pdf = data.toString("latin1");
     assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, stats.pages, "unexpected pagination");
     assert(!pdf.includes("file:///"), "absolute link in PDF");
     assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "source changed while rendering");
     if (clean) assert(!dirty(), "source changed while rendering");
-    const artifact = "Lexicon-Reader-Atlas-sim-78.pdf";
+    const artifact = "Lexicon-Reader-Atlas-sim-79.pdf";
     fs.writeFileSync(path.join(root, site, artifact), data);
     const receipt = {
       artifact, edition: proof.edition, status: "internal candidate", synthetic: true,

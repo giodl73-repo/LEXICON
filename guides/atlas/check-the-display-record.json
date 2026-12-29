@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-display-record",
+    "title": "Does this record describe the display that visitors saw?",
+    "reader": "A collections editor preparing the illustrated history of an exhibition.",
+    "method": "Match the physical arrangement to the one in the claim. Look for the evidence that connects a design, observation or decision to that arrangement at the relevant time. An attractive proposal and a finished installation can leave very similar drawings.",
+    "limit": "These examples test the reach of exhibition records. They cannot establish that a design is suitable for an object, diagnose damage or prescribe conservation work.",
+    "checks": [
+      {
+        "id": "configuration",
+        "operation": "same",
+        "observed": "Arrangement represented in the file",
+        "criterion": "Arrangement named in the claim",
+        "senses": [
+          "sense:exhibit-enclosure/case-state",
+          "sense:exhibit-mount/mount-version",
+          "sense:painting-condition-report/observed-condition-change",
+          "sense:check-standard/control-departure"
+        ]
+      },
+      {
+        "id": "trace",
+        "operation": "covers",
+        "observed": "Evidence preserved for the arrangement",
+        "criterion": "Evidence required for this report",
+        "senses": [
+          "sense:exhibit-enclosure/interior-monitor",
+          "sense:exhibit-mount/mount-witness",
+          "sense:conservation-restoration/intervention-record",
+          "sense:maintenance-threshold/maintenance-trigger"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "cabinet-six",
+      "question": "Does the chart document conditions inside cabinet six while it was shut on opening day?",
+      "observations": "The installation log shows cabinet six shut for the opening. A chart is dated to that day and names the gallery. Its sensor key is missing.",
+      "proposal": "The chart records the interior of cabinet six.",
+      "rival": "The chart records the surrounding gallery.",
+      "inputs": {
+        "configuration": {
+          "sense": "sense:exhibit-enclosure/case-state",
+          "observed": "cabinet six shut",
+          "criterion": "cabinet six shut",
+          "reason": "The installation log identifies the required configuration."
+        },
+        "trace": {
+          "sense": "sense:exhibit-enclosure/interior-monitor",
+          "observed": null,
+          "criterion": [
+            "opening day",
+            "interior sensor"
+          ],
+          "reason": "The date survives. The sensor's location is unknown."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:air-leakage-ventilation/air-change-basis",
+          "reason": "The volume to which a measurement refers has to be specified."
+        }
+      ],
+      "judgment": "The chart could describe either space. The photograph of the shut door cannot locate the recorder.",
+      "revision": {
+        "check": "trace",
+        "field": "observed",
+        "value": [
+          "opening day",
+          "interior sensor"
+        ],
+        "evidence": "A recorder inventory matches the chart number to the sensor inside cabinet six for that day.",
+        "judgment": "The chart can now be cited for the interior during this period. That establishes no long-term relation to the room."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "hidden-cradle",
+      "question": "Did the book rest on the two-part cradle shown in the design?",
+      "observations": "The design shows a two-part cradle. A dated image of the installed support shows a one-piece cradle under the same book. A side view identifies the contact areas.",
+      "proposal": "The proposed two-part arrangement was installed.",
+      "rival": "The installation used a different cradle.",
+      "inputs": {
+        "configuration": {
+          "sense": "sense:exhibit-mount/mount-version",
+          "observed": "one-piece cradle",
+          "criterion": "two-part cradle",
+          "reason": "The installed version has to match the proposal."
+        },
+        "trace": {
+          "sense": "sense:exhibit-mount/mount-witness",
+          "observed": [
+            "installation date",
+            "side view",
+            "object link"
+          ],
+          "criterion": [
+            "installation date",
+            "side view",
+            "object link"
+          ],
+          "reason": "The file links the views to this book and installation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:installation-display/display-apparatus",
+          "reason": "A display component may be almost invisible to the visitor."
+        }
+      ],
+      "judgment": "The documentation is sufficient to distinguish the installation from the proposal.",
+      "revision": {
+        "check": "configuration",
+        "field": "observed",
+        "value": "two-part cradle",
+        "evidence": "A second angle reveals a joint concealed in the original image. The installation register confirms the two-part design was used.",
+        "judgment": "The design and installed arrangement now agree. No judgment about future use follows."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "frame-edge",
+      "question": "Can the editor place the recorded change at the edge of the painting after the frame adjustment?",
+      "observations": "Two comparable views show a new edge mark at the same corner of panel F. A record confirms an adjustment but omits its date. The editor needs a documented order of events.",
+      "proposal": "The sequence places the recorded change after the adjustment.",
+      "rival": "The file leaves their order open.",
+      "inputs": {
+        "configuration": {
+          "sense": "sense:painting-condition-report/observed-condition-change",
+          "observed": "panel F corner",
+          "criterion": "panel F corner",
+          "reason": "The comparison concerns the same physical feature across the two views."
+        },
+        "trace": {
+          "sense": "sense:conservation-restoration/intervention-record",
+          "observed": [
+            "views dated",
+            "adjustment recorded"
+          ],
+          "criterion": [
+            "views dated",
+            "adjustment recorded",
+            "clear intervening view"
+          ],
+          "reason": "A view without the mark after the adjustment would separate the two events."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:exhibit-mount/mount-witness",
+          "reason": "A record of the installation helps place observations without settling their cause."
+        }
+      ],
+      "judgment": "The change is documented, but an undated adjustment cannot be placed relative to it from this evidence.",
+      "revision": {
+        "check": "trace",
+        "field": "observed",
+        "value": [
+          "views dated",
+          "adjustment recorded",
+          "clear intervening view"
+        ],
+        "evidence": "An attachment identifies the adjustment date and a clear view of the unmarked corner afterward, before the first image showing the mark.",
+        "judgment": "The documented appearance of the mark follows the adjustment. This sequence cannot establish what caused it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "service-flag",
+      "question": "Was an inspection flag raised for this gallery recorder after its check result departed from the control range?",
+      "observations": "A log records the departure for recorder R and includes a dated flag for that same recorder. The maintenance rule links this result to an inspection request. The log shows the flag immediately after the result.",
+      "proposal": "The log documents the inspection flag for R.",
+      "rival": "The later flag belongs to a different instrument.",
+      "inputs": {
+        "configuration": {
+          "sense": "sense:check-standard/control-departure",
+          "observed": "recorder R",
+          "criterion": "recorder R",
+          "reason": "The departure and request must refer to the same recorder."
+        },
+        "trace": {
+          "sense": "sense:maintenance-threshold/maintenance-trigger",
+          "observed": [
+            "check result",
+            "rule link",
+            "later flag"
+          ],
+          "criterion": [
+            "check result",
+            "rule link",
+            "later flag"
+          ],
+          "reason": "A trigger condition and the record that someone acted on it serve different roles."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:exhibit-enclosure/interior-monitor",
+          "reason": "The identity and location of a recorder have to be matched to a chart."
+        }
+      ],
+      "judgment": "The flag for R is documented. The record does not yet establish that an inspection took place.",
+      "revision": {
+        "check": "configuration",
+        "field": "observed",
+        "value": "recorder S",
+        "evidence": "A register correction assigns the flag to S. The departure for R and the sequence of entries remain documented.",
+        "judgment": "The rule still applies to R, but this flag cannot document a request for that recorder."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

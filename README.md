@@ -88,34 +88,34 @@ The full contract is recorded in
 
 ## Current state
 
-[Collection Wave 3](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-RESULT.md)
-is complete for internal use. The candidate edition `sim-78` brings together
-**625 canonical entries, 125 reusable recipes and 500 worked cases**. The
-reference has 3,306 senses, 3,879 factors, 100 specialized views and 11
+[Collection Wave 4](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-RESULT.md)
+is complete for internal use. The candidate edition `sim-79` brings together
+**800 canonical entries, 185 reusable recipes and 750 worked cases**. The
+reference has 4,181 senses, 4,754 factors, 100 specialized views and 11
 reviewed cross-entry relations. Each case compares two readings before and
 after one change. All observations are synthetic.
 
-- [Follow the 175 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-REGISTER.md)
+- [Follow the 175 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-REGISTER.md)
   from lookup questions to the cases that use them.
 - [Inspect the sense coverage matrix](guides/atlas/coverage.tsv) or the
-  [provisional Dewey crosswalk](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-DEWEY.tsv).
+  [provisional Dewey crosswalk](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-DEWEY.tsv).
 - [Reproduce the Atlas](specs/LEXICON-ATLAS.md) and open
-  `target/proof-set-sim-78/atlas.html` for interactive comparisons.
-  Choose **New in Wave 3** to browse 225 new cases or **Wave 3 transfer cases**
-  to see the 50 that apply the same checks to earlier concepts.
-- Try [a missing reservation](guides/atlas/confirm-service-continuity.md#lost-seat)
-  and [a reply without a booking](guides/atlas/confirm-service-continuity.md#booking-reply).
-  The portal is back. Does the visitor actually have a seat?
-- Open **Coverage** or the [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-SENSES.tsv).
-  All 625 concepts appear in cases. The comparisons test 543 directly and
-  use the remaining 82 for context. Choose a letter in the reference PDF
-  to find a concept in the alphabetical index. Each row gives its reference
-  page and a worked example in the Reader. The Table lists all uses.
+  `target/proof-set-sim-79/atlas.html` for interactive comparisons.
+  Choose **New in Wave 4** for 250 cases or **Wave 4 transfers** to
+  see how 75 of them apply the same checks to earlier concepts.
+- [Did the raised edge print the black river?](guides/atlas/read-the-matrix.md#inked-ridge)
+  Take the same checks to [a seal in wax](guides/atlas/read-the-matrix.md#wax-letter)
+  and [a stenciled tile](guides/atlas/read-the-matrix.md#repeat-tile).
+- Open **Coverage** or the [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-SENSES.tsv).
+  All 800 concepts have a direct test, including 82 previously used for
+  context alone. Expand a sense count to find the checks that use it.
+  The alphabetical index in the reference PDF gives a page in each book
+  for every concept. The Table lists all its uses in the Reader.
 
 The website is a separate published edition. The candidate has no new
 external reader observations. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
 remain open, including the same 56 historical review mismatches among the
-current 736 declarations. All 175 new admission hashes match.
+current 911 declarations. All 175 new admission hashes match.
 
 The [discovery corpus](signals/discover/candidates/README.md) preserves 37
 source drafts and 205 proposed senses admitted in August 2026. These are
@@ -202,6 +202,9 @@ node tools\check_lexicon_collection_wave_2.js
 .\tools\render_proof_set.ps1 -Edition sim-78
 node tools\check_lexicon_roadmap_ordinary_language.js sim-78
 node tools\check_lexicon_collection_wave_3.js
+.\tools\render_proof_set.ps1 -Edition sim-79
+node tools\check_lexicon_roadmap_ordinary_language.js sim-79
+node tools\check_lexicon_collection_wave_4.js
 node tools\check_lexicon_atlas_browser.js
 ```
 
@@ -210,8 +213,8 @@ the browser. It checks the PDF metadata, embedded fonts, searchable text,
 source binding, page layout and index against the clean proof.
 
 ```powershell
-.\tools\render_book_proof_pdf.ps1 -Edition sim-78 -RequireCleanSource
-.\tools\check_book_proof_pdf.ps1 -Edition sim-78 -RequireCleanSource
+.\tools\render_book_proof_pdf.ps1 -Edition sim-79 -RequireCleanSource
+.\tools\check_book_proof_pdf.ps1 -Edition sim-79 -RequireCleanSource
 node tools\render_lexicon_atlas_reader.js --require-clean-source
 python tools\check_lexicon_atlas_books.py
 ```

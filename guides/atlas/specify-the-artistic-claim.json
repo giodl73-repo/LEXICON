@@ -1,0 +1,235 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "specify-the-artistic-claim",
+    "title": "What exactly is the critic asking us to accept?",
+    "reader": "A reader comparing reviews, catalog claims and prize citations.",
+    "method": "Identify what is being assessed, then match the critic's reasons to the kind of judgment being made. Try changing a historical fact while leaving the visible features alone. Notice which judgments need reconsideration.",
+    "limit": "Support for one dimension of a work can leave others undecided. The exercise examines whether a reason bears on a question, without ranking the work or resolving every dispute about value.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Subject of the evidence",
+        "criterion": "Subject under review",
+        "senses": [
+          "sense:authenticity-and-appearance/work-identity-rule",
+          "sense:artistic-originality/novelty-class",
+          "sense:aesthetic-disagreement/taste-object",
+          "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-value"
+        ]
+      },
+      {
+        "id": "grounds",
+        "operation": "includes",
+        "observed": "Kinds of reason offered",
+        "criterion": "Reason needed for the claim",
+        "senses": [
+          "sense:authenticity-and-appearance/production-history",
+          "sense:artistic-originality/precedent-search",
+          "sense:aesthetic-disagreement/critical-verdict",
+          "sense:creation-authorship-performance-interpretation-reception/reception"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "same-black-line",
+      "question": "Is there a reason to include this impression among pulls from the original block?",
+      "observations": "The catalog admits impressions from the specified block. A reviewer describes a visual match between this sheet and an admitted pull. The print log is missing.",
+      "proposal": "The review supplies evidence of the required origin.",
+      "rival": "It establishes likeness alone.",
+      "inputs": {
+        "object": {
+          "sense": "sense:authenticity-and-appearance/work-identity-rule",
+          "observed": "sheet seventeen",
+          "criterion": "sheet seventeen",
+          "reason": "The review identifies the exact impression being considered."
+        },
+        "grounds": {
+          "sense": "sense:authenticity-and-appearance/production-history",
+          "observed": [
+            "visual comparison"
+          ],
+          "criterion": "documented block link",
+          "reason": "The catalog's criterion concerns the history of the impression."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:art-attribution/authenticity-claim",
+          "reason": "Authenticity claims require a statement of what is being claimed as genuine."
+        }
+      ],
+      "judgment": "The match leaves open the possibility of a second block.",
+      "revision": {
+        "check": "grounds",
+        "field": "observed",
+        "value": [
+          "visual comparison",
+          "documented block link"
+        ],
+        "evidence": "A dated workshop list identifies this sheet number among the impressions pulled from the named block.",
+        "judgment": "The list supplies a relevant reason for inclusion. The aesthetic merits of the impression remain open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "first-fold",
+      "question": "Does this review investigate priority across the entire workshop series?",
+      "observations": "A review calls a fold the first of its kind in the series. The critic compares the maker's earlier work and every earlier item in the numbered workshop series.",
+      "proposal": "The comparison covers the stated series.",
+      "rival": "It addresses a narrower range.",
+      "inputs": {
+        "object": {
+          "sense": "sense:artistic-originality/novelty-class",
+          "observed": "fold in panel six",
+          "criterion": "fold in panel six",
+          "reason": "The same fold is under discussion in the comparisons."
+        },
+        "grounds": {
+          "sense": "sense:artistic-originality/precedent-search",
+          "observed": [
+            "personal history",
+            "complete series"
+          ],
+          "criterion": "complete series",
+          "reason": "The claim extends beyond the individual maker."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/creation",
+          "reason": "Making a work and being first to use a device are distinct achievements."
+        }
+      ],
+      "judgment": "The review has investigated the promised range. This says nothing about priority outside the series.",
+      "revision": {
+        "check": "grounds",
+        "field": "observed",
+        "value": [
+          "personal history"
+        ],
+        "evidence": "The checklist is corrected. It includes only the panel maker's earlier contributions to a series with many contributors.",
+        "judgment": "The evidence addresses personal novelty. The series-wide priority claim still needs a broader comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "busy-corner",
+      "question": "Do the critics give opposing verdicts on the crowded corner?",
+      "observations": "A review summary records opposite judgments of compositional success. The first reviewer writes about the crowded corner. The page reference for the second review is lost.",
+      "proposal": "The critics disagree about the corner.",
+      "rival": "They are evaluating different parts of the work.",
+      "inputs": {
+        "object": {
+          "sense": "sense:aesthetic-disagreement/taste-object",
+          "observed": null,
+          "criterion": "crowded corner",
+          "reason": "The second critic's target has to be located."
+        },
+        "grounds": {
+          "sense": "sense:aesthetic-disagreement/critical-verdict",
+          "observed": [
+            "opposed verdicts"
+          ],
+          "criterion": "opposed verdicts",
+          "reason": "The summary records approval and rejection as assessments of success."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:peer-disagreement/disputed-question",
+          "reason": "A shared question matters before assessing the weight to give disagreement."
+        }
+      ],
+      "judgment": "Two opposed verdicts need not be answers to the same question.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "central group",
+        "evidence": "The complete review locates the criticism in the central group. It says nothing about the corner.",
+        "judgment": "The conflict about the corner disappears. The two verdicts concern different areas."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "audience-vote",
+      "question": "Does the prize notice give an artistic reason for recognizing the staging?",
+      "observations": "The notice singles out the staging of the final scene. It reports audience applause and praises how the change of scale makes the final separation visible.",
+      "proposal": "The notice offers an argument about artistic merit.",
+      "rival": "It reports audience reception alone.",
+      "inputs": {
+        "object": {
+          "sense": "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-value",
+          "observed": "final staging",
+          "criterion": "final staging",
+          "reason": "Both the response and the description concern the same staging."
+        },
+        "grounds": {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/reception",
+          "observed": [
+            "applause",
+            "formal effect"
+          ],
+          "criterion": "formal effect",
+          "reason": "The effect of the scale change supplies a reason readers can assess independently of the applause."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:aesthetic-disagreement/critical-reason",
+          "reason": "A critical reason invites examination of a feature and what it contributes."
+        }
+      ],
+      "judgment": "The notice does more than record popularity. The formal claim could still be disputed.",
+      "revision": {
+        "check": "grounds",
+        "field": "observed",
+        "value": [
+          "applause"
+        ],
+        "evidence": "The publication corrects a splice. The discussion of scale came from the notice for another production.",
+        "judgment": "Applause documents reception. This notice now supplies no reason of the requested kind."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

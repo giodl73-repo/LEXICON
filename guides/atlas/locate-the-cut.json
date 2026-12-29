@@ -1,0 +1,228 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-cut",
+    "title": "What can the spectator infer across the cut?",
+    "reader": "A film editor comparing a sequence with a continuity note.",
+    "method": "Choose a shot boundary and identify the spatial relation the reading requires. Check whether the paired shots supply a cue for it. Keep an inference about space separate from a fact visible in the frame.",
+    "limit": "A continuity convention can be deliberately unsettled. The test cannot recover the actual layout of a set from an edited sequence.",
+    "checks": [
+      {
+        "id": "relation",
+        "operation": "same",
+        "observed": "Relationship described",
+        "criterion": "Relationship assumed",
+        "senses": [
+          "sense:screen-direction/camera-side",
+          "sense:shot-scale/shot-subject",
+          "sense:offscreen-space/story-source",
+          "sense:plot-function/plot-dependency"
+        ]
+      },
+      {
+        "id": "cue",
+        "operation": "includes",
+        "observed": "Details in the sequence",
+        "criterion": "Cue required for this reading",
+        "senses": [
+          "sense:screen-direction/look-match",
+          "sense:shot-scale/frame-extent",
+          "sense:offscreen-space/orienting-response",
+          "sense:stance-tone-voice-mood-atmosphere/narrative-voice"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "opposite-banks",
+      "question": "Can a change of camera side explain the ferry's reversal on screen?",
+      "observations": "The ferry runs parallel to the riverbanks. It appears to reverse direction between shots. The position log puts both cameras on one bank. A buoy beside the ferry identifies the same stretch of river in both shots.",
+      "proposal": "The record supports a change of side.",
+      "rival": "Both cameras stayed on the same side.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:screen-direction/camera-side",
+          "observed": "same side",
+          "criterion": "opposite sides",
+          "reason": "A change across the axis is the proposed explanation."
+        },
+        "cue": {
+          "sense": "sense:screen-direction/look-match",
+          "observed": [
+            "buoy"
+          ],
+          "criterion": "buoy",
+          "reason": "The buoy identifies the stretch of river shared by the shots."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:image-montage/continuity-cue",
+          "reason": "A visible landmark can maintain continuity across a cut."
+        }
+      ],
+      "judgment": "The buoy links the shots. The recorded positions contradict the change of side.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "opposite sides",
+        "evidence": "The second operator's log places the camera on the opposite bank across the ferry's line of travel.",
+        "judgment": "The revised positions can explain the reversal. They alone cannot show whether the ferry also turned."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "watch-face",
+      "question": "Can the editor describe the second view as a closer shot of the same watch?",
+      "observations": "The shot list names one watch in both shots. A full strap fits into the first frame. The second cuts the strap and fills the frame with the dial.",
+      "proposal": "The sequence tightens on one object.",
+      "rival": "The two dials belong to different objects.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:shot-scale/shot-subject",
+          "observed": "same watch",
+          "criterion": "same watch",
+          "reason": "The claim requires the same scale reference."
+        },
+        "cue": {
+          "sense": "sense:shot-scale/frame-extent",
+          "observed": [
+            "cropped strap",
+            "dial fills frame"
+          ],
+          "criterion": "dial fills frame",
+          "reason": "The dial's share of the image distinguishes the two views."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:facsimile-reproduction/facsimile-claim",
+          "reason": "A reproduction may preserve detail while changing scale."
+        }
+      ],
+      "judgment": "The tighter framing is supported. The means of achieving it remains open.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "different watches",
+        "evidence": "A prop record identifies the second dial as part of a much larger clock.",
+        "judgment": "The close view now belongs to another prop. The single-watch comparison fails."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "hall-chime",
+      "question": "Does the sequence present the chime as coming from the hall?",
+      "observations": "A cue label is illegible. The current shot shows an empty room. The reading requires an in-story source and someone responding toward the hall.",
+      "proposal": "The sequence establishes a hall source.",
+      "rival": "The required cues are incomplete.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:offscreen-space/story-source",
+          "observed": null,
+          "criterion": "in story",
+          "reason": "A sound in the audience track alone need not be in the represented world."
+        },
+        "cue": {
+          "sense": "sense:offscreen-space/orienting-response",
+          "observed": [
+            "empty room"
+          ],
+          "criterion": "turn toward hall",
+          "reason": "The proposed location needs a directional clue."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/sound-source",
+          "reason": "A heard sound can have several candidate sources."
+        }
+      ],
+      "judgment": "The illegible label leaves the first issue open and the empty room offers no response.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "in story",
+        "evidence": "The editor confirms that the chime belongs to the action.",
+        "judgment": "The sound belongs to the story. Its location still lacks the required cue."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "locked-letter",
+      "question": "Does the second account establish why the gate closed?",
+      "observations": "A plot outline makes delivery of a letter the reason for locking the gate. A town chronicler reports both events without stating a connection. The critic wants an explicit link in that voice.",
+      "proposal": "The account states the dependency.",
+      "rival": "The link remains an inference from sequence.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:plot-function/plot-dependency",
+          "observed": "letter before lock",
+          "criterion": "letter causes lock",
+          "reason": "An earlier event can occur without causing the next."
+        },
+        "cue": {
+          "sense": "sense:stance-tone-voice-mood-atmosphere/narrative-voice",
+          "observed": [
+            "chronicler",
+            "dates"
+          ],
+          "criterion": "chronicler",
+          "reason": "The attributed statement must come from the requested voice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:offscreen-space/source-reveal",
+          "reason": "A later disclosure can clarify an earlier event without changing its time."
+        }
+      ],
+      "judgment": "Both dates come from the right source. Their order alone establishes no motive.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "letter causes lock",
+        "evidence": "A recovered line in the same account says the keeper acted because of the letter.",
+        "judgment": "The chronicler now supplies the claimed dependency. The reliability of that explanation remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

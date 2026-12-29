@@ -12,7 +12,7 @@ function atlasUsage(catalog, guides) {
   const senses = new Map();
   const admissions = new Map();
   const waveOf = new Map();
-  for (const wave of [1, 2, 3]) {
+  for (const wave of [1, 2, 3, 4]) {
     const manifest = JSON.parse(read(`reference/lexicon-collection-wave-${wave}-admissions-v1.json`));
     for (const { id } of manifest.entries) {
       assert(!admissions.has(id) && catalog.entries.has(id), id);
@@ -20,7 +20,7 @@ function atlasUsage(catalog, guides) {
     }
   }
   for (const [id, entry] of catalog.entries) {
-    owners.set(id, { wave: admissions.get(id) || 0, links: new Map(), tested: false, prior: false });
+    owners.set(id, { wave: admissions.get(id) || 0, links: new Map(), tested: false, firstUse: null, firstTest: null });
     for (const ref of entry.senses) senses.set(ref, { tests: [], context: [] });
   }
   const transfers = new Set();
@@ -34,7 +34,7 @@ function atlasUsage(catalog, guides) {
       const { id, question } = item;
       const inputs = new Set(Object.values(item.inputs).map(i => i.sense));
       const testedOwners = new Set([...inputs].map(ref => catalog.senses.get(ref).owner.id));
-      const transfer = wave === 3 && testedOwners.size >= 2 &&
+      const transfer = wave >= 3 && testedOwners.size >= 2 &&
         [...testedOwners].every(owner => owners.get(owner).wave < wave);
       if (transfer) transfers.add(id);
       assert(!cases.has(id), "duplicate case " + id);
@@ -44,7 +44,8 @@ function atlasUsage(catalog, guides) {
         const test = inputs.has(ref);
         senses.get(ref)[test ? "tests" : "context"].push(id);
         owner.tested ||= test;
-        owner.prior ||= wave < 3;
+        owner.firstUse = Math.min(owner.firstUse ?? wave, wave);
+        if (test) owner.firstTest = Math.min(owner.firstTest ?? wave, wave);
         if (!owner.links.has(id)) owner.links.set(id, { question, tests: [], context: [], transfer });
         owner.links.get(id)[test ? "tests" : "context"].push(ref);
       }
@@ -70,6 +71,11 @@ function readerOrder(guides) {
     [15, 17, "Learning and language"],
     [17, 19, "Judgment and work"],
     [19, 21, "Markets and public data"],
+    [21, 23, "Images, places and design"],
+    [23, 25, "Performance and reading"],
+    [25, 27, "Books and historical evidence"],
+    [27, 29, "Maps and living traditions"],
+    [29, 31, "Language and comparison"],
   ];
   let page = 1 + ranges.length;
   const casePages = new Map();

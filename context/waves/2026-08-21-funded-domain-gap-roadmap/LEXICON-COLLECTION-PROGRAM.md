@@ -1,14 +1,15 @@
 # Lexicon collection program
 
-> [Collection Wave 3](LEXICON-COLLECTION-WAVE-3-RESULT.md) reached the
-> internal milestone of 625 concepts, 125 recipes and 500 cases.
-> The [execution review](LEXICON-COLLECTION-WAVE-3-ROLES-REVIEW.md) and
-> [sense register](LEXICON-COLLECTION-WAVE-3-SENSES.tsv) distinguish
-> direct comparisons from context. Every Table now has a case.
+> [Collection Wave 4](LEXICON-COLLECTION-WAVE-4-RESULT.md) reached the
+> internal milestone of 800 concepts, 185 recipes and 750 cases.
+> The [execution review](LEXICON-COLLECTION-WAVE-4-ROLES-REVIEW.md) and
+> [sense register](LEXICON-COLLECTION-WAVE-4-SENSES.tsv) distinguish
+> direct comparisons from context. Every Table now has a direct test.
+> [Wave 3](LEXICON-COLLECTION-WAVE-3-RESULT.md),
 > [Wave 2](LEXICON-COLLECTION-WAVE-2-RESULT.md) and the
 > [Wave 1 baseline](LEXICON-COLLECTION-WAVE-1-RESULT.md) remain available.
-> The next increment is 175 concepts, 60 recipes and 250 cases. The original
-> planning text follows.
+> Wave 5 has 200 concepts, 65 recipes and 250 cases left to reach
+> the destination. The original planning text follows.
 
 Proposed destination: **1,000 canonical concept entries, 250 reusable recipes,
 and 1,000 worked cases**. A concept entry is a canonical Factor Table, which

@@ -1,0 +1,256 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "attribute-the-use",
+    "title": "What supports the description of this sacred object?",
+    "reader": "A museum writer separating a material description from an account of religious use.",
+    "method": "Identify the physical object. Require evidence for who described its use and the occasion on which that use is reported. Attribute the account at the level the source supports.",
+    "limit": "This comparison can connect an object with an account. It does not authenticate a relic, evaluate devotion or prescribe how an object should be treated.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Item described in the record",
+        "criterion": "Item named in the claim",
+        "senses": [
+          "sense:devotional-icon/icon-carrier",
+          "sense:ritual-scroll/scroll-identity",
+          "sense:relic-reliquary/reliquary-identity",
+          "sense:material-object-artifact-tool-manufacturing-process/artifact"
+        ]
+      },
+      {
+        "id": "account",
+        "operation": "covers",
+        "observed": "Documented particulars",
+        "criterion": "Evidence required for this use",
+        "senses": [
+          "sense:devotional-icon/veneration-account",
+          "sense:ritual-scroll/public-reading",
+          "sense:relic-reliquary/relic-transfer",
+          "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/symbolic-action"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "silver-cover",
+      "question": "Does the diary document devotional use of the small icon?",
+      "observations": "A diary entry describes a procession and a particular act of veneration. The catalog connects the passage to a large panel on the same shelf. The label concerns the small panel.",
+      "proposal": "The account supports the label on the small icon.",
+      "rival": "The catalog links the act to a different object.",
+      "inputs": {
+        "object": {
+          "sense": "sense:devotional-icon/icon-carrier",
+          "observed": "large panel",
+          "criterion": "small panel",
+          "reason": "The image is one of two with the same subject."
+        },
+        "account": {
+          "sense": "sense:devotional-icon/veneration-account",
+          "observed": [
+            "diary",
+            "procession",
+            "act"
+          ],
+          "criterion": [
+            "diary",
+            "procession",
+            "act"
+          ],
+          "reason": "The account identifies the witness, setting and action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:shrine-presence/devotional-focus",
+          "reason": "A devotional focus is more specific than the larger setting in which it appears."
+        }
+      ],
+      "judgment": "The account concerns a devotional act. The linked panel differs.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "small panel",
+        "evidence": "An inventory key identifies the diarist's silver cover as belonging to the small panel.",
+        "judgment": "The passage supports the label for this panel on that occasion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "scroll-number",
+      "question": "Does the exhibition file identify scroll two as the reading copy?",
+      "observations": "An inventory lists scroll two. A service record names the public reader and portion. A signed note explicitly identifies scroll two as the one the reader used at the desk.",
+      "proposal": "The file identifies the scroll used by the reader.",
+      "rival": "The scroll is documented in the collection without a link to this reading.",
+      "inputs": {
+        "object": {
+          "sense": "sense:ritual-scroll/scroll-identity",
+          "observed": "scroll two",
+          "criterion": "scroll two",
+          "reason": "The label refers to a numbered object."
+        },
+        "account": {
+          "sense": "sense:ritual-scroll/public-reading",
+          "observed": [
+            "reader",
+            "portion",
+            "desk note"
+          ],
+          "criterion": [
+            "reader",
+            "portion",
+            "desk note"
+          ],
+          "reason": "The note connects the named item to the act of reading."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lectionary-selection/local-reading-record",
+          "reason": "An actual reading can be documented separately from the appointed passage."
+        }
+      ],
+      "judgment": "The signed note supplies the link between the scroll and the recorded reading.",
+      "revision": {
+        "check": "account",
+        "field": "observed",
+        "value": [
+          "reader",
+          "portion"
+        ],
+        "evidence": "A review shows the desk note belonged to another date. The page for this service names no object.",
+        "judgment": "The reader and portion remain known. The inventory cannot identify the scroll used that day."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "empty-arm",
+      "question": "Does the loan record show the reported relic returned with the vessel?",
+      "observations": "A receipt identifies the arm-shaped vessel. The contents traveled under another number. The register records departure for both but a return only for the vessel.",
+      "proposal": "The receipt documents the return of both.",
+      "rival": "Only the vessel is accounted for.",
+      "inputs": {
+        "object": {
+          "sense": "sense:relic-reliquary/reliquary-identity",
+          "observed": "arm vessel",
+          "criterion": "arm vessel",
+          "reason": "The inquiry starts with this container's return."
+        },
+        "account": {
+          "sense": "sense:relic-reliquary/relic-transfer",
+          "observed": [
+            "vessel receipt"
+          ],
+          "criterion": [
+            "vessel receipt",
+            "contents receipt"
+          ],
+          "reason": "The objects have distinct transfer records."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:object-provenance/historical-possession",
+          "reason": "Possession of the vessel at a given time does not establish custody of everything it once held."
+        }
+      ],
+      "judgment": "The returned container cannot stand in for a second receipt.",
+      "revision": {
+        "check": "account",
+        "field": "observed",
+        "value": [
+          "vessel receipt",
+          "contents receipt"
+        ],
+        "evidence": "An attached receipt documents the return of the numbered contents with the vessel.",
+        "judgment": "The record now covers both returns. It does not resolve the attribution of the contents."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "paper-bird",
+      "question": "Can the exhibit call this folded bird a sign of welcome?",
+      "observations": "A visitor describes folding a paper bird at a community meal. The inventory identifies the bird. The visitor says nothing about the action's meaning.",
+      "proposal": "A welcome is documented for this object.",
+      "rival": "The action is recorded without the proposed meaning.",
+      "inputs": {
+        "object": {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/artifact",
+          "observed": "folded bird",
+          "criterion": "folded bird",
+          "reason": "The visitor's artifact needs to match the exhibited example."
+        },
+        "account": {
+          "sense": "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/symbolic-action",
+          "observed": [
+            "visitor",
+            "meal"
+          ],
+          "criterion": [
+            "visitor",
+            "meal",
+            "welcome account"
+          ],
+          "reason": "A symbolic interpretation requires evidence linking the act to the intended meaning."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:devotional-icon/veneration-account",
+          "reason": "The source of a claim about use belongs in an exhibit label."
+        }
+      ],
+      "judgment": "The bird and event match. The meaning has yet to be attributed.",
+      "revision": {
+        "check": "account",
+        "field": "observed",
+        "value": [
+          "visitor",
+          "meal",
+          "welcome account"
+        ],
+        "evidence": "The same visitor later describes offering that bird to greet a new neighbor.",
+        "judgment": "The label can attribute the welcome to this participant. It cannot assign that meaning to every folded bird."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

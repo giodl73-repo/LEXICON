@@ -132,7 +132,7 @@ test("each revised case changes exactly one operand without changing its graph",
       total++;
     }
   }
-  assert.equal(total, 500);
+  assert.equal(total, 750);
 });
 
 test("transfers bind earlier senses and keep explanatory context outside the comparisons", () => {
@@ -140,11 +140,11 @@ test("transfers bind earlier senses and keep explanatory context outside the com
   const usage = atlasUsage(catalog, guides);
   const { casePages } = readerOrder(guides);
   const booking = usage.owners.get("service-recovery");
-  assert.equal(usage.transfers.size, 50);
+  assert.equal(usage.transfers.size, 125);
   assert(usage.transfers.has("booking-reply"));
   assert(!usage.transfers.has("lost-seat"));
-  assert.equal(casePages.get("lost-seat"), 632);
-  assert.equal(casePages.get("booking-reply"), 635);
+  assert.equal(casePages.get("lost-seat"), 637);
+  assert.equal(casePages.get("booking-reply"), 640);
   assert.equal(booking.links.get("lost-seat").tests.length, 2);
   assert.deepEqual(booking.links.get("booking-reply").tests, []);
   assert.deepEqual(booking.links.get("booking-reply").context, ["sense:service-recovery/individual-redress"]);
@@ -155,6 +155,35 @@ test("transfers bind earlier senses and keep explanatory context outside the com
   assert.equal(register.item.id, "club-register");
   assert.equal(register.revision.state, "incomplete");
   assert.deepEqual(register.revision.checks.map(c => c.outcome), ["pass", "fail"]);
+});
+
+test("each Table now supplies a test, including the ones previously used only for context", () => {
+  const { guides } = loadCollection(catalog);
+  const { owners, transfers, cases } = atlasUsage(catalog, guides);
+  assert.equal(owners.size, 800);
+  assert([...owners.values()].every(o => o.tested && o.firstTest >= o.firstUse));
+  assert.equal([...owners.values()].filter(o => o.wave < 3 && o.firstUse === 3).length, 56);
+  const promoted = [...owners.values()].filter(o => o.wave < 4 && o.firstTest === 4);
+  assert.equal(promoted.length, 82);
+  for (const o of promoted) {
+    assert(o.firstUse < 4);
+    assert([...o.links].some(([id, l]) => l.tests.length && transfers.has(id) && cases.get(id).wave === 4));
+  }
+  assert.equal([...transfers].filter(id => cases.get(id).wave === 4).length, 75);
+  const { casePages } = readerOrder(guides);
+  assert.equal(casePages.get("inked-ridge"), 642);
+  assert.equal(casePages.get("service-flag"), 950);
+  const matrix = guides.get("read-the-matrix").results;
+  assert.deepEqual(matrix.filter(r => transfers.has(r.item.id)).map(r => r.item.id), ["wax-letter", "repeat-tile"]);
+  const chalk = matrix.find(r => r.item.id === "chalk-margin");
+  assert.equal(chalk.base.checks[1].outcome, "unresolved");
+  assert.equal(chalk.revision.checks[1].outcome, "pass");
+  const tolerance = guides.get("test-image-tolerance").results.find(r => r.item.id === "back-row");
+  const target = t => t.checks.find(c => c.id === tolerance.item.revision.check);
+  assert.equal(target(tolerance.base).observed, 3);
+  assert.equal(target(tolerance.revision).observed, 3);
+  assert.equal(target(tolerance.base).outcome, "pass");
+  assert.equal(target(tolerance.revision).outcome, "fail");
 });
 
 test("a context label cannot substitute for evidence in a transfer", () => {

@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-claim",
+    "title": "Whose position does this sentence express?",
+    "reader": "A reader quoting a religious text in a short introduction.",
+    "method": "Recover the heading or cue that gives the sentence its job. Check that the record links it to the right passage, argument or occasion. A quotation can be accurate down to its last word and still put a view in the wrong mouth.",
+    "limit": "A defensible attribution in one text or event does not establish a person's private conviction or the position of a whole tradition.",
+    "checks": [
+      {
+        "id": "function",
+        "operation": "same",
+        "observed": "Work the sentence does",
+        "criterion": "Role claimed in the introduction",
+        "senses": [
+          "sense:biblical-gloss/gloss-function",
+          "sense:scholastic-disputation/scholastic-objection",
+          "sense:profession-of-faith/profession-role",
+          "sense:conceptual-dispute/substantive-disagreement"
+        ]
+      },
+      {
+        "id": "link",
+        "operation": "covers",
+        "observed": "Links preserved in the evidence",
+        "criterion": "Links needed to place the sentence",
+        "senses": [
+          "sense:biblical-gloss/gloss-lemma",
+          "sense:scholastic-disputation/particular-reply",
+          "sense:profession-of-faith/profession-report",
+          "sense:validity-soundness-proof-demonstration-refutation/refutation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "little-word",
+      "question": "Can the caption call the small word an explanation of the final noun?",
+      "observations": "A transcription labels the word as a gloss and identifies the verse. Two nouns occur at the end of the line. A cropped image omits the connecting mark.",
+      "proposal": "The caption identifies the word explained.",
+      "rival": "The gloss can be located only at verse level.",
+      "inputs": {
+        "function": {
+          "sense": "sense:biblical-gloss/gloss-function",
+          "observed": "explanation",
+          "criterion": "explanation",
+          "reason": "The editor classifies the word as a gloss."
+        },
+        "link": {
+          "sense": "sense:biblical-gloss/gloss-lemma",
+          "observed": [
+            "verse"
+          ],
+          "criterion": [
+            "verse",
+            "final noun"
+          ],
+          "reason": "The verse contains two plausible targets."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:textual-variant/textual-witness",
+          "reason": "The wording offered as text has to be distinguished from a comment upon it."
+        }
+      ],
+      "judgment": "The evidence places an explanation in the verse but cannot attach it to the final noun.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "verse",
+          "final noun"
+        ],
+        "evidence": "The uncut image shows a matching pair of signs at the gloss and the final noun.",
+        "judgment": "The caption can attach the explanation to that noun while leaving its author open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "opening-denial",
+      "question": "Does the article present the denial as an objection answered later?",
+      "observations": "The excerpt is headed first objection. A cross-reference in the first reply repeats the denial and points to this question.",
+      "proposal": "The denial is the target of a reply.",
+      "rival": "The section labels place the denial elsewhere.",
+      "inputs": {
+        "function": {
+          "sense": "sense:scholastic-disputation/scholastic-objection",
+          "observed": "objection",
+          "criterion": "objection",
+          "reason": "The opening heading assigns the denial a role."
+        },
+        "link": {
+          "sense": "sense:scholastic-disputation/particular-reply",
+          "observed": [
+            "question",
+            "reply to denial"
+          ],
+          "criterion": [
+            "question",
+            "reply to denial"
+          ],
+          "reason": "The matching reply ties the two positions together."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statement-proposition-premise-conclusion-argument/conclusion",
+          "reason": "A conclusion inside one argument need not conclude the whole article."
+        }
+      ],
+      "judgment": "The headings and reply support attribution to the objection.",
+      "revision": {
+        "check": "function",
+        "field": "observed",
+        "value": "resolution",
+        "evidence": "A full page shows the heading was supplied by a mistaken excerptor. The denial falls under the resolution and echoes an earlier objection.",
+        "judgment": "The reply still answers the earlier argument. The quoted occurrence belongs to the resolution."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-recitals",
+      "question": "Does the recording document a communal profession at this service?",
+      "observations": "A transcript labels the segment as a profession. The event log links the file to the service. The speaker list has been lost.",
+      "proposal": "The evidence documents a profession by the congregation.",
+      "rival": "The speaker gave the words in a personal capacity.",
+      "inputs": {
+        "function": {
+          "sense": "sense:profession-of-faith/profession-role",
+          "observed": "profession",
+          "criterion": "profession",
+          "reason": "The label supplies a function."
+        },
+        "link": {
+          "sense": "sense:profession-of-faith/profession-report",
+          "observed": null,
+          "criterion": [
+            "service",
+            "congregation"
+          ],
+          "reason": "The event is established. The identity of those speaking remains unknown."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:doctrine-opinion/confessional-formula",
+          "reason": "Recognition of a creed identifies the formula without identifying its use."
+        }
+      ],
+      "judgment": "The speaker question prevents attributing this act to the assembly.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "service",
+          "congregation"
+        ],
+        "evidence": "A recording note places the congregational response in this segment of the service.",
+        "judgment": "Both the act and its participants are now identified at the group level."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "counterexample",
+      "question": "Did the exchange actually challenge the claim that every exhibit has a date?",
+      "observations": "Two catalogers use the same definition of date. One offers a single undated exhibit from inside the collection as a counterexample to the universal claim.",
+      "proposal": "The exchange contains a substantive refutation.",
+      "rival": "The apparent exception falls outside the claim.",
+      "inputs": {
+        "function": {
+          "sense": "sense:conceptual-dispute/substantive-disagreement",
+          "observed": "substantive challenge",
+          "criterion": "substantive challenge",
+          "reason": "The catalogers disagree on a fact under a common definition."
+        },
+        "link": {
+          "sense": "sense:validity-soundness-proof-demonstration-refutation/refutation",
+          "observed": [
+            "within collection",
+            "no date"
+          ],
+          "criterion": [
+            "within collection",
+            "no date"
+          ],
+          "reason": "The exhibit has to belong to the class and lack a date."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:scholastic-disputation/scholastic-objection",
+          "reason": "An objection can be evaluated separately from its place in a dialogue."
+        }
+      ],
+      "judgment": "The item defeats the universal claim under their definition.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "no date"
+        ],
+        "evidence": "A catalog correction moves the item to the neighboring institution's collection. No other example is offered.",
+        "judgment": "There is still substantive disagreement. The example no longer refutes this claim."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}
