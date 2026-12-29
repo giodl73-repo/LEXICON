@@ -1,0 +1,889 @@
+{
+  "as_of": "2026-12-29",
+  "prior_unique_posts": 5382,
+  "prior_questions_sha256": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+  "queue_sha256": "e8a414a8fc23ef76b7ac0e85201a90901c2c17607f32e80fa1fb09ce9eec0510",
+  "pools": [
+    {
+      "site": "cs",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=cs",
+      "sha256": "354079ea72c281218b5112221e8a51060b162a6d15b96d4f0e9259901a367daf",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 10,
+        "prior_pool": 2,
+        "closed_or_unanswered": 7
+      },
+      "queued": 81,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "cs",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=cs",
+      "sha256": "d58ecece81dbfe1b5620de5032d0241b9baf56376d971eb5429716f2609fcc32",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 19,
+        "length": 1,
+        "missing_credit": 4,
+        "closed_or_unanswered": 1,
+        "prior_account": 1
+      },
+      "queued": 74,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "cs",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=cs",
+      "sha256": "ee8b89b7ca059889d09ab7bfd5e2768f56fe2346132247e0b7e34fab62b1cb1c",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 12,
+        "closed_or_unanswered": 3,
+        "prior_account": 2,
+        "missing_credit": 3
+      },
+      "queued": 80,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "academia",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=academia",
+      "sha256": "ce32fb91d5f315caae84a1a5adbe5232ccee21d9218d84472d3c271aec4452c3",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 5,
+        "closed_or_unanswered": 17
+      },
+      "queued": 78,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "academia",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=academia",
+      "sha256": "4c44f17f00b87865ae815d09d458551a6f50ecad794aed1bdc5b00421bb99144",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 12,
+        "missing_credit": 7,
+        "length": 2,
+        "closed_or_unanswered": 3
+      },
+      "queued": 76,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "academia",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=academia",
+      "sha256": "a51dd797555e921702ebc47683c5e7b2c5c28cd640092ea902e885622621f926",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 3,
+        "missing_credit": 9,
+        "length": 4,
+        "prior_pool": 6
+      },
+      "queued": 78,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "philosophy",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=philosophy",
+      "sha256": "5766683116baee11927d33a8f11471b0d55352e189497670c333a210f0765327",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 12,
+        "prior_pool": 1,
+        "closed_or_unanswered": 7,
+        "prior_account": 1
+      },
+      "queued": 79,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "philosophy",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=philosophy",
+      "sha256": "314416947bc914d4959b1ba7f40a55771cfbf54ed208e18fa62f0bd377aacdae",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 6,
+        "prior_pool": 19,
+        "missing_credit": 5,
+        "prior_account": 1
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "philosophy",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=philosophy",
+      "sha256": "7ce1fd9a5bd0bb2e4af7df8749d158ec6d1813488c85862ed4071a6d5b329f6c",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 10,
+        "missing_credit": 9,
+        "closed_or_unanswered": 3,
+        "prior_account": 4,
+        "length": 1
+      },
+      "queued": 73,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "psychology",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=psychology",
+      "sha256": "a5f2ce35fbe7f0dfdf8601e3371c7d358272f8ac68363a08ecb95d6297ad54b7",
+      "fetched": 69,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 29,
+        "missing_credit": 1
+      },
+      "queued": 38,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "psychology",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=psychology",
+      "sha256": "a4684bd37c82526b6fb196fb515e732ce28c56a32bae34ec5fafdbd724c45820",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_account": 3,
+        "prior_pool": 14,
+        "missing_credit": 10,
+        "closed_or_unanswered": 6
+      },
+      "queued": 67,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "psychology",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=psychology",
+      "sha256": "1da2a51247335f0f200a2f0bc5749a9cfb6baf582ac620554d2e4c514c660add",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 8,
+        "prior_account": 7,
+        "closed_or_unanswered": 2,
+        "missing_credit": 13
+      },
+      "queued": 70,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "christianity",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=christianity",
+      "sha256": "0837943770274ec31f8b241c1d5dc1d2839993d20835f2fae906e7b7c6810f62",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 17,
+        "missing_credit": 15,
+        "prior_account": 5
+      },
+      "queued": 62,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "christianity",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=christianity",
+      "sha256": "b05a77defde62ce967c8c0da638e8e250cc01432aa9fc092108a30c7a22c4619",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 9,
+        "missing_credit": 8,
+        "prior_account": 4,
+        "closed_or_unanswered": 10
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "christianity",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=christianity",
+      "sha256": "50d576c40380256c5890fc47e3560d8ec90d34669e13bfeb207fa7ae55de5619",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 23,
+        "missing_credit": 4,
+        "closed_or_unanswered": 26,
+        "prior_account": 1
+      },
+      "queued": 46,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "buddhism",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=buddhism",
+      "sha256": "38976ae41c5594be475e2d597068605b1943a8bf29973a775e1bc1feaceeddc4",
+      "fetched": 55,
+      "automatic_exclusions": {
+        "missing_credit": 5,
+        "closed_or_unanswered": 6
+      },
+      "queued": 44,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "buddhism",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=buddhism",
+      "sha256": "3b40120c04d64032e878b6eda5b52207ec41226dd1ff24c58e1520831b449636",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 12,
+        "missing_credit": 8,
+        "prior_account": 9,
+        "closed_or_unanswered": 2
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "buddhism",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=buddhism",
+      "sha256": "ff1d5ad8ec44900230ebc769c4eb44f5d89fe91ad8be0d64a19224e71a02bc80",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 10,
+        "prior_account": 11,
+        "missing_credit": 10
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "economics",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=economics",
+      "sha256": "4e24a5595de9635b71987ab3ef3e21c83aaacbbd2ea347ba5175d7e8d7d2831a",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 28,
+        "missing_credit": 2,
+        "prior_pool": 1
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "economics",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=economics",
+      "sha256": "9e7197e657c085e1ae7ec843b7aec1f0d66fdaa553d34a7b483fcd9070bf39be",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 8,
+        "prior_pool": 15,
+        "missing_credit": 2
+      },
+      "queued": 75,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "economics",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=economics",
+      "sha256": "3a34def25253bdc16c2e985fba9a4574c018f416cd3ca8801eafaead241aea9a",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 12,
+        "missing_credit": 3,
+        "closed_or_unanswered": 2
+      },
+      "queued": 83,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "politics",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=politics",
+      "sha256": "4a8486fb5c1370356990d2afd08066670471ff8fd1b980da8dccd84fd00d0cd0",
+      "fetched": 78,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 24,
+        "missing_credit": 5
+      },
+      "queued": 48,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "politics",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=politics",
+      "sha256": "f044f73d867efa5912d80acfbbbcd35563fee548eef57cc01b2c2d73bc028e8f",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 8,
+        "closed_or_unanswered": 4,
+        "length": 2,
+        "missing_credit": 6
+      },
+      "queued": 80,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "politics",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=politics",
+      "sha256": "79fde7ca930394ffe285c8c086931415e89933b131b7b5fa25b0cf40c3cfbdb7",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 7,
+        "missing_credit": 5,
+        "closed_or_unanswered": 1,
+        "length": 1
+      },
+      "queued": 86,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "english",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=english",
+      "sha256": "650cee4e2028c424973b5df863481582980cad75d4e79ea5faa053d522d94590",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 4,
+        "closed_or_unanswered": 7,
+        "prior_account": 4
+      },
+      "queued": 85,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "english",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=english",
+      "sha256": "2c183bec56ae700a9859c4c554f97464ae14265d4950b2681867745495b3b5eb",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 22,
+        "prior_account": 3,
+        "missing_credit": 4,
+        "length": 1,
+        "closed_or_unanswered": 3
+      },
+      "queued": 67,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "english",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=english",
+      "sha256": "28103c1169fcce63a47aa1a1745515ce7a5588cb366f3f13e84b24f9f54e1537",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 14,
+        "closed_or_unanswered": 6,
+        "missing_credit": 2,
+        "prior_account": 3
+      },
+      "queued": 75,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "linguistics",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=linguistics",
+      "sha256": "a4775ebd89b68a38944ede7557424368ff33fe760b3bc76c78926b8a2e2e02c6",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_account": 2,
+        "length": 1,
+        "closed_or_unanswered": 27,
+        "missing_credit": 1
+      },
+      "queued": 69,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "linguistics",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=linguistics",
+      "sha256": "b739500bc2bb5ad85041de5f8c0f8a9aa0afd557afafb574a1211d15ca2fc3b4",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 21,
+        "missing_credit": 3,
+        "closed_or_unanswered": 6,
+        "prior_account": 4,
+        "length": 2
+      },
+      "queued": 64,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "linguistics",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=linguistics",
+      "sha256": "a9e181928b50910ae0ec9ec68139a7a50a46da5e2ad6b29deb0bcb31ca09777e",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 6,
+        "prior_pool": 11,
+        "prior_account": 7
+      },
+      "queued": 76,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "stats",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=stats",
+      "sha256": "68284ca70fb5cfd6d10cf07a5078594661b2f1a5a2cc4af52d09cdbc900b2df1",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 5,
+        "missing_credit": 5,
+        "prior_account": 1
+      },
+      "queued": 88,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "stats",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=stats",
+      "sha256": "b2b3d1f248f8d2d013269fb487c51672a792ad0720119a45432dc96f83281436",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 22,
+        "missing_credit": 3,
+        "closed_or_unanswered": 1
+      },
+      "queued": 74,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "stats",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=stats",
+      "sha256": "8725f3756f1f18a3078d2dda0f460717297740176c1d7018d8418a90ad1b8d23",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 22,
+        "missing_credit": 1,
+        "closed_or_unanswered": 1
+      },
+      "queued": 76,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "physics",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=physics",
+      "sha256": "b63a71728e935ead9a2fbedbc9fcd98d5f40d8d446484475eb5c90c01bba36f0",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 10,
+        "prior_pool": 1,
+        "closed_or_unanswered": 5
+      },
+      "queued": 84,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "physics",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=physics",
+      "sha256": "4d1e9f4585fe7222768277d6e4ecbe8332eedbd72e2a80efc91ef221043aaf2f",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 15,
+        "closed_or_unanswered": 3,
+        "prior_account": 2,
+        "missing_credit": 5
+      },
+      "queued": 75,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "physics",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=physics",
+      "sha256": "e983f04efb4f2ecc52f8b7bf7896b6a8c85eb476d30a29354724880f32536f4b",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 1,
+        "prior_pool": 14,
+        "missing_credit": 2,
+        "prior_account": 2
+      },
+      "queued": 81,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "engineering",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=engineering",
+      "sha256": "01f7eeab55c3106181886dfcf612994e3a00446b31a16dd7be937189c098c596",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 21,
+        "prior_pool": 1,
+        "missing_credit": 3,
+        "prior_account": 1,
+        "length": 1
+      },
+      "queued": 73,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "engineering",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=engineering",
+      "sha256": "f9215a0da42838e20d3cd6d22f329036a591c096078eeae02d048f8d6d00d70c",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 9,
+        "missing_credit": 4,
+        "closed_or_unanswered": 12,
+        "prior_account": 1
+      },
+      "queued": 74,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "engineering",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=engineering",
+      "sha256": "ddf5a67ebba3d67a0dc448f192b887efb8d036eec8ad12d5130e9df5bfb963c6",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 10,
+        "prior_account": 7,
+        "closed_or_unanswered": 2,
+        "missing_credit": 5,
+        "length": 1
+      },
+      "queued": 75,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "cooking",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=cooking",
+      "sha256": "18c4f879602143c6c8c039cee3f5ff145717a93464aeb0f2a9dfa76daa2cfd11",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_account": 4,
+        "missing_credit": 3
+      },
+      "queued": 93,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "cooking",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=cooking",
+      "sha256": "1f97d9a0868b95cefe6689180bddc92d164a9f665264cbf73cb50fafd82d5734",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 18,
+        "prior_account": 1,
+        "closed_or_unanswered": 1
+      },
+      "queued": 80,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "cooking",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=cooking",
+      "sha256": "fafc46616db6d393a77f2b9acb5ac8894ab823b669eff50a0002718a4a56ef9e",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 14,
+        "prior_account": 2,
+        "missing_credit": 4
+      },
+      "queued": 80,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "music",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=music",
+      "sha256": "fca53c8bf3ef6e9d2032885e850eb800ee46f71e1e7b0f3534827f35a6d7c480",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 3,
+        "prior_pool": 1,
+        "length": 1,
+        "closed_or_unanswered": 3
+      },
+      "queued": 92,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "music",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=music",
+      "sha256": "020b9861dbd76604e7c61e6385f31538fa3bee974c8934c47d9deb8f270667c7",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 8,
+        "prior_pool": 7,
+        "closed_or_unanswered": 5,
+        "prior_account": 1
+      },
+      "queued": 79,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "music",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=music",
+      "sha256": "0486e34ce1c6156578383a663ec29d53eb1e0896fed091554074a491eddfc4dc",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 8,
+        "prior_pool": 8,
+        "prior_account": 1,
+        "closed_or_unanswered": 1
+      },
+      "queued": 82,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "photo",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=photo",
+      "sha256": "828978eee46e3c58a4b5d79c7a9b50738de08761db344db86ede809230b64f7b",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "missing_credit": 4,
+        "closed_or_unanswered": 5,
+        "length": 1
+      },
+      "queued": 89,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "photo",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=photo",
+      "sha256": "2c82db71a879016234c8917fe1153c6b62fb45480fc89be850998c745ef4261f",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 7,
+        "prior_account": 3,
+        "missing_credit": 3,
+        "closed_or_unanswered": 3
+      },
+      "queued": 84,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "photo",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=photo",
+      "sha256": "e80211bb60ee47556a9b8037b3b88c093777da4999f8121a96214c2f2f7ecdb9",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 13,
+        "missing_credit": 3,
+        "prior_account": 3,
+        "closed_or_unanswered": 1
+      },
+      "queued": 80,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "writing",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=vs&page=1&pagesize=100&order=desc&sort=votes&site=writing",
+      "sha256": "0ec26e56bd9068288b276acd9266fc2217b4f4d63675f5dae8b97c74e092a378",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 15,
+        "prior_pool": 1,
+        "prior_account": 2,
+        "closed_or_unanswered": 8
+      },
+      "queued": 74,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "writing",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=writing",
+      "sha256": "358c7afa6256b442b1afc80a5ee348142eb68dd28c7eba4b2dd7581ad0a36d71",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 6,
+        "missing_credit": 8,
+        "closed_or_unanswered": 7
+      },
+      "queued": 79,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "writing",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=writing",
+      "sha256": "a690da2aaa19af5b3bb401995c42aab973cc56f6e5d7d1fe0d87aefa71080c1a",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 10,
+        "prior_pool": 2,
+        "prior_account": 3,
+        "length": 1,
+        "closed_or_unanswered": 2
+      },
+      "queued": 82,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "literature",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=vs&page=1&pagesize=100&order=desc&sort=votes&site=literature",
+      "sha256": "89acda4abfb59fab2e1eaeabb80571d683072175c43809739f0b4c233ecc09b1",
+      "fetched": 21,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 6,
+        "missing_credit": 1
+      },
+      "queued": 13,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "literature",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=literature",
+      "sha256": "97dcbf9a8adbc5e41ffc21eb4e1909012eae9165553e0b810794ed21c9092819",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 3,
+        "missing_credit": 4,
+        "prior_account": 8,
+        "closed_or_unanswered": 3
+      },
+      "queued": 82,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "literature",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=literature",
+      "sha256": "0b9d4283f974b4a4498931a397aee4b26b81d454aa5a6e78051c69fd2271fa23",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 11,
+        "prior_account": 8,
+        "missing_credit": 15,
+        "closed_or_unanswered": 3
+      },
+      "queued": 63,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "history",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=vs&page=1&pagesize=100&order=desc&sort=votes&site=history",
+      "sha256": "b85beb55eb6c32a9bb81bf30c9be59dd447bae9760cb321f344846928bcf170f",
+      "fetched": 58,
+      "automatic_exclusions": {
+        "prior_account": 1,
+        "missing_credit": 6,
+        "closed_or_unanswered": 9
+      },
+      "queued": 42,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "history",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=history",
+      "sha256": "b9955aec663ce82d286dca736ad6df4465142cd7d498e5719889265aa0b2661d",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 3,
+        "missing_credit": 3,
+        "closed_or_unanswered": 3
+      },
+      "queued": 91,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "history",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=history",
+      "sha256": "e516cd35eb42509feaa3e2720eccc26b0a5e58f3e70bf06034aacaa684b36d24",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 9,
+        "closed_or_unanswered": 2,
+        "prior_account": 1,
+        "prior_pool": 3
+      },
+      "queued": 85,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "gis",
+      "pool": "pair",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=difference&page=2&pagesize=100&order=desc&sort=votes&site=gis",
+      "sha256": "174a15f922ab4706e89d35a1754c9d5b7d9a45c765ad7da168014b90512289fd",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 1,
+        "closed_or_unanswered": 5,
+        "missing_credit": 2,
+        "length": 1
+      },
+      "queued": 91,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "gis",
+      "pool": "what",
+      "url": "https://api.stackexchange.com/2.3/search?intitle=what%20is&page=2&pagesize=100&order=desc&sort=votes&site=gis",
+      "sha256": "15d01f5017210cd27864df7e7cd6f5fb627998dac5f204dee7192396c0d65c95",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 5,
+        "missing_credit": 1,
+        "closed_or_unanswered": 6
+      },
+      "queued": 88,
+      "order": "one-based API rank"
+    },
+    {
+      "site": "gis",
+      "pool": "popular",
+      "url": "https://api.stackexchange.com/2.3/questions?page=2&pagesize=100&order=desc&sort=votes&site=gis",
+      "sha256": "ec4f630568785e07d9a523b19a3ed940737e3991c472e1f4ea694ea1aaaa890b",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "prior_pool": 7,
+        "closed_or_unanswered": 5,
+        "missing_credit": 1
+      },
+      "queued": 87,
+      "order": "one-based API rank"
+    }
+  ]
+}
