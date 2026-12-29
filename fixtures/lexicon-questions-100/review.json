@@ -1,0 +1,926 @@
+{
+  "status": "AI editorial judgments for the question titles, screened without displayed rank or edition",
+  "questions_sha256": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+  "routes_sha256": "8d15a83d28df39da31715684720b94884c7df5ebb1d07e5972c9fb55e2e50d14",
+  "pooled_question_page_pairs": 1675,
+  "rule": "Single-page evidence. A reviewed page without a listed passage receives no credit. Out-of-budget passages are diagnostic only. No score for title overlap alone.",
+  "assessments": [
+    {
+      "n": 1,
+      "assessment": "The learning pages describe human learning. They do not explain what a labeled training example changes for a model.",
+      "passages": []
+    },
+    {
+      "n": 2,
+      "assessment": "The reference shows how a search returns a document or a passage. It leaves out extracting structured facts from that document.",
+      "passages": [
+        {
+          "path": "tables/entries/indexing-retrieval-unit.md",
+          "grade": "partial",
+          "anchor": "The unit returned controls how much context a reader gets"
+        },
+        {
+          "path": "tables/entries/retrieval-effectiveness.md",
+          "grade": "partial",
+          "anchor": "Precision is the proportion of retrieved items judged relevant"
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "assessment": "A distribution tail is unrelated to what happens after a recursive function calls itself. No explanation of tail position surfaced.",
+      "passages": []
+    },
+    {
+      "n": 4,
+      "assessment": "The language results concern human languages. They leave the compiler and the program it produces undistinguished.",
+      "passages": []
+    },
+    {
+      "n": 5,
+      "assessment": "General entries on practice and ordering give no comparison of sorting algorithms or conditions favoring quicksort.",
+      "passages": []
+    },
+    {
+      "n": 6,
+      "assessment": "There is an account of a conclusion in an argument. It does not explain the functions of an abstract, a closing section and a summary in a paper.",
+      "passages": []
+    },
+    {
+      "n": 7,
+      "assessment": "Document history and reference material leave out the inclusion rule that distinguishes a cited list from a wider bibliography.",
+      "passages": []
+    },
+    {
+      "n": 8,
+      "assessment": "No page explains how a thesis can incorporate separate papers within a common argument.",
+      "passages": []
+    },
+    {
+      "n": 9,
+      "assessment": "There is useful guidance on identifying the exact object and version. A software citation still needs a repository-specific example or citation fields.",
+      "passages": [
+        {
+          "path": "guides/atlas/identify-the-release.md",
+          "grade": "partial",
+          "anchor": "Name the intended object and version"
+        },
+        {
+          "path": "tables/entries/document-revision-lineage.md",
+          "grade": "partial",
+          "anchor": "A citation may point to a continuing document"
+        },
+        {
+          "path": "guides/atlas/retrieve-the-right-record.md",
+          "grade": "partial",
+          "anchor": "The citation must resolve to the data release in use"
+        },
+        {
+          "path": "tables/entries/data-version-citation.md",
+          "grade": "partial",
+          "anchor": "A release identifier, a dated snapshot"
+        },
+        {
+          "path": "tables/entries/persistent-identifier.md",
+          "grade": "partial",
+          "anchor": "Verify that the identifier still identifies the object"
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "assessment": "Educational records and learning strategies do not offer a response to discouragement in graduate study.",
+      "passages": []
+    },
+    {
+      "n": 11,
+      "assessment": "Belief involves accepting content. Under the account given, knowledge also requires the content to be true. The article distinguishes warrant from either status.",
+      "passages": [
+        {
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md",
+          "grade": "direct",
+          "anchor": "knowledge is a factive standing under a declared account"
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "assessment": "One page places implication on the side of formal relations and causation on the side of mechanisms producing events. A sufficient condition alone addresses just the logical side.",
+      "passages": [
+        {
+          "path": "tables/entries/inference-deduction-induction-abduction-analogy.md",
+          "grade": "direct",
+          "anchor": "reasoning transition vs. semantic/formal relation"
+        },
+        {
+          "path": "tables/entries/necessary-sufficient-condition.md",
+          "grade": "partial",
+          "anchor": "A sufficient condition guarantees the stated consequence"
+        },
+        {
+          "path": "tables/entries/causal-reasoning.md",
+          "grade": "partial",
+          "anchor": "a causal mechanism describes how change is produced"
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "assessment": "The entry separates meaning in context from data, signals and noise, and explains why a measure of surprise alone cannot establish meaning.",
+      "passages": [
+        {
+          "path": "tables/entries/information-data-signal-noise.md",
+          "grade": "direct",
+          "anchor": "Semantic information concerns meaning in context"
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "assessment": "No passage explains why earlier independent outcomes fail to make a reversal due. A general treatment of risk is too broad.",
+      "passages": []
+    },
+    {
+      "n": 15,
+      "assessment": "Definitions of mathematical objects and relations leave the question about discovery and invention open without explaining either position.",
+      "passages": []
+    },
+    {
+      "n": 16,
+      "assessment": "A feature can improve predictions without an intervention on it changing the outcome. The cause entry gives the contrast directly. A page about prediction alone explains only one side.",
+      "passages": [
+        {
+          "path": "tables/entries/causal-reasoning.md",
+          "grade": "direct",
+          "anchor": "A feature can improve prediction while changing it would have no useful effect"
+        },
+        {
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md",
+          "grade": "partial",
+          "anchor": "performance on unseen cases vs. mechanism or causal claim"
+        },
+        {
+          "path": "tables/entries/experimental-comparison.md",
+          "grade": "partial",
+          "anchor": "Experimental comparison uses a deliberate intervention"
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "assessment": "The working memory entry separates keeping information available from transforming it during a task. Its example concerns spoken material and leaves the visual comparison open.",
+      "passages": [
+        {
+          "path": "tables/entries/working-memory.md",
+          "grade": "partial",
+          "anchor": "Compare reproducing a sequence unchanged with producing a required transformation"
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "assessment": "There are general pages about choice but I found no name for the requested inability to decide.",
+      "passages": []
+    },
+    {
+      "n": 19,
+      "assessment": "The reference distinguishes memory from a written record. It gives no evidence about the effect of writing on later recall.",
+      "passages": []
+    },
+    {
+      "n": 20,
+      "assessment": "Results about text breaks and problem statements leave the mechanism of incubation unexplained.",
+      "passages": []
+    },
+    {
+      "n": 21,
+      "assessment": "A source list mentions evangelicalism. The text does not lay out the relation between the two Christian labels.",
+      "passages": []
+    },
+    {
+      "n": 22,
+      "assessment": "Religious offices and practices occur in the collection. The three parish assignments and their differing authority are missing.",
+      "passages": []
+    },
+    {
+      "n": 23,
+      "assessment": "A flag in a test and a religious image are both false leads. The named flag and its symbolism need a specific account.",
+      "passages": []
+    },
+    {
+      "n": 24,
+      "assessment": "Calendar examples locate observances in time without explaining the different days of worship in these traditions.",
+      "passages": []
+    },
+    {
+      "n": 25,
+      "assessment": "Pages on glosses and doctrine explain kinds of evidence. They supply no passages supporting this doctrine.",
+      "passages": []
+    },
+    {
+      "n": 26,
+      "assessment": "Neither formal validity nor moral relativism supplies the requested Buddhist distinction between levels of truth.",
+      "passages": []
+    },
+    {
+      "n": 27,
+      "assessment": "The search confuses chemical concentration and repeated practice with ways of attending in meditation.",
+      "passages": []
+    },
+    {
+      "n": 28,
+      "assessment": "No passage explains the Buddhist concept named by the reader.",
+      "passages": []
+    },
+    {
+      "n": 29,
+      "assessment": "An account of one religious practice cannot establish which beliefs a Buddhist teaching requires. No such requirement was found.",
+      "passages": []
+    },
+    {
+      "n": 30,
+      "assessment": "General discussions of belief and doubt supply no Buddhist criterion for assessing rebirth as a delusion.",
+      "passages": []
+    },
+    {
+      "n": 31,
+      "assessment": "The participation entry supplies a population base for labor force participation. It never compares entering employment with varying hours among workers.",
+      "passages": [
+        {
+          "path": "tables/entries/labor-force-participation.md",
+          "grade": "partial",
+          "anchor": "The participation rate divides the number employed"
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "assessment": "The reference defines inflation by a change in a price index and explains how a basket works. It leaves monetary expansion unexplained.",
+      "passages": [
+        {
+          "path": "tables/entries/cost-price-value-return.md",
+          "grade": "partial",
+          "anchor": "inflation describes change in a declared price index"
+        },
+        {
+          "path": "tables/entries/consumer-price-basket.md",
+          "grade": "partial",
+          "anchor": "A consumer price index tracks price change"
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "assessment": "Markets, incentives and prices appear. No page traces the proposed distribution of gains behind this label.",
+      "passages": []
+    },
+    {
+      "n": 34,
+      "assessment": "The national accounts entry explains domestic production, final use and value added. It leaves the particular treatment of a purchased service for the reader to supply.",
+      "passages": [
+        {
+          "path": "tables/entries/gross-domestic-product.md",
+          "grade": "partial",
+          "anchor": "Gross domestic product measures production within a defined economy"
+        },
+        {
+          "path": "guides/atlas/count-production-once.md",
+          "grade": "partial",
+          "anchor": "The target excludes production abroad"
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "assessment": "Jobs and household measures do not provide an income mechanism under automation or outsourcing.",
+      "passages": []
+    },
+    {
+      "n": 36,
+      "assessment": "Turnout can count participants or only valid selections. That choice determines whether someone submitting an invalid vote appears in the count. The validity page separately explains which marks count.",
+      "passages": [
+        {
+          "path": "tables/entries/voter-turnout.md",
+          "grade": "direct",
+          "anchor": "Does the series count voters or only valid selections"
+        },
+        {
+          "path": "tables/entries/ballot-validity.md",
+          "grade": "partial",
+          "anchor": "whole ballot eligibility for counting"
+        },
+        {
+          "path": "guides/atlas/audit-the-count.md",
+          "grade": "partial",
+          "anchor": "A total of submitted ballots may include records outside the required pool"
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "assessment": "Institutions and the offices that run them are described. The difference between a seat minority and a multiparty government is missing.",
+      "passages": []
+    },
+    {
+      "n": 38,
+      "assessment": "Literal directions and rights are false leads. The political meanings of left and right remain unexplained.",
+      "passages": []
+    },
+    {
+      "n": 39,
+      "assessment": "Sampling explains how the people one can observe differ from the target population, and how selective reporting can distort an estimate. An election result and a count of acquaintances can legitimately diverge.",
+      "passages": [
+        {
+          "path": "tables/entries/sampling-generalization.md",
+          "grade": "direct",
+          "anchor": "convenience response treated as probability sampling"
+        },
+        {
+          "path": "tables/entries/frame-coverage.md",
+          "grade": "partial",
+          "anchor": "A missing unit has no route into the frame"
+        },
+        {
+          "path": "tables/entries/survey-nonresponse.md",
+          "grade": "partial",
+          "anchor": "Bias depends on how response relates to the outcome"
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "assessment": "Neither general public policy nor healthcare records document reasons for opposition to this particular law.",
+      "passages": []
+    },
+    {
+      "n": 41,
+      "assessment": "No passage explains how speakers use these two adjectives or gives a criterion for choosing between them.",
+      "passages": []
+    },
+    {
+      "n": 42,
+      "assessment": "Axis scales illustrate one aspect of a display. The three names for displays are still undistinguished, and narrative plot is a different sense.",
+      "passages": []
+    },
+    {
+      "n": 43,
+      "assessment": "Differences between written witnesses do not name the specific error of reversing two letters.",
+      "passages": []
+    },
+    {
+      "n": 44,
+      "assessment": "No usage rule for the three punctuation marks surfaced. The short fragments of the hyphenated words attract unrelated results.",
+      "passages": []
+    },
+    {
+      "n": 45,
+      "assessment": "The editorial examples help identify a quotation's exact source and layer. They do not explain how to mark a pre-existing error in the original editor's notation.",
+      "passages": []
+    },
+    {
+      "n": 46,
+      "assessment": "Grammar can include syntax together with morphology and other levels. Syntax addresses structural organization and dependency within that larger account.",
+      "passages": [
+        {
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md",
+          "grade": "direct",
+          "anchor": "Grammar is a broader system or account of patterns"
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "assessment": "The phone and phoneme entry distinguishes observed speech sounds from sound contrasts within a language. The allophony example illustrates the grouping of sounds.",
+      "passages": [
+        {
+          "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md",
+          "grade": "direct",
+          "anchor": "A phoneme is a contrastive sound unit posited for a language"
+        },
+        {
+          "path": "tables/entries/allophony.md",
+          "grade": "partial",
+          "anchor": "An allophonic analysis groups phonetic realizations"
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "assessment": "Without a linguistic cue, the term leads to other kinds of case. No entry found establishes the function of grammatical case.",
+      "passages": []
+    },
+    {
+      "n": 49,
+      "assessment": "The sound entry gives the phonetic and phonological levels that a transcription can distinguish. It does not say which delimiters to use.",
+      "passages": [
+        {
+          "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md",
+          "grade": "partial",
+          "anchor": "A phone is an observed or described speech sound event"
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "assessment": "Historical letterforms and spelling do not explain why these two Old English letters fell out of use.",
+      "passages": []
+    },
+    {
+      "n": 51,
+      "assessment": "For probability, consider possible data with the parameters fixed. For a likelihood function, keep the observations fixed and compare parameter values.",
+      "passages": [
+        {
+          "path": "tables/entries/probability-risk-uncertainty.md",
+          "grade": "direct",
+          "anchor": "parameters vary for fixed observed data"
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "assessment": "The forecast entry warns that repeatedly tuning against the same history undermines a final evaluation. It leaves the names and division of the two data sets unspecified.",
+      "passages": [
+        {
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md",
+          "grade": "partial",
+          "anchor": "repeated tuning on the same history"
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "assessment": "The statistical summaries describe spread and interval estimates. They do not define either of the requested test quantities.",
+      "passages": []
+    },
+    {
+      "n": 54,
+      "assessment": "The percentage describes how frequently the interval procedure covers the parameter under its assumptions. A probability assigned to this particular interval needs a different interpretation.",
+      "passages": [
+        {
+          "path": "tables/entries/statistical-summary-interval.md",
+          "grade": "direct",
+          "anchor": "frequentist procedure coverage vs. posterior probability"
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "assessment": "Component parts and factorization are false leads. The required relationship between directions and variance is missing.",
+      "passages": []
+    },
+    {
+      "n": 56,
+      "assessment": "Motion measures show what a description of motion records. The text does not explicitly establish the roles of the two named branches of mechanics.",
+      "passages": [
+        {
+          "path": "tables/entries/motion-measure.md",
+          "grade": "partial",
+          "anchor": "Motion measures describe where a subject is"
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "assessment": "Linear momentum is a vector proportional to velocity at fixed mass. Kinetic energy is a scalar proportional to speed squared. The comparison appears in one row.",
+      "passages": [
+        {
+          "path": "tables/entries/motion-measure.md",
+          "grade": "direct",
+          "anchor": "vector linear in velocity vs. scalar quadratic in speed"
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "assessment": "A quantity can be assigned locally in space and time. The electrical example assigns a vector for force per charge. The gravitational example gives force per test mass at a location.",
+      "passages": [
+        {
+          "path": "tables/entries/electrical-quantity.md",
+          "grade": "direct",
+          "anchor": "assigned locally in space and time"
+        },
+        {
+          "path": "tables/entries/matter-load-measure.md",
+          "grade": "direct",
+          "anchor": "gravitational field is force per test mass at a location"
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "assessment": "Pages about images or viewpoints do not explain the geometry of reflection or why a viewer perceives a horizontal reversal.",
+      "passages": []
+    },
+    {
+      "n": 60,
+      "assessment": "The heat entries explain a thermal gradient and conduction as mechanisms. The effect of a spoon and the conditions of this comparison remain unspecified.",
+      "passages": [
+        {
+          "path": "tables/entries/thermal-quantity.md",
+          "grade": "partial",
+          "anchor": "Heat flows spontaneously from hotter to colder"
+        },
+        {
+          "path": "tables/entries/conductive-heat-flux.md",
+          "grade": "partial",
+          "anchor": "the flux depends on conductivity, thickness and the temperature difference"
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "assessment": "Temperature describes state. Heat refers to energy crossing a boundary due to a temperature difference. The flux page explains one part of the connection.",
+      "passages": [
+        {
+          "path": "tables/entries/thermal-quantity.md",
+          "grade": "direct",
+          "anchor": "Temperature and internal energy are state quantities"
+        },
+        {
+          "path": "tables/entries/conductive-heat-flux.md",
+          "grade": "partial",
+          "anchor": "Heat transfer rate is energy per time"
+        },
+        {
+          "path": "guides/atlas/compare-building-performance.md",
+          "grade": "partial",
+          "anchor": "Energy crossing the panels is the transfer being compared"
+        }
+      ]
+    },
+    {
+      "n": 62,
+      "assessment": "A page on electrical power alone would not separate real from apparent power or explain their ratio.",
+      "passages": []
+    },
+    {
+      "n": 63,
+      "assessment": "Drawings, adaptive reuse and building performance do not explain how a foundation supports a structure through its contact with the ground.",
+      "passages": []
+    },
+    {
+      "n": 64,
+      "assessment": "Material properties need to be compared for glazing. The results do not give a glass versus plastic tradeoff in that use.",
+      "passages": []
+    },
+    {
+      "n": 65,
+      "assessment": "The color and snow matches include graphic design and water content. Neither explains the television signal.",
+      "passages": []
+    },
+    {
+      "n": 66,
+      "assessment": "The orchard page counts developing fruits after bloom. It leaves both the botanical definition and the culinary convention unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 67,
+      "assessment": "A general chemical classification gives no distinction between the leavening agents or their ingredients.",
+      "passages": []
+    },
+    {
+      "n": 68,
+      "assessment": "The reference lacks an explanation of neutrality as a cooking property of an oil.",
+      "passages": []
+    },
+    {
+      "n": 69,
+      "assessment": "Water budgets and chemical composition do not establish why a cook salts the water for pasta.",
+      "passages": []
+    },
+    {
+      "n": 70,
+      "assessment": "I found no food preparation technique that answers this question about onions.",
+      "passages": []
+    },
+    {
+      "n": 71,
+      "assessment": "The musical meter example shows why the same duration can support different groups of beats. It does not interpret these two written signatures explicitly.",
+      "passages": [
+        {
+          "path": "tables/entries/musical-meter.md",
+          "grade": "partial",
+          "anchor": "Six equal units can support two groups of three"
+        },
+        {
+          "path": "guides/atlas/agree-on-the-count.md",
+          "grade": "partial",
+          "anchor": "The leader calls for two large beats"
+        }
+      ]
+    },
+    {
+      "n": 72,
+      "assessment": "The meter and pulse articles separate the expected pattern from a displaced accent. Neither explains precisely when an offbeat counts as syncopation.",
+      "passages": [
+        {
+          "path": "tables/entries/musical-meter.md",
+          "grade": "partial",
+          "anchor": "A repeated accent can work against the musical meter"
+        },
+        {
+          "path": "tables/entries/musical-pulse.md",
+          "grade": "partial",
+          "anchor": "an accent away from the beat"
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "assessment": "The reference ties pace to a beat unit and shows how beats can be grouped. It leaves the mapping to the two numbers in a written time signature implicit.",
+      "passages": [
+        {
+          "path": "tables/entries/musical-tempo.md",
+          "grade": "partial",
+          "anchor": "Tempo describes pace relative to a specified beat unit"
+        },
+        {
+          "path": "tables/entries/musical-pulse.md",
+          "grade": "partial",
+          "anchor": "A listener may follow larger beats while another marks their divisions"
+        },
+        {
+          "path": "tables/entries/musical-meter.md",
+          "grade": "partial",
+          "anchor": "Meter organizes beats and their divisions into recurring groups"
+        },
+        {
+          "path": "guides/atlas/agree-on-the-count.md",
+          "grade": "partial",
+          "anchor": "a pace of ninety large beats per minute"
+        }
+      ]
+    },
+    {
+      "n": 74,
+      "assessment": "General measurement advice offers no measure for consonance and no account of what a chord measurement would capture.",
+      "passages": []
+    },
+    {
+      "n": 75,
+      "assessment": "No page explains a practical advantage of changing key. The entry for a transposing instrument addresses a different question.",
+      "passages": []
+    },
+    {
+      "n": 76,
+      "assessment": "Compare streak directions with stationary detail at the same distance. A trail confined to the moving subject points to subject motion. Streaks on fixed features implicate camera motion. Check focus separately by distance.",
+      "passages": [
+        {
+          "path": "tables/entries/motion-blur.md",
+          "grade": "direct",
+          "anchor": "Compare the directions of streaks with sharp stationary features"
+        },
+        {
+          "path": "tables/entries/depth-of-field.md",
+          "grade": "partial",
+          "anchor": "range of object distances judged acceptably sharp"
+        },
+        {
+          "path": "guides/atlas/test-image-tolerance.md",
+          "grade": "partial",
+          "anchor": "the camera follows the runner"
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "assessment": "Focal length and focus distance appear in the results, but the two lens labels are left undefined.",
+      "passages": []
+    },
+    {
+      "n": 78,
+      "assessment": "The camera page links the light recorded to aperture and exposure time. A reference to ISO in a source title cannot supply the third control or its tradeoff.",
+      "passages": [
+        {
+          "path": "tables/entries/camera-exposure.md",
+          "grade": "partial",
+          "anchor": "depends on illumination, aperture and exposure time"
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "assessment": "Statistical and forecast histograms do not tell a photographer how to read a distribution of pixel values or act on it.",
+      "passages": []
+    },
+    {
+      "n": 80,
+      "assessment": "An example recovers detail from the source that was lost in the rendered preview. Applying that example to RAW and JPEG requires an additional explanation of both formats.",
+      "passages": [
+        {
+          "path": "tables/entries/camera-exposure.md",
+          "grade": "partial",
+          "anchor": "The source file still distinguishes its pleats"
+        }
+      ]
+    },
+    {
+      "n": 81,
+      "assessment": "A third-person sentence can still take a character's point of view. These examples separate narrative voice from access, without a full account of writing in both persons.",
+      "passages": [
+        {
+          "path": "tables/entries/free-indirect-discourse.md",
+          "grade": "partial",
+          "anchor": "retaining the narrator's grammar"
+        },
+        {
+          "path": "tables/entries/narrator-focalization.md",
+          "grade": "partial",
+          "anchor": "An external voice can stay close to one character"
+        },
+        {
+          "path": "guides/atlas/voice-and-access.md",
+          "grade": "partial",
+          "anchor": "Third-person narration remains unchanged"
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "assessment": "The serial entry links to ISSN documentation. The page itself does not define both identifiers or identify the unit assigned an ISBN.",
+      "passages": []
+    },
+    {
+      "n": 83,
+      "assessment": "An editorial restoration appears in an example, but the reader needs the convention for marking interventions inside quotations.",
+      "passages": []
+    },
+    {
+      "n": 84,
+      "assessment": "Let consequences elsewhere in the story challenge the character's claim. The boastful narrator example shows how the surrounding work can signal the gap. Another method is to make the character's wording recognizable.",
+      "passages": [
+        {
+          "path": "tables/entries/implied-author.md",
+          "grade": "direct",
+          "anchor": "A boastful narrator calls every mistake a triumph"
+        },
+        {
+          "path": "tables/entries/free-indirect-discourse.md",
+          "grade": "partial",
+          "anchor": "Compare evaluative language with the character's established diction"
+        },
+        {
+          "path": "tables/entries/narratorial-reliability.md",
+          "grade": "partial",
+          "anchor": "A narrator can report an event accurately yet misunderstand its cause"
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "assessment": "Line breaks and letters inside a story leave the requested practical technique for a new opening sentence unanswered.",
+      "passages": []
+    },
+    {
+      "n": 86,
+      "assessment": "The fable entry explains where a lesson can appear and who voices it. There is no comparable criterion for distinguishing a fairy tale.",
+      "passages": [
+        {
+          "path": "tables/entries/fable-moral.md",
+          "grade": "partial",
+          "anchor": "A fable can invite a lesson through its action"
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "assessment": "I found no comparison of the two dramatic structures or how they distribute the work of the plot.",
+      "passages": []
+    },
+    {
+      "n": 88,
+      "assessment": "Recognition and hero references do not identify the traits of the named literary type.",
+      "passages": []
+    },
+    {
+      "n": 89,
+      "assessment": "A claim about a writer's intention and a reading of a work require different evidence. Compare the critic's textual support with independent evidence of the writer's aims. Neither alone settles both questions.",
+      "passages": [
+        {
+          "path": "tables/entries/implied-author.md",
+          "grade": "direct",
+          "anchor": "Identify whether support comes from textual patterns or evidence about the historical maker"
+        },
+        {
+          "path": "tables/entries/close-reading.md",
+          "grade": "direct",
+          "anchor": "Check whether evidence for the meaning available at the time also bears on a particular intention"
+        },
+        {
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md",
+          "grade": "direct",
+          "anchor": "intentions may inform interpretations"
+        },
+        {
+          "path": "tables/entries/meaning-reference-interpretation-use.md",
+          "grade": "partial",
+          "anchor": "one producer's purpose or intended effect"
+        },
+        {
+          "path": "tables/entries/literary-criticism.md",
+          "grade": "partial",
+          "anchor": "Compare the evidence for the interpretation"
+        }
+      ]
+    },
+    {
+      "n": 90,
+      "assessment": "I found no evidence explaining why Orwell chose that year. Mathematical sets do not address the novel.",
+      "passages": []
+    },
+    {
+      "n": 91,
+      "assessment": "A general account of period labels leaves out the scope and judgments that go with these two historical terms.",
+      "passages": []
+    },
+    {
+      "n": 92,
+      "assessment": "The history pages use evidence without addressing the distinction between professional standing and a historian's methods.",
+      "passages": []
+    },
+    {
+      "n": 93,
+      "assessment": "Romanization concerns changing scripts. It offers no expansion of the two abbreviated relations in the Roman name.",
+      "passages": []
+    },
+    {
+      "n": 94,
+      "assessment": "The distinction between a written sign and a sound explains why the spelling alone is insufficient. The methods for reconstructing a historical pronunciation are missing.",
+      "passages": [
+        {
+          "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md",
+          "grade": "partial",
+          "anchor": "Do not infer phoneme identity from spelling"
+        }
+      ]
+    },
+    {
+      "n": 95,
+      "assessment": "General explanations of historical inference give no specific evidence about the decision to open this front.",
+      "passages": []
+    },
+    {
+      "n": 96,
+      "assessment": "The reference explains the anchoring role of a datum and separately illustrates projections. Neither part by itself supplies the requested geographic comparison.",
+      "passages": [
+        {
+          "path": "tables/entries/vertical-datum.md",
+          "grade": "partial",
+          "anchor": "A vertical datum supplies a reference for heights or depths"
+        },
+        {
+          "path": "tables/entries/geometric-reference-structure.md",
+          "grade": "partial",
+          "anchor": "anchor the coordinate description"
+        },
+        {
+          "path": "tables/entries/equal-area-projection.md",
+          "grade": "partial",
+          "anchor": "An equal-area projection represents equal ground areas"
+        },
+        {
+          "path": "guides/atlas/choose-a-projection.md",
+          "grade": "partial",
+          "anchor": "Both panels use an equal-area projection"
+        }
+      ]
+    },
+    {
+      "n": 97,
+      "assessment": "Pages on symbol displacement and resampling do not define the separate roles of a GIS layer and its source data set.",
+      "passages": []
+    },
+    {
+      "n": 98,
+      "assessment": "An account of map projections alone cannot identify the code or classify the system it denotes.",
+      "passages": []
+    },
+    {
+      "n": 99,
+      "assessment": "A coordinate system requires conventions for axes, but the reference leaves the question of geographic order in different software unresolved.",
+      "passages": [
+        {
+          "path": "tables/entries/geometric-reference-structure.md",
+          "grade": "partial",
+          "anchor": "What origin, axes/basis, coordinates"
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "assessment": "Check position against a reference point and distinguish closeness to it from resolution and repeatability. The material stops short of a latitude and longitude procedure.",
+      "passages": [
+        {
+          "path": "tables/entries/measurement-quality.md",
+          "grade": "partial",
+          "anchor": "Measurement error is a measured value minus a reference value"
+        },
+        {
+          "path": "tables/entries/map-position-uncertainty.md",
+          "grade": "partial",
+          "anchor": "Compare the same reference point and identify the source of each coordinate"
+        }
+      ]
+    }
+  ]
+}
