@@ -1,0 +1,78 @@
+{
+  "status": "locked before search",
+  "as_of": "2026-12-29",
+  "questions_sha256": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+  "plan_sha256": "3170e740db0a0edd7411fe061e25c559c5d888cf7ce2d4ec3e5ebd8edd3286f3",
+  "editions": [
+    {
+      "wave": 1,
+      "edition": "sim-76",
+      "commit": "e7a8b4d63681a88bc2624251b8eaf4664b1faed6",
+      "records": 443,
+      "hashes": {
+        "manifest.json": "9c8ce875aba1461e4f9214ddd3f9becfb4334ba2fcb78d23fff664f57514120e",
+        "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+        "search-index.json": "df3027ed583304b21d86517c01dc09ea8ecab8f4bd2e6a44016a24d84310d1fe",
+        "index.html": "4d3947ed34c5cade14f093e9421abd0dd359a416b18e9da3da68c5af91d8dce9",
+        "assets/site-data.js": "d436e227fc2b5e22aba99f8a1afb0911493dbc63e50d83c9526ecf0aca9caaab"
+      }
+    },
+    {
+      "wave": 2,
+      "edition": "sim-77",
+      "commit": "2f09491ea9254ce6c4e5026c0371beca79450975",
+      "records": 663,
+      "hashes": {
+        "manifest.json": "a4db1e4d33f94c72d3638bce88acdf6954abf468c4e64513a3b865cd1d9c708a",
+        "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+        "search-index.json": "fb864cb01b79c96d8bae2d6cb78ea39f55ff390947b6e02152b4228a1c4b84c2",
+        "index.html": "64201dd518f38c50b6bb72b68ca5f4a43827347becbddad9616d1d36785e07e3",
+        "assets/site-data.js": "17679470d4d50fa8f8f5e674284c52958f8a84d2b85f9bf6d17bd6d8e4596e38"
+      }
+    },
+    {
+      "wave": 3,
+      "edition": "sim-78",
+      "commit": "aea7f7fd8e8af52bbe62ce0c4e5deffd2c11e3e7",
+      "records": 888,
+      "hashes": {
+        "manifest.json": "5a5877cd84a7d500c076f743abd2a72aed9bc004d039ecc2478d91de883ea88f",
+        "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+        "search-index.json": "4688320907b596f092ff355ecfcb5584b47963f0166eff1af7c59627796fee6b",
+        "index.html": "cbc65687a758464b8bd1fb5689cc682d22398bc2cb7ecdc6dd822737e559604e",
+        "assets/site-data.js": "fce450da67746b1ca51e61cac138a1a711f498c238b49fbf201835aec755f444"
+      }
+    },
+    {
+      "wave": 4,
+      "edition": "sim-79",
+      "commit": "17e08c335ace4443e66a9db92d3e1f6967f6da70",
+      "records": 1123,
+      "hashes": {
+        "manifest.json": "c280423514625c93d5045dc3f43935318f63a16d51d5fe2732e630a1991aa13a",
+        "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+        "search-index.json": "fe2d73769e5774739564d367ae26371c5d0629eaac96e98fa54173ad9ee6079a",
+        "index.html": "1da92310d3678a69cb47db257691d67358d8111a6d58903ee172fa6f1d714497",
+        "assets/site-data.js": "296f17fff4da5f51a34ee189ae33c6e08d46c18afc07c962acaa38031fa865f5"
+      }
+    }
+  ],
+  "skips": {
+    "music": [
+      "no account link",
+      "closed"
+    ],
+    "writing": [
+      "broad heading about writing rules without a specific request"
+    ]
+  },
+  "reader_budget": {
+    "records_before_grouping": 20,
+    "group_pages_per_query": 5,
+    "queries_per_question": 2
+  },
+  "control": {
+    "k1": 1.2,
+    "b": 0.75
+  }
+}
