@@ -1,0 +1,1204 @@
+{
+  "cohort": "original",
+  "notes": "The original study had already exposed these tasks. The earlier judgments are preserved separately. These additional judgments cover the new Reader material. Every judgment has a literal anchor in the corresponding page.",
+  "questions_sha256": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+  "pooled_question_page_pairs": 1587,
+  "assessments": [
+    {
+      "n": 1,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/learning-signals.md",
+          "grade": "direct",
+          "anchor": "In supervised learning, examples come with target answers such as a price or a category. In unsupervised learning, the fitting task has no supplied answer for each example. The system might seek groups or a compact description of the observations.",
+          "reason": "The library example contrasts learning from labeled renewal outcomes with grouping histories without targets."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/search-and-extraction.md",
+          "grade": "direct",
+          "anchor": "For a project on railway openings, retrieval might return a newspaper story about a station. Extraction must identify which station opened when. If a story dated May 8 says the ceremony will be held on May 19, copying the issue date into an opening-date field is an extraction error. A planned ceremony still needs confirmation.",
+          "reason": "The railway example finds source passages first and then takes a name and date from the text."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/tail-calls.md",
+          "grade": "direct",
+          "anchor": "A recursive call is in tail position when its answer can pass straight back as the answer of the current call. Tail recursion leaves no calculation for that caller to perform after the recursive call returns.",
+          "reason": "A call is in tail position when the caller can pass on its value without another operation. The running sum shows what becomes unnecessary."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/compiler-and-program.md",
+          "grade": "direct",
+          "anchor": "The language used to implement a compiler affects the work of compiling. The speed of the finished program depends on the instructions and runtime work that the compiler produces. A compiler written in C can emit faster code for another language than a particular C compiler emits for a comparable C program.",
+          "reason": "The explanation separates the time taken to compile from the instructions and runtime work of the resulting program."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/sorting-costs.md",
+          "grade": "direct",
+          "anchor": "Partition around a pivot, then sort the smaller ranges. If almost every split peels off only one item, the total work can grow quadratically. Randomizing the pivot reduces exposure to an unlucky fixed order. A three-way partition can keep a large block of equal keys out of the recursive calls.",
+          "reason": "Local partitioning can help in practice. Unbalanced partitions and the requirement for stable ordering give reasons to choose differently."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/paper-parts.md",
+          "grade": "direct",
+          "anchor": "An abstract helps a prospective reader decide whether to read the paper. A summary condenses the main points of a chosen text or section. A conclusion interprets what the work establishes, how far the claim travels and why it matters.",
+          "reason": "The abstract previews the whole study, a summary condenses material and the conclusion says what follows. One paper illustrates the three jobs."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/source-voices.md",
+          "grade": "partial",
+          "reason": "Explains what a summary retains. It leaves out the separate jobs of the abstract and conclusion.",
+          "anchor": "A quotation preserves another writer’s wording. A paraphrase restates a particular idea in a new formulation, usually at comparable detail. A summary selects the main point of a longer stretch. Each needs attribution when it carries someone else’s work into yours."
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/citation-lists.md",
+          "grade": "direct",
+          "anchor": "A reference list ordinarily identifies works actually cited in the text. A bibliography can also include works consulted for background. Some styles use “bibliography” for a list limited to cited works. Determine the inclusion rule from the required style and assignment.",
+          "reason": "The comparison distinguishes cited items from a potentially wider list of consulted works and checks the rules of the required style."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/manuscript-thesis.md",
+          "grade": "direct",
+          "anchor": "A sandwich thesis places research manuscripts between a general introduction and an integrating discussion or conclusion. It is also called a manuscript-based thesis in some institutions. The framing chapters need to make one research argument out of papers that can often stand alone.",
+          "reason": "Linked research manuscripts sit between an introduction and a synthesis. Local degree requirements still apply."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/software-citation.md",
+          "grade": "direct",
+          "anchor": "Cite the software object you used. Give its creators, title, version or exact revision, release date, repository or archive, and a stable identifier or URL. On GitHub, check the citation panel and CITATION.cff. A moving default branch can point to different code tomorrow.",
+          "reason": "The worked citation identifies creators, software, date, version and location, with a fallback to the repository and exact commit."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/article-versions.md",
+          "grade": "partial",
+          "reason": "Supplies version and identifier checks. It concerns articles and leaves the repository-specific procedure open.",
+          "anchor": "Check dates, authors, version labels, persistent identifiers and any linked corrections. Read the relevant passage in the version you cite. A difference in page layout alone offers little evidence that the result changed."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/research-progress.md",
+          "grade": "direct",
+          "anchor": "A student says, “My experiment failed again.” A page showing the expectation, observation, controls and one unresolved assumption gives an adviser something concrete to examine. Ask which check would most reduce the uncertainty. Agree on a next meeting and what to bring.",
+          "reason": "A stalled student can take a specific attempt to an advisor, isolate what failed and agree on the criterion for the next step."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/doctorate-milestones.md",
+          "grade": "partial",
+          "reason": "Gives a concrete way to restart feedback on a draft. It addresses one type of setback and leaves the broader problem open.",
+          "anchor": "Ask the advisor and graduate office which approvals remain, who records candidacy and when the change takes effect. Agree on a dated next draft and on who will give feedback. A supportive conversation with a supervisor can be useful while formal approval is still pending."
+        }
+      ]
+    },
+    {
+      "n": 11,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/belief-and-warrant.md",
+          "grade": "direct",
+          "anchor": "A person can believe a false proposition. A claim to know that proposition commits the speaker to its truth. Even a true belief can be a lucky guess. Accounts of knowledge differ over what else connects a person to the truth.",
+          "reason": "The mistaken clock separates belief from truth. The reading also explains the role of justification and the difficulty of lucky true belief."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/implication-and-cause.md",
+          "grade": "direct",
+          "anchor": "Every square has four sides. Within the usual definitions, a square with a different number of sides would defeat the implication. No action takes a square and causes the sides to appear. The converse also fails because a four-sided figure can be a nonsquare rectangle.",
+          "reason": "A square supplies a logical consequence without a causal event. Opening a valve contrasts this with intervention and background conditions."
+        }
+      ]
+    },
+    {
+      "n": 13,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/information-and-signals.md",
+          "grade": "direct",
+          "anchor": "An amber lamp comes on. An observer records a change in brightness. A keeper reads “the gate is moving” because the lamp has that assigned role at this lock. At another lock the same signal might mark a fault. A failed switch can produce a perfectly legible but misleading indication.",
+          "reason": "The lamp example gives a signal meaning in a context and separates that from surprise measured under a probability model."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/independent-trials.md",
+          "grade": "direct",
+          "anchor": "The gambler’s fallacy treats an independent outcome as due to compensate for an earlier streak. If a coin is fair and flips are independent, the next flip still has probability one half of tails after five heads.",
+          "reason": "The reading distinguishes the probability of a whole streak from the next independent flip. Drawing without replacement shows the limit."
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/invented-or-discovered.md",
+          "grade": "direct",
+          "anchor": "A realist can point to unexpected results and independent agreement as reasons to speak of discovery. A formalist can explain a result through allowable moves in a system of symbols without committing to an independent realm of objects. Each family of views has variations. The metaphor of inventing a game and discovering a strategy leaves the ontological dispute open.",
+          "reason": "The page gives both reasons for realism about mathematical structure and reasons to stress human choices of rules and symbols."
+        }
+      ]
+    },
+    {
+      "n": 16,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/prediction-and-intervention.md",
+          "grade": "direct",
+          "anchor": "Correlation measures association. It can arise because a third factor affects both variables. An umbrella count might predict bus delays. Wet weather can increase both the number of umbrellas and the difficulty of travel. Removing umbrellas need not shorten trips. Measuring forecast error on new data tests the prediction. It does not identify the effect of intervening.",
+          "reason": "Umbrellas can predict delays through shared weather conditions. Changing the number of umbrellas need not change the delay."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/implication-and-cause.md",
+          "grade": "direct",
+          "reason": "The example distinguishes predicting a light from attendance and establishing what deliberately changing the light would do to attendance.",
+          "anchor": "A reliable rule from occupancy to light can support prediction. To infer a causal effect in the reverse direction requires a mechanism and a comparison of attendance under different light settings."
+        }
+      ]
+    },
+    {
+      "n": 17,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/attention/visual-memory.md",
+          "grade": "direct",
+          "anchor": "Visual short-term memory usually emphasizes brief retention of visible features or locations. Visual working memory often includes using, selecting or updating those representations during a task. Researchers also use the two labels for overlapping tasks, including simple retention.",
+          "reason": "Retention and manipulating a visual representation are distinguished while acknowledging that researchers sometimes use the terms interchangeably."
+        }
+      ]
+    },
+    {
+      "n": 18,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/attention/choice-overload.md",
+          "grade": "direct",
+          "anchor": "Facing too many choices can make it harder to decide. The term choice overload covers a range of effects, from avoiding a decision to reduced confidence or regret. When someone keeps comparing and cannot commit, people also call the experience analysis paralysis. More options do not have this effect in every setting.",
+          "reason": "Choice overload names the difficulty. The example explains how uncertainty about priorities can result in decision paralysis."
+        }
+      ]
+    },
+    {
+      "n": 19,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/attention/writing-to-remember.md",
+          "grade": "direct",
+          "anchor": "One learner copies a paragraph with the book open. Another closes the book, writes the main idea from memory, checks for omissions and tries again later. The second procedure includes retrieval practice and feedback. The difference cannot be attributed to handwriting alone.",
+          "reason": "A comparison of copying with active retrieval and correction makes the benefit conditional on how the writing is done."
+        }
+      ]
+    },
+    {
+      "n": 20,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/attention/incubation.md",
+          "grade": "direct",
+          "anchor": "An improvement that appears after setting a problem aside is called an incubation effect. One possible mechanism is relief from fixation. A misleading approach can become less accessible during a break, leaving room to notice another cue when you return.",
+          "reason": "A break can weaken fixation on an unhelpful approach. Rest and a new cue are alternative explanations."
+        }
+      ]
+    },
+    {
+      "n": 21,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/protestant-and-evangelical.md",
+          "grade": "direct",
+          "anchor": "Protestant describes a broad family of Christian traditions shaped by the Reformation and its successors. In a common English-language use, evangelical describes a movement or outlook emphasizing conversion, the Bible, Christ’s saving work on the cross and actively sharing the faith.",
+          "reason": "Protestant locates a broad historical tradition. Evangelical can describe a stance across denominations, and a member can use both labels."
+        }
+      ]
+    },
+    {
+      "n": 22,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/parish-responsibility.md",
+          "grade": "direct",
+          "anchor": "In the Latin Catholic Church, a pastor ordinarily has pastoral responsibility for a parish under the diocesan bishop. A parochial administrator looks after a vacant parish or one whose pastor cannot act. A parochial vicar ordinarily assists the pastor and shares in the parish ministry.",
+          "reason": "The Latin Church example separates ordinary pastoral responsibility, temporary administration and assistance by a vicar under the named canons."
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/christian-flag.md",
+          "grade": "direct",
+          "anchor": "The Christian flag with a red cross in a blue corner on a white field was proposed in a US Sunday school setting as a shared emblem of Christian faith across denominational lines. Displaying it can express allegiance to Christ or solidarity with other Christians.",
+          "reason": "The named flag’s design, origin and use as a shared Christian emblem are identified, with limits on claims about its reception."
+        }
+      ]
+    },
+    {
+      "n": 24,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/sabbath-and-sunday.md",
+          "grade": "direct",
+          "anchor": "Jewish Shabbat marks the seventh day, from Friday evening until nightfall on Saturday. Many Christians gather on Sunday, the first day of the week, to commemorate the resurrection of Jesus. Whether a Christian community calls Sunday the Sabbath depends on its tradition.",
+          "reason": "The page explains seventh-day rest, the association of Sunday worship with the Resurrection and variation in Christian Sabbath practice."
+        }
+      ]
+    },
+    {
+      "n": 25,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/trinitarian-reading.md",
+          "grade": "direct",
+          "anchor": "Matthew 28:19 places the Father, Son and Holy Spirit together in the instruction about baptism, using a singular name. The closing blessing of 2 Corinthians 13 brings Christ, God and the Holy Spirit together in a blessing for a community. Verse numbering for that blessing varies by edition.",
+          "reason": "The baptismal passage and further texts are connected to the Trinitarian reading of unity and distinction."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/incarnation-and-trinity.md",
+          "grade": "partial",
+          "reason": "Connects John’s account of the Word to later teaching but leaves the specific evidence for the Spirit unaddressed.",
+          "anchor": "The opening of John speaks of the Word in relation to God and of the Word becoming flesh. Later doctrinal language specifies how a tradition reads such passages together. Identifying that interpretation leaves room to ask why other readers understand them differently."
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/two-truths.md",
+          "grade": "direct",
+          "anchor": "A cart can break a wheel. Correctly identifying the broken cart matters when arranging a repair. Look for a cart existing independently of parts, arrangement, causes and the way the designation is used, and the analysis does not yield an independent core. Dependence is precisely what allows the repair to matter.",
+          "reason": "A cart works in ordinary discourse even though analysis finds no self-sufficient essence. The reading identifies the Madhyamaka account."
+        }
+      ]
+    },
+    {
+      "n": 27,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/attention-in-practice.md",
+          "grade": "direct",
+          "anchor": "With breathing as the frame, recognizing that attention has drifted and remembering what to observe illustrates mindfulness. The ability to stay collected with that object illustrates concentration. A practitioner can notice frequent distraction accurately while steadiness is still developing.",
+          "reason": "The breath example contrasts recognizing distraction within a frame with gathering and steadying attention."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/calm-and-insight.md",
+          "grade": "partial",
+          "reason": "Shows steadying and noticing change in the breath practice. Its central contrast is between calm and insight.",
+          "anchor": "In mindfulness of breathing, or anapanasati, one aspect of practice steadies attention on the breath. Another notices change, the arising of an urge to interfere and the passing of a sensation. A similar object can support different observations and intentions."
+        }
+      ]
+    },
+    {
+      "n": 28,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/not-self.md",
+          "grade": "direct",
+          "anchor": "The discourse considers bodily form, feeling, perception, mental formations and consciousness. A pleasant feeling changes even when one wants it to remain. Its changeability and susceptibility to distress count against treating it as a permanent self under one’s command.",
+          "reason": "The early discourse examines five changing aggregates and explains why regarding them as a permanent, controllable self is problematic."
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/rebirth-and-practice.md",
+          "grade": "direct",
+          "anchor": "Belief in rebirth is part of ordinary right view in many traditional Buddhist accounts, including the account in MN 41. A newcomer can begin ethical practice and observation while uncertain about another life. A community’s requirements for full doctrinal assent are a separate question.",
+          "reason": "The page distinguishes starting ethical or contemplative practice from accepting the account of right view in MN 41."
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/rebirth-and-practice.md",
+          "grade": "direct",
+          "anchor": "In this Buddhist vocabulary, delusion or moha is an unwholesome root involving misunderstanding. Within a teaching that affirms rebirth, accepting it is not by itself classified as delusion. Imagining a permanent soul moving intact between lives can conflict with an account of non-self. A critic asking for empirical evidence is raising another standard of justification.",
+          "reason": "The page explains delusion in the named tradition and why uncertainty about a proposition is a different test from this doctrinal judgment."
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/labor-margins.md",
+          "grade": "direct",
+          "anchor": "A shop employs ten workers for twenty hours each, or 200 worker-hours a week. Hiring two more at the same hours raises the total to 240 through the extensive margin. Raising each original worker’s hours to 24 gives the same total through the intensive margin.",
+          "reason": "The shop example changes headcount and hours separately, identifying which margin changes even when total work is similar."
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/prices-and-money.md",
+          "grade": "direct",
+          "anchor": "Price inflation is a rise in a general price level over time. Monetary expansion is an increase in a specified stock of money, such as currency plus selected deposits. Some writers use “inflation” for the latter. Check the series, definition and period before comparing two claims.",
+          "reason": "A price index tracks a general rise in prices. A money measure tracks a stock. The proposed causal link needs additional conditions."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/deposit-money.md",
+          "grade": "partial",
+          "reason": "Explains an increase in commercial bank deposits, without distinguishing a change in the price level on the same page.",
+          "anchor": "In the modern UK banking example, a commercial bank can create a deposit by making a loan. The deposit is money the customer can spend. The loan is a debt the customer owes. Central bank reserves are a different form of money used by eligible institutions for settlement."
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/tax-incidence.md",
+          "grade": "direct",
+          "anchor": "Suppose a tax cut increases cash available to an owner. Expanding a workshop might raise demand for labor. Saving the cash or buying an existing asset can have different consequences. Even after an expansion, the distribution of gains depends on hiring, prices and bargaining. Identify the groups paying for any offsetting budget change.",
+          "reason": "A tax change could benefit workers through investment and hiring. The page states alternative uses and a comparison needed to test that story."
+        }
+      ]
+    },
+    {
+      "n": 34,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/production-boundary.md",
+          "grade": "direct",
+          "anchor": "A household paying for a newly provided haircut at a domestic salon purchases a final service. It counts in the period’s gross domestic product, or GDP. A person cutting their own hair for free normally produces no recorded household-market service.",
+          "reason": "A paid domestic haircut is a current final service. The value-added example also explains why recording it need not raise total GDP by its price."
+        }
+      ]
+    },
+    {
+      "n": 35,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/displaced-work.md",
+          "grade": "direct",
+          "anchor": "Temporary income support can buy time for a job search or retraining. Eligibility, amount, duration and funding limit its reach. Earnings from a new job can also fall below earlier pay. Measure disposable income after transfers and deductions as well as the number of people re-employed.",
+          "reason": "New tasks, training and income transfers are named alongside barriers, timing and limits on who receives the gains."
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/politics/ballots-and-turnout.md",
+          "grade": "direct",
+          "anchor": "Imagine 100 registered voters. Sixty submit ballots, one of which has no valid selection in the only contest. A turnout measure based on ballots cast reports 60%. A ratio based on valid votes to registered voters reports 59%. If that voter had stayed home, both figures would be 59%.",
+          "reason": "The same election has different participation and valid-vote counts when a blank ballot replaces staying home. The example names the denominator."
+        }
+      ]
+    },
+    {
+      "n": 37,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/politics/governing-parties.md",
+          "grade": "direct",
+          "anchor": "A coalition government joins two or more parties in government. A minority government lacks a majority of legislative seats among the governing parties. A coalition itself can be a minority. Count parties in office and their combined seats separately.",
+          "reason": "The reading tests number of parties and seat majority separately. A coalition can also be a minority government."
+        }
+      ]
+    },
+    {
+      "n": 38,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/politics/political-directions.md",
+          "grade": "direct",
+          "anchor": "When people speak of the political left and right, the labels are relative. In many modern debates the left puts more emphasis on reducing economic inequality through collective or public action. The right often puts more emphasis on private choice, established institutions or continuity. The policies associated with either can vary by country, issue and century.",
+          "reason": "The political comparison names common priorities and explains how issue, era and national context move the labels."
+        }
+      ]
+    },
+    {
+      "n": 39,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/politics/opinion-and-networks.md",
+          "grade": "direct",
+          "anchor": "Consider a person surprised by Donald Trump’s performance in the 2016 US election. If the person’s contacts live in a few neighborhoods, whole constituencies may barely appear. Among those contacts, some may avoid the topic. An unreported preference could go either way. A discrepancy alone need not imply that anyone lied.",
+          "reason": "The 2016 example separates a clustered network and selective disclosure from the wider electorate. One circle cannot estimate the result."
+        }
+      ]
+    },
+    {
+      "n": 40,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/politics/policy-opposition.md",
+          "grade": "direct",
+          "anchor": "In KFF’s December 2013 poll, among people with an unfavorable view of the law, 23% cited costs, 18% cited the mandate and 13% cited the government’s role. These were shares of respondents in the unfavorable group. Applying them to all Americans would change the denominator.",
+          "reason": "The reading connects cost and mandate objections to dated surveys, allowing different reasons for opposition to the same policy."
+        }
+      ]
+    },
+    {
+      "n": 41,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/complex-and-complicated.md",
+          "grade": "direct",
+          "anchor": "A city can have a complex rail network that is easy to use because the map is clear. A simple trip can require a complicated ticket purchase. If the point is that the route has many interdependent connections, “complex” is a natural choice. To complain about the number of steps facing the passenger, “complicated” fits.",
+          "reason": "The rail network and ticket purchase separate structure from experienced difficulty and illustrate the overlap in everyday use."
+        }
+      ]
+    },
+    {
+      "n": 42,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/graphs-charts-plots.md",
+          "grade": "direct",
+          "anchor": "A chart is a broad label for a visual display of data. A graph often shows a relationship using axes. A plot can name the display made by placing observations or a function in a coordinate system. Many displays support all three descriptions.",
+          "reason": "A time series can be called a chart, a graph or a plot. The page gives a usual scope for each and a contrasting display."
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/transposed-letters.md",
+          "grade": "direct",
+          "anchor": "Two letters mistakenly swapped in writing form a transposition. In “teh” for “the,” neighboring letters exchange places. An editor might call this an adjacent-letter transposition or simply a typo. The observed difference does not establish who made it.",
+          "reason": "The term transposition is illustrated by swapped neighboring letters and by a pair that can evade spell checking."
+        }
+      ]
+    },
+    {
+      "n": 44,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/dashes.md",
+          "grade": "direct",
+          "anchor": "A hyphen (-) can join words acting as one modifier. An en dash (–) can show the endpoints of a range. An em dash (—) can mark an interruption or set off a phrase. Spacing and the choice between a spaced en dash and an em dash depend on house style.",
+          "reason": "A compound, a numerical range and an interruption give distinct uses of the hyphen, en dash and em dash under an explicit convention."
+        }
+      ]
+    },
+    {
+      "n": 45,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/quotation-editing.md",
+          "grade": "direct",
+          "anchor": "If the passage you are reproducing already contains a mistaken [sic], preserve the marker in an exact quotation and add a note outside the quotation explaining that it was in the source and why it appears misplaced. Avoid silently removing it or stacking a second marker. If the version matters, name the edition. A paraphrase is another option when the wording is immaterial.",
+          "reason": "The page explains how to retain an inherited marker and identify its source separately, without silently changing the quotation."
+        }
+      ]
+    },
+    {
+      "n": 46,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/syntax-and-grammar.md",
+          "grade": "direct",
+          "anchor": "Syntax concerns the organization of words into phrases and sentences. A grammar can describe a broader system of patterns, including morphology, the internal structure of words. In that usage, syntax is one part of grammar.",
+          "reason": "Syntax organizes words into larger units. Grammar can also cover word formation and other patterns beyond that organization."
+        }
+      ]
+    },
+    {
+      "n": 47,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/speech-and-transcription.md",
+          "grade": "direct",
+          "anchor": "Phonetics studies the physical production, acoustic properties and perception of speech sounds. Phonology asks how sounds pattern and distinguish meanings in a language. In IPA transcription, square brackets [ ] report phones or phonetic detail. Slashes / / ordinarily mark a phonemic analysis.",
+          "reason": "Physical production and perception are distinguished from the sound contrasts and patterns used in a particular language."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/speech-articulation.md",
+          "grade": "partial",
+          "reason": "Contrasts two measurable realizations with one phoneme. The two fields and their wider scope are left implicit.",
+          "anchor": "The same printed letter can occur in different environments. English speakers may produce the first consonant of “top” with a stronger puff of air than the t after s in “stop.” A phonetic account can record this difference even when the two realizations belong to the same phoneme."
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/grammatical-case.md",
+          "grade": "direct",
+          "anchor": "Grammatical case marks a relationship between a noun phrase and another part of a sentence. A case form can help mark the subject, object, possessor or a relationship such as location. The set of contrasts and how they appear vary across languages.",
+          "reason": "The explanation links case to grammatical relations, with a subject and object pronoun contrast. A health statistics usage would be a different sense."
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/speech-and-transcription.md",
+          "grade": "direct",
+          "anchor": "In many English varieties the beginning of “pin” has an aspirated [pʰ]. After [s] in “spin” the stop usually lacks that strong puff and can be written [p]. The two sounds are commonly analyzed as variants, or allophones, of the phoneme /p/. The contrast between “pin” and “bin” can support separate /p/ and /b/ phonemes.",
+          "reason": "The aspiration example distinguishes phonetic brackets from slashes for phonemic representations, with a separate note on transcription detail."
+        }
+      ]
+    },
+    {
+      "n": 50,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/thorn-and-eth.md",
+          "grade": "direct",
+          "anchor": "Old English used thorn (þ), eth (ð) and the two-letter spelling th for dental fricatives. Their functions overlapped. As scribal preferences changed in Middle English, eth fell out of regular use earlier. Thorn persisted alongside th before the two-letter spelling became standard.",
+          "reason": "The account follows overlapping spellings, the earlier decline of eth and the longer competition between thorn and th, predating printing."
+        }
+      ]
+    },
+    {
+      "n": 51,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/probability-likelihood.md",
+          "grade": "direct",
+          "anchor": "Fix a probability model and its parameters to ask how probable different outcomes are. Fix the observations and vary the parameters to compare likelihoods. The same mathematical expression can support both readings, but the variable has changed.",
+          "reason": "The page holds the parameter fixed to compare outcomes, then holds the outcome fixed to compare parameters for a coin."
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/validation.md",
+          "grade": "direct",
+          "anchor": "Fit a model on the training set. Compare candidate versions on a validation set. Reserve a separate test set for a final estimate of how well the selected procedure handles new data. A score used to make another design choice has already influenced the model.",
+          "reason": "The reader can identify which data guide model selection and which are reserved to estimate performance after selection."
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/sampling-and-tests.md",
+          "grade": "direct",
+          "anchor": "Suppose a sample mean is 14, the hypothesized mean is 10 and the estimated standard error is 2. The one-sample statistic is t = (14 − 10) / 2 = 2. Compare it to the appropriate t distribution using the test’s degrees of freedom. For a two-sided test count both tails beyond an absolute value of 2. A p value is not a probability that the null hypothesis is true.",
+          "reason": "The example gives a standardized discrepancy and compares it with the null distribution to find a tail probability."
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/sampling-and-tests.md",
+          "grade": "direct",
+          "anchor": "A frequentist 95% confidence procedure is designed to include the fixed population mean in about 95% of intervals under repeated sampling with the stated assumptions. Once the data are fixed, this interval either covers the mean or misses it. Assigning a probability to the mean lying inside these particular endpoints would require additional modeling, such as a Bayesian posterior.",
+          "reason": "The page assigns 95% to coverage over repeated sampling and explains what is fixed once a particular interval is observed."
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/principal-components.md",
+          "grade": "direct",
+          "anchor": "Principal component analysis (PCA) rotates a centered set of measurements onto perpendicular directions. For ordinary covariance PCA, a unit eigenvector of the covariance matrix gives a direction. Its eigenvalue gives the variance of the observations projected onto that direction.",
+          "reason": "Eigenvectors give directions in the centered data. The corresponding eigenvalues measure variance along them, illustrated with two values."
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/describing-motion.md",
+          "grade": "direct",
+          "anchor": "Kinematics describes motion through position, velocity and acceleration over time. Dynamics asks how motion is related to forces and the properties of the moving body. Two observers can agree about a trajectory while disagreeing about what produced it.",
+          "reason": "The cart’s trajectory describes motion. A separate force balance accounts for a change of velocity."
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/collision-accounts.md",
+          "grade": "direct",
+          "anchor": "Two 1 kg carts approach each other along a track at 2 m/s each. Their momenta are +2 and −2 kg·m/s along the chosen axis. Their total momentum is zero. Each cart has 2 J of kinetic energy, for a total of 4 J. Compute both quantities in the same frame.",
+          "reason": "In a head-on collision, opposite momenta can cancel while positive kinetic energies add. Both expressions and their different roles are given."
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/fields-in-space.md",
+          "grade": "direct",
+          "anchor": "A physical field assigns a quantity to each location in a region, possibly changing with time. Temperature is a scalar field. An electric field assigns a vector. The field specifies what a suitable test object would experience at a point.",
+          "reason": "Temperature and the electric field illustrate scalar and vector quantities assigned to points in a region."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/charge-and-voltage.md",
+          "grade": "partial",
+          "reason": "Gives the allocation of electric force per charge at a point but omits the general definition of a physical field.",
+          "anchor": "An electric field assigns force per unit positive test charge at a point. Voltage is a potential difference, measured in joules per coulomb. Electric current measures how much charge crosses a section per unit time. A voltage reading alone cannot determine the current."
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/mirror-axes.md",
+          "grade": "direct",
+          "anchor": "A plane mirror reverses the coordinate perpendicular to its surface. For a vertical mirror straight ahead, that is front to back. Horizontal and vertical directions parallel to the glass are preserved. The familiar left–right reversal arises from how we compare the reflection with a person facing us.",
+          "reason": "A mirror reverses the normal component. The imagined turn used for comparison explains the apparent left-right swap."
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/coffee-and-heat.md",
+          "grade": "direct",
+          "anchor": "A heavy cool spoon can take appreciable energy as it warms. Its heat capacity governs the energy needed per degree. After the immersed part approaches the coffee’s temperature, sustained transfer through the handle depends on conductivity, shape, contact and the temperature difference to the room.",
+          "reason": "Heat flow into a cool spoon and ongoing cooling by circulation and evaporation are distinguished, with a limit on how large the effect can be."
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/coffee-and-heat.md",
+          "grade": "direct",
+          "anchor": "Temperature describes a thermal state. Heat is energy transferred because of a temperature difference. A cooler spoon initially takes energy from hot coffee. Its exposed handle can also provide a path for energy to reach the surrounding air.",
+          "reason": "The reading distinguishes temperature as a state from heat as transfer driven by a temperature difference."
+        }
+      ]
+    },
+    {
+      "n": 62,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/engineering/power-factor.md",
+          "grade": "direct",
+          "anchor": "At 230 V RMS and 10 A RMS the apparent power is 2.30 kVA. At a true power factor of 0.80, real power is 1.84 kW. At a power factor of one the same apparent power would deliver 2.30 kW. Power factor is real power divided by apparent power for a nonzero load.",
+          "reason": "A single-phase calculation connects real and apparent power by power factor. Phase shift and waveform distortion explain possible differences."
+        }
+      ]
+    },
+    {
+      "n": 63,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/engineering/foundation-loads.md",
+          "grade": "direct",
+          "anchor": "A foundation carries loads from the structure into soil or rock. It must deliver those loads without exceeding the supporting ground’s capacity and limit movement so the building can keep functioning. Both a failure of support and uneven settlement can matter.",
+          "reason": "A footing illustrates how to transfer loads to the ground while limiting bearing stress and settlement."
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/engineering/window-materials.md",
+          "grade": "direct",
+          "anchor": "A glass window can remain clear through repeated cleaning because ordinary mineral glass resists scratching better than many uncoated transparent plastics. A lighter plastic sheet may win on impact resistance or weight. The choice depends on how the window will be used and maintained.",
+          "reason": "Surface durability and clarity under repeated cleaning can favor glass. The page weighs them against weight and impact considerations."
+        }
+      ]
+    },
+    {
+      "n": 65,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/engineering/television-snow.md",
+          "grade": "direct",
+          "anchor": "In systems such as NTSC or PAL, the decoder uses a color burst to recover a reference for chrominance. When the burst is absent or too weak, a circuit often called a color killer can turn off chrominance. Random brightness variations can still appear as snow on a receiver that leaves video enabled.",
+          "reason": "The analog color decoder can suppress unreliable color information while the brightness channel shows noise."
+        }
+      ]
+    },
+    {
+      "n": 66,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/fruit-and-vegetables.md",
+          "grade": "direct",
+          "anchor": "In botany a fruit develops from the ovary of a flower, sometimes with other floral tissue. In cooking a vegetable is a food category that can include leaves, roots, stems and some botanical fruits. A tomato can be a fruit to a botanist and a vegetable to a cook.",
+          "reason": "A tomato can meet a botanical criterion for fruit while serving as a vegetable in cooking."
+        }
+      ]
+    },
+    {
+      "n": 67,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/leavening.md",
+          "grade": "direct",
+          "anchor": "Baking soda is sodium bicarbonate. With an acid and moisture it produces carbon dioxide that can expand a batter. Baking powder supplies bicarbonate together with dry acid ingredients and usually a starch. It carries its own acid supply.",
+          "reason": "The reading identifies bicarbonate, distinguishes added acid from acid included in the powder and explains the gas that raises a batter."
+        }
+      ]
+    },
+    {
+      "n": 68,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/neutral-oil.md",
+          "grade": "direct",
+          "anchor": "Divide a plain dressing into two small portions. Try a mild refined oil in one and a fragrant toasted sesame oil in the other. With salt and acid held constant, a conspicuous roasted note shows the second oil is functioning as a flavor ingredient.",
+          "reason": "The criterion is little detectable flavor in the intended dish. Two samples of dressing let the reader test it."
+        }
+      ]
+    },
+    {
+      "n": 69,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/seasoning-pasta.md",
+          "grade": "direct",
+          "anchor": "Salting the cooking water seasons pasta as it absorbs water during cooking. Salt on the surface after draining produces a different distribution of flavor. At ordinary culinary concentrations, the small increase in the boiling point is a poor reason to add salt.",
+          "reason": "Salt enters pasta with the cooking water. The reading distinguishes seasoning during cooking from adding salt to the surface."
+        }
+      ]
+    },
+    {
+      "n": 70,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/onion-tears.md",
+          "grade": "direct",
+          "anchor": "Chilling an onion in the refrigerator before cutting and using ventilation that carries vapors away from your face can reduce tearing. A clean, sharp knife can reduce crushing. These measures address the amount of irritant released or the amount reaching your eyes.",
+          "reason": "Chilling and directing vapor away from the eyes address the tear-producing compounds released by cutting."
+        }
+      ]
+    },
+    {
+      "n": 71,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/meter-and-tempo.md",
+          "grade": "direct",
+          "anchor": "In ordinary notation, the lower number identifies a written note value and the upper counts those values in each measure. Four quarter notes in 4/4 occupy the same written duration as eight eighth notes in 8/8. In 4/4 the usual beat is a quarter. An 8/8 measure can invite groups of 3 + 3 + 2 eighths, or another grouping shown by beams and accents. The signature alone does not require one interpretation.",
+          "reason": "Equal total note values can be grouped into different beats and accents. The page explains what the written signatures can convey."
+        }
+      ]
+    },
+    {
+      "n": 72,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/offbeat.md",
+          "grade": "direct",
+          "anchor": "An offbeat event occurs away from the beat level being counted. Syncopation shifts attention away from an expected strong position, for example by emphasizing a weak subdivision or sustaining through a strong beat. A quiet offbeat subdivision can fit a steady pattern without a conspicuous displaced accent.",
+          "reason": "The example separates simple placement between beats from emphasis that works against an expected strong position."
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/meter-and-tempo.md",
+          "grade": "direct",
+          "anchor": "At a quarter-note tempo of 90 per minute, the eighth-note subdivision runs at 180 per minute. A change of label alone has doubled the number. In compound 6/8, the six eighths are often felt as two beats of three subdivisions. A tempo given for the dotted quarter then measures those larger beats.",
+          "reason": "A named note unit and a rate specify tempo. The reading shows how a beat and its subdivisions relate to the meter."
+        }
+      ]
+    },
+    {
+      "n": 74,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/consonance.md",
+          "grade": "direct",
+          "anchor": "Record the spectrum, identify the frequencies and strengths of its partials, and estimate how strongly pairs interact within the ear’s frequency resolution. A roughness score summarizes one source of perceived interference. Models of harmonicity instead measure how well the components fit a common harmonic pattern.",
+          "reason": "The procedure uses the spectrum to estimate roughness and distinguishes that measure from listeners’ judgments of fit."
+        }
+      ]
+    },
+    {
+      "n": 75,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/transposition.md",
+          "grade": "direct",
+          "anchor": "A singer can reach the highest pitch of a passage and still tire if much of it lies near the top of the voice. Transposing the passage down can place its sustained notes in a more comfortable range. Check the low end too. The distance from lowest to highest stays the same.",
+          "reason": "A singer’s comfortable range and an instrument’s available strings give concrete reasons to transpose."
+        }
+      ]
+    },
+    {
+      "n": 76,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/diagnosing-blur.md",
+          "grade": "direct",
+          "anchor": "Compare details at the same distance and then at different distances. Subject motion can streak a runner while the rail beside the runner stays sharp. Camera shake can leave similar directional trails on several fixed objects. A focus error can leave another distance sharper than the intended subject.",
+          "reason": "Comparisons across a stationary background, a moving subject and other distances distinguish the three visible patterns."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/depth-and-bokeh.md",
+          "grade": "partial",
+          "reason": "Distinguishes which distances appear sharp. It leaves subject motion and camera shake unresolved.",
+          "anchor": "Depth of field is the range of subject distances judged acceptably sharp for a specified viewing condition. Bokeh describes the appearance of out-of-focus detail. Two images can have similar sharp ranges and very different backgrounds."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/exposure-controls.md",
+          "grade": "partial",
+          "reason": "Explains the different effects of shutter speed and aperture without diagnosing all three sources of blur.",
+          "anchor": "Halving the exposure time from 1/250 s to 1/500 s reduces motion blur and admits one stop less light. Opening from f/5.6 to f/4 approximately restores that light, with a shallower depth of field at fixed framing and focus. Raising ISO from 400 to 800 instead can restore similar displayed brightness while leaving the reduced light capture in place."
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/lens-choices.md",
+          "grade": "direct",
+          "anchor": "On a full-frame camera, a 200 mm prime is a familiar telephoto example. A 70–200 mm zoom spans telephoto focal lengths. A 16–35 mm zoom covers wide angles. The ability to zoom tells you little about how narrow the view can become without the endpoints and format.",
+          "reason": "A long fixed lens and a variable focal length lens show why telephoto and zoom describe different properties."
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/exposure-controls.md",
+          "grade": "direct",
+          "anchor": "The exposure triangle links aperture, shutter time and ISO. At fixed scene brightness, aperture and time determine how much light reaches the sensor. Digital ISO affects how the camera maps its signal to an output brightness. Increasing ISO alone cannot collect more photons.",
+          "reason": "Aperture, exposure time and ISO are linked, including the difference between captured light and rendered brightness."
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/histograms-and-raw.md",
+          "grade": "direct",
+          "anchor": "A histogram counts pixels at each tonal level. Read from dark at the left to bright at the right, with higher bars for more pixels. A buildup at an edge can warn of clipping. Check individual color channels and locate the affected pixels before deciding to change exposure.",
+          "reason": "The page identifies the axes and shows how to check for clipping without assuming that every bright image is overexposed."
+        }
+      ]
+    },
+    {
+      "n": 80,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/histograms-and-raw.md",
+          "grade": "direct",
+          "anchor": "Under a warm indoor lamp, a RAW file usually lets the editor revise white balance from higher precision sensor data before final tone and color processing. An in-camera JPEG already has much of that processing applied. Strong corrections can expose rounding or compression artifacts. A RAW converter may recover highlight detail absent from a rendered preview if the original channel retained information.",
+          "reason": "Adjusting white balance under a warm lamp illustrates the extra latitude in a raw file and its limitations."
+        }
+      ]
+    },
+    {
+      "n": 81,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/person-and-access.md",
+          "grade": "direct",
+          "anchor": "“I saw Lei close her hand around the key. I guessed she would keep it.” Try the third person. “Mara saw Lei close her hand around the key. Mara guessed Lei would keep it.” In both tellings we get Mara’s guess. Neither lets us inside Lei’s head.",
+          "reason": "Two versions of the same scene change person while keeping access fixed. A further change reveals a second character’s thoughts."
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/serial-and-book.md",
+          "grade": "direct",
+          "anchor": "An International Standard Serial Number (ISSN) identifies a serial or other continuing resource in a particular medium. An International Standard Book Number (ISBN) ordinarily identifies a particular edition and format of a monographic publication. Ask what the catalogue is treating as one object.",
+          "reason": "A continuing series and a particular book edition can each have an identifier. Print and electronic formats are distinguished."
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/quotation-editing.md",
+          "grade": "direct",
+          "anchor": "Square brackets inside quoted prose often mark an editor’s clarification, alteration or comment. The marker [sic] signals that something surprising was present in the quoted source. It can itself be part of the material you inherited.",
+          "reason": "The editing example explains that bracketed words may be editorial insertions or comments and shows a way to preserve meaning."
+        }
+      ]
+    },
+    {
+      "n": 84,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/character-error.md",
+          "grade": "direct",
+          "anchor": "“Every time I wear this coat the train runs late. I owe the other passengers an apology.” If the scene ends there, a reader might wonder whether the author believes the coat has powers. Earlier, show the same delay on a day the coat stayed home. Let the station post a dated notice of track works.",
+          "reason": "The author gives the reader independent evidence contradicting the speaker’s conclusion while leaving the speaker convinced."
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/opening-a-letter.md",
+          "grade": "direct",
+          "anchor": "“Please replace the cracked blue bowl from order 274, delivered on Tuesday.” In one line the clerk can identify the purchase and the request. A general expression of disappointment leaves the clerk looking for both. Put dates, evidence and a reasonable next step in the body.",
+          "reason": "A request tied to a specific order, defect and desired replacement gives the recipient an actionable first sentence."
+        }
+      ]
+    },
+    {
+      "n": 86,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/literature/tales-and-lessons.md",
+          "grade": "direct",
+          "anchor": "A fable typically compresses a lesson about conduct into a short example, often with talking animals. A fairy tale builds a story around trials, extraordinary helpers, transformations or other marvels. It can teach a lesson too. The same talking bird can do different work in the two forms.",
+          "reason": "The same talking bird can focus a short moral example or launch a sequence of trials. The page identifies the difference in organization."
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/literature/act-structure.md",
+          "grade": "direct",
+          "anchor": "A town elects a judge who concealed a debt. In three acts we might stage the appointment, a long investigation ending in disclosure, then a hearing that decides the judge’s fate. In a five-act version, appointment and investigation occupy the first two acts. The disclosure dominates the third. Witnesses desert the judge in the fourth. The hearing closes the fifth.",
+          "reason": "Two stagings of the same dispute move the disclosure and give the consequences different space, with a warning against a rigid rule."
+        }
+      ]
+    },
+    {
+      "n": 88,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/literature/byronic-hero.md",
+          "grade": "direct",
+          "anchor": "A Byronic hero is a compelling outsider associated with the work of the Romantic poet Lord Byron. Intelligence, defiance, pride and an obscure burden of guilt often coexist. The independence that draws other people in can also isolate the character and drive self-destruction.",
+          "reason": "Charisma, pride, estrangement and a self-destructive pattern distinguish this outsider from a generic antihero."
+        }
+      ]
+    },
+    {
+      "n": 89,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/literature/intention-and-evidence.md",
+          "grade": "direct",
+          "anchor": "A poet says a train signals freedom. A critic hears a threat. A dated letter describing a plan for an escape poem supports the account of intention. Repeated locked compartments, commands and failing lights in the poem support the critic’s reading. Neither piece of evidence answers every question.",
+          "reason": "A letter bears on the writer’s aim while repeated images can support a different reading. The page tests the limits of each kind of evidence."
+        }
+      ]
+    },
+    {
+      "n": 90,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/literature/orwell-date.md",
+          "grade": "direct",
+          "anchor": "George Orwell set his novel Nineteen Eighty-Four in a future that moved as he wrote. Brown University Library’s exhibition reports a sequence in the manuscript from 1980 to 1982 to 1984. The book appeared in 1949. The sequence gives us evidence of a choice and leaves room for debate over its cause.",
+          "reason": "The manuscript dates changed as work proceeded. Two attributed explanations show why the final choice is plausible while leaving motive open."
+        }
+      ]
+    },
+    {
+      "n": 91,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/middle-ages.md",
+          "grade": "direct",
+          "anchor": "The Middle Ages is a conventional European period, roughly the fifth to the fifteenth century, with boundaries that vary by region and topic. “Dark Ages” has been applied loosely to much of that span or more narrowly to its early centuries in western Europe. It can smuggle in a judgment of decline.",
+          "reason": "The reading gives the rough European period and distinguishes the varying range and evaluative use of the second label."
+        }
+      ]
+    },
+    {
+      "n": 92,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/historical-practice.md",
+          "grade": "direct",
+          "anchor": "Professional status can refer to training, a vocation, employment and accountability to a community of historians. An amateur typically pursues history outside that occupation. The boundary varies. To judge the quality of a particular historical claim, inspect the method in either case.",
+          "reason": "Occupational training and accountability are separated from the documentary test any historian’s claim must pass."
+        }
+      ]
+    },
+    {
+      "n": 93,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/roman-filiation.md",
+          "grade": "direct",
+          "anchor": "In “Titus Flavius T. f. T. n. Sabinus,” expand T. f. as Titi filius, son of Titus. Expand T. n. as Titi nepos, grandson of Titus. Titi is the genitive, “of Titus.” Each pair describes the man named at the start. The two men above him in the paternal line happen to share his first name.",
+          "reason": "Both pairs are expanded with the genitive name and the different kin relationships they mark."
+        }
+      ]
+    },
+    {
+      "n": 94,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/pronouncing-names.md",
+          "grade": "direct",
+          "anchor": "Historians and linguists can compare how the same name appears in different writing systems. A so-called non-phonetic script may record some sounds quite well while omitting others. Egyptian writing often leaves vowels unmarked. A Babylonian scribe writing an Egyptian name in syllabic signs can supply clues about them.",
+          "reason": "A second writing system records vowel clues. The method checks identity, borrowing conventions and the date of the evidence."
+        }
+      ]
+    },
+    {
+      "n": 95,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/eastern-front.md",
+          "grade": "direct",
+          "anchor": "German leaders expected to break Soviet military resistance in weeks. Hitler saw a rapid victory as a way to remove a great continental opponent before concentrating resources against Britain. Some German advisers urged giving the struggle against Britain priority. The sequence was a choice, and the expectation of a brief campaign proved disastrously wrong.",
+          "reason": "The ideological aims and expectation of rapid victory explain why the regime risked the eastern campaign while Britain remained at war."
+        }
+      ]
+    },
+    {
+      "n": 96,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/datum-and-projection.md",
+          "grade": "direct",
+          "anchor": "A geodetic datum anchors a coordinate system to the Earth. It supplies the reference for locating a point, including how the reference ellipsoid relates to the Earth. A map projection is a mathematical rule for converting positions on a curved surface to a plane. It determines how a flat map distorts the world.",
+          "reason": "The datum anchors positions to the Earth. Projection transforms positions on a curved surface to a plane."
+        }
+      ]
+    },
+    {
+      "n": 97,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/layer-and-data.md",
+          "grade": "direct",
+          "anchor": "Add the same shapefile to a map twice. Draw all wells as pale circles in the first layer. Filter the second layer to wells opened this year and draw them as blue squares. One well may appear in both. Counting symbols across the layers would count some wells twice.",
+          "reason": "Two layers can style and filter the same well records. The example distinguishes display changes from edits to a shared dataset."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/shapefile-parts.md",
+          "grade": "partial",
+          "reason": "Identifies the stored features and attributes. The map layer and its presentation role remain implicit.",
+          "anchor": "A feature class is a collection of features with a common geometry type and attribute structure. A shapefile is one way to store simple features. Its singular name hides a set of files that work together. A geodatabase can store feature classes with capabilities beyond that format."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/assign-and-transform.md",
+          "grade": "partial",
+          "reason": "Separates transforming the displayed layer from rewriting the file. A more general account of the two objects is missing.",
+          "anchor": "Assigning a coordinate reference system tells QGIS how to interpret existing numbers. Reprojecting computes coordinates for another system. Changing the project CRS changes the map view and can transform layers on the fly without rewriting the source files."
+        }
+      ]
+    },
+    {
+      "n": 98,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/coordinate-order.md",
+          "grade": "direct",
+          "anchor": "EPSG:4326 identifies a two-dimensional geographic coordinate reference system based on WGS 84. Its axes are geodetic latitude, then longitude, in degrees. It specifies no planar map projection. A program can project those data for display without changing the stored coordinates.",
+          "reason": "The code identifies geographic WGS 84 coordinates in degrees, with no planar map projection specified."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/geography-and-geometry.md",
+          "grade": "partial",
+          "reason": "Uses the requested code for coordinates in degrees but leaves its datum and lack of a planar projection unstated there.",
+          "anchor": "Geometry points stored in EPSG:4326 at longitude zero and longitude one on the equator differ by one degree. The planar result is 1. The corresponding geography distance is about 111,319 meters. At high latitude the same longitude gap spans much less ground."
+        }
+      ]
+    },
+    {
+      "n": 99,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/coordinate-order.md",
+          "grade": "direct",
+          "anchor": "A site at 51 degrees north, 2 degrees west has the pair (51, −2) in EPSG:4326 authority order. A GeoJSON position for that location under RFC 7946 starts with longitude, so its first two numbers are −2 and 51. Both orders pass ordinary range checks. Plot a known point to test an import.",
+          "reason": "The same place appears in opposite orders under the authority convention and GeoJSON. Software must honor the relevant interface."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/assign-and-transform.md",
+          "grade": "partial",
+          "reason": "Advises checking axis order before import without specifying how the conventions can differ.",
+          "anchor": "A file contains pairs like −3 and 52 and has lost its metadata. These numbers could be degrees. Confirm the source, units and axis order with the provider and a known point before assigning a CRS. If confirmed as WGS 84 longitude and latitude, assign the source accordingly. Export to the target CRS when another program requires transformed coordinates."
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/position-error.md",
+          "grade": "direct",
+          "anchor": "Identify the same corner in both sources. Use a geodesic distance or an appropriate local metric grid. In a grid with negligible local distortion, a point 3 meters east and 4 meters north of its reference has a horizontal error of 5 meters. Raw degree differences need conversion. A degree of longitude spans less ground toward the poles.",
+          "reason": "An independent reference and distance calculation assess horizontal error. Extra decimal places alone cannot establish accuracy."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/assign-and-transform.md",
+          "grade": "partial",
+          "reason": "Advises using independent checkpoints but leaves the relationship to displayed precision open.",
+          "anchor": "EPSG:3857 is Web Mercator, widely used for tiled web maps. Its meter units do not make it a uniformly accurate measure of ground distance or area. An overlay that looks right at one zoom is a useful diagnostic. Check several independent points and use a suitable measurement method."
+        }
+      ]
+    }
+  ]
+}
