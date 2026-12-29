@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet("sim-01", "sim-02", "sim-03", "sim-04", "sim-05", "sim-06", "sim-07", "sim-08", "sim-09", "sim-10", "sim-11", "sim-12", "sim-13", "sim-14", "sim-15", "sim-16", "sim-17", "sim-18", "sim-19", "sim-20", "sim-21", "sim-22", "sim-23", "sim-24", "sim-25", "sim-26", "sim-27", "sim-28", "sim-29", "sim-30", "sim-31", "sim-32", "sim-33", "sim-34", "sim-35", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62", "sim-63", "sim-64", "sim-65", "sim-66", "sim-67", "sim-68", "sim-69", "sim-70", "sim-71", "sim-72", "sim-73", "sim-74", "sim-75", "sim-76", "sim-77", "sim-78", "sim-79")]
+    [ValidateSet("sim-01", "sim-02", "sim-03", "sim-04", "sim-05", "sim-06", "sim-07", "sim-08", "sim-09", "sim-10", "sim-11", "sim-12", "sim-13", "sim-14", "sim-15", "sim-16", "sim-17", "sim-18", "sim-19", "sim-20", "sim-21", "sim-22", "sim-23", "sim-24", "sim-25", "sim-26", "sim-27", "sim-28", "sim-29", "sim-30", "sim-31", "sim-32", "sim-33", "sim-34", "sim-35", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62", "sim-63", "sim-64", "sim-65", "sim-66", "sim-67", "sim-68", "sim-69", "sim-70", "sim-71", "sim-72", "sim-73", "sim-74", "sim-75", "sim-76", "sim-77", "sim-78", "sim-79", "sim-80")]
     [string]$Edition = "sim-01",
     [string]$OutputDirectory = ""
 )
@@ -246,6 +246,10 @@ if ($editionNumber -ge 30) {
 if ($editionNumber -ge 33) {
     $searchScript = $familySearchScript
 }
+if ($editionNumber -ge 80) {
+    $searchScript = Join-Path $workspace "volumes/01-structure-quantity-choice/lexicon-search.js"
+    $readingStyle = Join-Path $workspace "volumes/01-structure-quantity-choice/lexicon-readings.css"
+}
 $readerStyle = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-reader.css"
 $readerScript = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-reader.js"
 $contextStyle = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-context.css"
@@ -383,6 +387,7 @@ $artifactTitle = switch ($Edition) {
     "sim-77" { "Lexicon Atlas Collection Wave 2 Simulation 77" }
     "sim-78" { "Lexicon Atlas Collection Wave 3 Simulation 78" }
     "sim-79" { "Lexicon Atlas Collection Wave 4 Simulation 79" }
+    "sim-80" { "Lexicon Reader · Collection Wave 4 · Applied Readings" }
 }
 
 $tabulaIdentityPreview = $editionNumber -eq 51
@@ -1965,6 +1970,7 @@ if ($editionNumber -ge 4) {
     if ($editionNumber -ge 33) {
         $searchCss += "`n" + (Get-Content -LiteralPath $familySearchStyle -Raw)
     }
+    if ($editionNumber -ge 80) { $searchCss += "`n" + (Get-Content -LiteralPath $readingStyle -Raw) }
     $searchJavaScript = Get-Content -LiteralPath $searchScript -Raw
     if ($editionNumber -ge 40) {
         $searchCss += "`n" + (Get-Content -LiteralPath $searchCueStyle -Raw)
@@ -2031,6 +2037,7 @@ if ($editionNumber -ge 4) {
     $htmlText = $htmlText.Replace('</body>', $searchBootstrap + '</body>')
 
     $searchAssetPaths = @($searchStyle, $searchScript)
+    if ($editionNumber -ge 80) { $searchAssetPaths += $readingStyle }
     if ($editionNumber -ge 33) {
         $searchAssetPaths += $familySearchStyle
     }
@@ -2862,6 +2869,7 @@ if ($editionNumber -ge 7) {
         }
         $siteCssParts += (Get-Content -LiteralPath $readerSequenceStyle -Raw)
     }
+    if ($editionNumber -ge 80) { $siteCssParts += (Get-Content -LiteralPath $readingStyle -Raw) }
     $siteCss = $siteCssParts -join "`n"
     [System.IO.File]::WriteAllText(
         (Join-Path $siteAssetDirectory "site.css"),
@@ -5873,6 +5881,18 @@ $identityPreviewStyle
             )
         }
     }
+    if ($editionNumber -ge 80) {
+        $readingJson = & node (Join-Path $workspace "tools/render_lexicon_readings.js") $output $html
+        if ($LASTEXITCODE -ne 0) { throw "Lexicon Reader projection failed" }
+        $readingChecks = $readingJson | ConvertFrom-Json -Depth 10
+        $siteHtmlFiles += (Join-Path $output "readings.html")
+        $siteHtmlFiles += @(Get-ChildItem -LiteralPath (Join-Path $output "readings") -File -Filter "*.html" |
+            ForEach-Object { $_.FullName })
+        $searchChecks.indexed_records = $readingChecks.indexed_records
+        $searchChecks.indexed_domains = $readingChecks.indexed_domains
+        $searchChecks.ownership_groups = $readingChecks.ownership_groups
+        $readerChecks.indexed_records = $readingChecks.indexed_records
+    }
     $handoffNotePages = 0
     $handoffHtmlFiles = @($siteHtmlFiles)
     if ($editionNumber -ge 66) {
@@ -6042,6 +6062,10 @@ $identityPreviewStyle
         identity = $siteIdentity
     }
     if ($editionNumber -ge 76) {
+        if ($editionNumber -ge 80) {
+            $siteChecks.applied_readings = $readingChecks.count
+            $siteChecks.reading_sections = $readingChecks.sections
+        }
         $siteChecks.atlas_pages = 1
         if ($editionNumber -ge 77) { $siteChecks.atlas_coverage_pages = 1 }
         $siteChecks.atlas_recipes = $atlasLedger.counts.recipes
@@ -6403,6 +6427,7 @@ if ($editionNumber -ge 29) {
     $manifestRecord.composition_evaluation_record_checks = $compositionEvaluationChecks
 }
 if ($editionNumber -ge 4) {
+    if ($editionNumber -ge 80) { $manifestRecord.applied_readings = $readingChecks }
     $manifestRecord.output.search_index_path = "search-index.json"
     $manifestRecord.output.search_index_sha256 = (Get-FileHash -LiteralPath $searchIndexOutput -Algorithm SHA256).Hash.ToLowerInvariant()
 }
