@@ -193,7 +193,7 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
 }
 
 /* Use short PDF destinations for the internal collection proof. */
-.at-print-routes, .at-print-case { display: none; }
+.at-print-routes, .at-print-case, .at-list-sheet { display: none; }
 @media print {
   .at-print-routes {
     display: block;
@@ -247,7 +247,30 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
   }
   .at-print-case > div:first-child { color: #205e45; font-weight: 650; }
   .at-print-case > strong { display:block; margin: .04in 0; font: 700 11.5pt/1.24 Georgia, serif; }
+  .at-print-pages a { float:right; color:#205e45; font-weight:650; text-decoration:none; }
   .at-print-pages > span { margin-right: .18in; }
+  .at-list-sheet {
+    display:block;
+    break-before:page;
+    color:#1d352e;
+    font:10.5pt/1.23 "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+  }
+  .at-list-top, .at-list-row { display:grid; align-items:baseline; column-gap:10pt; }
+  .at-list-top { grid-template-columns:1fr auto 1fr; }
+  .at-list-top h2 { font:700 17pt/1.15 Georgia,serif; margin:0; color:#1d352e; }
+  .at-list-sheet .at-print-letters { margin:11pt 0; }
+  .at-list-sheet a { color:#205e45; text-decoration:none; }
+  .at-list-sheet a:hover { text-decoration:underline; }
+  .at-list-row {
+    grid-template-columns:minmax(0,1fr) 48pt 48pt;
+    padding:4pt 7pt;
+    border-bottom:.5pt solid #cad6cd;
+    break-inside:avoid;
+  }
+  .at-list-key { background:#e8f1e9; font-weight:700; padding-block:5pt; }
+  .at-list-top > :last-child, .at-list-row > :not(:first-child) { text-align:right; }
+  a.at-list-row > span:last-child { color:#465f58; }
   .at-print-pages b { margin-right: .04in; }
 }
 

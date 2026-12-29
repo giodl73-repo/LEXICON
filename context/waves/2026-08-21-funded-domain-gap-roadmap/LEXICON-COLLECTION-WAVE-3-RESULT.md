@@ -160,8 +160,10 @@ evidence, checks, dispositions, states and the engine and relation pins.
 
 ## Evidence for delivery
 
-- **Reference and Reader.** The 1,548-page reference contains 625 Tables,
+- **Reference and Reader.** The 1,573-page reference contains 625 Tables,
   270 pointer records and 1,083 page references to worked examples.
+  Its 25-page alphabetical index gives a page in each book for every
+  concept. Each Table links back to the sheet containing its title.
   The 636-page Reader includes nine contents pages, 125 recipes and 500
   cases. The [PDF check](../../../tools/check_lexicon_atlas_books.py)
   reconciles the printed questions, reasons, judgments and page lists

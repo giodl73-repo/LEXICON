@@ -19,13 +19,18 @@ function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
   };
   const heads = new Map();
   const first = new Map();
+  const sectionOf = new Map();
+  const perSheet = 25;
+  const sheetId = n => "lx-list-" + n;
   for (const name of identifiers) {
     const match = /^tables__entries__([a-z0-9-]+)md__/.exec(name);
     if (!match || heads.has(match[1])) continue;
     const entry = catalog.entries.get(match[1]);
     assert(entry, match[1]);
     const letter = entry.title[0].toUpperCase();
-    if (!first.has(letter)) first.set(letter, target(name));
+    const sheet = sheetId(Math.floor(heads.size / perSheet) + 1);
+    sectionOf.set(entry.id, sheet);
+    if (!first.has(letter)) first.set(letter, sheet);
     heads.set(entry.id, target(name));
   }
   assert.equal(heads.size, catalog.entries.size);
@@ -53,6 +58,7 @@ function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
   // pages by role. Prefer a direct test to an explanatory mention.
   const entryByHead = new Map([...heads].map(([id, head]) => [head, id]));
   const routed = new Set();
+  const featured = new Map();
   print = print.replace(/(<article class="dictionary-book__print-table-item"[^>]*>\s*<div class="dictionary-book__content"><h2 id="([^"]+)">[\s\S]*?)(<section class="dictionary-book__print-provenance")/g,
     (_, table, head, provenance) => {
       const id = entryByHead.get(head);
@@ -60,6 +66,7 @@ function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
       routed.add(id);
       const links = [...usage.owners.get(id).links];
       const [example, { question }] = links.find(([, l]) => l.tests.length) || links[0];
+      featured.set(id, casePages.get(example));
       const list = (role, tested) => {
         const matches = links.filter(([, l]) => !!l.tests.length === tested);
         if (!matches.length) return "";
@@ -72,20 +79,39 @@ function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
       const card = `<aside class="at-print-case" data-reader-entry="${id}">
 <div>Lexicon Reader · p. ${casePages.get(example)} · ${example}</div>
 <strong>${esc(question)}</strong>
-<div class="at-print-pages">${list("Test", true)}${list("Context", false)}</div></aside>`;
+<div class="at-print-pages"><a href="#${sectionOf.get(id)}">Table index</a>${list("Test", true)}${list("Context", false)}</div></aside>`;
       return table + card + "\n" + provenance;
     });
   assert.equal(routed.size, heads.size, "missing Reader route");
   const letters = [...first].map(([letter, anchor]) => `<a href="#${anchor}">${letter}</a>`).join(" ");
+  // One short destination per sheet. Each Table links back to the sheet
+  // containing its title. The print pass resolves the physical page number.
+  const entries = [...heads.keys()];
+  const sheets = Math.ceil(entries.length / perSheet);
+  const directory = Array.from({ length: sheets }, (_, i) => {
+    const slice = entries.slice(i * perSheet, (i + 1) * perSheet);
+    const nav = (n, label) => n > 0 && n <= sheets ? `<a href="#${sheetId(n)}">${label}</a>` : "<span></span>";
+    const line = id => `<a class="at-list-row" href="#${heads.get(id)}"><span>${esc(catalog.entries.get(id).title)}</span>` +
+      `<b data-table-page="${id}">→</b><span>${featured.get(id)}</span></a>`;
+    return `<section class="at-list-sheet" id="${sheetId(i + 1)}">
+<div class="at-list-top">${nav(i, "← Previous")}<h2>Table index &ensp; · &ensp; ${i + 1} of ${sheets}</h2>${nav(i + 2, "Next →")}</div>
+<p class="at-print-letters">${letters}</p>
+<div class="at-list-row at-list-key"><span>Concept</span><span>Lexicon</span><span>Reader</span></div>
+${slice.map(line).join("\n")}
+</section>`;
+  }).join("\n");
+  print = print.replace("</header>", "</header>\n" + directory);
+  assert(print.includes(directory));
   const route = `<section class="at-print-routes">
 <h2>Find a Table</h2><p class="at-print-letters">${letters}</p>
+<p>Choose a letter, then a title. The index gives a page in each book. From a Table, follow the index link beside the worked question to return.</p>
 <h2>Four ways into the collection</h2><ul>
 <li>${visit("voter-turnout", "Voter turnout")} · Whose votes and which population count?</li>
 <li>${visit("french-elision", "French elision")} · Why does the article change before some silent initials?</li>
 <li>${visit("percentile-rank", "Percentile ranks")} · What happens to the students who tie?</li>
 <li>${visit("service-recovery", "Service recovery")} · Did the visitor get the promised seat?</li>
 </ul>
-<p>Links within this proof open a Table or the <a href="#${target("print-pointer-heading")}">pointer index</a>.
+<p>For related concepts, explore the <a href="#${target("print-pointer-heading")}">pointer index</a>.
 Each Table lists pages in the companion <strong>Lexicon Reader</strong>. Test marks a comparison and Context marks a supporting use.
 Open <strong>atlas.html</strong> in the same edition for ${counts.recipes} recipes and ${counts.cases} synthetic worked cases.</p></section>`;
   front = front.replace("</head>", '<link rel="stylesheet" href="assets/atlas.css">\n</head>')

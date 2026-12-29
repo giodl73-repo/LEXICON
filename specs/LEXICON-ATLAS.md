@@ -188,8 +188,11 @@ also gives each Table in the reference its Reader pages. Test pages
 are listed separately from context pages. The main reference proof uses the separate
 `render_book_proof_pdf.ps1` and `check_book_proof_pdf.ps1` checks in the README.
 With both proofs rendered, run `python tools/check_lexicon_atlas_books.py`
-with Poppler on PATH. This checks the actual PDF text and page references
-against the original case bindings.
+with Poppler on PATH. The current book renderer uses Python 3.9 or newer
+and two print passes. The first locates each Table heading. The second
+fills in the 25-page alphabetical index and checks the final page numbers.
+The cross-book check verifies all 625 title links, their return routes and
+Reader page numbers against the actual sheets and original case bindings.
 
 The Atlas build always writes replay material under `target/lexicon-atlas/`
 and calls `composition-query-check` on each trace. Set `LEXICON_BINARY` for

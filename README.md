@@ -108,7 +108,9 @@ after one change. All observations are synthetic.
   The portal is back. Does the visitor actually have a seat?
 - Open **Coverage** or the [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-SENSES.tsv).
   All 625 concepts appear in cases. The comparisons test 543 directly and
-  use the remaining 82 for context. The book gives the Reader pages for each use.
+  use the remaining 82 for context. Choose a letter in the reference PDF
+  to find a concept in the alphabetical index. Each row gives its reference
+  page and a worked example in the Reader. The Table lists all uses.
 
 The website is a separate published edition. The candidate has no new
 external reader observations. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
@@ -203,8 +205,9 @@ node tools\check_lexicon_collection_wave_3.js
 node tools\check_lexicon_atlas_browser.js
 ```
 
-A clean internal proof also checks the PDF metadata, embedded fonts,
-searchable text, source binding and page layout.
+The two-pass print build uses Python 3.9 or newer and Poppler alongside
+the browser. It checks the PDF metadata, embedded fonts, searchable text,
+source binding, page layout and index against the clean proof.
 
 ```powershell
 .\tools\render_book_proof_pdf.ps1 -Edition sim-78 -RequireCleanSource
