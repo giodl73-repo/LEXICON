@@ -4,7 +4,7 @@
 
 [Read Lexicon](https://giodl73-repo.github.io/LEXICON/) ·
 [Browse the catalog](tables/LEXICON-CATALOG.md) ·
-[Explore 500 Atlas cases](guides/atlas/INDEX.md) ·
+[Explore 750 Atlas cases](guides/atlas/INDEX.md) ·
 [Read the vision](VISION.md) ·
 [Contribute](CONTRIBUTING.md)
 
@@ -95,6 +95,11 @@ reference has 4,181 senses, 4,754 factors, 100 specialized views and 11
 reviewed cross-entry relations. Each case compares two readings before and
 after one change. All observations are synthetic.
 
+- [Inspect 100 real reader questions](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-100-QUESTIONS-RESULT.md).
+  The four archived Windows builds had a broken home search. With the
+  control restored, Wave 4 provided 11 direct answers and 9 partial ones
+  in the first five results. These are simulated sessions. See the
+  [protocol and replay files](fixtures/lexicon-questions-100/README.md).
 - [Follow the 175 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-REGISTER.md)
   from lookup questions to the cases that use them.
 - [Inspect the sense coverage matrix](guides/atlas/coverage.tsv) or the

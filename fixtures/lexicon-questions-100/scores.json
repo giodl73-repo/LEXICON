@@ -1,0 +1,5151 @@
+{
+  "waves": [
+    {
+      "wave": 1,
+      "first": {
+        "direct": 6,
+        "partial": 4,
+        "miss": 90
+      },
+      "title": {
+        "direct": 10,
+        "partial": 5,
+        "miss": 85
+      },
+      "both": {
+        "direct": 11,
+        "partial": 8,
+        "miss": 81
+      }
+    },
+    {
+      "wave": 2,
+      "first": {
+        "direct": 5,
+        "partial": 4,
+        "miss": 91
+      },
+      "title": {
+        "direct": 9,
+        "partial": 5,
+        "miss": 86
+      },
+      "both": {
+        "direct": 10,
+        "partial": 7,
+        "miss": 83
+      }
+    },
+    {
+      "wave": 3,
+      "first": {
+        "direct": 5,
+        "partial": 5,
+        "miss": 90
+      },
+      "title": {
+        "direct": 10,
+        "partial": 7,
+        "miss": 83
+      },
+      "both": {
+        "direct": 11,
+        "partial": 10,
+        "miss": 79
+      }
+    },
+    {
+      "wave": 4,
+      "first": {
+        "direct": 6,
+        "partial": 5,
+        "miss": 89
+      },
+      "title": {
+        "direct": 11,
+        "partial": 9,
+        "miss": 80
+      },
+      "both": {
+        "direct": 12,
+        "partial": 13,
+        "miss": 75
+      }
+    }
+  ],
+  "bm25": {
+    "direct": 11,
+    "partial": 14,
+    "miss": 75
+  },
+  "wider": {
+    "direct": 16,
+    "partial": 21,
+    "miss": 63
+  },
+  "changes": {
+    "miss to miss": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      33,
+      34,
+      35,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      47,
+      48,
+      49,
+      50,
+      53,
+      55,
+      56,
+      57,
+      59,
+      60,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      74,
+      75,
+      77,
+      79,
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      87,
+      88,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      97,
+      98,
+      99
+    ],
+    "partial to partial": [
+      2,
+      17,
+      32,
+      52,
+      96,
+      100
+    ],
+    "direct to direct": [
+      11,
+      13,
+      16,
+      36,
+      46,
+      51,
+      54,
+      58,
+      61,
+      89
+    ],
+    "partial to miss": [
+      31
+    ],
+    "miss to partial": [
+      73,
+      78,
+      86
+    ],
+    "miss to direct": [
+      76
+    ]
+  },
+  "by_task": {
+    "Distinction": {
+      "n": 40,
+      "title": {
+        "direct": 7,
+        "partial": 6,
+        "miss": 27
+      },
+      "both": {
+        "direct": 8,
+        "partial": 8,
+        "miss": 24
+      },
+      "wider": {
+        "direct": 10,
+        "partial": 11,
+        "miss": 19
+      }
+    },
+    "Meaning": {
+      "n": 20,
+      "title": {
+        "direct": 2,
+        "partial": 2,
+        "miss": 16
+      },
+      "both": {
+        "direct": 2,
+        "partial": 2,
+        "miss": 16
+      },
+      "wider": {
+        "direct": 2,
+        "partial": 2,
+        "miss": 16
+      }
+    },
+    "Application": {
+      "n": 20,
+      "title": {
+        "direct": 2,
+        "partial": 0,
+        "miss": 18
+      },
+      "both": {
+        "direct": 2,
+        "partial": 2,
+        "miss": 16
+      },
+      "wider": {
+        "direct": 4,
+        "partial": 5,
+        "miss": 11
+      }
+    },
+    "Open": {
+      "n": 20,
+      "title": {
+        "direct": 0,
+        "partial": 1,
+        "miss": 19
+      },
+      "both": {
+        "direct": 0,
+        "partial": 1,
+        "miss": 19
+      },
+      "wider": {
+        "direct": 0,
+        "partial": 3,
+        "miss": 17
+      }
+    }
+  },
+  "by_area": {
+    "Computing and research": {
+      "n": 10,
+      "title": {
+        "direct": 0,
+        "partial": 1,
+        "miss": 9
+      },
+      "both": {
+        "direct": 0,
+        "partial": 2,
+        "miss": 8
+      },
+      "wider": {
+        "direct": 0,
+        "partial": 2,
+        "miss": 8
+      }
+    },
+    "Mind and argument": {
+      "n": 10,
+      "title": {
+        "direct": 3,
+        "partial": 1,
+        "miss": 6
+      },
+      "both": {
+        "direct": 3,
+        "partial": 1,
+        "miss": 6
+      },
+      "wider": {
+        "direct": 4,
+        "partial": 1,
+        "miss": 5
+      }
+    },
+    "Religion": {
+      "n": 10,
+      "title": {
+        "direct": 0,
+        "partial": 0,
+        "miss": 10
+      },
+      "both": {
+        "direct": 0,
+        "partial": 0,
+        "miss": 10
+      },
+      "wider": {
+        "direct": 0,
+        "partial": 0,
+        "miss": 10
+      }
+    },
+    "Society": {
+      "n": 10,
+      "title": {
+        "direct": 1,
+        "partial": 1,
+        "miss": 8
+      },
+      "both": {
+        "direct": 1,
+        "partial": 3,
+        "miss": 6
+      },
+      "wider": {
+        "direct": 2,
+        "partial": 3,
+        "miss": 5
+      }
+    },
+    "Language": {
+      "n": 10,
+      "title": {
+        "direct": 1,
+        "partial": 0,
+        "miss": 9
+      },
+      "both": {
+        "direct": 1,
+        "partial": 0,
+        "miss": 9
+      },
+      "wider": {
+        "direct": 2,
+        "partial": 1,
+        "miss": 7
+      }
+    },
+    "Mathematics and science": {
+      "n": 10,
+      "title": {
+        "direct": 3,
+        "partial": 1,
+        "miss": 6
+      },
+      "both": {
+        "direct": 4,
+        "partial": 2,
+        "miss": 4
+      },
+      "wider": {
+        "direct": 4,
+        "partial": 3,
+        "miss": 3
+      }
+    },
+    "Technology and practice": {
+      "n": 10,
+      "title": {
+        "direct": 1,
+        "partial": 0,
+        "miss": 9
+      },
+      "both": {
+        "direct": 1,
+        "partial": 0,
+        "miss": 9
+      },
+      "wider": {
+        "direct": 1,
+        "partial": 0,
+        "miss": 9
+      }
+    },
+    "Arts": {
+      "n": 10,
+      "title": {
+        "direct": 1,
+        "partial": 2,
+        "miss": 7
+      },
+      "both": {
+        "direct": 1,
+        "partial": 2,
+        "miss": 7
+      },
+      "wider": {
+        "direct": 1,
+        "partial": 5,
+        "miss": 4
+      }
+    },
+    "Literature": {
+      "n": 10,
+      "title": {
+        "direct": 1,
+        "partial": 1,
+        "miss": 8
+      },
+      "both": {
+        "direct": 1,
+        "partial": 1,
+        "miss": 8
+      },
+      "wider": {
+        "direct": 2,
+        "partial": 2,
+        "miss": 6
+      }
+    },
+    "History and place": {
+      "n": 10,
+      "title": {
+        "direct": 0,
+        "partial": 2,
+        "miss": 8
+      },
+      "both": {
+        "direct": 0,
+        "partial": 2,
+        "miss": 8
+      },
+      "wider": {
+        "direct": 0,
+        "partial": 4,
+        "miss": 6
+      }
+    }
+  },
+  "browser": [
+    {
+      "wave": 1,
+      "mode": "original",
+      "searches": 200,
+      "blank_status": 200,
+      "with_groups": 0,
+      "expected_lists": 0
+    },
+    {
+      "wave": 1,
+      "mode": "restored",
+      "searches": 200,
+      "blank_status": 0,
+      "with_groups": 196,
+      "expected_lists": 200
+    },
+    {
+      "wave": 2,
+      "mode": "original",
+      "searches": 200,
+      "blank_status": 200,
+      "with_groups": 0,
+      "expected_lists": 0
+    },
+    {
+      "wave": 2,
+      "mode": "restored",
+      "searches": 200,
+      "blank_status": 0,
+      "with_groups": 197,
+      "expected_lists": 200
+    },
+    {
+      "wave": 3,
+      "mode": "original",
+      "searches": 200,
+      "blank_status": 200,
+      "with_groups": 0,
+      "expected_lists": 0
+    },
+    {
+      "wave": 3,
+      "mode": "restored",
+      "searches": 200,
+      "blank_status": 0,
+      "with_groups": 198,
+      "expected_lists": 200
+    },
+    {
+      "wave": 4,
+      "mode": "original",
+      "searches": 200,
+      "blank_status": 200,
+      "with_groups": 0,
+      "expected_lists": 0
+    },
+    {
+      "wave": 4,
+      "mode": "restored",
+      "searches": 200,
+      "blank_status": 0,
+      "with_groups": 198,
+      "expected_lists": 200
+    },
+    {
+      "wave": 4,
+      "mode": "rebuilt",
+      "searches": 200,
+      "blank_status": 0,
+      "with_groups": 198,
+      "expected_lists": 200
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 2,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/indexing-retrieval-unit.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/indexing-retrieval-unit.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 3,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 4,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 5,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 6,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 7,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 8,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 9,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/document-revision-lineage.md"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/document-revision-lineage.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 2,
+          "path": "guides/atlas/retrieve-the-right-record.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 4,
+          "path": "guides/atlas/identify-the-release.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 5,
+          "path": "guides/atlas/identify-the-release.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 3,
+        "path": "guides/atlas/retrieve-the-right-record.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 10,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 11,
+      "first": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/knowledge-belief-justification-doubt-ignorance-understanding.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 12,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "retry",
+          "rank": 5,
+          "path": "tables/entries/inference-deduction-induction-abduction-analogy.md"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/necessary-sufficient-condition.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 13,
+      "first": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/information-data-signal-noise.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 3,
+        "path": "tables/entries/information-data-signal-noise.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 14,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 15,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 16,
+      "first": [
+        "partial",
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/causal-reasoning.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/causal-reasoning.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 17,
+      "first": [
+        "miss",
+        "miss",
+        "partial",
+        "partial"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/working-memory.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/working-memory.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/working-memory.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/working-memory.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 3,
+        "path": "tables/entries/working-memory.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 18,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 19,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 20,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 21,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 22,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 23,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 24,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 25,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 26,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 27,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 28,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 29,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 30,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 31,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/labor-force-participation.md"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/labor-force-participation.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 3,
+          "path": "tables/entries/labor-force-participation.md"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 32,
+      "first": [
+        "partial",
+        "partial",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/cost-price-value-return.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/cost-price-value-return.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/cost-price-value-return.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/cost-price-value-return.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 33,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 34,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 2,
+          "path": "guides/atlas/count-production-once.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 2,
+          "path": "guides/atlas/count-production-once.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 3,
+        "path": "tables/entries/gross-domestic-product.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 35,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 36,
+      "first": [
+        "miss",
+        "miss",
+        "partial",
+        "partial"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/voter-turnout.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/voter-turnout.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/voter-turnout.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/voter-turnout.md"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 37,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 38,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 39,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 40,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 41,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 42,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 43,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 44,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 45,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 46,
+      "first": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/syntax-grammar-acceptability-grammaticality-usage.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 47,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 48,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 49,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 50,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 51,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/probability-risk-uncertainty.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/probability-risk-uncertainty.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 52,
+      "first": [
+        "partial",
+        "partial",
+        "partial",
+        "partial"
+      ],
+      "title": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/prediction-forecast-conditional-projection-backtest-skill.md"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 53,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 54,
+      "first": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/statistical-summary-interval.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/statistical-summary-interval.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 55,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 56,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 4,
+        "path": "tables/entries/motion-measure.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 57,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "direct",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "direct",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        },
+        {
+          "grade": "direct",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/motion-measure.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/motion-measure.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 58,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/electrical-quantity.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 4,
+          "path": "tables/entries/electrical-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 5,
+          "path": "tables/entries/electrical-quantity.md"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 59,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 60,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 61,
+      "first": [
+        "direct",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/thermal-quantity.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/thermal-quantity.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 62,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 63,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 64,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 65,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 66,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 67,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 68,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 69,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 70,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 71,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 72,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/musical-pulse.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 73,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "partial"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/musical-tempo.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/musical-tempo.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/musical-tempo.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 74,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 75,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 76,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/motion-blur.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/motion-blur.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/motion-blur.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 77,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 78,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/camera-exposure.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 3,
+          "path": "tables/entries/camera-exposure.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 3,
+        "path": "tables/entries/camera-exposure.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 79,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 80,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 81,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 5,
+          "path": "tables/entries/free-indirect-discourse.md"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 82,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 83,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 84,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/implied-author.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 85,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 86,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/fable-moral.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/fable-moral.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/fable-moral.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 87,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 88,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 89,
+      "first": [
+        "direct",
+        "direct",
+        "direct",
+        "direct"
+      ],
+      "title": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        },
+        {
+          "grade": "direct",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/creation-authorship-performance-interpretation-reception.md"
+        }
+      ],
+      "bm25": {
+        "grade": "direct",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/implied-author.md"
+      },
+      "wider": "direct"
+    },
+    {
+      "n": 90,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 91,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 92,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 93,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 94,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 1,
+        "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 95,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 96,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "retry",
+          "rank": 1,
+          "path": "tables/entries/geometric-reference-structure.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/vertical-datum.md"
+        }
+      ],
+      "bm25": {
+        "grade": "partial",
+        "via": "control",
+        "rank": 2,
+        "path": "tables/entries/vertical-datum.md"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 97,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 98,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "miss"
+    },
+    {
+      "n": 99,
+      "first": [
+        "miss",
+        "miss",
+        "miss",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "both": [
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        },
+        {
+          "grade": "miss"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    },
+    {
+      "n": 100,
+      "first": [
+        "partial",
+        "partial",
+        "partial",
+        "miss"
+      ],
+      "title": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/measurement-quality.md"
+        }
+      ],
+      "both": [
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 1,
+          "path": "tables/entries/measurement-quality.md"
+        },
+        {
+          "grade": "partial",
+          "via": "title",
+          "rank": 2,
+          "path": "tables/entries/measurement-quality.md"
+        }
+      ],
+      "bm25": {
+        "grade": "miss"
+      },
+      "wider": "partial"
+    }
+  ]
+}

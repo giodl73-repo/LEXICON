@@ -28,6 +28,10 @@ six funded roadmap waves and their external reader boundary remain intact.
 - [Wave 4 result and Dewey audit](LEXICON-COLLECTION-WAVE-4-RESULT.md)
 - [Wave 4 execution review](LEXICON-COLLECTION-WAVE-4-ROLES-REVIEW.md)
 - [All 750 worked cases](../../../guides/atlas/INDEX.md)
+- [100 real questions and roles review](LEXICON-100-QUESTIONS-PLAN.md),
+  [archived search incident](LEXICON-100-QUESTIONS-INCIDENT.md) and
+  [conditional results and roles review](LEXICON-100-QUESTIONS-RESULT.md)
+- [Source register, judgments and replay](../../../fixtures/lexicon-questions-100/README.md)
 
 ## Owner decision
 
