@@ -1,0 +1,33 @@
+lexicon-composition-query-v2
+query missing-exposure-revised
+problem Can the yard report three near misses per thousand cart passages?
+source cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-7042e43bf7e14df2d1acae3073baa2ca5daaf54519bebdb832765db9c9ec0322,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
+policy direction=forward,follow=evaluative-required,stop=stable-identity
+budget depth=1,edges=1,nodes=7,work=24
+seed factor:claim-evidence/inference-rule-and-assumptions
+seed sense:comparative-quantity/rate
+seed sense:frame-coverage/frame-timing
+seed sense:traffic-exposure/conflict-opportunity
+seed sense:traffic-exposure/crossing-exposure
+node factor:claim-evidence/inference-rule-and-assumptions | required | 0 | seed | none
+node factor:claim-evidence/observation-or-result | required | 1 | relation:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+node sense:comparative-quantity/rate | required | 0 | seed | none
+node sense:frame-coverage/frame-timing | required | 0 | seed | none
+node sense:traffic-exposure/conflict-opportunity | required | 0 | seed | none
+node sense:traffic-exposure/crossing-exposure | required | 0 | seed | none
+node view:evidence-observation-inference-chain | evaluative | 1 | scope:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+edge f3-inference-observation
+check base | constraint | sense:traffic-exposure/crossing-exposure | pass
+check question | constraint | sense:comparative-quantity/rate | pass
+check reach | constraint | sense:traffic-exposure/conflict-opportunity | pass
+check window | constraint | sense:frame-coverage/frame-timing | pass
+projection factor:claim-evidence/inference-rule-and-assumptions | selected | retained
+projection factor:claim-evidence/observation-or-result | selected | retained
+projection sense:comparative-quantity/rate | selected | omits-other-senses
+projection sense:frame-coverage/frame-timing | selected | omits-other-senses
+projection sense:traffic-exposure/conflict-opportunity | selected | omits-other-senses
+projection sense:traffic-exposure/crossing-exposure | selected | omits-other-senses
+projection view:evidence-observation-inference-chain | selected | omits-full-evidence-row-detail
+state complete
+end-query

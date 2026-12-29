@@ -1,0 +1,179 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-decision",
+    "title": "Who could change the outcome?",
+    "reader": "A reader following a recommendation through a public decision.",
+    "method": "Separate the person heard, the body empowered to choose and the body that made the recorded change. Trace the proposed action into the reasons or vote at the stage that can alter the result.",
+    "limit": "The record can establish a route to a particular decision. Power, influence, competence and improper control call for different evidence. The examples use fictional procedures.",
+    "checks": [
+      {
+        "id": "power",
+        "operation": "includes",
+        "observed": "Powers of the actor",
+        "criterion": "Power being attributed",
+        "senses": [
+          "sense:administrative-discretion/delegated-competence",
+          "sense:public-consultation/shared-decision-power",
+          "sense:regulatory-capture/regulatory-mandate"
+        ]
+      },
+      {
+        "id": "action",
+        "operation": "same",
+        "observed": "Recorded action at that stage",
+        "criterion": "Action needed to support the claim",
+        "senses": [
+          "sense:jurisdiction-venue/venue-transfer",
+          "sense:public-consultation/feedback-record",
+          "sense:regulatory-capture/information-dependence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "bus-vote",
+      "question": "Did riders decide to move the last bus forward?",
+      "observations": "A riders’ panel voted for an earlier departure and the board later recorded the same time. The panel charter allows it to recommend timetables. Both minutes record the same vote.",
+      "proposal": "The riders decided the timetable.",
+      "rival": "The final choice belonged to the board.",
+      "inputs": {
+        "power": {
+          "sense": "sense:public-consultation/shared-decision-power",
+          "observed": [
+            "recommend"
+          ],
+          "criterion": "adopt",
+          "reason": "A vote can express advice even if unanimous."
+        },
+        "action": {
+          "sense": "sense:public-consultation/feedback-record",
+          "observed": "earlier departure",
+          "criterion": "earlier departure",
+          "reason": "The changes match, whatever the distribution of authority."
+        }
+      },
+      "judgment": "Credit the recorded recommendation. Read the delegation clause before describing the riders as decision makers.",
+      "revision": {
+        "check": "power",
+        "field": "observed",
+        "value": [
+          "recommend",
+          "adopt"
+        ],
+        "evidence": "An operative charter amendment delegates final adoption to the panel. The board only enters its decision.",
+        "judgment": "Under the amendment, the panel could decide and did so. The board’s duplicate entry no longer indicates a second decision."
+      },
+      "context": [
+        {
+          "sense": "sense:political-representation-constituency-mandate-delegation-election/political-delegation",
+          "reason": "A grant of final decision power changes the significance of an otherwise identical vote."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "temporary-hearing",
+      "question": "Did moving a hearing also transfer the dispute to a different decision maker?",
+      "observations": "The district panel can transfer files. When its hall closed, a notice changed the hearing room. The same panel remained on the letterhead.",
+      "proposal": "The change also reassigns the dispute to another panel.",
+      "rival": "The hearing changed rooms while the original assignment survived.",
+      "inputs": {
+        "power": {
+          "sense": "sense:administrative-discretion/delegated-competence",
+          "observed": [
+            "move hearing",
+            "transfer file"
+          ],
+          "criterion": "transfer file",
+          "reason": "Competence alone leaves the exercise of power open."
+        },
+        "action": {
+          "sense": "sense:jurisdiction-venue/venue-transfer",
+          "observed": "room change",
+          "criterion": "file reassignment",
+          "reason": "The operative line controls the assignment."
+        }
+      },
+      "judgment": "Describe only the change of room until the assignment record is found.",
+      "revision": {
+        "check": "action",
+        "field": "observed",
+        "value": "file reassignment",
+        "evidence": "The full notice assigns the file to the neighboring panel from the hearing date.",
+        "judgment": "The full notice now supports reassignment. It says nothing about whether the underlying subject falls within the receiving panel’s powers."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "industry-brief",
+      "question": "Did the commission use the suppliers’ draft to set its testing interval?",
+      "observations": "Suppliers had repeated private meetings with the commission. The commission may set the interval, and its final number matches a trade brief. The reasons page is missing.",
+      "proposal": "The trade brief supplied the estimate the commission relied on.",
+      "rival": "Commissioners arrived at the same number using their own survey.",
+      "inputs": {
+        "power": {
+          "sense": "sense:regulatory-capture/regulatory-mandate",
+          "observed": [
+            "set interval"
+          ],
+          "criterion": "set interval",
+          "reason": "The commission is the relevant decision point."
+        },
+        "action": {
+          "sense": "sense:regulatory-capture/information-dependence",
+          "observed": null,
+          "criterion": "reliance on trade brief",
+          "reason": "The reasons must connect access to the choice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:regulatory-capture/competing-public-rationale",
+          "reason": "A technically better estimate could justify reliance despite privileged access."
+        },
+        {
+          "sense": "sense:political-power-authority-legitimacy-influence-coercion/political-influence",
+          "reason": "A private meeting creates an opportunity for influence. The reasons record tests whether it affected this choice."
+        }
+      ],
+      "judgment": "The meeting log shows access. Seek the comparative reasons before attributing reliance.",
+      "revision": {
+        "check": "action",
+        "field": "observed",
+        "value": "reliance on trade brief",
+        "evidence": "The recovered reasons adopt the brief’s estimate and explicitly set aside the survey.",
+        "judgment": "The reasons establish reliance on this brief. A capture claim would also need a mechanism and evidence against a credible public-interest explanation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

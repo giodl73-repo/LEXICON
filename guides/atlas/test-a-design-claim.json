@@ -1,0 +1,195 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-a-design-claim",
+    "title": "What can this drawing or prototype establish?",
+    "reader": "A designer deciding whether a representation answers a physical fit question.",
+    "method": "Choose the physical interface and a tolerance for this decision. Verify that the representation includes the controlling features, then compare the largest unresolved dimensional error with the tolerance. Use full-size equivalents throughout.",
+    "limit": "The tolerance is an editorial requirement of each fictional brief. Passing means that the model is detailed enough for that question. Final fit still requires checking the measured clearance against the intended object.",
+    "checks": [
+      {
+        "id": "features",
+        "operation": "covers",
+        "observed": "Features represented",
+        "criterion": "Features that control fit",
+        "senses": [
+          "sense:architectural-representation/construction-detail",
+          "sense:architectural-typology/context-mismatch",
+          "sense:design-prototype/prototype-question"
+        ]
+      },
+      {
+        "id": "error",
+        "operation": "at-most",
+        "observed": "Maximum error at full size",
+        "criterion": "Largest error allowed",
+        "unit": "millimeters",
+        "senses": [
+          "sense:architectural-representation/design-deviation",
+          "sense:architectural-representation/design-drawing",
+          "sense:design-prototype/prototype-fidelity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "folding-stage",
+      "question": "Can the new stage pass through the old doorway?",
+      "observations": "A design drawing shows an opening of 940 mm for a 925 mm stage. The study requires error no greater than 5 mm. The drawing includes the frame and stops. Field notes allow 25 mm of deviation.",
+      "proposal": "The measurement establishes a positive gap to the requested precision.",
+      "rival": "The built opening could be smaller than the stage.",
+      "inputs": {
+        "features": {
+          "sense": "sense:architectural-representation/construction-detail",
+          "observed": [
+            "frame",
+            "stops"
+          ],
+          "criterion": [
+            "frame",
+            "stops"
+          ],
+          "reason": "Measure between the projections that constrain passage."
+        },
+        "error": {
+          "sense": "sense:architectural-representation/design-deviation",
+          "observed": 25,
+          "criterion": 5,
+          "reason": "A large error band can consume the apparent clearance."
+        }
+      },
+      "judgment": "The nominal gap is 15 mm but could become a 10 mm shortfall. Survey the opening before relying on the drawing.",
+      "revision": {
+        "check": "error",
+        "field": "observed",
+        "value": 3,
+        "evidence": "An as-built survey confirms 940 mm with a 3 mm maximum error.",
+        "judgment": "The smallest supported width is 937 mm, leaving 12 mm against the stated stage width. The turn beyond the door needs its own check."
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/tolerance",
+          "reason": "The 5 mm tolerance constrains the measurement, while the gap decides physical fit."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "cardboard-shelf",
+      "question": "Can a cardboard model settle whether two display cases fit side by side?",
+      "observations": "The trial represents the alcove and both cases at scale. The brief allows 10 mm uncertainty at full size. The model maker recorded no conversion or cutting tolerance. The projected spare space is 18 mm.",
+      "proposal": "The model establishes enough shelf width within the brief’s tolerance.",
+      "rival": "A small cutting error could swallow the apparent gap.",
+      "inputs": {
+        "features": {
+          "sense": "sense:design-prototype/prototype-question",
+          "observed": [
+            "alcove",
+            "both cases"
+          ],
+          "criterion": [
+            "alcove",
+            "both cases"
+          ],
+          "reason": "The model tests width, leaving surface finish aside."
+        },
+        "error": {
+          "sense": "sense:design-prototype/prototype-fidelity",
+          "observed": null,
+          "criterion": 10,
+          "reason": "The full-size equivalent of the combined error matters."
+        }
+      },
+      "judgment": "The geometry makes the trial relevant. Calibrate the model before comparing millimeters.",
+      "revision": {
+        "check": "error",
+        "field": "observed",
+        "value": 8,
+        "evidence": "A calibrated check bounds the combined full-size error at 8 mm.",
+        "judgment": "The model now supports at least 10 mm of spare width. This tells us nothing about how the cases look together."
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/representation",
+          "reason": "A scale model selects some properties of the design. Here only dimensions matter."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "mill-loft",
+      "question": "Can the standard mill plan establish usable height in the converted loft?",
+      "observations": "A typical mill section shows 2400 mm clearance for a 2350 mm display. Its scale error is within the 10 mm brief. This building retains an unusual tie beam absent from the typical section.",
+      "proposal": "The type drawing settles clearance for the loft.",
+      "rival": "The preserved beam may be the lowest obstruction.",
+      "inputs": {
+        "features": {
+          "sense": "sense:architectural-typology/context-mismatch",
+          "observed": [
+            "roof",
+            "floor"
+          ],
+          "criterion": [
+            "roof",
+            "floor",
+            "tie beam"
+          ],
+          "reason": "A local deviation can control the limiting section."
+        },
+        "error": {
+          "sense": "sense:architectural-representation/design-drawing",
+          "observed": 10,
+          "criterion": 10,
+          "reason": "The scale precision is adequate for features actually drawn."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:adaptive-reuse/character-defining-feature",
+          "reason": "The reuse brief identifies the beam as a feature to retain."
+        }
+      ],
+      "judgment": "The missing beam defeats the proposed use of the standard plan. Measure the local section.",
+      "revision": {
+        "check": "features",
+        "field": "observed",
+        "value": [
+          "roof",
+          "floor",
+          "tie beam"
+        ],
+        "evidence": "A measured section at the same precision shows only 2300 mm beneath the beam.",
+        "judgment": "Even the upper bound of 2310 mm is too low for 2350 mm. Reconsider the location while keeping the retained beam in the design."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

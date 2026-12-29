@@ -1,0 +1,220 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "dedication-and-use",
+    "title": "What does a dedication cover?",
+    "reader": "A curator or custodian describing a place, object or gathering.",
+    "method": "Find the object of the dedication on the original plan or inventory. Then list the uses that the custodians or donors actually contemplated. Test one proposed use against both the named object and the stated terms.",
+    "limit": "Local terms establish the extent of this dedication. They leave ownership, sincerity, theological claims and the responses of other communities to separate inquiries.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Item named in the record",
+        "criterion": "Item under discussion",
+        "senses": [
+          "sense:civil-religion/public-religious-symbol",
+          "sense:consecration-desecration/consecratory-act",
+          "sense:offering-sacrifice-dedication/votive-dedication",
+          "sense:shrine-presence/portable-shrine"
+        ]
+      },
+      {
+        "id": "use",
+        "operation": "includes",
+        "observed": "Recognized uses",
+        "criterion": "Proposed use",
+        "senses": [
+          "sense:civil-religion/civil-observance",
+          "sense:consecration-desecration/sacred-use-restriction",
+          "sense:offering-sacrifice-dedication/redistributed-offering",
+          "sense:pilgrimage-itinerary/ritual-itinerary"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "moving-shrine",
+      "question": "Does permission to carry the shrine include its stone base?",
+      "observations": "The festival book assigns a portable chest to the procession. A stone plinth remains at the usual stopping place. Organizers propose moving both.",
+      "proposal": "The plinth is authorized for this procession.",
+      "rival": "The carrying rule excludes the plinth.",
+      "inputs": {
+        "object": {
+          "sense": "sense:shrine-presence/portable-shrine",
+          "observed": "chest",
+          "criterion": "plinth",
+          "reason": "The object named in the carrying rule fixes its reach."
+        },
+        "use": {
+          "sense": "sense:pilgrimage-itinerary/ritual-itinerary",
+          "observed": [
+            "procession"
+          ],
+          "criterion": "procession",
+          "reason": "The proposed journey follows the recognized route."
+        }
+      },
+      "judgment": "The chest line is silent about the plinth. Request a separate inventory entry for the support.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "plinth",
+        "evidence": "A second inventory line names the plinth for the same procession.",
+        "judgment": "Both articles now have a procession use. The status of the empty site still requires its own account."
+      },
+      "context": [
+        {
+          "sense": "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/sacred-practice",
+          "reason": "Movement of an object and the practice associated with a place can have different conditions."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "grain-after-ritual",
+      "question": "May the grain be taken to the public kitchen after the ceremony?",
+      "observations": "A donor marked a sack for the spring rite. The ledger names this sack and lists altar display alone. Neighbors recall meals after other rites.",
+      "proposal": "This gift is dedicated for a meal after display.",
+      "rival": "The donor may have limited this sack to display.",
+      "inputs": {
+        "object": {
+          "sense": "sense:offering-sacrifice-dedication/votive-dedication",
+          "observed": "spring sack",
+          "criterion": "spring sack",
+          "reason": "The donor’s mark links this item to the ledger."
+        },
+        "use": {
+          "sense": "sense:offering-sacrifice-dedication/redistributed-offering",
+          "observed": [
+            "altar display"
+          ],
+          "criterion": "kitchen distribution",
+          "reason": "Redistribution is a distinct later destination."
+        }
+      },
+      "judgment": "Keep the grain’s later destination open. Earlier meals supply a precedent to investigate.",
+      "revision": {
+        "check": "use",
+        "field": "observed",
+        "value": [
+          "altar display",
+          "kitchen distribution"
+        ],
+        "evidence": "A donor addendum names the kitchen after the display.",
+        "judgment": "The sequence now supports distribution after display. Preserve the order when describing the gift."
+      },
+      "context": [
+        {
+          "sense": "sense:norm-convention-custom-practice-tradition/custom",
+          "reason": "Other years establish a custom worth asking about. The present donor’s terms still govern this sack."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "hall-concert",
+      "question": "Does a new dedication allow concerts in the side hall?",
+      "observations": "A plan marks the side hall as included in a dedication. The surviving schedule explicitly permits gatherings and concerts. Custodians debate whether a later restriction superseded it.",
+      "proposal": "The schedule includes a concert in the hall.",
+      "rival": "A later reservation might limit the room to gatherings alone.",
+      "inputs": {
+        "object": {
+          "sense": "sense:consecration-desecration/consecratory-act",
+          "observed": "side hall",
+          "criterion": "side hall",
+          "reason": "The plan fixes the extent of the act."
+        },
+        "use": {
+          "sense": "sense:consecration-desecration/sacred-use-restriction",
+          "observed": [
+            "gatherings",
+            "concerts"
+          ],
+          "criterion": "concerts",
+          "reason": "The current use list controls this event."
+        }
+      },
+      "judgment": "Under the surviving schedule, a concert fits. Check the date of any superseding reservation.",
+      "revision": {
+        "check": "use",
+        "field": "observed",
+        "value": [
+          "gatherings"
+        ],
+        "evidence": "An amendment effective before the event restricts the room to gatherings alone.",
+        "judgment": "The amended list excludes concerts. Calling a past concert a desecration would require a separate account of its date and participants."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "square-and-memorial",
+      "question": "Was the whole square dedicated to the annual civic vigil?",
+      "observations": "The city records a civic vigil at the monument every year. One damaged line of the original dedication specifies vigil use. Its description of the assigned ground is gone.",
+      "proposal": "The vigil gives the entire square a continuing sacred public role.",
+      "rival": "The dedication may refer only to the monument steps.",
+      "inputs": {
+        "object": {
+          "sense": "sense:civil-religion/public-religious-symbol",
+          "observed": null,
+          "criterion": "whole square",
+          "reason": "The symbol’s location does not fix the dedicated perimeter."
+        },
+        "use": {
+          "sense": "sense:civil-religion/civil-observance",
+          "observed": [
+            "annual vigil"
+          ],
+          "criterion": "annual vigil",
+          "reason": "The ceremony itself is named."
+        }
+      },
+      "judgment": "Describe the observed vigil and withhold the boundary claim pending the survey.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "monument steps",
+        "evidence": "A survey attached to the dedication outlines only the steps.",
+        "judgment": "Limit the formal designation to the steps. The public may still experience the wider square as a memorial."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

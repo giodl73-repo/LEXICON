@@ -1,0 +1,310 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "who-is-counted",
+    "title": "Who enters the denominator?",
+    "reader": "Anyone carrying an observed rate over to a wider population.",
+    "method": "Define the event and its counting unit. List every route by which a unit enters or escapes observation, then align the outcome and exposure windows. Divide only with a positive, matching base. Ask separately whether a description can answer the question posed.",
+    "limit": "These checks only license a direct description. A transported estimate needs a justified adjustment, a causal effect needs a comparison, and a fairness judgment needs a criterion.",
+    "checks": [
+      {
+        "id": "reach",
+        "operation": "covers",
+        "observed": "Groups with follow-up or exposure data",
+        "criterion": "Groups named in the claim",
+        "senses": [
+          "sense:program-take-up/eligible-nonparticipation",
+          "sense:sampling-generalization/target-population",
+          "sense:traffic-exposure/conflict-opportunity",
+          "sense:traffic-exposure/crossing-exposure"
+        ]
+      },
+      {
+        "id": "window",
+        "operation": "same",
+        "observed": "Outcome window",
+        "criterion": "Denominator window",
+        "senses": [
+          "sense:effective-access/temporal-availability",
+          "sense:experimental-comparison/outcome-ascertainment",
+          "sense:frame-coverage/frame-timing",
+          "sense:traffic-exposure/crash-frequency"
+        ]
+      },
+      {
+        "id": "base",
+        "operation": "at-least",
+        "observed": "Denominator for the reported rate",
+        "criterion": "Smallest usable count",
+        "unit": "counted units",
+        "senses": [
+          "sense:comparative-quantity/proportion",
+          "sense:program-take-up/application-initiation",
+          "sense:traffic-exposure/crossing-exposure",
+          "sense:traffic-exposure/exposure-based-rate"
+        ]
+      },
+      {
+        "id": "question",
+        "operation": "same",
+        "observed": "Requested conclusion",
+        "criterion": "Permitted conclusion",
+        "senses": [
+          "sense:causal-reasoning/causal-effect",
+          "sense:comparative-quantity/rate",
+          "sense:equality-equity-fairness-justice-desert/fairness",
+          "sense:sampling-generalization/generalization"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "road-safety",
+      "question": "Can two recorded crashes tell us how safe the crossing is for everyone who wants to cross?",
+      "observations": "The June log records two crashes in 10,000 crossings. In a doorstep survey, some would-be users say they detour. Detours never reach the counter.",
+      "proposal": "The crossing poses little risk to everyone who needs it.",
+      "rival": "Avoidance may help explain the small recorded count.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:traffic-exposure/crossing-exposure",
+          "observed": [
+            "crossers"
+          ],
+          "criterion": [
+            "crossers",
+            "detouring neighbors"
+          ],
+          "reason": "Avoidance removes a group before exposure starts."
+        },
+        "window": {
+          "sense": "sense:traffic-exposure/crash-frequency",
+          "observed": "June",
+          "criterion": "June",
+          "reason": "Count events in the counter month."
+        },
+        "base": {
+          "sense": "sense:traffic-exposure/exposure-based-rate",
+          "observed": 10000,
+          "criterion": 1,
+          "reason": "Each crossing contributes one opportunity, including repeat trips."
+        },
+        "question": {
+          "sense": "sense:sampling-generalization/generalization",
+          "observed": "description",
+          "criterion": "description",
+          "reason": "The first question is which group the count describes."
+        }
+      },
+      "judgment": "The observed rate is 2 per 10,000 crossings. It cannot settle risk for detouring neighbors. Ask about unmade trips before extrapolating.",
+      "revision": {
+        "check": "reach",
+        "field": "criterion",
+        "value": [
+          "crossers"
+        ],
+        "evidence": "Narrow the claim to recorded crossings in June.",
+        "judgment": "The narrower rate is supported. Repeat trips still prevent treating it as a per-person risk, and no comparison defines what would count as low."
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/unit-rate",
+          "reason": "A rate per crossing can be rescaled per 10,000 crossings without turning a trip into a distinct traveler."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "not-applicable",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "program-effectiveness",
+      "question": "Does an 80% completion rate among volunteers show that the workshop improved outcomes for everyone eligible?",
+      "observations": "Of 100 eligible applicants, 40 volunteered and 32 of those finished the project by Friday. The other 60 had no follow-up. Staff suspect that motivation affected enrollment.",
+      "proposal": "The workshop made completion more likely.",
+      "rival": "Applicants likely to finish were also more likely to volunteer.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:program-take-up/eligible-nonparticipation",
+          "observed": [
+            "volunteers"
+          ],
+          "criterion": [
+            "volunteers",
+            "nonparticipants"
+          ],
+          "reason": "Missing nonparticipants prevent a direct whole-cohort rate."
+        },
+        "window": {
+          "sense": "sense:experimental-comparison/outcome-ascertainment",
+          "observed": "first week",
+          "criterion": "first week",
+          "reason": "Use the same Friday cutoff for all 40."
+        },
+        "base": {
+          "sense": "sense:program-take-up/application-initiation",
+          "observed": 40,
+          "criterion": 1,
+          "reason": "The observed base is 40 volunteers, not all applicants."
+        },
+        "question": {
+          "sense": "sense:causal-reasoning/causal-effect",
+          "observed": "causal effect",
+          "criterion": "description",
+          "reason": "A single attendance group supplies no counterfactual."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:random-allocation/random-allocation-sequence",
+          "reason": "A lottery for places would address the assignment question if its implementation and follow-up held."
+        }
+      ],
+      "judgment": "Report 32 of 40 for volunteers. Both selection and the missing comparison block the promised effect.",
+      "revision": {
+        "check": "reach",
+        "field": "observed",
+        "value": [
+          "volunteers",
+          "nonparticipants"
+        ],
+        "evidence": "A register now follows all 100 people and records 30 more completions among the other 60. The originally reported rate still uses the 40 volunteers.",
+        "judgment": "The register permits a separate cohort rate of 62 out of 100. The volunteer rate stays at 80%. Even 80% versus 50% leaves selection open. Seek comparable groups with a documented assignment process."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "rule-fairness",
+      "question": "Is an equal time limit fair when applicants have different access needs?",
+      "observations": "The complete July roster shows that all 24 applicants received ten minutes. Six used an interpreter within those ten minutes. The panel has yet to adopt a fairness criterion.",
+      "proposal": "Equal minutes satisfy a rule of equal treatment.",
+      "rival": "Equal opportunity to answer could require extra time for interpretation.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:sampling-generalization/target-population",
+          "observed": [
+            "direct speakers",
+            "interpreter users"
+          ],
+          "criterion": [
+            "direct speakers",
+            "interpreter users"
+          ],
+          "reason": "Both groups appear on the roster."
+        },
+        "window": {
+          "sense": "sense:effective-access/temporal-availability",
+          "observed": "July",
+          "criterion": "July",
+          "reason": "Check the same session series."
+        },
+        "base": {
+          "sense": "sense:comparative-quantity/proportion",
+          "observed": 24,
+          "criterion": 1,
+          "reason": "The roster is the base for the fraction receiving ten minutes."
+        },
+        "question": {
+          "sense": "sense:equality-equity-fairness-justice-desert/fairness",
+          "observed": "fairness",
+          "criterion": "description",
+          "reason": "A count cannot choose between equality and opportunity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:moral-dilemma/moral-demand",
+          "reason": "Equal treatment and accommodation are separate demands. The record has yet to show that meeting both is impossible."
+        }
+      ],
+      "judgment": "The panel agrees about the clock. It still has to defend a standard and measure usable answering time if opportunity matters.",
+      "revision": {
+        "check": "question",
+        "field": "observed",
+        "value": "description",
+        "evidence": "Replace the fairness question with whether everybody received ten minutes.",
+        "judgment": "The roster supports 24 out of 24. Restoring the word fair reopens the disagreement even with perfect coverage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "not-applicable",
+          "rival": "not-applicable"
+        }
+      }
+    },
+    {
+      "id": "missing-exposure",
+      "question": "Can the yard report three near misses per thousand cart passages?",
+      "observations": "The same camera logged three conflicts on the north lane last Tuesday. Its passage counter export is blank. Staff usually see about a thousand passes.",
+      "proposal": "The usual traffic level is an adequate base.",
+      "rival": "A delivery closure may have changed the number of passages that day.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:traffic-exposure/conflict-opportunity",
+          "observed": [
+            "north lane"
+          ],
+          "criterion": [
+            "north lane"
+          ],
+          "reason": "Only passages through the camera zone are eligible."
+        },
+        "window": {
+          "sense": "sense:frame-coverage/frame-timing",
+          "observed": "Tuesday",
+          "criterion": "Tuesday",
+          "reason": "The two files refer to the same day."
+        },
+        "base": {
+          "sense": "sense:traffic-exposure/crossing-exposure",
+          "observed": null,
+          "criterion": 1,
+          "reason": "A blank reading carries no exposure count."
+        },
+        "question": {
+          "sense": "sense:comparative-quantity/rate",
+          "observed": "description",
+          "criterion": "description",
+          "reason": "The intended quantity is events per passage."
+        }
+      },
+      "judgment": "Keep three as a frequency. A typical day cannot fill the blank. Recover the recording or leave the rate open.",
+      "revision": {
+        "check": "base",
+        "field": "observed",
+        "value": 600,
+        "evidence": "A manual recount of that recording finds 600 passages.",
+        "judgment": "Three divided by 600 gives 5 per 1,000 passages. This changes the rate without adding an event."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

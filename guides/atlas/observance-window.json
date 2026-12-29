@@ -1,0 +1,175 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "observance-window",
+    "title": "Was the act inside the observance?",
+    "reader": "A reader relating a civil timestamp to a community’s ritual day.",
+    "method": "Get the local rule and any personal variation before comparing times. Convert both events to minutes from one named midnight. Start is inclusive and end is exclusive in these examples. Carry minutes past 1440 for a span that crosses midnight.",
+    "limit": "Intervals here are invented local conventions. The arithmetic can place an event. It cannot decide observance, devotion, health or eligibility for an exemption.",
+    "checks": [
+      {
+        "id": "onset",
+        "operation": "at-least",
+        "observed": "Action time",
+        "criterion": "First included minute",
+        "unit": "minutes from origin",
+        "senses": [
+          "sense:fasting-abstention/fasting-interval",
+          "sense:pilgrimage-itinerary/ritual-itinerary",
+          "sense:religious-calendar/religious-day-boundary"
+        ]
+      },
+      {
+        "id": "close",
+        "operation": "before",
+        "observed": "Action time",
+        "criterion": "First excluded minute",
+        "unit": "minutes from origin",
+        "senses": [
+          "sense:religious-calendar/calendar-correspondence",
+          "sense:religious-calendar/local-observance-decision",
+          "sense:vocation-rule-of-life/dispensation"
+        ]
+      }
+    ],
+    "sharedObservation": [
+      "onset",
+      "close"
+    ]
+  },
+  "cases": [
+    {
+      "id": "day-at-dusk",
+      "question": "Did a Friday evening lamp lighting belong to the festival day?",
+      "observations": "The association’s day starts at 18:00 Friday and ends at 18:00 Saturday. The diary records Friday 19:00. Count from Friday midnight.",
+      "proposal": "The lamp was lit before the local festival day began.",
+      "rival": "The ritual day was already under way.",
+      "inputs": {
+        "onset": {
+          "sense": "sense:religious-calendar/religious-day-boundary",
+          "observed": 1140,
+          "criterion": 1080,
+          "reason": "The lamp was lit an hour after the opening boundary."
+        },
+        "close": {
+          "sense": "sense:religious-calendar/calendar-correspondence",
+          "observed": 1140,
+          "criterion": 2520,
+          "reason": "Count the next evening in the same minute scale."
+        }
+      },
+      "judgment": "The original local boundary includes the lighting despite the civil date. Confirm whether the district announced a variation.",
+      "revision": {
+        "check": "onset",
+        "field": "criterion",
+        "value": 1200,
+        "evidence": "A local postponement moves the start to 20:00 on Friday.",
+        "judgment": "The same action now falls before opening. A change of rule can move the classification without moving the lamp."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "meal-exemption",
+      "question": "Does the meal at 16:00 fall within the person’s period of abstention?",
+      "observations": "A handbook specifies 06:00 to 18:00. The register notes an individual dispensation but its end time is illegible. The start is unchanged. Count from that morning’s midnight.",
+      "proposal": "The general interval governs the meal.",
+      "rival": "The individual interval may have ended early.",
+      "inputs": {
+        "onset": {
+          "sense": "sense:fasting-abstention/fasting-interval",
+          "observed": 960,
+          "criterion": 360,
+          "reason": "The participant’s interval began at 06:00."
+        },
+        "close": {
+          "sense": "sense:vocation-rule-of-life/dispensation",
+          "observed": 960,
+          "criterion": null,
+          "reason": "The individual instruction controls the end."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:fasting-abstention/observance-exemption",
+          "reason": "A local exemption changes the obligation for this participant."
+        },
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-exemption",
+          "reason": "The recorded variation modifies one person’s obligation within this local rule."
+        }
+      ],
+      "judgment": "The personal closing time is unknown. Applying the handbook end silently would erase the dispensation.",
+      "revision": {
+        "check": "close",
+        "field": "criterion",
+        "value": 900,
+        "evidence": "A legible duplicate gives 15:00 as the first unrestricted minute.",
+        "judgment": "At 960 minutes the meal is outside the personal interval. This result describes timing alone."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "last-station",
+      "question": "Was the pilgrim’s final stamp obtained during the appointed visit?",
+      "observations": "The itinerary assigns the station from 09:00 until 12:00, with noon reserved for a change of custodians. The final stamp is timed 12:00 exactly. Count from local midnight.",
+      "proposal": "A noon stamp is close enough to finish the assigned visit.",
+      "rival": "The station had already passed to the next group.",
+      "inputs": {
+        "onset": {
+          "sense": "sense:pilgrimage-itinerary/ritual-itinerary",
+          "observed": 720,
+          "criterion": 540,
+          "reason": "Use the slot for the final station."
+        },
+        "close": {
+          "sense": "sense:religious-calendar/local-observance-decision",
+          "observed": 720,
+          "criterion": 720,
+          "reason": "The local closing rule excludes the turnover minute."
+        }
+      },
+      "judgment": "Noon is the first excluded minute. Look for an authorized change to the station schedule.",
+      "revision": {
+        "check": "close",
+        "field": "criterion",
+        "value": 735,
+        "evidence": "The custodian’s notice extends the first group’s period to 12:15.",
+        "judgment": "The extension brings the stamp inside the slot. A stamp still cannot establish the pilgrim’s intention."
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-interval",
+          "reason": "The shared noon boundary belongs to only one of the two successive slots."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

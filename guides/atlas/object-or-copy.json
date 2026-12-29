@@ -1,0 +1,191 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "object-or-copy",
+    "title": "Which features survive copying or repair?",
+    "reader": "A reader deciding whether one object can stand in for another for a particular study.",
+    "method": "Specify which historical state the question concerns. Identify the state represented by the item in hand, then test the smallest set of properties needed for that use. Separate likeness from material continuity.",
+    "limit": "A useful surrogate for one question can be poor for another. A record of shared properties does not establish that two objects are identical or that a treatment is reversible.",
+    "checks": [
+      {
+        "id": "state",
+        "operation": "same",
+        "observed": "State represented",
+        "criterion": "State under study",
+        "senses": [
+          "sense:conservation-restoration/historical-layer",
+          "sense:edition-impression/print-state",
+          "sense:facsimile-reproduction/source-exemplar"
+        ]
+      },
+      {
+        "id": "retained",
+        "operation": "covers",
+        "observed": "Properties retained",
+        "criterion": "Properties needed",
+        "senses": [
+          "sense:edition-impression/print-impression",
+          "sense:facsimile-reproduction/scale-fidelity",
+          "sense:preservation-surrogate/surrogate-fidelity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "trimmed-impression",
+      "question": "Can this impression establish the original size of the printed border?",
+      "observations": "A proof and a later impression come from the unchanged plate. The later sheet is trimmed through the bottom border. The top and both sides survive.",
+      "proposal": "The available impression preserves enough to measure the whole border.",
+      "rival": "The trimming removes part of the needed evidence.",
+      "inputs": {
+        "state": {
+          "sense": "sense:edition-impression/print-state",
+          "observed": "first plate state",
+          "criterion": "first plate state",
+          "reason": "A plate change would make comparison harder."
+        },
+        "retained": {
+          "sense": "sense:edition-impression/print-impression",
+          "observed": [
+            "top",
+            "left",
+            "right"
+          ],
+          "criterion": [
+            "top",
+            "left",
+            "right",
+            "bottom"
+          ],
+          "reason": "A full measurement needs all four boundaries."
+        }
+      },
+      "judgment": "The shared state supports comparison of surviving detail. Use a complete impression for the outline.",
+      "revision": {
+        "check": "retained",
+        "field": "observed",
+        "value": [
+          "top",
+          "left",
+          "right",
+          "bottom"
+        ],
+        "evidence": "An untrimmed impression from that state turns up with all four edges intact.",
+        "judgment": "All four plate boundaries are now measurable on this impression. Report the measured copy and its condition when discussing original dimensions."
+      },
+      "context": [
+        {
+          "sense": "sense:type-token-instantiation-realization-embodiment/token-instantiation",
+          "reason": "A common plate can produce distinct sheets with different trimming histories."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "foldout-map",
+      "question": "Can a digital facsimile settle the distance between two marks on the folded sheet?",
+      "observations": "The image includes a scale ruler and both marks. The description omits whether the source was the mounted revision or the original foldout. The request concerns the foldout before mounting.",
+      "proposal": "The scale and photographed surface support the original spacing.",
+      "rival": "Mounting may have altered the distances.",
+      "inputs": {
+        "state": {
+          "sense": "sense:facsimile-reproduction/source-exemplar",
+          "observed": null,
+          "criterion": "unmounted foldout",
+          "reason": "A scale cannot identify which exemplar lay under the camera."
+        },
+        "retained": {
+          "sense": "sense:facsimile-reproduction/scale-fidelity",
+          "observed": [
+            "ruler",
+            "both marks"
+          ],
+          "criterion": [
+            "ruler",
+            "both marks"
+          ],
+          "reason": "The recorded scale applies to the photographed surface."
+        }
+      },
+      "judgment": "Ask for the capture log. Measure the image only as a representation of its unidentified source.",
+      "revision": {
+        "check": "state",
+        "field": "observed",
+        "value": "mounted revision",
+        "evidence": "A capture log identifies the source as the later mounted sheet.",
+        "judgment": "The measurement now belongs to the mounted revision. Seek a calibrated pre-mount image to recover the earlier spacing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "cleaned-sky",
+      "question": "Can a photograph after treatment document the color of a later overpaint?",
+      "observations": "An intervention report identifies a gray wash that was removed. The photograph shows the exposed blue sky with a color card. The study concerns the removed gray layer.",
+      "proposal": "The image documents the overpaint’s color.",
+      "rival": "The gray layer was already gone in the photographed state.",
+      "inputs": {
+        "state": {
+          "sense": "sense:conservation-restoration/historical-layer",
+          "observed": "exposed sky",
+          "criterion": "gray wash",
+          "reason": "The layers belong to different histories of the same object."
+        },
+        "retained": {
+          "sense": "sense:preservation-surrogate/surrogate-fidelity",
+          "observed": [
+            "calibrated color",
+            "sky detail"
+          ],
+          "criterion": [
+            "calibrated color",
+            "sky detail"
+          ],
+          "reason": "Color comparison is possible for the layer actually shown."
+        }
+      },
+      "judgment": "The current image is evidence for the exposed sky. Ask for pre-treatment documentation of the wash.",
+      "revision": {
+        "check": "state",
+        "field": "observed",
+        "value": "gray wash",
+        "evidence": "A calibrated pre-treatment image at the same scale records the wash before removal.",
+        "judgment": "The earlier image supports a color estimate for the gray surface under the recorded lighting. The two images now document the change."
+      },
+      "context": [
+        {
+          "sense": "sense:persistence-endurance-perdurance-continuity-replacement/continuity-evidence",
+          "reason": "The identity of the painting can persist even as a particular surface disappears."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

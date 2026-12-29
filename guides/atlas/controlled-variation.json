@@ -1,0 +1,213 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "controlled-variation",
+    "title": "What did the comparison actually vary?",
+    "reader": "A reader auditing an experiment, replication or imagined test.",
+    "method": "List the conditions that must remain invariant for this claim. Separately list the differences allowed by the proposed test. Reject a comparison if a required control has no support or an extra change opens a rival explanation.",
+    "limit": "An inventory of controls cannot prove there are no hidden causes. A replication can be faithful even when its estimate changes. A thought experiment only tests the stated premises.",
+    "checks": [
+      {
+        "id": "fixed",
+        "operation": "covers",
+        "observed": "Verified controls",
+        "criterion": "Controls the contrast requires",
+        "senses": [
+          "sense:random-allocation/enrollment-commitment",
+          "sense:replication-reproducibility/protocol-fidelity",
+          "sense:thought-experiment-idealization/idealizing-assumption"
+        ]
+      },
+      {
+        "id": "changes",
+        "operation": "disjoint",
+        "observed": "Observed differences",
+        "criterion": "Differences that would spoil this test",
+        "senses": [
+          "sense:counterexamples-defeaters/counterinstance",
+          "sense:experimental-comparison/comparison-condition",
+          "sense:random-allocation/allocation-concealment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "cards-in-envelopes",
+      "question": "Did alternating class activities isolate the effect of the activity?",
+      "observations": "Each class drew a sealed activity card after registering. The same task and scoring guide were used. An observer says one teacher saw the next assignment and rearranged the roster before drawing a card.",
+      "proposal": "The sealed draw kept assignment hidden until enrollment was fixed.",
+      "rival": "Advance knowledge changed who entered a class.",
+      "inputs": {
+        "fixed": {
+          "sense": "sense:random-allocation/enrollment-commitment",
+          "observed": [
+            "common task",
+            "common scoring"
+          ],
+          "criterion": [
+            "common task",
+            "common scoring"
+          ],
+          "reason": "Outcome controls are documented separately from the time of enrollment."
+        },
+        "changes": {
+          "sense": "sense:random-allocation/allocation-concealment",
+          "observed": [
+            "activity",
+            "roster revision"
+          ],
+          "criterion": [
+            "roster revision",
+            "scoring change"
+          ],
+          "reason": "A revised roster opens a selection route."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/experimental-unit",
+          "reason": "Students within a class share one card. Counting them as separate draws would overstate replication."
+        },
+        {
+          "sense": "sense:scenario-assumption-condition-case/control-comparison",
+          "reason": "A controlled comparison requires comparable assignment as well as comparable scoring."
+        }
+      ],
+      "judgment": "Check the register against the draw time. Equal scoring does not resolve selective assignment.",
+      "revision": {
+        "check": "changes",
+        "field": "observed",
+        "value": [
+          "activity"
+        ],
+        "evidence": "A time-stamped register shows that all rosters were locked before the concealed random draw.",
+        "judgment": "The documented contrast survives this objection. The class is the allocation unit, so uncertainty must still reflect clustering."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "repeating-the-trial",
+      "question": "Did the second workshop replicate the first color-matching task?",
+      "observations": "A second team used new observers, the same sample cards and a matching protocol. Its report omits the lamp setting. The measured mismatch frequency doubled.",
+      "proposal": "The second run tests the original result.",
+      "rival": "A change of illumination may explain the difference.",
+      "inputs": {
+        "fixed": {
+          "sense": "sense:replication-reproducibility/protocol-fidelity",
+          "observed": [
+            "same cards"
+          ],
+          "criterion": [
+            "same cards",
+            "same lighting"
+          ],
+          "reason": "The protocol treats lighting as a controlled condition."
+        },
+        "changes": {
+          "sense": "sense:experimental-comparison/comparison-condition",
+          "observed": [
+            "new observers"
+          ],
+          "criterion": [
+            "different matching task"
+          ],
+          "reason": "Fresh observers are intentional for this replication."
+        }
+      },
+      "judgment": "Classify fidelity as incomplete. Retrieve the light log before attributing the difference to sampling.",
+      "revision": {
+        "check": "fixed",
+        "field": "observed",
+        "value": [
+          "same cards",
+          "same lighting"
+        ],
+        "evidence": "An instrument log confirms the original lamp setting for every trial.",
+        "judgment": "The replication meets the listed controls. Compare uncertainty and observer populations before declaring the results incompatible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "counterexample-room",
+      "question": "Does the second imagined room defeat the claim that every open route is usable?",
+      "observations": "Two hypothetical rooms have identical paths. Both doors stand open. Only the second room adds a step that the stipulated cart cannot cross. The claim concerns all carts of that design.",
+      "proposal": "The open but impassable route refutes the universal claim.",
+      "rival": "A difference outside the permitted variation invalidates the example.",
+      "inputs": {
+        "fixed": {
+          "sense": "sense:thought-experiment-idealization/idealizing-assumption",
+          "observed": [
+            "same cart",
+            "open door"
+          ],
+          "criterion": [
+            "same cart",
+            "open door"
+          ],
+          "reason": "The example keeps the stated antecedent true."
+        },
+        "changes": {
+          "sense": "sense:counterexamples-defeaters/counterinstance",
+          "observed": [
+            "step"
+          ],
+          "criterion": [
+            "closed door",
+            "different cart"
+          ],
+          "reason": "The step is an allowed variation of the path."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conceptual-dispute/verbal-dispute",
+          "reason": "If open already means traversable to one party, settle the wording before testing the claim."
+        },
+        {
+          "sense": "sense:validity-soundness-proof-demonstration-refutation/refutation",
+          "reason": "One instance refutes the universal only if it satisfies the antecedent while failing the conclusion."
+        }
+      ],
+      "judgment": "Under the stipulated open door, one unusable route defeats the universal. Check whether openness means unlatched or already traversable.",
+      "revision": {
+        "check": "changes",
+        "field": "observed",
+        "value": [
+          "step",
+          "closed door"
+        ],
+        "evidence": "Revise the second room so its door is shut throughout the attempted crossing.",
+        "judgment": "With the door shut, the example no longer meets the premise. It stops being a counterexample without proving the original rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

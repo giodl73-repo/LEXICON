@@ -1,0 +1,196 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-rival-cause",
+    "title": "What would separate these explanations?",
+    "reader": "A reader testing a causal story against an explicit alternative.",
+    "method": "Sketch the steps expected if the proposed cause operated. Find a contrast in which those steps could be observed. Specify which other changes would let the rival explanation produce the same result. Check the mechanism and the background separately.",
+    "limit": "The test evaluates the stated contrast. Unrecorded alternatives, overdetermination and retrospective explanations remain possible even where both checks pass.",
+    "checks": [
+      {
+        "id": "path",
+        "operation": "covers",
+        "observed": "Mechanism traces found",
+        "criterion": "Links predicted by the claim",
+        "senses": [
+          "sense:historical-causation/process-evidence",
+          "sense:rationalization-self-explanation/motivating-consideration"
+        ]
+      },
+      {
+        "id": "background",
+        "operation": "disjoint",
+        "observed": "Other changes across the contrast",
+        "criterion": "Changes that enable the rival",
+        "senses": [
+          "sense:counterfactual-dependence/background-constraint",
+          "sense:historical-agency/contemporary-horizon"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "canal-and-mill",
+      "question": "Did the new canal bring the mill back into operation?",
+      "observations": "The mill reopened after a canal extension. Freight books show canal deliveries entering its stores before reopening. An adjoining mill without canal access stayed closed. Only the reopened mill is reported to have received a capital grant.",
+      "proposal": "Lower transport costs made operation possible.",
+      "rival": "Only the reopening mill received a grant that enabled the restart.",
+      "inputs": {
+        "path": {
+          "sense": "sense:historical-causation/process-evidence",
+          "observed": [
+            "canal delivery",
+            "mill receipt"
+          ],
+          "criterion": [
+            "canal delivery",
+            "mill receipt"
+          ],
+          "reason": "The freight route reaches the relevant mill."
+        },
+        "background": {
+          "sense": "sense:counterfactual-dependence/background-constraint",
+          "observed": [
+            "capital grant"
+          ],
+          "criterion": [
+            "capital grant",
+            "new power supply"
+          ],
+          "reason": "The comparison must address unequal financing."
+        }
+      },
+      "judgment": "The delivery chain is visible. The initial comparison cannot distinguish a transport effect from unequal capital support.",
+      "revision": {
+        "check": "background",
+        "field": "observed",
+        "value": [],
+        "evidence": "Grant accounts show that both mills received equal financing and neither changed power supply.",
+        "judgment": "Both mills received grants, so unequal funding cannot explain the difference. Actual freight charges and production accounts would still be needed to argue that lower costs made the difference."
+      },
+      "context": [
+        {
+          "sense": "sense:causal-reasoning/causal-mechanism",
+          "reason": "Evidence of a route to the mill stops short of demonstrating cost savings large enough to enable production."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "retained-option",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "memoir-vote",
+      "question": "Did the delegate oppose the plan for the reason given decades later?",
+      "observations": "In a memoir a delegate says that loss of local control drove a vote against merger. A contemporary roll records the vote. Two successive drafts differed only in the local-control clause. No contemporary explanation has been located.",
+      "proposal": "The delegate objected to this clause before voting.",
+      "rival": "The objection may have been a tactical position.",
+      "inputs": {
+        "path": {
+          "sense": "sense:rationalization-self-explanation/motivating-consideration",
+          "observed": [
+            "negative vote"
+          ],
+          "criterion": [
+            "negative vote",
+            "prior objection to clause"
+          ],
+          "reason": "A later avowal and an earlier motive need separate support."
+        },
+        "background": {
+          "sense": "sense:historical-agency/contemporary-horizon",
+          "observed": [],
+          "criterion": [
+            "new constituency order",
+            "other draft change"
+          ],
+          "reason": "Use changes that were available to the actor at the time."
+        }
+      },
+      "judgment": "Keep the memoir as the later account. Check earlier correspondence before treating it as the operative motive.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "negative vote",
+          "prior objection to clause"
+        ],
+        "evidence": "A letter written before the ballot threatens opposition if this clause survives.",
+        "judgment": "The letter supports a contemporaneous objection. It cannot exclude additional tactical reasons or prove that the vote would have changed."
+      },
+      "context": [
+        {
+          "sense": "sense:motive-desire-intention-rationale/rationale",
+          "reason": "A rationale given in hindsight can be sincere even when it fails to establish the motive at the ballot."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "backup-bridge",
+      "question": "Would closing the east bridge have stopped grain from reaching the market?",
+      "observations": "Cart tickets link the east crossing to market deliveries. In a second week it closed and arrivals stopped. The market stayed open. The status of the west crossing during the closure is missing.",
+      "proposal": "The east bridge was indispensable.",
+      "rival": "A usable western route might have substituted if it too had not been blocked.",
+      "inputs": {
+        "path": {
+          "sense": "sense:historical-causation/process-evidence",
+          "observed": [
+            "east crossing",
+            "market delivery"
+          ],
+          "criterion": [
+            "east crossing",
+            "market delivery"
+          ],
+          "reason": "The ordinary path is documented."
+        },
+        "background": {
+          "sense": "sense:counterfactual-dependence/background-constraint",
+          "observed": null,
+          "criterion": [
+            "west closure",
+            "market shutdown"
+          ],
+          "reason": "The hypothetical removal must leave possible substitutes available."
+        }
+      },
+      "judgment": "The first week establishes use. Seek a closure with the alternative crossing available to test necessity.",
+      "revision": {
+        "check": "background",
+        "field": "observed",
+        "value": [
+          "west closure"
+        ],
+        "evidence": "Repair accounts place both bridges out of use during the second week.",
+        "judgment": "The observed interruption follows a joint closure. The effect of losing the eastern crossing alone remains unidentified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

@@ -2,6 +2,21 @@
 
 Status: internal implementation complete; external reader round pending
 
+## Collection program
+
+The later [collection program](LEXICON-COLLECTION-PROGRAM.md) has its own wave
+numbers. Collection Wave 1 is delivered at internal candidate maturity with
+275 canonical entries, 30 recipes and 100 worked cases in `sim-76`. The earlier
+six funded roadmap waves and their external reader boundary remain intact.
+
+- [Atlas design and review](LEXICON-ATLAS-PLAN.md)
+- [Program review](LEXICON-COLLECTION-PROGRAM-ROLES-REVIEW.md)
+- [Wave 1 commissions](LEXICON-COLLECTION-WAVE-1-CONCEPT-COMMISSIONS.md)
+- [Admission register](LEXICON-COLLECTION-WAVE-1-REGISTER.md)
+- [Wave 1 result and Dewey audit](LEXICON-COLLECTION-WAVE-1-RESULT.md)
+- [Wave 1 execution review](LEXICON-COLLECTION-WAVE-1-ROLES-REVIEW.md)
+- [All 100 worked cases](../../../guides/atlas/INDEX.md)
+
 ## Owner decision
 
 The roadmap is authorized, fully funded, and committed for execution. Review

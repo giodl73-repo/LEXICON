@@ -2,7 +2,7 @@
 
 Generated from `reference/lexicon-reference-v4.lexicon`. Do not edit by hand.
 
-Corpus identity: `38831a85d09812e8f045ce18800fe145f41c68984000675347c4835bcb38d6da`
+Corpus identity: `cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935`
 
 | Formula view | Canonical owner | Sense coverage | Purpose |
 |---|---|---|---|

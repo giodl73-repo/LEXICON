@@ -1,0 +1,99 @@
+[
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.reach.sense",
+    "value": "sense:search-relevance/search-expression",
+    "error": "sense outside role"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.base.observed",
+    "value": "10000",
+    "error": "nonnegative safe integer"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.base.observed",
+    "value": -1,
+    "error": "nonnegative safe integer"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.window.observed",
+    "value": true,
+    "error": "plain text"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.reach.criterion",
+    "value": [],
+    "error": "empty comparison set"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "inputs.reach.observed",
+    "value": [
+      "crossers",
+      "crossers"
+    ],
+    "error": "duplicate label"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "revision.check",
+    "value": "denominator",
+    "error": "unknown revision check"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "revision.value",
+    "value": [
+      "crossers",
+      "detouring neighbors"
+    ],
+    "error": "flip exactly"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "revision.field",
+    "value": "sense",
+    "error": "invalid revision field"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "missing-exposure",
+    "field": "inputs.base.criterion",
+    "value": false,
+    "error": "nonnegative safe integer"
+  },
+  {
+    "recipe": "who-is-counted",
+    "id": "road-safety",
+    "field": "readings.initial.proposal",
+    "value": "proved",
+    "error": "invalid editorial disposition"
+  },
+  {
+    "recipe": "observance-window",
+    "id": "day-at-dusk",
+    "field": "inputs.close.observed",
+    "value": 1250,
+    "error": "same observation"
+  },
+  {
+    "recipe": "bound-an-episode",
+    "id": "warehouse-fire",
+    "field": "inputs.upper.criterion",
+    "value": 1840,
+    "error": "reversed interval"
+  }
+]

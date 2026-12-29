@@ -39,7 +39,15 @@ const roadmapManifests = index.manifests
   .filter(({ contract }) => /^lexicon-roadmap-wave-[0-9]+-admissions-v[0-9]+$/.test(contract));
 const roadmapIds = new Set(roadmapManifests.flatMap(({ entries }) => entries.map(({ id }) => id)));
 const reference = read("reference/lexicon-reference-v4.lexicon");
-const currentOwnerIds = [...reference.matchAll(/^entry ([^ ]+) \|/gm)].map((match) => match[1]);
+// This dated reconciliation covers the original 133 owners, including
+// the five roadmap waves. Later collection admissions have their own review.
+const laterOwners = new Set(index.manifests
+  .map((relative) => JSON.parse(read(relative)))
+  .filter(({ contract }) => contract.startsWith("lexicon-collection-wave-"))
+  .flatMap(({ entries }) => entries.map(({ id }) => id)));
+const currentOwnerIds = [...reference.matchAll(/^entry ([^ ]+) \|/gm)]
+  .map((match) => match[1])
+  .filter((id) => !laterOwners.has(id));
 const baselineOwnerIds = currentOwnerIds.filter((id) => !roadmapIds.has(id));
 assert.equal(baselineOwnerIds.length, 101);
 assert.equal(currentOwnerIds.length, 133);

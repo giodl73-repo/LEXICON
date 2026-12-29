@@ -1,0 +1,37 @@
+lexicon-composition-query-v2
+query program-effectiveness-revised
+problem Does an 80% completion rate among volunteers show that the workshop improved outcomes for everyone eligible?
+source cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-31eabc374456b879668d4d07cb4ca0fb982bf6b2766e931ed3e7352ffdd5c0eb,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
+policy direction=forward,follow=evaluative-required,stop=stable-identity
+budget depth=1,edges=1,nodes=8,work=28
+seed factor:claim-evidence/inference-rule-and-assumptions
+seed sense:causal-reasoning/causal-effect
+seed sense:experimental-comparison/outcome-ascertainment
+seed sense:program-take-up/application-initiation
+seed sense:program-take-up/eligible-nonparticipation
+seed sense:random-allocation/random-allocation-sequence
+node factor:claim-evidence/inference-rule-and-assumptions | required | 0 | seed | none
+node factor:claim-evidence/observation-or-result | required | 1 | relation:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+node sense:causal-reasoning/causal-effect | required | 0 | seed | none
+node sense:experimental-comparison/outcome-ascertainment | required | 0 | seed | none
+node sense:program-take-up/application-initiation | required | 0 | seed | none
+node sense:program-take-up/eligible-nonparticipation | required | 0 | seed | none
+node sense:random-allocation/random-allocation-sequence | required | 0 | seed | none
+node view:evidence-observation-inference-chain | evaluative | 1 | scope:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+edge f3-inference-observation
+frontier sense:causal-reasoning/causal-effect | incompatible-question
+check base | constraint | sense:program-take-up/application-initiation | pass
+check question | constraint | sense:causal-reasoning/causal-effect | fail
+check reach | constraint | sense:program-take-up/eligible-nonparticipation | pass
+check window | constraint | sense:experimental-comparison/outcome-ascertainment | pass
+projection factor:claim-evidence/inference-rule-and-assumptions | selected | retained
+projection factor:claim-evidence/observation-or-result | selected | retained
+projection sense:causal-reasoning/causal-effect | rejected | incompatible-binding
+projection sense:experimental-comparison/outcome-ascertainment | selected | omits-other-senses
+projection sense:program-take-up/application-initiation | selected | omits-other-senses
+projection sense:program-take-up/eligible-nonparticipation | selected | omits-other-senses
+projection sense:random-allocation/random-allocation-sequence | selected | omits-other-senses
+projection view:evidence-observation-inference-chain | selected | omits-full-evidence-row-detail
+state incomplete
+end-query

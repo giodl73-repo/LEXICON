@@ -20,10 +20,16 @@ Lexicon admission manifests. The 2026-08-21 candidate admission adds 37 entry
 records at candidate maturity and 20 noncanonical pointer labels. The domain
 admission adds another 10 candidate-maturity entry records and no pointer
 labels. Five funded roadmap manifests add 32 candidate-maturity entries and no
-pointer labels. None of these admissions adds a relation. The resulting
-reference contains 133 entries, 846 senses, 1,419 factors, and 100 specialized
-views; assurance binds its 133 entries, 100 views, and 11 relations with 244
-exact records.
+pointer labels. Collection Wave 1 adds 142 candidate entries and 710 senses.
+None of these admissions adds a relation. The reference contains 275 entries,
+1,556 senses, 2,129 factors and 100 specialized views. Assurance declares
+386 source bindings for 275 entries, 100 views and 11 relations. The
+[review-custody audit](../tools/check_review_custody.py) still reports 56
+historical mismatches. All 142 new bindings match their sources.
+
+The [Atlas](LEXICON-ATLAS.md) compiles 100 case pairs using the same query
+interchange. Its local guide records supply evidence and thresholds. They
+add no canonical fields, relations or headwords.
 
 The immutable admission inputs are:
 
@@ -31,6 +37,7 @@ The immutable admission inputs are:
 - `reference/lexicon-domain-admissions-v1.json`
 - `reference/lexicon-roadmap-wave-1-admissions-v1.json` through
   `reference/lexicon-roadmap-wave-5-admissions-v1.json`
+- `reference/lexicon-collection-wave-1-admissions-v1.json`
 - `reference/lexicon-admission-index-v1.json`
 - `reference/lexicon-roadmap-reconciliation-v1.json`
 
@@ -58,7 +65,15 @@ node tools\check_lexicon_candidate_admissions.js
 node tools\check_lexicon_domain_admissions.js
 node tools\check_lexicon_roadmap_admissions.js
 node tools\build_lexicon_roadmap_reconciliation.js --check
+cargo build --locked
+node tools\build_lexicon_atlas.js --check
+node --test tests\lexicon_atlas.test.js
+node tools\build_lexicon_collection_crosswalk.js --check
+.\tools\render_proof_set.ps1 -Edition sim-75
+.\tools\render_proof_set.ps1 -Edition sim-76
 node tools\check_lexicon_roadmap_ordinary_language.js sim-75
+node tools\check_lexicon_roadmap_ordinary_language.js sim-76
+node tools\check_lexicon_collection_wave_1.js
 cargo run --quiet -- reference-check reference\lexicon-reference-v4.lexicon .
 cargo run --quiet -- reference-sidecar-check reference\lexicon-reference-v4.lexicon reference\lexicon-relations-v2.lexicon reference\lexicon-assurance-v4.lexicon .
 ```

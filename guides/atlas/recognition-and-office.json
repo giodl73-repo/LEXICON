@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "recognition-and-office",
+    "title": "Which standing has actually been granted?",
+    "reader": "A registrar comparing a personal history, a ceremony and an institution’s records.",
+    "method": "Name the receiving institution and reconstruct its conditions for the specific status. Record each completed step once. Test whether recognition runs in the requested direction and whether the last required step occurred.",
+    "limit": "Apply each institution’s own rules only within the stated case. Silence on a roster may leave standing unknown. It says little about a participant’s sense of belonging.",
+    "checks": [
+      {
+        "id": "recipient",
+        "operation": "same",
+        "observed": "Body issuing recognition",
+        "criterion": "Body whose decision is sought",
+        "senses": [
+          "sense:communion-schism/reciprocal-recognition",
+          "sense:conversion-initiation/membership-recognition",
+          "sense:educational-credentials/recognition-decision",
+          "sense:ordination-office/ritual-authorization"
+        ]
+      },
+      {
+        "id": "steps",
+        "operation": "covers",
+        "observed": "Steps evidenced",
+        "criterion": "Steps the body requires",
+        "senses": [
+          "sense:communion-schism/religious-communion",
+          "sense:conversion-initiation/initiatory-rite",
+          "sense:educational-credentials/educational-credential",
+          "sense:ordination-office/ordination"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "spring-commitment",
+      "question": "On the midsummer count, did the diarist qualify as an enrolled member?",
+      "observations": "The diarist describes a spring commitment. The association requires an entry ceremony and a register signature. A complete midsummer register records the ceremony alone.",
+      "proposal": "The diarist completed enrollment by midsummer.",
+      "rival": "Personal commitment and recorded enrollment may have different dates.",
+      "inputs": {
+        "recipient": {
+          "sense": "sense:conversion-initiation/membership-recognition",
+          "observed": "association",
+          "criterion": "association",
+          "reason": "Only this association sets the enrollment cutoff."
+        },
+        "steps": {
+          "sense": "sense:conversion-initiation/initiatory-rite",
+          "observed": [
+            "ceremony"
+          ],
+          "criterion": [
+            "ceremony",
+            "signature"
+          ],
+          "reason": "Check what the rite alone accomplishes."
+        }
+      },
+      "judgment": "Do not count a signed enrollment from the ceremony alone. Ask about alternate names without redating the commitment.",
+      "revision": {
+        "check": "steps",
+        "field": "observed",
+        "value": [
+          "ceremony",
+          "signature"
+        ],
+        "evidence": "A signed insert filed under a former name predates midsummer.",
+        "judgment": "The insert establishes eligibility by midsummer. Spring still dates a separate personal change."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "visiting-officiant",
+      "question": "May an ordained visitor preside in the host house?",
+      "observations": "The visitor carries a commission that includes ordination and authority to preside. The seal belongs to the home house. The host requires its own commission.",
+      "proposal": "Ordination gives portable permission.",
+      "rival": "Permission is local even when formation is recognized elsewhere.",
+      "inputs": {
+        "recipient": {
+          "sense": "sense:ordination-office/ritual-authorization",
+          "observed": "home house",
+          "criterion": "host house",
+          "reason": "The place of exercise determines whose permission matters."
+        },
+        "steps": {
+          "sense": "sense:ordination-office/ordination",
+          "observed": [
+            "ordination",
+            "commission"
+          ],
+          "criterion": [
+            "ordination",
+            "commission"
+          ],
+          "reason": "The contents meet the two documentary requirements."
+        }
+      },
+      "judgment": "The visitor has standing at home. Seek a host endorsement before assigning the local role.",
+      "revision": {
+        "check": "recipient",
+        "field": "observed",
+        "value": "host house",
+        "evidence": "The host co-signs the same commission for this visit.",
+        "judgment": "The co-signature fills the jurisdictional gap for this visit. It grants no permanent post."
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/authority",
+          "reason": "Authority travels only as far as the host recognizes the commission."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "one-way-recognition",
+      "question": "Do two communities now receive one another’s members?",
+      "observations": "East has signed and announced a rule admitting members from West. Two West members have taken part. West’s own resolution is missing. Each community requires a signed rule and announcement.",
+      "proposal": "The communities have a reciprocal reception arrangement.",
+      "rival": "Reception may run in only one direction.",
+      "inputs": {
+        "recipient": {
+          "sense": "sense:communion-schism/reciprocal-recognition",
+          "observed": "East",
+          "criterion": "West",
+          "reason": "The open direction is reception by West."
+        },
+        "steps": {
+          "sense": "sense:communion-schism/religious-communion",
+          "observed": [
+            "signature",
+            "announcement"
+          ],
+          "criterion": [
+            "signature",
+            "announcement"
+          ],
+          "reason": "The only evidenced package is complete for its issuer."
+        }
+      },
+      "judgment": "Record West-to-East reception only. Obtain the reverse instrument before claiming reciprocity.",
+      "revision": {
+        "check": "recipient",
+        "field": "observed",
+        "value": "West",
+        "evidence": "West supplies its own signed and announced rule in the reverse direction. East’s original record remains available.",
+        "judgment": "The two instruments now support two-way reception under these terms. They leave other forms of cooperation open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "school-equivalence",
+      "question": "Can an academy list a visiting craft certificate as locally recognized?",
+      "observations": "The academy verified a diploma and a portfolio but the transfer register is incomplete. Its rules require a panel finding in addition to those two items.",
+      "proposal": "The portfolio and credential already amount to equivalence.",
+      "rival": "Verification establishes provenance while equivalence needs the receiving panel.",
+      "inputs": {
+        "recipient": {
+          "sense": "sense:educational-credentials/recognition-decision",
+          "observed": "academy",
+          "criterion": "academy",
+          "reason": "The academy decides recognition for its own course."
+        },
+        "steps": {
+          "sense": "sense:educational-credentials/educational-credential",
+          "observed": null,
+          "criterion": [
+            "diploma",
+            "portfolio",
+            "panel finding"
+          ],
+          "reason": "An incomplete register leaves completion of the last step open."
+        }
+      },
+      "judgment": "List the verified documents. Withhold the recognition label while the decision is missing.",
+      "revision": {
+        "check": "steps",
+        "field": "observed",
+        "value": [
+          "diploma",
+          "portfolio",
+          "panel finding"
+        ],
+        "evidence": "The panel supplies a finding granting credit for the introductory course.",
+        "judgment": "Record credit for the introductory course alone. The finding does not certify mastery of advanced material."
+      },
+      "context": [
+        {
+          "sense": "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective",
+          "reason": "Credit for one course depends on the outcomes mapped to that course."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 ﻿param(
-    [ValidateSet("sim-01", "sim-02", "sim-03", "sim-04", "sim-05", "sim-06", "sim-07", "sim-08", "sim-09", "sim-10", "sim-11", "sim-12", "sim-13", "sim-14", "sim-15", "sim-16", "sim-17", "sim-18", "sim-19", "sim-20", "sim-21", "sim-22", "sim-23", "sim-24", "sim-25", "sim-26", "sim-27", "sim-28", "sim-29", "sim-30", "sim-31", "sim-32", "sim-33", "sim-34", "sim-35", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62", "sim-63", "sim-64", "sim-65", "sim-66", "sim-67", "sim-68", "sim-69", "sim-70", "sim-71", "sim-72", "sim-73", "sim-74", "sim-75")]
+    [ValidateSet("sim-01", "sim-02", "sim-03", "sim-04", "sim-05", "sim-06", "sim-07", "sim-08", "sim-09", "sim-10", "sim-11", "sim-12", "sim-13", "sim-14", "sim-15", "sim-16", "sim-17", "sim-18", "sim-19", "sim-20", "sim-21", "sim-22", "sim-23", "sim-24", "sim-25", "sim-26", "sim-27", "sim-28", "sim-29", "sim-30", "sim-31", "sim-32", "sim-33", "sim-34", "sim-35", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62", "sim-63", "sim-64", "sim-65", "sim-66", "sim-67", "sim-68", "sim-69", "sim-70", "sim-71", "sim-72", "sim-73", "sim-74", "sim-75", "sim-76")]
     [string]$Edition = "sim-01",
     [string]$OutputDirectory = ""
 )
@@ -89,6 +89,9 @@ $roadmapWave4Rubric = Join-Path $workspace "volumes\01-structure-quantity-choice
 $roadmapWave5Supplement = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-ROADMAP-WAVE-5-SUPPLEMENT.md"
 $roadmapWave5Tasks = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-ROADMAP-WAVE-5-TASKS.md"
 $roadmapWave5Rubric = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-ROADMAP-WAVE-5-RUBRIC.md"
+$collectionWave1Supplement = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-COLLECTION-WAVE-1-SUPPLEMENT.md"
+$collectionWave1Tasks = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-COLLECTION-WAVE-1-TASKS.md"
+$collectionWave1Rubric = Join-Path $workspace "volumes\01-structure-quantity-choice\LEXICON-COLLECTION-WAVE-1-RUBRIC.md"
 $pointerRegistryV0 = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-pointer-registry.factorium"
 $pointerRegistryV1 = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-pointer-registry-v1.factorium"
 $pointerRegistryV2 = Join-Path $workspace "volumes\01-structure-quantity-choice\proof-set-pointer-registry-v2.factorium"
@@ -157,6 +160,7 @@ $expectedPointerCount = if ($editionNumber -ge 68) { 270 } elseif ($editionNumbe
 $factorForgeTasks = Join-Path $workspace "volumes\01-structure-quantity-choice\FACTOR-FORGE-SIM-TASKS.md"
 $factorForgeRubric = Join-Path $workspace "volumes\01-structure-quantity-choice\FACTOR-FORGE-SIM-RUBRIC.md"
 $quickstart = Join-Path $workspace "volumes\01-structure-quantity-choice\PROOF-SET-SIM-QUICKSTART.md"
+$atlasIndex = Join-Path $workspace "guides/atlas/INDEX.md"
 $bookOneGuide = Join-Path $workspace "guides\bounded-question-composition-book-one.md"
 $bookOneQuickstart = Join-Path $workspace "volumes\01-structure-quantity-choice\BOOK-ONE-SIM-QUICKSTART.md"
 $bookOneTasks = Join-Path $workspace "volumes\01-structure-quantity-choice\BOOK-ONE-SIM-TASKS.md"
@@ -360,6 +364,7 @@ $artifactTitle = switch ($Edition) {
     "sim-73" { "Lexicon Health Disability Treatment and Care Simulation 73" }
     "sim-74" { "Lexicon Language Culture Arts and Aesthetics Simulation 74" }
     "sim-75" { "Lexicon Funded Domain Reconciliation Simulation 75" }
+    "sim-76" { "Lexicon Atlas Collection Wave 1 Simulation 76" }
 }
 
 $tabulaIdentityPreview = $editionNumber -eq 51
@@ -371,7 +376,7 @@ $publicationName = if ($lexiconIdentity) { "Lexicon" } elseif ($formariumIdentit
 $tablesPublicationName = if ($lexiconIdentity) { "Lexicon" } elseif ($formariumIdentity) { "Formarium Tables" } elseif ($tabulaIdentityPreview) { "Tabula Facta" } else { "Factorium Tables" }
 $readerPublicationName = if ($lexiconIdentity) { "Lexicon Reader" } elseif ($formariumIdentity) { "The Formarium Reader" } else { "The Factorium Reader" }
 $repositoryName = if ($lexiconIdentity) { "LEXICON" } elseif ($formariumIdentity) { "FORMARIUM" } else { "FACTORIUM" }
-$readerAdditionalRecordCount = if ($editionNumber -ge 74) { 199 } elseif ($editionNumber -ge 73) { 190 } elseif ($editionNumber -ge 72) { 185 } elseif ($editionNumber -ge 71) { 179 } elseif ($editionNumber -ge 70) { 173 } elseif ($editionNumber -ge 69) { 167 } elseif ($editionNumber -ge 50) { 157 } elseif ($editionNumber -ge 49) { 154 } else { 151 }
+$readerAdditionalRecordCount = if ($editionNumber -ge 76) { 341 } elseif ($editionNumber -ge 74) { 199 } elseif ($editionNumber -ge 73) { 190 } elseif ($editionNumber -ge 72) { 185 } elseif ($editionNumber -ge 71) { 179 } elseif ($editionNumber -ge 70) { 173 } elseif ($editionNumber -ge 69) { 167 } elseif ($editionNumber -ge 50) { 157 } elseif ($editionNumber -ge 49) { 154 } else { 151 }
 $contentLicenseNotice = if ($editionNumber -ge 66) {
     ' · Content &copy; 2026 Gio Della-Libera · <a rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>'
 }
@@ -722,6 +727,10 @@ function Get-GuideSelections {
             path = [System.IO.Path]::GetFullPath($bookOneQuickstart)
         }
     }
+    if ($editionNumber -ge 76) {
+        [ordered]@{ title = "Lexicon Atlas"; path = [System.IO.Path]::GetFullPath($atlasIndex) }
+        Get-NumberedSelections $atlasIndex
+    }
 }
 
 function Get-SiteChapterSelections {
@@ -888,10 +897,20 @@ if ($Edition -ne "sim-01") {
     else {
         Join-Path $workspace "reference\factorium-reference-v0.factorium"
     }
+    # Older proof selections predate the collection supplement. Keep the
+    # wider live reference available to the query checker in every edition.
+    $laterEntries = [System.Collections.Generic.HashSet[string]]::new()
+    if ($editionNumber -ge 67 -and $editionNumber -lt 76) {
+        $admissions = Join-Path $workspace "reference/lexicon-collection-wave-1-admissions-v1.json"
+        foreach ($entry in (Get-Content -LiteralPath $admissions -Raw | ConvertFrom-Json).entries) {
+            [void]$laterEntries.Add($entry.id)
+        }
+    }
     foreach ($line in Get-Content -LiteralPath $currentReference) {
         if ($line.StartsWith("entry ", [System.StringComparison]::Ordinal)) {
             $parts = $line -split ' \| '
             $entryId = $parts[0].Substring("entry ".Length)
+            if ($laterEntries.Contains($entryId)) { continue }
             $entryDomains[$entryId] = $parts[2]
             $canonicalKinds[$parts[4]] = "entry"
             $canonicalEntryPathById[$entryId] = $parts[4]
@@ -982,6 +1001,10 @@ if ($Edition -ne "sim-01") {
     if ($editionNumber -ge 74) {
         $roadmapWave5Paths = Get-WorkspaceMarkdownPathSet $roadmapWave5Supplement
         foreach ($roadmapWave5Path in $roadmapWave5Paths) { [void]$supplementPaths.Add($roadmapWave5Path) }
+    }
+    if ($editionNumber -ge 76) {
+        $collectionWave1Paths = Get-WorkspaceMarkdownPathSet $collectionWave1Supplement
+        foreach ($collectionWave1Path in $collectionWave1Paths) { [void]$supplementPaths.Add($collectionWave1Path) }
     }
     if ($editionNumber -ge 67) {
         foreach ($rename in @(
@@ -1098,12 +1121,16 @@ if ($Edition -ne "sim-01") {
             $roadmapWave5RubricText = Get-Content -LiteralPath $roadmapWave5Rubric -Raw
             [regex]::Matches($roadmapWave5RubricText, '`(tables/[^`]+\.md)`') | ForEach-Object { [void]$taskCoverage.Add($_.Groups[1].Value) }
         }
+        if ($editionNumber -ge 76) {
+            $collectionWave1RubricText = Get-Content -LiteralPath $collectionWave1Rubric -Raw
+            [regex]::Matches($collectionWave1RubricText, '`(tables/[^`]+\.md)`') | ForEach-Object { [void]$taskCoverage.Add($_.Groups[1].Value) }
+        }
         $missingTaskCoverage = @($expectedDelta | Where-Object { -not $taskCoverage.Contains($_) })
         $extraTaskCoverage = @($taskCoverage | Where-Object { -not $expectedDelta.Contains($_) })
         if ($missingTaskCoverage.Count -ne 0 -or $extraTaskCoverage.Count -ne 0) {
             throw "Factor Forge task coverage mismatch: missing=$($missingTaskCoverage -join ',') extra=$($extraTaskCoverage -join ',')"
         }
-        $selectionChecks.task_count = if ($editionNumber -ge 74) { 101 } elseif ($editionNumber -ge 73) { 92 } elseif ($editionNumber -ge 72) { 87 } elseif ($editionNumber -ge 71) { 82 } elseif ($editionNumber -ge 70) { 77 } elseif ($editionNumber -ge 69) { 72 } elseif ($editionNumber -ge 68) { 67 } elseif ($editionNumber -ge 50) { 59 } elseif ($editionNumber -ge 49) { 56 } else { 53 }
+        $selectionChecks.task_count = if ($editionNumber -ge 76) { 243 } elseif ($editionNumber -ge 74) { 101 } elseif ($editionNumber -ge 73) { 92 } elseif ($editionNumber -ge 72) { 87 } elseif ($editionNumber -ge 71) { 82 } elseif ($editionNumber -ge 70) { 77 } elseif ($editionNumber -ge 69) { 72 } elseif ($editionNumber -ge 68) { 67 } elseif ($editionNumber -ge 50) { 59 } elseif ($editionNumber -ge 49) { 56 } else { 53 }
         $selectionChecks.task_coverage_records = $taskCoverage.Count
         $selectionChecks.missing_task_coverage_paths = $missingTaskCoverage.Count
         $selectionChecks.extra_task_coverage_paths = $extraTaskCoverage.Count
@@ -1170,6 +1197,15 @@ if ($editionNumber -ge 74) {
     Add-ProofSource $roadmapWave5Supplement
     $selectionDocuments.Add($roadmapWave5Supplement)
     Add-ProofSource $roadmapWave5Tasks
+}
+if ($editionNumber -ge 76) {
+    Add-ProofSource $collectionWave1Supplement
+    $selectionDocuments.Add($collectionWave1Supplement)
+    Add-ProofSource $collectionWave1Tasks
+    Add-ProofSource $atlasIndex
+    foreach ($guide in (Get-NumberedSelections $atlasIndex)) {
+        Add-ProofSource $guide.path
+    }
 }
 if ($editionNumber -ge 3) {
     Add-ProofSource $factorForgeTasks
@@ -1370,13 +1406,19 @@ $quickstartHeading = $headingBySource[$quickstart]
 $sourceCommit = (git -C $workspace rev-parse HEAD).Trim()
 $sourceCommitShort = $sourceCommit.Substring(0, 8)
 $sourceCommitDate = (git -C $workspace show -s --format=%cs HEAD).Trim()
-$rootPublicationStatus = if ($editionNumber -ge 66) {
+$rootPublicationStatus = if ($editionNumber -ge 76) {
+    "Edition <a href=`"manifest.json`">$Edition · source $sourceCommitShort</a> · internal candidate · reader outcomes pending · software under MIT"
+}
+elseif ($editionNumber -ge 66) {
     "Edition <a href=`"manifest.json`">$Edition</a> · internally validated projection, not reader-outcome evidence · <a href=`"https://github.com/giodl73-repo/$repositoryName/tree/$sourceCommit`">source $sourceCommitShort</a> · <a href=`"https://github.com/giodl73-repo/$repositoryName/blob/main/LICENSE`">software: MIT</a>"
 }
 else {
     "Internal deterministic simulation · not reader evidence or preview-01"
 }
-$nestedPublicationStatus = if ($editionNumber -ge 66) {
+$nestedPublicationStatus = if ($editionNumber -ge 76) {
+    $rootPublicationStatus.Replace('href="manifest.json"', 'href="../manifest.json"')
+}
+elseif ($editionNumber -ge 66) {
     "Edition <a href=`"../manifest.json`">$Edition</a> · internally validated projection, not reader-outcome evidence · <a href=`"https://github.com/giodl73-repo/$repositoryName/tree/$sourceCommit`">source $sourceCommitShort</a> · <a href=`"https://github.com/giodl73-repo/$repositoryName/blob/main/LICENSE`">software: MIT</a>"
 }
 else {
@@ -1400,6 +1442,15 @@ for ($index = $sources.Count - 1; $index -ge 0; $index--) {
 
     $segment = $htmlText.Substring($start, $end - $start)
     $currentDirectory = Split-Path $sources[$index]
+    if ($laterEntries.Count -gt 0 -and (Split-Path $sources[$index] -Leaf) -eq "LEXICON-CATALOG.md") {
+        # The generated v4 catalog also lists the later collection. Prevent
+        # future entries from leaking into an earlier edition as remote links.
+        $segment = [regex]::Replace($segment, '(?s)<li><a href="entries/([a-z0-9-]+)\.md">.*?</li>\s*', {
+            param($row)
+            if ($laterEntries.Contains($row.Groups[1].Value)) { return "" }
+            return $row.Value
+        })
+    }
     $segment = [regex]::Replace(
         $segment,
         'href="([^"#?]+\.md)(#[^"]*)?"',
@@ -1574,6 +1625,9 @@ if ($editionNumber -ge 4) {
         if ($editionNumber -ge 74) {
             Get-NumberedSelections $roadmapWave5Supplement
         }
+        if ($editionNumber -ge 76) {
+            Get-NumberedSelections $collectionWave1Supplement
+        }
     )
     if ($editionNumber -ge 67) {
         $selectionRenames = @{
@@ -1620,7 +1674,10 @@ if ($editionNumber -ge 4) {
         }
     }
     $guideSelections = @(Get-GuideSelections)
-    $expectedGuideCount = if ($editionNumber -ge 30) {
+    $expectedGuideCount = if ($editionNumber -ge 76) {
+        41
+    }
+    elseif ($editionNumber -ge 30) {
         10
     }
     elseif ($editionNumber -ge 29) {
@@ -1644,7 +1701,7 @@ if ($editionNumber -ge 4) {
     else {
         2
     }
-    $expectedNumberedCount = if ($editionNumber -ge 74) { 260 } elseif ($editionNumber -ge 73) { 251 } elseif ($editionNumber -ge 72) { 246 } elseif ($editionNumber -ge 71) { 240 } elseif ($editionNumber -ge 70) { 234 } elseif ($editionNumber -ge 69) { 228 } elseif ($editionNumber -ge 68) { 218 } elseif ($editionNumber -ge 50) { 181 } elseif ($editionNumber -ge 49) { 178 } else { 175 }
+    $expectedNumberedCount = if ($editionNumber -ge 76) { 402 } elseif ($editionNumber -ge 74) { 260 } elseif ($editionNumber -ge 73) { 251 } elseif ($editionNumber -ge 72) { 246 } elseif ($editionNumber -ge 71) { 240 } elseif ($editionNumber -ge 70) { 234 } elseif ($editionNumber -ge 69) { 228 } elseif ($editionNumber -ge 68) { 218 } elseif ($editionNumber -ge 50) { 181 } elseif ($editionNumber -ge 49) { 178 } else { 175 }
     if ($numberedSelections.Count -ne $expectedNumberedCount -or $guideSelections.Count -ne $expectedGuideCount) {
         throw "Search selection mismatch: numbered=$($numberedSelections.Count) guides=$($guideSelections.Count)"
     }
@@ -1675,6 +1732,13 @@ if ($editionNumber -ge 4) {
 
         $relativePath = [System.IO.Path]::GetRelativePath($workspace, $selection.path).Replace("\", "/")
         $markdown = Get-Content -LiteralPath $selection.path -Raw
+        if ($laterEntries.Count -gt 0 -and $relativePath -eq "tables/LEXICON-CATALOG.md") {
+            $markdown = [regex]::Replace($markdown, '(?m)^- \[[^\]]+\]\(entries/([a-z0-9-]+)\.md\).*?\r?\n', {
+                param($row)
+                if ($laterEntries.Contains($row.Groups[1].Value)) { return "" }
+                return $row.Value
+            })
+        }
         if ($editionNumber -lt 41 -and
             $relativePath -eq "tables/primes/subject-object-relationship.md") {
             $markdown = [regex]::Replace(
@@ -1706,6 +1770,7 @@ if ($editionNumber -ge 4) {
                 "composites" { "composite" }
                 "primes" { "prime" }
                 "guides" { "guide" }
+                "atlas" { "guide" }
                 default { $directoryKind.TrimEnd('s') }
             }
             $derivedDomain = switch ($derivedKind) {
@@ -2067,7 +2132,7 @@ if ($editionNumber -ge 6) {
     foreach ($record in $searchRecords) {
         [void]$selectedSearchPaths.Add($record.path)
     }
-    $bindingText = Get-Content -LiteralPath $contextBindings -Raw
+    $bindingText = (Get-Content -LiteralPath $contextBindings -Raw).Replace("`r`n", "`n")
     $bindingMatches = [regex]::Matches(
         $bindingText,
         '(?m)^\| \[([^\]]+)\]\(([^)]+\.md)\) \| `([^`]+)` \| ([^|]+) \|$'
@@ -2282,6 +2347,21 @@ if ($editionNumber -ge 7) {
     }
 
     $siteIndex = Join-Path $output "index.html"
+    if ($editionNumber -ge 76) {
+        $siteAtlas = Join-Path $output "atlas.html"
+        $atlasLedger = Get-Content -LiteralPath (Join-Path $workspace "guides/atlas/ledger.json") -Raw | ConvertFrom-Json -Depth 25
+        $atlasBySource = @{}
+        foreach ($recipe in $atlasLedger.guides) {
+            $atlasBySource["guides/atlas/$($recipe.id).md"] = $recipe.cases
+            foreach ($case in $recipe.cases) {
+                $owners = @($case.senses | ForEach-Object { ($_ -split "/")[0].Substring("sense:".Length) } | Sort-Object -Unique)
+                foreach ($owner in $owners) {
+                    if (-not $canonicalEntryPathById.ContainsKey($owner)) { throw "Unknown Atlas owner $owner" }
+                    $atlasBySource[$canonicalEntryPathById[$owner]] += @($case)
+                }
+            }
+        }
+    }
     $siteCompose = if ($editionNumber -ge 16) { Join-Path $output "compose.html" } else { $null }
     $siteTablesIndex = if ($editionNumber -ge 35) { Join-Path $output "tables.html" } else { $null }
     $siteReader = if ($editionNumber -ge 36) { Join-Path $output "reader.html" } else { $null }
@@ -2473,6 +2553,9 @@ if ($editionNumber -ge 7) {
     if ($editionNumber -ge 74) {
         $selectedSiteChapters += @(Get-SiteChapterSelections $roadmapWave5Supplement)
     }
+    if ($editionNumber -ge 76) {
+        $selectedSiteChapters += @(Get-SiteChapterSelections $collectionWave1Supplement)
+    }
     if ($editionNumber -ge 66) {
         foreach ($chapter in $selectedSiteChapters) {
             $chapter.paths = @($chapter.paths | ForEach-Object {
@@ -2527,7 +2610,7 @@ if ($editionNumber -ge 7) {
             $chapterBySearchPath[$chapterRelativePath] = $chapter
         }
     }
-    $expectedSiteChapterCount = if ($editionNumber -ge 74) { 27 } elseif ($editionNumber -ge 73) { 26 } elseif ($editionNumber -ge 72) { 25 } elseif ($editionNumber -ge 71) { 24 } elseif ($editionNumber -ge 70) { 23 } elseif ($editionNumber -ge 69) { 22 } elseif ($editionNumber -ge 68) { 21 } elseif ($editionNumber -ge 50) { 20 } elseif ($editionNumber -ge 49) { 19 } else { 18 }
+    $expectedSiteChapterCount = if ($editionNumber -ge 76) { 37 } elseif ($editionNumber -ge 74) { 27 } elseif ($editionNumber -ge 73) { 26 } elseif ($editionNumber -ge 72) { 25 } elseif ($editionNumber -ge 71) { 24 } elseif ($editionNumber -ge 70) { 23 } elseif ($editionNumber -ge 69) { 22 } elseif ($editionNumber -ge 68) { 21 } elseif ($editionNumber -ge 50) { 20 } elseif ($editionNumber -ge 49) { 19 } else { 18 }
     if ($siteChapters.Count -ne $expectedSiteChapterCount -or $chapterBySearchPath.Count -ne $searchRecords.Count) {
         throw "Site chapter coverage mismatch: chapters=$($siteChapters.Count) records=$($chapterBySearchPath.Count)"
     }
@@ -3865,9 +3948,11 @@ $(if ($formariumIdentityPreview) { '<p><strong>Public feedback name for Factoriu
     $nestedTablesIndexNav = if ($editionNumber -ge 35) { '<a href="../tables.html">Index</a>' } else { '' }
     $homePointerNav = if ($editionNumber -ge 66) { '<a href="terms.html">Pointers</a>' } elseif ($editionNumber -ge 52) { '<a href="terms.html">Terms</a>' } else { '' }
     $nestedPointerNav = if ($editionNumber -ge 66) { '<a href="../terms.html">Pointers</a>' } elseif ($editionNumber -ge 52) { '<a href="../terms.html">Terms</a>' } else { '' }
-    $homeStableNav = '<a href="tables.html">Tables</a><a href="reader.html">Reader</a><a href="compose.html">Work with a question</a><a href="#search">Search</a><a href="#contents">Contents</a>'
-    $rootStableNav = '<a href="tables.html">Tables</a><a href="reader.html">Reader</a><a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>'
-    $nestedStableNav = '<a href="../tables.html">Tables</a><a href="../reader.html">Reader</a><a href="../compose.html">Work with a question</a><a href="../index.html#search">Search</a><a href="../index.html#contents">Contents</a>'
+    $atlasRouteNav = if ($editionNumber -ge 76) { '<a href="atlas.html">Atlas</a>' } else { '' }
+    $atlasNestedNav = if ($editionNumber -ge 76) { '<a href="../atlas.html">Atlas</a>' } else { '' }
+    $homeStableNav = '<a href="tables.html">Tables</a><a href="reader.html">Reader</a>' + $atlasRouteNav + '<a href="compose.html">Work with a question</a><a href="#search">Search</a><a href="#contents">Contents</a>'
+    $rootStableNav = '<a href="tables.html">Tables</a><a href="reader.html">Reader</a>' + $atlasRouteNav + '<a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>'
+    $nestedStableNav = '<a href="../tables.html">Tables</a><a href="../reader.html">Reader</a>' + $atlasNestedNav + '<a href="../compose.html">Work with a question</a><a href="../index.html#search">Search</a><a href="../index.html#contents">Contents</a>'
     $homeSections = "$intentSection$librarySection$candidateSection$problemSection$compositionSection"
     $homeTail = @"
 <section id="start" class="site-start" aria-labelledby="site-start-heading">
@@ -4084,7 +4169,7 @@ $identityPreviewStyle
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="site-header__inner">
 <a class="site-brand" href="index.html">$siteBrand</a>
-<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html" aria-current="page">Tables</a><a href="reader.html">Reader</a><a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="tables.html" aria-current="page">Tables</a><a href="' + $(if ($editionNumber -ge 36) { 'reader.html' } else { 'index.html#reader' }) + '">Reader</a>' + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $quickstartPage + '">Quickstart</a>' })</nav>
+<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html" aria-current="page">Tables</a><a href="reader.html">Reader</a>' + $atlasRouteNav + '<a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="tables.html" aria-current="page">Tables</a><a href="' + $(if ($editionNumber -ge 36) { 'reader.html' } else { 'index.html#reader' }) + '">Reader</a>' + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $quickstartPage + '">Quickstart</a>' })</nav>
 </div></header>$identityPreviewBanner
 <main id="main-content" class="site-main tables-index">
 <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">$publicationName</a> / Tables A-Z</nav>
@@ -4512,6 +4597,9 @@ $dictionaryBookTableItems
             "<a class=`"reader-route__primary`" href=`"$candidateQuickstartPage`">Start with the quickstart</a>"
         }
 
+        if ($editionNumber -ge 76) {
+            $readerPrimaryActions += '<a href="atlas.html">Explore 100 worked cases</a>'
+        }
         $readerRouteHtml = @"
 <!doctype html>
 <html lang="en">
@@ -4527,7 +4615,7 @@ $identityPreviewStyle
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="site-header__inner">
 <a class="site-brand" href="index.html">$siteBrand</a>
-<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html">Tables</a><a href="reader.html" aria-current="page">Reader</a><a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="tables.html">Tables</a><a href="reader.html" aria-current="page">Reader</a>' + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $candidateQuickstartPage + '">Quickstart</a>' })</nav>
+<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html">Tables</a><a href="reader.html" aria-current="page">Reader</a>' + $atlasRouteNav + '<a href="compose.html">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="tables.html">Tables</a><a href="reader.html" aria-current="page">Reader</a>' + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $candidateQuickstartPage + '">Quickstart</a>' })</nav>
 </div></header>$identityPreviewBanner
 <main id="main-content" class="site-main reader-route">
 <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">$publicationName</a> / Reader</nav>
@@ -4571,7 +4659,7 @@ $identityPreviewStyle
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="site-header"><div class="site-header__inner">
 <a class="site-brand" href="index.html">$siteBrand</a>
-<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html">Tables</a><a href="reader.html">Reader</a><a href="compose.html" aria-current="page">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="index.html#problems">Problems</a><a href="compose.html" aria-current="page">Compose</a><a href="index.html#compose">Traces</a>' + $homeTablesIndexNav + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $quickstartPage + '">Quickstart</a>' })</nav>
+<nav class="site-nav" aria-label="Primary">$(if ($editionNumber -ge 66) { '<a href="tables.html">Tables</a><a href="reader.html">Reader</a>' + $atlasRouteNav + '<a href="compose.html" aria-current="page">Work with a question</a><a href="index.html#search">Search</a><a href="index.html#contents">Contents</a>' } else { '<a href="index.html#problems">Problems</a>' + $atlasRouteNav + '<a href="compose.html" aria-current="page">Compose</a><a href="index.html#compose">Traces</a>' + $homeTablesIndexNav + $homePointerNav + '<a href="index.html#search">Search</a><a href="index.html#contents">Contents</a><a href="' + $quickstartPage + '">Quickstart</a>' })</nav>
 </div></header>$identityPreviewBanner
 <main id="main-content" class="site-main lab-main">
 <nav class="site-breadcrumbs" aria-label="Breadcrumb"><a href="index.html">$publicationName</a> / Bounded Composition Lab</nav>
@@ -5355,6 +5443,20 @@ $connectionList
 "@
         }
 
+        $atlasLinks = ""
+        if ($editionNumber -ge 76 -and $atlasBySource.ContainsKey($relativeSource)) {
+            $caseLinks = foreach ($case in $atlasBySource[$relativeSource]) {
+                $question = [System.Net.WebUtility]::HtmlEncode($case.question)
+                "<li><a href=`"../atlas.html#$($case.id)`">$question</a></li>"
+            }
+            $atlasLinks = "<aside class=`"table-navigator`" data-atlas-cases><strong>Worked cases in Lexicon Atlas</strong><ul>$($caseLinks -join '')</ul></aside>"
+        }
+        elseif ($editionNumber -ge 76 -and $relativeSource -eq "guides/INDEX.md") {
+            $atlasLinks = '<p><a href="../atlas.html">Explore the 30 Atlas recipes and 100 worked cases</a></p>'
+        }
+        elseif ($editionNumber -ge 76 -and $relativeSource -eq "guides/atlas/INDEX.md") {
+            $atlasLinks = '<p><a href="../atlas.html">Compare the evidence in Lexicon Atlas</a></p>'
+        }
         $pageHtml = @"
 <!doctype html>
 <html lang="en">
@@ -5380,7 +5482,7 @@ $identityPreviewStyle
     }
 ) / $encodedPageTitle</nav>
 $readerControls
-$readerSequenceHtml<main id="main-content" class="site-entry" data-source-path="$encodedSource">$tableNavigatorHtml$factorFocusHtml$segment</main>
+$readerSequenceHtml<main id="main-content" class="site-entry" data-source-path="$encodedSource">$tableNavigatorHtml$factorFocusHtml$atlasLinks$segment</main>
 $dictionarySequenceHtml$pagination
 </div>
 <footer class="site-footer">Canonical source: $encodedSource · $(if ($Edition -eq 'sim-66') { $nestedPublicationStatus } else { 'simulation projection' })$contentLicenseNotice</footer>
@@ -5579,6 +5681,11 @@ $identityPreviewStyle
     if ($editionNumber -ge 66) {
         $expectedAssetNames += "dictionary-stream.js"
     }
+    if ($editionNumber -ge 76) {
+        & node (Join-Path $workspace "tools/render_lexicon_atlas.js") $output
+        if ($LASTEXITCODE -ne 0) { throw "Atlas rendering or trace receipt validation failed" }
+        $expectedAssetNames += @("atlas.js", "atlas.css")
+    }
     $actualAssetFiles = @(Get-ChildItem -LiteralPath $siteAssetDirectory -File)
     $unexpectedAssetNames = @($actualAssetFiles.Name | Where-Object { $_ -notin $expectedAssetNames })
     $missingAssetNames = @($expectedAssetNames | Where-Object { $_ -notin $actualAssetFiles.Name })
@@ -5595,6 +5702,7 @@ $identityPreviewStyle
         @(if ($editionNumber -ge 66) { $siteDictionaryStream }) +
         @(if ($editionNumber -ge 66) { $siteDictionaryBook }) +
         @(if ($editionNumber -ge 16) { $siteCompose }) +
+        @(if ($editionNumber -ge 76) { $siteAtlas }) +
         @($actualChapterFiles | ForEach-Object { $_.FullName }) +
         @($actualEntryFiles | ForEach-Object { $_.FullName }) +
         @($actualPointerFiles | ForEach-Object { $_.FullName })
@@ -5747,10 +5855,15 @@ $identityPreviewStyle
         @(if ($editionNumber -ge 36) { $siteReader }) +
         @(if ($editionNumber -ge 52) { $sitePointerIndex }) +
         @(if ($editionNumber -ge 16) { $siteCompose }) +
+        @(if ($editionNumber -ge 76) { $siteAtlas }) +
         @(Get-ChildItem -LiteralPath $siteChapterDirectory -File | ForEach-Object { $_.FullName }) +
         @(Get-ChildItem -LiteralPath $siteEntryDirectory -File | ForEach-Object { $_.FullName }) +
         @(if ($editionNumber -ge 52) { Get-ChildItem -LiteralPath $sitePointerDirectory -File | ForEach-Object { $_.FullName } }) +
         @(Get-ChildItem -LiteralPath $siteAssetDirectory -File | ForEach-Object { $_.FullName })
+    if ($editionNumber -ge 76) {
+        # Include both continuous reading surfaces and every checked site page.
+        $siteOutputFiles = $siteHtmlFiles + @($actualAssetFiles.FullName)
+    }
     $siteFileRecords = foreach ($siteOutputFile in $siteOutputFiles | Sort-Object) {
         [ordered]@{
             path = [System.IO.Path]::GetRelativePath($output, $siteOutputFile).Replace("\", "/")
@@ -5780,6 +5893,14 @@ $identityPreviewStyle
         canonical_content_authority = "repository Markdown and reference metadata"
         execution = "multi-page static files; no server"
         identity = $siteIdentity
+    }
+    if ($editionNumber -ge 76) {
+        $siteChecks.atlas_pages = 1
+        $siteChecks.atlas_recipes = $atlasLedger.counts.recipes
+        $siteChecks.atlas_cases = $atlasLedger.counts.cases
+        $siteChecks.atlas_traces = $atlasLedger.counts.traces
+        $siteChecks.atlas_entries_used = $atlasLedger.counts.entriesUsed
+        $siteChecks.atlas_ledger_sha256 = (Get-FileHash -LiteralPath (Join-Path $workspace "guides/atlas/ledger.json") -Algorithm SHA256).Hash.ToLowerInvariant()
     }
     if ($editionNumber -ge 30) {
         $siteChecks.candidate_start_targets = $candidateStartTargets
@@ -5888,11 +6009,11 @@ $identityPreviewStyle
         $siteChecks.table_family_contents_semantics = "exact-publication-ownership-only"
     }
     if ($editionNumber -ge 35) {
-        $expectedCanonicalCount = if ($editionNumber -ge 74) { 133 } elseif ($editionNumber -ge 73) { 124 } elseif ($editionNumber -ge 72) { 119 } elseif ($editionNumber -ge 71) { 113 } elseif ($editionNumber -ge 70) { 107 } elseif ($editionNumber -ge 69) { 101 } elseif ($editionNumber -ge 68) { 91 } elseif ($editionNumber -ge 49) { 54 } else { 53 }
+        $expectedCanonicalCount = if ($editionNumber -ge 76) { 275 } elseif ($editionNumber -ge 74) { 133 } elseif ($editionNumber -ge 73) { 124 } elseif ($editionNumber -ge 72) { 119 } elseif ($editionNumber -ge 71) { 113 } elseif ($editionNumber -ge 70) { 107 } elseif ($editionNumber -ge 69) { 101 } elseif ($editionNumber -ge 68) { 91 } elseif ($editionNumber -ge 49) { 54 } else { 53 }
         $expectedOwnedViewCount = if ($editionNumber -ge 50) { 100 } elseif ($editionNumber -ge 49) { 97 } else { 95 }
         if ($tablesIndexCanonicalCount -ne $expectedCanonicalCount -or
             $tablesIndexCuratedCount -ne 27 -or
-            $tablesIndexLetterCount -ne $(if ($editionNumber -ge 72) { 20 } elseif ($editionNumber -ge 70) { 19 } elseif ($editionNumber -ge 69) { 18 } else { 17 }) -or
+            $tablesIndexLetterCount -ne $(if ($editionNumber -ge 76) { 22 } elseif ($editionNumber -ge 72) { 20 } elseif ($editionNumber -ge 70) { 19 } elseif ($editionNumber -ge 69) { 18 } else { 17 }) -or
             $tablesIndexOwnedViewCount -ne $expectedOwnedViewCount) {
             throw "Tables alphabetical index mismatch: canonical=$tablesIndexCanonicalCount curated=$tablesIndexCuratedCount letters=$tablesIndexLetterCount views=$tablesIndexOwnedViewCount"
         }
@@ -6142,7 +6263,8 @@ if ($editionNumber -ge 7) {
     $manifestRecord.output.site_index_sha256 = (Get-FileHash -LiteralPath $siteIndex -Algorithm SHA256).Hash.ToLowerInvariant()
     $manifestRecord.output.site_identity = $siteChecks.identity
     $compositionLabPageCount = if ($editionNumber -ge 16) { $siteChecks.composition_lab_pages } else { 0 }
-    $manifestRecord.output.site_file_count = 1 + $compositionLabPageCount + $siteChecks.chapter_pages + $siteChecks.source_pages + $siteAssets.Count
+    $manifestRecord.output.site_file_count = if ($editionNumber -ge 76) { $siteFileRecords.Count }
+    else { 1 + $compositionLabPageCount + $siteChecks.chapter_pages + $siteChecks.source_pages + $siteAssets.Count }
 }
 
 $manifestRecord | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifest -Encoding utf8
@@ -6179,7 +6301,9 @@ if ($editionNumber -ge 7) {
     $dictionaryExtraPageCount = if ($editionNumber -ge 66) {
         $siteChecks.dictionary_stream_pages + $siteChecks.dictionary_book_pages
     } else { 0 }
-    Write-Output "site_pages=$($siteChecks.source_pages + $siteChecks.chapter_pages + $compositionLabPageCount + $tablesIndexPageCount + $readerRoutePageCount + $dictionaryExtraPageCount + 1)"
+    $reportedPages = if ($editionNumber -ge 76) { $siteHtmlFiles.Count }
+    else { $siteChecks.source_pages + $siteChecks.chapter_pages + $compositionLabPageCount + $tablesIndexPageCount + $readerRoutePageCount + $dictionaryExtraPageCount + 1 }
+    Write-Output "site_pages=$reportedPages"
     Write-Output "site_chapters=$($siteChecks.chapter_pages)"
     Write-Output "site_chapter_subsections=$($siteChecks.chapter_subsections)"
     Write-Output "site_entry_pages=$($siteChecks.indexed_entry_pages)"

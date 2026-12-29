@@ -43,7 +43,7 @@ assert.equal(
   "round-two analysis source drift",
 );
 const canonical = records.filter((record) => record.recordClass === "canonical-entry");
-assert.equal(canonical.length, 133);
+assert.equal(canonical.length, edition === "sim-76" ? 275 : 133);
 const recordByOwner = new Map(canonical.map((record) => [path.basename(record.path, ".md"), record]));
 
 for (const task of tasks.tasks) {
@@ -54,4 +54,4 @@ for (const task of tasks.tasks) {
   assert.ok(rankedOwners.has(task.primary_owner), `${task.id}: primary owner outside first 20 results`);
 }
 
-console.log(`OK ordinary_language_tasks=18 edition=${edition} canonical=133 primary_owner_top20=18 round_two=frozen external_observations=0`);
+console.log(`OK ordinary_language_tasks=18 edition=${edition} canonical=${canonical.length} primary_owner_top20=18 round_two=frozen external_observations=0`);

@@ -108,11 +108,11 @@ for (const admission of admissions.entries) {
   }
 }
 
-assert.equal((reference.match(/^entry /gm) || []).length, 133);
-assert.equal((reference.match(/^sense /gm) || []).length, 846);
-assert.equal((reference.match(/^factor /gm) || []).length, 1419);
+assert.equal((reference.match(/^entry /gm) || []).length, 275);
+assert.equal((reference.match(/^sense /gm) || []).length, 1556);
+assert.equal((reference.match(/^factor /gm) || []).length, 2129);
 assert.equal((reference.match(/^view /gm) || []).length, 100);
-assert.equal((assurance.match(/^review entry:/gm) || []).length, 133);
+assert.equal((assurance.match(/^review entry:/gm) || []).length, 275);
 
 const pointerAdmissions = JSON.parse(
   read("reference/lexicon-pointer-admissions-v2.json"),
@@ -140,5 +140,5 @@ for (const pointer of pointerAdmissions.pointers) {
 }
 
 console.log(
-  `OK admissions=37 entries=133 senses=846 factors=1419 views=100 pointers=270 reference=${sha256(reference)}`,
+  `OK admissions=37 entries=275 senses=1556 factors=2129 views=100 pointers=270 reference=${sha256(reference)}`,
 );

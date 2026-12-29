@@ -1,0 +1,72 @@
+{
+  "schema": "lexicon.atlas-collection.v1",
+  "name": "Lexicon Atlas",
+  "wave": 1,
+  "sections": [
+    {
+      "title": "Evidence and records",
+      "guides": [
+        "who-is-counted",
+        "retrieve-the-right-record",
+        "independent-witnesses"
+      ]
+    },
+    {
+      "title": "Belief and practice",
+      "guides": [
+        "binding-teaching",
+        "recognition-and-office",
+        "observance-window",
+        "dedication-and-use",
+        "trace-a-transfer"
+      ]
+    },
+    {
+      "title": "Institutions and language",
+      "guides": [
+        "follow-the-decision",
+        "same-counting-rule",
+        "context-of-an-utterance"
+      ]
+    },
+    {
+      "title": "Measurement and services",
+      "guides": [
+        "controlled-variation",
+        "indicator-and-baseline",
+        "binding-capacity",
+        "verify-the-endpoint"
+      ]
+    },
+    {
+      "title": "Making and performing",
+      "guides": [
+        "credit-the-right-role",
+        "object-or-copy",
+        "experience-at-the-site",
+        "test-a-design-claim",
+        "allowed-variation"
+      ]
+    },
+    {
+      "title": "Stories and readers",
+      "guides": [
+        "voice-and-access",
+        "order-of-events",
+        "recognize-a-pattern",
+        "locate-the-reading",
+        "which-public"
+      ]
+    },
+    {
+      "title": "Time and place",
+      "guides": [
+        "bound-an-episode",
+        "reason-from-silence",
+        "test-the-rival-cause",
+        "compare-changing-boundaries",
+        "map-the-reach"
+      ]
+    }
+  ]
+}

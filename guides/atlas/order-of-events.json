@@ -1,0 +1,170 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "order-of-events",
+    "title": "Does the cut establish what happened first?",
+    "reader": "A reader reconstructing a sequence from a novel, serial or film.",
+    "method": "Define a single clock for the events under comparison. Confirm both marks belong to it. Test a strict precedence claim on that clock, then compare the result with the order of disclosure.",
+    "limit": "A cut or chapter break controls when a reader learns something. Event order alone cannot establish cause or settle a character’s motive. The numeric marks here are positions on a local timeline.",
+    "checks": [
+      {
+        "id": "clock",
+        "operation": "same",
+        "observed": "Scale of the first mark",
+        "criterion": "Scale of the second mark",
+        "senses": [
+          "sense:image-montage/production-chronology",
+          "sense:serialization/publication-installment",
+          "sense:setting-storyworld/storyworld-rule"
+        ]
+      },
+      {
+        "id": "precedence",
+        "operation": "before",
+        "observed": "Proposed earlier event",
+        "criterion": "Proposed later event",
+        "unit": "positions on the named clock",
+        "senses": [
+          "sense:characterization/character-development",
+          "sense:image-montage/edit-sequence",
+          "sense:narrative-time/story-chronology"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "late-confession",
+      "question": "Did the confession precede the arrest?",
+      "observations": "The serial prints the confession in installment 3 and the arrest in installment 4. A later chapter dates the arrest to story day 4. The only number beside the confession is its installment number.",
+      "proposal": "The confession prompted the arrest.",
+      "rival": "A flash-forward revealed a later confession early.",
+      "inputs": {
+        "clock": {
+          "sense": "sense:serialization/publication-installment",
+          "observed": "installment",
+          "criterion": "story day",
+          "reason": "The two matching numerals could belong to different sequences."
+        },
+        "precedence": {
+          "sense": "sense:narrative-time/story-chronology",
+          "observed": 3,
+          "criterion": 4,
+          "reason": "Compare day numbers only after the clocks match."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:plot-function/narrative-disclosure",
+          "reason": "Early disclosure can be a plot device even when the event comes later."
+        },
+        {
+          "sense": "sense:temporal-organization/time-instant",
+          "reason": "An event’s position within story time must be recovered separately from its release date."
+        }
+      ],
+      "judgment": "Three is less than four, but the units differ. Recover a story date before asserting precedence.",
+      "revision": {
+        "check": "clock",
+        "field": "observed",
+        "value": "story day",
+        "evidence": "A dated letter places the confession on story day 3, independently of its installment number.",
+        "judgment": "Day 3 precedes day 4. The timing permits the proposed cause, but only a link to the arresting officer would explain the arrest."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "retained-option",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "reverse-reaction",
+      "question": "Was the crowd filmed reacting to the flash?",
+      "observations": "The film cuts from a flash to cheering. Synchronized production logs put the flash at second 42 and the crowd shot at second 39 of the same take.",
+      "proposal": "The crowd reacted to that flash.",
+      "rival": "The editor made an earlier cheer read as a response.",
+      "inputs": {
+        "clock": {
+          "sense": "sense:image-montage/production-chronology",
+          "observed": "take seconds",
+          "criterion": "take seconds",
+          "reason": "A common timecode allows order to be tested."
+        },
+        "precedence": {
+          "sense": "sense:image-montage/edit-sequence",
+          "observed": 42,
+          "criterion": 39,
+          "reason": "Screen order is the hypothesis to check against the logs."
+        }
+      },
+      "judgment": "The logged cheer came first. The cut creates an impression that the production order does not support.",
+      "revision": {
+        "check": "precedence",
+        "field": "observed",
+        "value": 35,
+        "evidence": "A corrected timecode places the flash at second 35.",
+        "judgment": "The flash could now precede the reaction. Sound or a wider shot could test what the crowd actually saw."
+      },
+      "context": [
+        {
+          "sense": "sense:causal-reasoning/causal-attribution",
+          "reason": "A causal attribution to the flash requires a possible order and a route by which it reached the crowd."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "retained-option",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "locked-garden",
+      "question": "Did the gardener change her mind before the midnight gate closure?",
+      "observations": "The storyworld locks the garden at tick 12. The narrator reveals the gardener’s decision in the final paragraph through a note. The note’s writing time is unreadable. The story says the note records the moment of decision.",
+      "proposal": "The note strictly precedes the gate’s closure.",
+      "rival": "The decision came after the gate closed.",
+      "inputs": {
+        "clock": {
+          "sense": "sense:setting-storyworld/storyworld-rule",
+          "observed": "garden ticks",
+          "criterion": "garden ticks",
+          "reason": "The garden clock governs both actions."
+        },
+        "precedence": {
+          "sense": "sense:characterization/character-development",
+          "observed": null,
+          "criterion": 12,
+          "reason": "The timing affects what can be inferred about the change of mind."
+        }
+      },
+      "judgment": "Late disclosure does not date the choice. Seek the note’s tick mark.",
+      "revision": {
+        "check": "precedence",
+        "field": "observed",
+        "value": 12,
+        "evidence": "A clean impression dates the note to tick 12 itself.",
+        "judgment": "The two marks coincide. Strict precedence fails, and a finer ordering rule would be needed to tell whether any opportunity remained."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

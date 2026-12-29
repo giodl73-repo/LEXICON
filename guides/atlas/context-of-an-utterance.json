@@ -1,0 +1,233 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "context-of-an-utterance",
+    "title": "Which context changes the reading?",
+    "reader": "A transcript editor testing an interpretation against the original exchange.",
+    "method": "Identify the speaker, audience and span of the utterance. Write down the cues the proposed reading needs. Revisit the recording with one cue masked, restored or assigned to a different span.",
+    "limit": "All cues are stipulated within these fictional exchanges. A gloss can erase timing, and an inferred intention should remain open where several readings survive.",
+    "checks": [
+      {
+        "id": "anchor",
+        "operation": "same",
+        "observed": "Context supplying the cue",
+        "criterion": "Context of the claim",
+        "senses": [
+          "sense:bilingual-repertoire/audience-design",
+          "sense:deixis/temporal-deixis",
+          "sense:implicature-presupposition/asserted-content",
+          "sense:signed-language-simultaneity/marker-scope"
+        ]
+      },
+      {
+        "id": "cues",
+        "operation": "covers",
+        "observed": "Available contextual cues",
+        "criterion": "Cues required for this reading",
+        "senses": [
+          "sense:bilingual-repertoire/code-switching",
+          "sense:deixis/shifted-deixis",
+          "sense:implicature-presupposition/cancellation-test",
+          "sense:signed-language-simultaneity/simultaneous-expression"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "posted-tomorrow",
+      "question": "Did the notice promise delivery on Wednesday?",
+      "observations": "A Tuesday repost says delivery tomorrow. The quoted speaker recorded the original on Monday. A transcript includes the full promise and the date of recording.",
+      "proposal": "The promise under consideration points to Wednesday.",
+      "rival": "The promise under consideration points to Tuesday.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:deixis/temporal-deixis",
+          "observed": "Monday",
+          "criterion": "Tuesday",
+          "reason": "The speech event supplies the day from which tomorrow is counted."
+        },
+        "cues": {
+          "sense": "sense:deixis/shifted-deixis",
+          "observed": [
+            "recording date",
+            "full promise"
+          ],
+          "criterion": [
+            "recording date",
+            "full promise"
+          ],
+          "reason": "A direct quotation may preserve its original temporal center."
+        }
+      },
+      "judgment": "For the quoted promise, count from Monday. Seek evidence of a fresh commitment before moving the date.",
+      "revision": {
+        "check": "anchor",
+        "field": "observed",
+        "value": "Tuesday",
+        "evidence": "A new recording shows the speaker repeating the promise live on Tuesday.",
+        "judgment": "The new Tuesday utterance supports a Wednesday promise. Keep the recordings separate so the earlier one retains its date."
+      },
+      "context": [
+        {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-commissive",
+          "reason": "Repeating the words live can create a new commitment tied to a new occasion."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "signed-question",
+      "question": "Did the question cover the whole sequence or just its last item?",
+      "observations": "The teaching transcript prints three labels in a line. In this session a sustained facial marker spans the questioned material. The clip crops the face until the last item.",
+      "proposal": "The signer questioned the entire sequence.",
+      "rival": "Only the final item was queried.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:signed-language-simultaneity/marker-scope",
+          "observed": "three-item turn",
+          "criterion": "three-item turn",
+          "reason": "The disputed scope belongs to one continuous turn."
+        },
+        "cues": {
+          "sense": "sense:signed-language-simultaneity/simultaneous-expression",
+          "observed": null,
+          "criterion": [
+            "marker at onset",
+            "marker through close"
+          ],
+          "reason": "A linear gloss cannot carry the missing visual timing."
+        }
+      },
+      "judgment": "Leave scope open. Inspect the uncropped simultaneous channels before assigning punctuation.",
+      "revision": {
+        "check": "cues",
+        "field": "observed",
+        "value": [
+          "marker at onset",
+          "marker through close"
+        ],
+        "evidence": "A synchronized second camera shows the continuous marker from the first item through the third.",
+        "judgment": "The session’s stated convention supports whole-sequence scope. Its interpretation depends on this recording and convention."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "some-seats",
+      "question": "Does “some seats remain” exclude the possibility that all are free?",
+      "observations": "In a booking exchange, the clerk reports that some seats remain. The clerk can see the full seating plan. The recording ends at that point.",
+      "proposal": "The clerk implies that some seats are taken.",
+      "rival": "The clerk intentionally leaves open that every seat may be free.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:implicature-presupposition/asserted-content",
+          "observed": "booking turn",
+          "criterion": "booking turn",
+          "reason": "The literal claim is confined to that turn."
+        },
+        "cues": {
+          "sense": "sense:implicature-presupposition/cancellation-test",
+          "observed": [
+            "informed speaker",
+            "no cancellation in excerpt"
+          ],
+          "criterion": [
+            "informed speaker",
+            "no cancellation in excerpt"
+          ],
+          "reason": "The stronger inference is defeasible even when the speaker knows the total."
+        }
+      },
+      "judgment": "The implication is plausible given the visible plan. Even here, do not present it as a guaranteed entailment. Check the rest of the turn.",
+      "revision": {
+        "check": "cues",
+        "field": "observed",
+        "value": [
+          "informed speaker",
+          "explicit cancellation"
+        ],
+        "evidence": "The full turn continues with the clarification that all seats may still be available.",
+        "judgment": "The clarification cancels the implication. The literal claim that seats remain still stands."
+      },
+      "context": [
+        {
+          "sense": "sense:meaning-reference-interpretation-use/use-context",
+          "reason": "How much the clerk is expected to say depends on the conversational purpose."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "changed-audience",
+      "question": "Was the switch of language an effort to include the visitors?",
+      "observations": "During a bilingual tour a guide changed languages just as visitors arrived. Two guides shared the microphone. The transcript identifies the speaker as addressing the visiting party.",
+      "proposal": "The speaker switched for the newcomers.",
+      "rival": "The speaker quoted a familiar local phrase while talking to colleagues.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:bilingual-repertoire/audience-design",
+          "observed": "visiting party",
+          "criterion": "visiting party",
+          "reason": "The addressee matters more than who happened to arrive."
+        },
+        "cues": {
+          "sense": "sense:bilingual-repertoire/code-switching",
+          "observed": [
+            "language switch",
+            "new arrivals"
+          ],
+          "criterion": [
+            "language switch",
+            "new arrivals"
+          ],
+          "reason": "The timing makes audience design a live explanation."
+        }
+      },
+      "judgment": "The switch is consistent with accommodation. A recording of gaze and address could distinguish the two explanations.",
+      "revision": {
+        "check": "anchor",
+        "field": "observed",
+        "value": "colleagues",
+        "evidence": "The video shows the guide turning to the other staff for the entire switch.",
+        "judgment": "The observed addressee weakens the visitor reading. Check the preceding turn for evidence of quotation before adopting the alternative."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

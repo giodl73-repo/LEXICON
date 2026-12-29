@@ -1,0 +1,244 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-changing-boundaries",
+    "title": "What stayed comparable across the boundary?",
+    "reader": "A reader comparing historical maps, institutions or public records across periods.",
+    "method": "Choose an invariant object of comparison. Translate each period’s labels into explicit units or functions. List what the crosswalk retains and keep any unmatched remainder visible. Compare only the part meeting the stated coverage requirement.",
+    "limit": "A name, legal boundary, public memory and physical footprint can change separately. The crosswalk serves the named question. It does not make two historical categories interchangeable.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis of the later record",
+        "criterion": "Basis used for comparison",
+        "senses": [
+          "sense:historical-map/survey-vintage",
+          "sense:institutional-comparison/functional-correspondence",
+          "sense:regionalization/vernacular-region",
+          "sense:territorial-change/constant-geography"
+        ]
+      },
+      {
+        "id": "extent",
+        "operation": "covers",
+        "observed": "Comparable elements",
+        "criterion": "Elements of the proposed comparison",
+        "senses": [
+          "sense:heritage-significance/value-bearing-attribute",
+          "sense:historical-comparison/commensurable-subset",
+          "sense:historical-comparison/retrospective-crosswalk",
+          "sense:map-generalization/feature-selection"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "annexed-harbor",
+      "question": "Did the harbor district double in population?",
+      "observations": "The early harbor return covers two wards and reports 800 people. The later return uses the same name for those wards plus a newly annexed island, totaling 1600. Both old wards still have separate subtotals.",
+      "proposal": "Population doubled in the old district.",
+      "rival": "Annexation may explain most of the apparent increase.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:territorial-change/constant-geography",
+          "observed": "three wards",
+          "criterion": "two original wards",
+          "reason": "A time comparison needs one geography."
+        },
+        "extent": {
+          "sense": "sense:historical-comparison/commensurable-subset",
+          "observed": [
+            "wharf",
+            "basin"
+          ],
+          "criterion": [
+            "wharf",
+            "basin"
+          ],
+          "reason": "Both original wards can be recovered from the later return."
+        }
+      },
+      "judgment": "The published total doubled, but the area grew. Request the two original ward subtotals.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "two original wards",
+        "evidence": "A retabulation drops the island and returns 950 people for the old wards.",
+        "judgment": "The constant-area increase is 150 people, or 18.75% of 800. The other 650 people belong to the added territory."
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/relative-change",
+          "reason": "The denominator for growth on the old territory is its original 800 residents."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "vanishing-inlet",
+      "question": "Did the inlet disappear between the two coastal surveys?",
+      "observations": "The early chart shows an inlet below the ferry. The later chart retains a shoreline and ferry symbols but omits small inlets under its feature-selection rule. Its printed date is later than both surveys.",
+      "proposal": "The coastline changed.",
+      "rival": "The apparent loss may come solely from the later selection rule.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:historical-map/survey-vintage",
+          "observed": "survey date",
+          "criterion": "survey date",
+          "reason": "The comparison uses survey vintages despite the later printing."
+        },
+        "extent": {
+          "sense": "sense:map-generalization/feature-selection",
+          "observed": [
+            "shoreline",
+            "ferry"
+          ],
+          "criterion": [
+            "shoreline",
+            "small inlets"
+          ],
+          "reason": "Feature classes must survive both selection rules for an absence to matter."
+        }
+      },
+      "judgment": "The printed omission carries little weight. Consult the underlying field sheet at a comparable scale.",
+      "revision": {
+        "check": "extent",
+        "field": "observed",
+        "value": [
+          "shoreline",
+          "ferry",
+          "small inlets"
+        ],
+        "evidence": "The full-scale field sheet includes small inlets and depicts the ferry site as continuous filled ground.",
+        "judgment": "The field evidence supports a change at the ferry site. It leaves the date and cause of filling to other records."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-assemblies",
+      "question": "Did the valley councils exercise the same powers as the old hill assemblies?",
+      "observations": "Both bodies settled grazing disputes. The old assembly could also allocate pasture. The valley archive contains a dispute register but no allocations. Both served the same named grazing communities.",
+      "proposal": "The two bodies exercised the same two grazing functions.",
+      "rival": "Only the dispute function can be matched.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:institutional-comparison/functional-correspondence",
+          "observed": "grazing communities",
+          "criterion": "grazing communities",
+          "reason": "The comparison concerns institutions serving the same groups."
+        },
+        "extent": {
+          "sense": "sense:historical-comparison/retrospective-crosswalk",
+          "observed": [
+            "dispute settlement"
+          ],
+          "criterion": [
+            "dispute settlement",
+            "allocation"
+          ],
+          "reason": "Translate the functions instead of treating shared titles as equivalents."
+        }
+      },
+      "judgment": "Compare dispute settlement alone. Seek evidence of who assigned pasture before extending the crosswalk.",
+      "revision": {
+        "check": "extent",
+        "field": "observed",
+        "value": [
+          "dispute settlement",
+          "allocation"
+        ],
+        "evidence": "A separate allotment book names the valley council as the deciding body.",
+        "judgment": "The functions now correspond in both areas. Voting rights and procedures could still differ."
+      },
+      "context": [
+        {
+          "sense": "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/institutional-arrangement",
+          "reason": "Equivalent responsibilities can be embedded in different arrangements for selecting members."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "memorial-region",
+      "question": "Did the heritage register preserve the whole region remembered by displaced residents?",
+      "observations": "Residents’ maps mark a market, a spring and a burial ground. The new designation includes all three. Planning records define the region by administrative districts while the interviews use local neighborhood boundaries.",
+      "proposal": "The designation and remembered region coincide.",
+      "rival": "The same three landmarks could sit within two different perimeters.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:regionalization/vernacular-region",
+          "observed": "administrative districts",
+          "criterion": "residents’ neighborhood",
+          "reason": "Overlapping landmarks alone cannot establish perimeter agreement."
+        },
+        "extent": {
+          "sense": "sense:heritage-significance/value-bearing-attribute",
+          "observed": [
+            "market",
+            "spring",
+            "burial ground"
+          ],
+          "criterion": [
+            "market",
+            "spring",
+            "burial ground"
+          ],
+          "reason": "The three valued features are common to both records."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:collective-memory/commemorating-group",
+          "reason": "The interview sample identifies who produced this particular remembered geography."
+        }
+      ],
+      "judgment": "The landmarks match. Compare outlines on a common regional basis before claiming that the whole area is preserved.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "residents’ neighborhood",
+        "evidence": "A supplementary overlay traces the designated perimeter against the residents’ named neighborhood and finds the same outline.",
+        "judgment": "The overlay supports perimeter agreement for the interviewed group. It leaves other groups’ memories and substantive protection open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

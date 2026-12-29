@@ -1,0 +1,3276 @@
+{
+  "schema": "lexicon.atlas-ledger.v1",
+  "wave": 1,
+  "maturity": "candidate",
+  "synthetic": true,
+  "pins": {
+    "reference": "cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935",
+    "relations": "c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a",
+    "engine": "446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b",
+    "evaluator": "0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12"
+  },
+  "collection": "e3c44969430ca977f6012d95139791eb6aee7baa7080adda6fc06d0d12d1d074",
+  "counts": {
+    "entries": 275,
+    "recipes": 30,
+    "cases": 100,
+    "traces": 200,
+    "complete": 84,
+    "incomplete": 116,
+    "pass": 299,
+    "fail": 89,
+    "unresolved": 28,
+    "entriesUsed": 194,
+    "sensesUsed": 282
+  },
+  "guides": [
+    {
+      "id": "who-is-counted",
+      "recipe": "a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be",
+      "source": "92686b54819a719804b4c14e545aa915aebcba6f1dec6ccf3d9ad3bad7d8d3b2",
+      "reading": "281fdea3132e8980e4512215670925b91dc0c3f1216607dde1c2fa910c1b1175",
+      "cases": [
+        {
+          "id": "road-safety",
+          "question": "Can two recorded crashes tell us how safe the crossing is for everyone who wants to cross?",
+          "senses": [
+            "sense:comparative-quantity/unit-rate",
+            "sense:sampling-generalization/generalization",
+            "sense:traffic-exposure/crash-frequency",
+            "sense:traffic-exposure/crossing-exposure",
+            "sense:traffic-exposure/exposure-based-rate"
+          ],
+          "changed": "reach",
+          "initial": {
+            "query": "road-safety-initial",
+            "sha256": "145772a8f7afe6fa6ba6ed1a51d6506199618cb04c27b02fa61cf8455368f04e",
+            "evidence": "b7abd0b6a26971221cea8c8636315f654f17c384e7a5809f2c3d58a872772c52",
+            "state": "incomplete",
+            "checks": {
+              "reach": "fail",
+              "window": "pass",
+              "base": "pass",
+              "question": "pass"
+            }
+          },
+          "revised": {
+            "query": "road-safety-revised",
+            "sha256": "f7187d747d916bfdbdad29241dd24f50f37baf4246cb0f37f5f779a59de59d26",
+            "evidence": "b4fd7e66b763f5456464c3468f70f7303ddeb3f1e1b66c9a656d63b178d3b535",
+            "state": "complete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "pass",
+              "question": "pass"
+            }
+          }
+        },
+        {
+          "id": "program-effectiveness",
+          "question": "Does an 80% completion rate among volunteers show that the workshop improved outcomes for everyone eligible?",
+          "senses": [
+            "sense:causal-reasoning/causal-effect",
+            "sense:experimental-comparison/outcome-ascertainment",
+            "sense:program-take-up/application-initiation",
+            "sense:program-take-up/eligible-nonparticipation",
+            "sense:random-allocation/random-allocation-sequence"
+          ],
+          "changed": "reach",
+          "initial": {
+            "query": "program-effectiveness-initial",
+            "sha256": "0d7c498333fd68b2d0c4289851b46bfdb77c05737a28afc2b81e48a7251ce69a",
+            "evidence": "f096fed059d2a9c085f2ea8b0cd23aa16154b68d6d89afc1ca259280c354fef9",
+            "state": "incomplete",
+            "checks": {
+              "reach": "fail",
+              "window": "pass",
+              "base": "pass",
+              "question": "fail"
+            }
+          },
+          "revised": {
+            "query": "program-effectiveness-revised",
+            "sha256": "312e4c4a092961d8bbc1c6f0b927ffd9f036f6f6d5494cdee1b87b2f204d92f4",
+            "evidence": "31eabc374456b879668d4d07cb4ca0fb982bf6b2766e931ed3e7352ffdd5c0eb",
+            "state": "incomplete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "pass",
+              "question": "fail"
+            }
+          }
+        },
+        {
+          "id": "rule-fairness",
+          "question": "Is an equal time limit fair when applicants have different access needs?",
+          "senses": [
+            "sense:comparative-quantity/proportion",
+            "sense:effective-access/temporal-availability",
+            "sense:equality-equity-fairness-justice-desert/fairness",
+            "sense:moral-dilemma/moral-demand",
+            "sense:sampling-generalization/target-population"
+          ],
+          "changed": "question",
+          "initial": {
+            "query": "rule-fairness-initial",
+            "sha256": "468940580b9dc8e98143c406d78d3df07a81f4b8c735e4b181ad75f9abd24853",
+            "evidence": "a59a527fd6f5625f8ab4b47ea49f792834d5b82501641c4edfb4a076a4c321b7",
+            "state": "incomplete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "pass",
+              "question": "fail"
+            }
+          },
+          "revised": {
+            "query": "rule-fairness-revised",
+            "sha256": "21f0e506e1b151fcd578011f706222a67cd43bc6d45db152eb1e3e766746dee3",
+            "evidence": "b32b0f18156da33fe6a1aed0391cfa87b6862e06b308eec338290633c7e90c08",
+            "state": "complete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "pass",
+              "question": "pass"
+            }
+          }
+        },
+        {
+          "id": "missing-exposure",
+          "question": "Can the yard report three near misses per thousand cart passages?",
+          "senses": [
+            "sense:comparative-quantity/rate",
+            "sense:frame-coverage/frame-timing",
+            "sense:traffic-exposure/conflict-opportunity",
+            "sense:traffic-exposure/crossing-exposure"
+          ],
+          "changed": "base",
+          "initial": {
+            "query": "missing-exposure-initial",
+            "sha256": "5a0f65a21b1a094c32c1376669ccb6683a365177cbef51328e2cb496390aa1f3",
+            "evidence": "0c9de2d96b7dd44331c5242873fd5ceed24f2f92b937c6c22d7fb83dda1f9e57",
+            "state": "incomplete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "unresolved",
+              "question": "pass"
+            }
+          },
+          "revised": {
+            "query": "missing-exposure-revised",
+            "sha256": "993b1ec1f2f03edd144072b71f4a58da680d9d469cb1fee4e37d330ef81d3cd3",
+            "evidence": "7042e43bf7e14df2d1acae3073baa2ca5daaf54519bebdb832765db9c9ec0322",
+            "state": "complete",
+            "checks": {
+              "reach": "pass",
+              "window": "pass",
+              "base": "pass",
+              "question": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "retrieve-the-right-record",
+      "recipe": "9ff983ecf83f5820b1a5ef20d70ab10780c706869368dfdc711900bf280bc90f",
+      "source": "5b3efc34fca5521b60d9886d0d4d9542a93d94e89f8a05ffaedc60d45bbadcf1",
+      "reading": "ca72fb0e81df50b8e4c38c6bf1337b63f1e312d1a35451c587731498fe8be4a8",
+      "cases": [
+        {
+          "id": "indexed-exception",
+          "question": "Does the archive permit every reader to copy its photographs?",
+          "senses": [
+            "sense:access-permission-authorization-entitlement/permission",
+            "sense:indexing-retrieval-unit/passage-window",
+            "sense:search-relevance/situational-relevance"
+          ],
+          "changed": "features",
+          "initial": {
+            "query": "indexed-exception-initial",
+            "sha256": "b16ed5ca3780c5027dee184e09650e56c7b81d34a57eaacfbd1114a2d429e3fd",
+            "evidence": "b50f4f6c8424e7c383030c312f52ebb75e17d107066a29d3c6b6e827b5d7d56b",
+            "state": "incomplete",
+            "checks": {
+              "unit": "pass",
+              "features": "fail"
+            }
+          },
+          "revised": {
+            "query": "indexed-exception-revised",
+            "sha256": "7f261bd1c7bbd7ebeec747933dbe4005c8714691f350602c171576ec6ba16e24",
+            "evidence": "df031b987cf176153e98f05e53d4107831b47048e6082dc541ad8c831da62dbf",
+            "state": "complete",
+            "checks": {
+              "unit": "pass",
+              "features": "pass"
+            }
+          }
+        },
+        {
+          "id": "borrowed-date",
+          "question": "Was this photograph made in 1924?",
+          "senses": [
+            "sense:metadata-scope/description-target",
+            "sense:preservation-surrogate/significant-property"
+          ],
+          "changed": "unit",
+          "initial": {
+            "query": "borrowed-date-initial",
+            "sha256": "303d764fc9c0cae0e37f7ac348df56f2bc06b3f99fdf421dcbfe94baecaacd39",
+            "evidence": "330069e512d4c07d256506554bad016a7e8f559237c94a780dd4c6daaf174de2",
+            "state": "incomplete",
+            "checks": {
+              "unit": "fail",
+              "features": "pass"
+            }
+          },
+          "revised": {
+            "query": "borrowed-date-revised",
+            "sha256": "236ea94a7ea3ace1c77c4baadbb12b0c8df7f2d5a396c3002dd7444824834030",
+            "evidence": "1990f14c20e3b33cecee052147330dfac868175a05d2d842df16cf751e72a5e6",
+            "state": "complete",
+            "checks": {
+              "unit": "pass",
+              "features": "pass"
+            }
+          }
+        },
+        {
+          "id": "blank-code",
+          "question": "Can a blank in the older release be counted as zero visits?",
+          "senses": [
+            "sense:dataset-documentation/missing-value-convention",
+            "sense:document-revision-lineage/version-citation",
+            "sense:information-data-signal-noise/field"
+          ],
+          "changed": "unit",
+          "initial": {
+            "query": "blank-code-initial",
+            "sha256": "8b185928a9170c9d9a4d8b06401aa81d67a547ba905a6999f1e76238f5a7e69a",
+            "evidence": "6f2de3a896ae2ed0d9cc4928b0493ef1d2b5af088c02989b15833f453ebf9054",
+            "state": "incomplete",
+            "checks": {
+              "unit": "unresolved",
+              "features": "pass"
+            }
+          },
+          "revised": {
+            "query": "blank-code-revised",
+            "sha256": "db89ef6f440863c5a1cd8e8f1a1d78d7baf8fa928061abd56d6e4843bddd356e",
+            "evidence": "0774467d9cc066c29be29bd43f4e2f4c23d2ea64e984e049fca2ab328154b9d0",
+            "state": "complete",
+            "checks": {
+              "unit": "pass",
+              "features": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "independent-witnesses",
+      "recipe": "a2198687a483d186247d0f6accf334744c885e3a381a6bdca0ae3eb733714031",
+      "source": "7343bb822cba82e6aaa872469ceff077539438618fafd361e4ece8beff41de41",
+      "reading": "66509754a0474917f128afc30ede30b8a316a2914fa9909cd7a4f9334a40cab6",
+      "cases": [
+        {
+          "id": "harbor-bell",
+          "question": "Do a diary and a broadside independently date the harbor alarm?",
+          "senses": [
+            "sense:historical-corroboration/shared-assertion",
+            "sense:testimony-dependence/transmission-chain",
+            "sense:trust-credibility-reputation-legitimacy-reliance/credibility"
+          ],
+          "changed": "roots",
+          "initial": {
+            "query": "harbor-bell-initial",
+            "sha256": "4376a3b377b2a838bef3a70d3ffcbef5c8354c46cd4368f84f9637b5a69e3893",
+            "evidence": "87844b8a4b3f6f3615096fbe2a4ff2440afdf29b167016eeb1a6fe68fda731dd",
+            "state": "incomplete",
+            "checks": {
+              "claim": "pass",
+              "roots": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "harbor-bell-revised",
+            "sha256": "9aaadaa903df85a3cf7cd65e6ea3da643672a6582f603a28dd579602cfce01fb",
+            "evidence": "56b5367f58b45424ac59d91fb2438f85586654b78d90eb7d6f8c4a7a7f50477e",
+            "state": "incomplete",
+            "checks": {
+              "claim": "pass",
+              "roots": "fail"
+            }
+          }
+        },
+        {
+          "id": "two-minutes",
+          "question": "Do the union and employer archives supply separate accounts of a walkout?",
+          "senses": [
+            "sense:archival-provenance/archival-creator",
+            "sense:claim-evidence/provenance",
+            "sense:historical-source-role/primary-historical-evidence"
+          ],
+          "changed": "roots",
+          "initial": {
+            "query": "two-minutes-initial",
+            "sha256": "be06fb3955e42dc29d9ee82dccd9cf49acb45ae40b6c7379b65a4f19a4c9a81f",
+            "evidence": "8b3c3e7ff60c2120a790bb6d773e8c2fff69f94a07f562f1b1fcce5ac04693fe",
+            "state": "incomplete",
+            "checks": {
+              "claim": "pass",
+              "roots": "fail"
+            }
+          },
+          "revised": {
+            "query": "two-minutes-revised",
+            "sha256": "fa007037a521d2d026d00a321edafe45ede65fad986706a0d29f6bcfb9d942d7",
+            "evidence": "869e84b342f7e8b6d2733d7fb99e1b703a5d2293a4ae34e8590b9e7c3a319ccb",
+            "state": "complete",
+            "checks": {
+              "claim": "pass",
+              "roots": "pass"
+            }
+          }
+        },
+        {
+          "id": "namesake-bridge",
+          "question": "Can these two interviews corroborate the demolition of West Bridge?",
+          "senses": [
+            "sense:historical-toponymy/named-feature",
+            "sense:name-authority-control/authority-qualifier",
+            "sense:oral-history-testimony/remembered-experience"
+          ],
+          "changed": "claim",
+          "initial": {
+            "query": "namesake-bridge-initial",
+            "sha256": "36241610c4453c5d6af17879f0c4d969ac981c622c9b565ca0a3d7dc235b47cf",
+            "evidence": "04de55418e90d9d4193ce507fbfd9ec9c91f763855cccb4ba969b4b0f51e7add",
+            "state": "incomplete",
+            "checks": {
+              "claim": "fail",
+              "roots": "pass"
+            }
+          },
+          "revised": {
+            "query": "namesake-bridge-revised",
+            "sha256": "5b74a8597c1186ee6479bed1fc90a0d143b9e6afcd44aac6f9a05e275e01eabf",
+            "evidence": "61d195103ec88b62a6bb62adf506ac1ac15059b42b2256d7f342e80e7f697825",
+            "state": "complete",
+            "checks": {
+              "claim": "pass",
+              "roots": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "binding-teaching",
+      "recipe": "cb7b1f6daee09077cd341a4c3caae50676002a695d6f5924c6fe1e0bf81abbb5",
+      "source": "c371c658237365abe6a48ea03c19df34ca6a70b0ed839defaa3362ac146dd8b9",
+      "reading": "2955d40648a6cc9fc21c782e0c2eac4c19b1888a8941a0ed28d19ee70c3be647",
+      "cases": [
+        {
+          "id": "winter-readings",
+          "question": "Does the winter reading list settle which texts belong to the canon?",
+          "senses": [
+            "sense:collection-identity-membership-arrangement-completeness/membership-rule",
+            "sense:exegesis-authority/interpretive-jurisdiction",
+            "sense:scripture-canon/canonical-inclusion"
+          ],
+          "changed": "standing",
+          "initial": {
+            "query": "winter-readings-initial",
+            "sha256": "1b83c71ca7615f8d60fab82f315042e25a1ed7aa2c3c3160f725f5fcfbf806e1",
+            "evidence": "8d19b4ca3e1b935cd1221d8540b7b83ad583d3b5178ba77b50bc8c4ca5698749",
+            "state": "incomplete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "fail"
+            }
+          },
+          "revised": {
+            "query": "winter-readings-revised",
+            "sha256": "57730c93dc609542ee4b8fc57d73b021e592fd9971964acd30ce288fc2dbc7da",
+            "evidence": "fb25a72d6f32b1af3fa75ebd1300e39963c953dfbabba0dbb717f7d76ad8d867",
+            "state": "complete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "pass"
+            }
+          }
+        },
+        {
+          "id": "traveling-commentary",
+          "question": "Must a visiting teacher endorse a commentator’s account of a difficult passage?",
+          "senses": [
+            "sense:doctrine-opinion/required-assent",
+            "sense:exegesis-authority/interpretive-jurisdiction"
+          ],
+          "changed": "mandate",
+          "initial": {
+            "query": "traveling-commentary-initial",
+            "sha256": "0d9c611b5c0c8b2c02e9cdf2eabbbd92de42aa62339a3c8421b56bf2fbb8d136",
+            "evidence": "c2622eb5d5772e0407680e2d2a81efba9b5068c22a898e49aedbb2733c6622a6",
+            "state": "incomplete",
+            "checks": {
+              "mandate": "unresolved",
+              "standing": "pass"
+            }
+          },
+          "revised": {
+            "query": "traveling-commentary-revised",
+            "sha256": "e034fc3f3bff7e90a9e671740e20eebf8fcb528479dc55f35995133ba0f0cde5",
+            "evidence": "c00a515c1b69a13f29f4d2b147ddc38bbb09b82a353c43f023ae7144f226f1f8",
+            "state": "complete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "pass"
+            }
+          }
+        },
+        {
+          "id": "recorded-dream",
+          "question": "Does the scribe’s account count as a commission to speak for the group?",
+          "senses": [
+            "sense:prophecy-divination/prophetic-commission",
+            "sense:revelation-transmission/textual-transmission"
+          ],
+          "changed": "standing",
+          "initial": {
+            "query": "recorded-dream-initial",
+            "sha256": "ce29e69028d9bd38830237886cd32321a9def6f9c0d437c4ebd47fa0bbf3e2d8",
+            "evidence": "9e003550f2d8218f0a07fa6eb424d9bf53210ee940934767f82d3489c4812819",
+            "state": "incomplete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "fail"
+            }
+          },
+          "revised": {
+            "query": "recorded-dream-revised",
+            "sha256": "ba07b5e2c56077b0296059c91197fc557d19345703cb1cf14af63cf4b30b01bd",
+            "evidence": "6801e4af306c0f4ca04c8dfc919d1f22d1aeaabbe414793f47fe93c6205abc45",
+            "state": "complete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "pass"
+            }
+          }
+        },
+        {
+          "id": "festival-petition",
+          "question": "Does the annual petition commit members to one explanation of a failed harvest?",
+          "senses": [
+            "sense:doctrine-opinion/theological-opinion",
+            "sense:illocutionary-force-speech-acts/illocutionary-directive",
+            "sense:prayer-devotional-address/petitionary-prayer"
+          ],
+          "changed": "standing",
+          "initial": {
+            "query": "festival-petition-initial",
+            "sha256": "9d51c5f8acc5aa98841affab8e0239a3536c12e855a4ba5d9a5201613071b914",
+            "evidence": "da6cdacb5a08920fe9dca6357d24e59ade6878b39bfea2eaf90deee12417925e",
+            "state": "incomplete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "fail"
+            }
+          },
+          "revised": {
+            "query": "festival-petition-revised",
+            "sha256": "dbcccb02921b7f13b11733e0dbd5fa4169d2bf827dd12c2500a1b52def3b22b5",
+            "evidence": "3aaa82b7de6d8995c39b8f31e06a07a26c832cda1989daf094f0b67293cdf1de",
+            "state": "complete",
+            "checks": {
+              "mandate": "pass",
+              "standing": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "recognition-and-office",
+      "recipe": "4a5cb45adbfa5844cf030ddc71f65c68e1847508a2a0dc455cc8186c7b8497d1",
+      "source": "ab50b4a0c656696573a71d93fafd85a2a657fea52981faf4750774a0aabfc04f",
+      "reading": "962a7a400304571c1897acc8065c708c6c9230aba382f1e7b60a7755d3627506",
+      "cases": [
+        {
+          "id": "spring-commitment",
+          "question": "On the midsummer count, did the diarist qualify as an enrolled member?",
+          "senses": [
+            "sense:conversion-initiation/initiatory-rite",
+            "sense:conversion-initiation/membership-recognition"
+          ],
+          "changed": "steps",
+          "initial": {
+            "query": "spring-commitment-initial",
+            "sha256": "bbd69c9bbb274c5c0c687945efc2123ce202c6989d951a260bb11fcf3fbc567d",
+            "evidence": "a64c37b5d910fc4387850bc85c848ff466133f3843ee6229d3e50dd6722fa2d5",
+            "state": "incomplete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "fail"
+            }
+          },
+          "revised": {
+            "query": "spring-commitment-revised",
+            "sha256": "b5f3f863a6b0e386a1f5d9e8a87b5312d768a3ddcfecc2ebc611a81dfcfb9e7e",
+            "evidence": "f3ab71611cb2b85023e952bb3f70bfd98eac3b13b4987c982aafce8bc4418c8c",
+            "state": "complete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "pass"
+            }
+          }
+        },
+        {
+          "id": "visiting-officiant",
+          "question": "May an ordained visitor preside in the host house?",
+          "senses": [
+            "sense:ordination-office/ordination",
+            "sense:ordination-office/ritual-authorization",
+            "sense:organization-role-authority/authority"
+          ],
+          "changed": "recipient",
+          "initial": {
+            "query": "visiting-officiant-initial",
+            "sha256": "cc8eb3772db255ffe5534f0de855e94057d431b226b399793ed1fa0179575477",
+            "evidence": "f41ff6839e00f138a9f982cc41e3916262dbafcf655afd9b794da0415555ede6",
+            "state": "incomplete",
+            "checks": {
+              "recipient": "fail",
+              "steps": "pass"
+            }
+          },
+          "revised": {
+            "query": "visiting-officiant-revised",
+            "sha256": "729807f623e7054d1a13628cbb5976f5bf925f84bc32e57a266dc8cb0b8c9835",
+            "evidence": "c26947285a52511c31eb13f4016c35534627823919ff801f20139779831f163e",
+            "state": "complete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "pass"
+            }
+          }
+        },
+        {
+          "id": "one-way-recognition",
+          "question": "Do two communities now receive one another’s members?",
+          "senses": [
+            "sense:communion-schism/reciprocal-recognition",
+            "sense:communion-schism/religious-communion"
+          ],
+          "changed": "recipient",
+          "initial": {
+            "query": "one-way-recognition-initial",
+            "sha256": "ec1a0eec1ec339216819b8a1dd62d06ed1404a14376f84c005ba4350a07aefdf",
+            "evidence": "f9ed24a6e80d1158a51a7782a52fe21d8830aa32dfe15fe5ad0046e606c27684",
+            "state": "incomplete",
+            "checks": {
+              "recipient": "fail",
+              "steps": "pass"
+            }
+          },
+          "revised": {
+            "query": "one-way-recognition-revised",
+            "sha256": "17bd09f811e90018bdb5969d4e0de7d98daf81aa10c0972d5fbe99f57622d5ee",
+            "evidence": "c9e4e0ebd643fd8679905eb804c2b7b88bd763402d401acc3e46103a0a82c503",
+            "state": "complete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "pass"
+            }
+          }
+        },
+        {
+          "id": "school-equivalence",
+          "question": "Can an academy list a visiting craft certificate as locally recognized?",
+          "senses": [
+            "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective",
+            "sense:educational-credentials/educational-credential",
+            "sense:educational-credentials/recognition-decision"
+          ],
+          "changed": "steps",
+          "initial": {
+            "query": "school-equivalence-initial",
+            "sha256": "bd512177351474a253ce50aff6c9f14dbe6537addd4d202f9f140bb4603b7766",
+            "evidence": "7ad9ab94faaac9f90cdb374b84190da9f5380a6a4bf79b413145a1e062b0ce42",
+            "state": "incomplete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "school-equivalence-revised",
+            "sha256": "377c2ce4b7de21e2e064c235042e931b55fd886fc205f8f8c71ce5f9bf8f382f",
+            "evidence": "37974a7a7710081bcf52faa43402fa552c338f7196fd16482ea2526cd480801f",
+            "state": "complete",
+            "checks": {
+              "recipient": "pass",
+              "steps": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "observance-window",
+      "recipe": "de416994834ddbb71c65c1cf1b707336300c37bb7ffc7eaac4aad3d73fedb315",
+      "source": "c61553e86f901c0bb8984cd6ef337afe06171cb88280faae94acf553b5bfb65b",
+      "reading": "e2b05e83c316d6bed7363485c410a5e0ac0964f0ef51949d78f7947977e13465",
+      "cases": [
+        {
+          "id": "day-at-dusk",
+          "question": "Did a Friday evening lamp lighting belong to the festival day?",
+          "senses": [
+            "sense:religious-calendar/calendar-correspondence",
+            "sense:religious-calendar/religious-day-boundary"
+          ],
+          "changed": "onset",
+          "initial": {
+            "query": "day-at-dusk-initial",
+            "sha256": "118d9d7a98c4dff707ec904fef7f1473f67448844c4d140b1367f8b6dda00b6a",
+            "evidence": "510d6e08ca3e8f1ab356176ea773d1e369a38ae8bda7c7c91a3e6b8760236a20",
+            "state": "complete",
+            "checks": {
+              "onset": "pass",
+              "close": "pass"
+            }
+          },
+          "revised": {
+            "query": "day-at-dusk-revised",
+            "sha256": "e5a76fd47ed2b7d445548b611c0bfadd7ca9cab4c99f4f0285c13b53860511ca",
+            "evidence": "85eb71e3ffef4bed553c1894118731ca99ed20981b1b4daabf7cdd7fdc0c9f1f",
+            "state": "incomplete",
+            "checks": {
+              "onset": "fail",
+              "close": "pass"
+            }
+          }
+        },
+        {
+          "id": "meal-exemption",
+          "question": "Does the meal at 16:00 fall within the person’s period of abstention?",
+          "senses": [
+            "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-exemption",
+            "sense:fasting-abstention/fasting-interval",
+            "sense:fasting-abstention/observance-exemption",
+            "sense:vocation-rule-of-life/dispensation"
+          ],
+          "changed": "close",
+          "initial": {
+            "query": "meal-exemption-initial",
+            "sha256": "902865b40c2148ef1e9ef5db903a5accb34a7c669db9df1cce520e9dfc0686f9",
+            "evidence": "ceda58e6dd753c670dad087f3f9be947de6667467bbe5b55f2668110b07bcef2",
+            "state": "incomplete",
+            "checks": {
+              "onset": "pass",
+              "close": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "meal-exemption-revised",
+            "sha256": "f509c34b276d1f95a409fe4d399aadccad3a661cd408ad765fec1a38ec4bb5a0",
+            "evidence": "0b9582d6a75794d209894a68a4030ce6fa221bdfae63a3f1dd612984ce2217b1",
+            "state": "incomplete",
+            "checks": {
+              "onset": "pass",
+              "close": "fail"
+            }
+          }
+        },
+        {
+          "id": "last-station",
+          "question": "Was the pilgrim’s final stamp obtained during the appointed visit?",
+          "senses": [
+            "sense:pilgrimage-itinerary/ritual-itinerary",
+            "sense:religious-calendar/local-observance-decision",
+            "sense:temporal-organization/time-interval"
+          ],
+          "changed": "close",
+          "initial": {
+            "query": "last-station-initial",
+            "sha256": "8f5581d2b1a231261d73b0ff8d9a430fdefe93ca11a2e478f29f1a17d8f68d1a",
+            "evidence": "dbd6db42fcb01e3b26ea640755680b4e4afc71e565e2e0dbb13ab35abc9d781f",
+            "state": "incomplete",
+            "checks": {
+              "onset": "pass",
+              "close": "fail"
+            }
+          },
+          "revised": {
+            "query": "last-station-revised",
+            "sha256": "73986b9e590f8b4d2b9155baf59233432db9ef3307864d3325c31eff10b59be2",
+            "evidence": "4a8ba151cd5c581053a4e2e3ea3c6537c57501807729ff4f3d0dc1d369f32785",
+            "state": "complete",
+            "checks": {
+              "onset": "pass",
+              "close": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "dedication-and-use",
+      "recipe": "d07af4682e037b9608e645e8036241a15fc135ef1bb8dd304ee5a6246f982df7",
+      "source": "e6d0f65ae55748bc0e20990981237f7bfc8196b29f9cb02bb35523f37d68827d",
+      "reading": "2fb960d4d028110070592b1a35ff920de252f4d68d1d7dab5df393b3e71ef40c",
+      "cases": [
+        {
+          "id": "moving-shrine",
+          "question": "Does permission to carry the shrine include its stone base?",
+          "senses": [
+            "sense:pilgrimage-itinerary/ritual-itinerary",
+            "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/sacred-practice",
+            "sense:shrine-presence/portable-shrine"
+          ],
+          "changed": "object",
+          "initial": {
+            "query": "moving-shrine-initial",
+            "sha256": "faa71a515d4deb1e4801cba8c3783546a31807fd623d3206547db06852f46b6d",
+            "evidence": "17ceab93150c6d56f70178d2155629287bb011f2178a5d26e3ca242290578db5",
+            "state": "incomplete",
+            "checks": {
+              "object": "fail",
+              "use": "pass"
+            }
+          },
+          "revised": {
+            "query": "moving-shrine-revised",
+            "sha256": "81247abf4500cebd26b57892947228aa81820c1bc9c95dc20d78b0cfb62bbef9",
+            "evidence": "4f92d15c6eb413bf89bd94bbb2670598a46de1092365d2ec2bdf7d866dbafe10",
+            "state": "complete",
+            "checks": {
+              "object": "pass",
+              "use": "pass"
+            }
+          }
+        },
+        {
+          "id": "grain-after-ritual",
+          "question": "May the grain be taken to the public kitchen after the ceremony?",
+          "senses": [
+            "sense:norm-convention-custom-practice-tradition/custom",
+            "sense:offering-sacrifice-dedication/redistributed-offering",
+            "sense:offering-sacrifice-dedication/votive-dedication"
+          ],
+          "changed": "use",
+          "initial": {
+            "query": "grain-after-ritual-initial",
+            "sha256": "a2640eef64fc7275616673de386e0529182209d4d4b4e73536e860db23385220",
+            "evidence": "eee67dedf6bb6ae2412e08ed96759866680c5b7a5ceeee30a5dccedc04ab209f",
+            "state": "incomplete",
+            "checks": {
+              "object": "pass",
+              "use": "fail"
+            }
+          },
+          "revised": {
+            "query": "grain-after-ritual-revised",
+            "sha256": "553505d7a65cbdb9577d23d98d0bfbd0109737def1ef052b132eccac74a944e4",
+            "evidence": "d1c444c895616b5da676f651d734a6f06b59104e45515ead2a99b97f1e298928",
+            "state": "complete",
+            "checks": {
+              "object": "pass",
+              "use": "pass"
+            }
+          }
+        },
+        {
+          "id": "hall-concert",
+          "question": "Does a new dedication allow concerts in the side hall?",
+          "senses": [
+            "sense:consecration-desecration/consecratory-act",
+            "sense:consecration-desecration/sacred-use-restriction"
+          ],
+          "changed": "use",
+          "initial": {
+            "query": "hall-concert-initial",
+            "sha256": "a74155e6131429da258f5eb3f654ae255ef020d5125771e9841b5974f8fe7d8c",
+            "evidence": "cc3c1aa5f0ad6171a355dac980dd88d79002f92746e871bc5bffdd058613b025",
+            "state": "complete",
+            "checks": {
+              "object": "pass",
+              "use": "pass"
+            }
+          },
+          "revised": {
+            "query": "hall-concert-revised",
+            "sha256": "d06454612cbb6dd618fd0cb1afdc73cf8550258cb1d33e5d95d56c978f60f58e",
+            "evidence": "224774f146e3693e2795bb3b4dc3ee2e97bb5a294768e241b451de9a7b62a30f",
+            "state": "incomplete",
+            "checks": {
+              "object": "pass",
+              "use": "fail"
+            }
+          }
+        },
+        {
+          "id": "square-and-memorial",
+          "question": "Was the whole square dedicated to the annual civic vigil?",
+          "senses": [
+            "sense:civil-religion/civil-observance",
+            "sense:civil-religion/public-religious-symbol"
+          ],
+          "changed": "object",
+          "initial": {
+            "query": "square-and-memorial-initial",
+            "sha256": "ccd072fa58254b889c5f77d5b2d690d1d83915018b39a2bd55a60a509f28b9c6",
+            "evidence": "fcafd631a55f399ee3dc9600923d31137004be4a1af8374b5ef9b7ed69912653",
+            "state": "incomplete",
+            "checks": {
+              "object": "unresolved",
+              "use": "pass"
+            }
+          },
+          "revised": {
+            "query": "square-and-memorial-revised",
+            "sha256": "8d969038d440badc3deecf3d0b6bee105bfcf23bed15d2b55bfbf867b8d6932b",
+            "evidence": "bf0609851d21a7cae928d9e62e3b5f03cd604bc6e34d234e6d25775028fdb015",
+            "state": "incomplete",
+            "checks": {
+              "object": "fail",
+              "use": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trace-a-transfer",
+      "recipe": "9956fd094e966b6aa65b511266223845ef902c6ef60f19821da5797a9917f254",
+      "source": "b80a291c162d37bbdb1204b459822e3c5658c22dc17f52cab9ec96225d43c60e",
+      "reading": "0d6d6db1297355f037d1e103af26da565379411d088708ec9d5271df7468788e",
+      "cases": [
+        {
+          "id": "lantern-procession",
+          "question": "Did the river community borrow its lantern circuit from the port?",
+          "senses": [
+            "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+            "sense:religious-borrowing/borrowed-practice",
+            "sense:religious-borrowing/religious-contact"
+          ],
+          "changed": "link",
+          "initial": {
+            "query": "lantern-procession-initial",
+            "sha256": "00f281c46a89a7e0ed1161be76b3d5f0a7c4ace7e28687f893c4e28939e0cb6e",
+            "evidence": "4b56e9039f7432783e71cb497b57ae87ce9ebde97423b291371ae03674d193bc",
+            "state": "incomplete",
+            "checks": {
+              "order": "pass",
+              "link": "fail"
+            }
+          },
+          "revised": {
+            "query": "lantern-procession-revised",
+            "sha256": "3dfd50e63ea21b2c130777cc1313874e61bf2546192cc1d5164d34e0ee334f63",
+            "evidence": "3ad61b57266a954f2d6787d1f83ad69f03c06c2c98643e8a3d7e557d99a69d8c",
+            "state": "complete",
+            "checks": {
+              "order": "pass",
+              "link": "pass"
+            }
+          }
+        },
+        {
+          "id": "return-to-silence",
+          "question": "Did a visiting reformer bring silent meetings back to the valley?",
+          "senses": [
+            "sense:religious-reform-revival/movement-reception",
+            "sense:religious-reform-revival/restoration-claim"
+          ],
+          "changed": "order",
+          "initial": {
+            "query": "return-to-silence-initial",
+            "sha256": "23024a4cb203d1301772592fde9596d756cb2fae2e93ec623e1e9b0afbd38097",
+            "evidence": "9c7d58505cbbe30a74429fada3feb784ad0b21f057a6c77930d43b1db67ac0e4",
+            "state": "incomplete",
+            "checks": {
+              "order": "fail",
+              "link": "pass"
+            }
+          },
+          "revised": {
+            "query": "return-to-silence-revised",
+            "sha256": "c6da17776836cc8351a9ba3bbb31bbd0064a1cfa878e0d883a3b6131d2025678",
+            "evidence": "6b94ca9dca4bcb70f44a30799fcb021e3093351836ce6000f05dc554de863a75",
+            "state": "complete",
+            "checks": {
+              "order": "pass",
+              "link": "pass"
+            }
+          }
+        },
+        {
+          "id": "dock-loan",
+          "question": "Did a sailors’ term enter the inland vocabulary through the canal crews?",
+          "senses": [
+            "sense:language-contact/borrowing-direction",
+            "sense:language-contact/lexical-loan",
+            "sense:lexeme-word-phrase-clause-sentence-utterance/lexeme"
+          ],
+          "changed": "order",
+          "initial": {
+            "query": "dock-loan-initial",
+            "sha256": "877f95bec9d32b011fbe340d64c9b02ec0e68ecfb469c5f1dda8cdc04757d544",
+            "evidence": "c02f0189d0a3131a0fac36380e842bbbf42f54218f8fb16df4503d4cd5753666",
+            "state": "incomplete",
+            "checks": {
+              "order": "unresolved",
+              "link": "pass"
+            }
+          },
+          "revised": {
+            "query": "dock-loan-revised",
+            "sha256": "ba28c1928ddc00695ca1db10814ae6034bfbb41c7690c46ac5f9f55206c45783",
+            "evidence": "407cfdebed431fe04977ea40fd63e79458b1d4ec0ea828f212a9df0cf1fb9d09",
+            "state": "incomplete",
+            "checks": {
+              "order": "fail",
+              "link": "pass"
+            }
+          }
+        },
+        {
+          "id": "festival-campaign",
+          "question": "Did the city’s civic festival replace a school’s religious observance?",
+          "senses": [
+            "sense:civil-religion/civil-observance",
+            "sense:secularization/cohort-replacement",
+            "sense:secularization/institutional-differentiation"
+          ],
+          "changed": "link",
+          "initial": {
+            "query": "festival-campaign-initial",
+            "sha256": "458d7c185ce718fe696e0a4ec7e936d7170332b3077972a47b8756d01fcecce9",
+            "evidence": "26c140f8674632160e17b67f4009e1b9b8f894ab1d9525aa03f220527d911688",
+            "state": "incomplete",
+            "checks": {
+              "order": "pass",
+              "link": "fail"
+            }
+          },
+          "revised": {
+            "query": "festival-campaign-revised",
+            "sha256": "b3daed2a86e8c2620955bc435d53601f7d7c21d66ad4b273c64e2cc199352adf",
+            "evidence": "21498d5dab038061997a0d5276e6d25e7d6960088f9abb78e99a23ee7f45c682",
+            "state": "complete",
+            "checks": {
+              "order": "pass",
+              "link": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "follow-the-decision",
+      "recipe": "9d01580ffc410b69e648f0b7e8aa0a99355a8f2ba3cd717960eaa71ce20f86d9",
+      "source": "371fddb2bbc9082f86f0967ed0a7a40b110994b80c3c0819a02a7dff10195d4b",
+      "reading": "2786c988c1fd590f85b0953a577eaf2231c96e83323ec46a47298211a07eafda",
+      "cases": [
+        {
+          "id": "bus-vote",
+          "question": "Did riders decide to move the last bus forward?",
+          "senses": [
+            "sense:political-representation-constituency-mandate-delegation-election/political-delegation",
+            "sense:public-consultation/feedback-record",
+            "sense:public-consultation/shared-decision-power"
+          ],
+          "changed": "power",
+          "initial": {
+            "query": "bus-vote-initial",
+            "sha256": "1e387db2fcbbc44f809371a98a50ebf0d71836c9602b3784151e58be77215a0f",
+            "evidence": "fa7259fca939f6a0bc419beb46f446d2cdf4f63779e49f2b8f4bf8e7565fd4a4",
+            "state": "incomplete",
+            "checks": {
+              "power": "fail",
+              "action": "pass"
+            }
+          },
+          "revised": {
+            "query": "bus-vote-revised",
+            "sha256": "d90cd4e8ffdd15b8db2416515fc8c145fa5d3335fe7578af2efcf4d0a5a00d53",
+            "evidence": "4582d61af436a923e8b889e7af504980f5856b720db961dce984c3210e804e4d",
+            "state": "complete",
+            "checks": {
+              "power": "pass",
+              "action": "pass"
+            }
+          }
+        },
+        {
+          "id": "temporary-hearing",
+          "question": "Did moving a hearing also transfer the dispute to a different decision maker?",
+          "senses": [
+            "sense:administrative-discretion/delegated-competence",
+            "sense:jurisdiction-venue/venue-transfer"
+          ],
+          "changed": "action",
+          "initial": {
+            "query": "temporary-hearing-initial",
+            "sha256": "c57ace02b54333380d080c3784f302f795e0ae3e0349075b267a1fb5f5ab170f",
+            "evidence": "5c7b19a5f678d304d2075ba17100bdf93538dd853a5b2e1a5e99db544ed7ecc7",
+            "state": "incomplete",
+            "checks": {
+              "power": "pass",
+              "action": "fail"
+            }
+          },
+          "revised": {
+            "query": "temporary-hearing-revised",
+            "sha256": "7a21982fd2c14a4c95e396c643cdf327bbf7c9758e2e67543704484e7f3c6d39",
+            "evidence": "213b45194d6ec85fda76b7c2aba98750a5b1d6062d65cfcb8396f14fc1bb85c8",
+            "state": "complete",
+            "checks": {
+              "power": "pass",
+              "action": "pass"
+            }
+          }
+        },
+        {
+          "id": "industry-brief",
+          "question": "Did the commission use the suppliers’ draft to set its testing interval?",
+          "senses": [
+            "sense:political-power-authority-legitimacy-influence-coercion/political-influence",
+            "sense:regulatory-capture/competing-public-rationale",
+            "sense:regulatory-capture/information-dependence",
+            "sense:regulatory-capture/regulatory-mandate"
+          ],
+          "changed": "action",
+          "initial": {
+            "query": "industry-brief-initial",
+            "sha256": "f61a2616bd38773be5df1407534a93b4524d4bdeb1b1791552b8cb26c3ddb43c",
+            "evidence": "f6d16b20663c8c2d251f41ce79cb3a4661565c4294f67208b1ef16cdce95b133",
+            "state": "incomplete",
+            "checks": {
+              "power": "pass",
+              "action": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "industry-brief-revised",
+            "sha256": "7c724dd185c9ae8ab38a8093d64f3ecc7db00b8ab3c3ab3a2b1d1bf9e1c40ac6",
+            "evidence": "94b18900b6f1a6df2f8c7d0b35993162a0a331d0a5dbe6b3d5a1da0f2b3ca6f7",
+            "state": "complete",
+            "checks": {
+              "power": "pass",
+              "action": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-counting-rule",
+      "recipe": "ca0717cfc1ca6a1caa4862031db1b2e7290e6874baba095b6deaa91256a0d94a",
+      "source": "deb613a7f4827a3d4dd85f1efb8a4305d7ca2cf7032375a74abffcf89200be40",
+      "reading": "7b18e7aeeee85a170e955157a3d75b3e0da2580391df70b24d1cc27399e3aa42",
+      "cases": [
+        {
+          "id": "two-kitchens",
+          "question": "Did the alley gain twelve households in a year?",
+          "senses": [
+            "sense:census-coverage/residence-rule",
+            "sense:citizenship-nationality-residency-membership-political-status/residency",
+            "sense:household-dwelling/housekeeping-unit"
+          ],
+          "changed": "unit",
+          "initial": {
+            "query": "two-kitchens-initial",
+            "sha256": "0a6a8b48875e205fbd881623aabc94e53d0200f9c4555d7b9e78d3933a7758ed",
+            "evidence": "9484af9a2aee25197794a2643d9ecf710c788b4f8dd9b0ff80a2c275c159b3db",
+            "state": "incomplete",
+            "checks": {
+              "unit": "fail",
+              "basis": "pass"
+            }
+          },
+          "revised": {
+            "query": "two-kitchens-revised",
+            "sha256": "ffcacc0f641eca523a03ebf582ae161eec80a7f1cb89c556d83d6f89bec3371b",
+            "evidence": "930a87dff0c2b5ddbef08c6c00918a676170f8c28eafd758e80ef3bb2b5ef554",
+            "state": "complete",
+            "checks": {
+              "unit": "pass",
+              "basis": "pass"
+            }
+          }
+        },
+        {
+          "id": "returning-workers",
+          "question": "Did twice as many workers move to the district this year?",
+          "senses": [
+            "sense:labor-status-quality/statistical-labor-status",
+            "sense:mobility-displacement/circular-mobility"
+          ],
+          "changed": "basis",
+          "initial": {
+            "query": "returning-workers-initial",
+            "sha256": "e595161b23f4063bcc944b6a7275cc3e050542c868b1f9a7a1c28999b026a87c",
+            "evidence": "1914bf613c85bbb9fd8e00398604715b2fb40aee1d474ae0cd074c3f47ea5d78",
+            "state": "incomplete",
+            "checks": {
+              "unit": "pass",
+              "basis": "fail"
+            }
+          },
+          "revised": {
+            "query": "returning-workers-revised",
+            "sha256": "e61e58bad16689141cbc9b58f2cbcf3c342a385f8e034d1d9a26ccb057e7d2f2",
+            "evidence": "12c94f2fbc74205d08ba4b2f663d57cf0b93eaad9189538ca48edf4604579a67",
+            "state": "complete",
+            "checks": {
+              "unit": "pass",
+              "basis": "pass"
+            }
+          }
+        },
+        {
+          "id": "market-fee",
+          "question": "Did the fee burden shift toward lower-income households?",
+          "senses": [
+            "sense:cost-price-value-return/price",
+            "sense:public-finance-incidence/economic-incidence",
+            "sense:public-finance-incidence/tax-pass-through",
+            "sense:stratification-aggregation/stratifying-variable"
+          ],
+          "changed": "basis",
+          "initial": {
+            "query": "market-fee-initial",
+            "sha256": "9230edf1b989a03c46a217ac1cdd996abad96d0e7af78d174b9669e90790f243",
+            "evidence": "7602ac3c158ab9dad684030aaba957036c9415b2f19dad209a00f5db8a5151cf",
+            "state": "incomplete",
+            "checks": {
+              "unit": "pass",
+              "basis": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "market-fee-revised",
+            "sha256": "54c1b054cbe0b93a275a426fd570aca5dc65b44f3259be69fd63f889b4810ce7",
+            "evidence": "ef2ccbf986094573b23d135b031773ddb4bcfa30ee9543fa68cf8b7991faa15c",
+            "state": "incomplete",
+            "checks": {
+              "unit": "pass",
+              "basis": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "context-of-an-utterance",
+      "recipe": "d506cc40924b9ae8f668162fee9e50f2628db4260d3b878892adc21a3108f079",
+      "source": "82468cda12987ca34de5d1d469d2b799573a98e2399894a44edc0c8ac76a5aac",
+      "reading": "eace0fe5bdac24c55bca393acb31014a1a9c03223c16dd005c9aef5dda31ea8c",
+      "cases": [
+        {
+          "id": "posted-tomorrow",
+          "question": "Did the notice promise delivery on Wednesday?",
+          "senses": [
+            "sense:deixis/shifted-deixis",
+            "sense:deixis/temporal-deixis",
+            "sense:illocutionary-force-speech-acts/illocutionary-commissive"
+          ],
+          "changed": "anchor",
+          "initial": {
+            "query": "posted-tomorrow-initial",
+            "sha256": "4c445d004f68d776428347092cf1813efb457afdf117dc00d1119e35682e491a",
+            "evidence": "c40eb0f3cec043b5b80c65e8866c14ff427186961417a6e2c0321defa8a3d18f",
+            "state": "incomplete",
+            "checks": {
+              "anchor": "fail",
+              "cues": "pass"
+            }
+          },
+          "revised": {
+            "query": "posted-tomorrow-revised",
+            "sha256": "bb0ec0c58a05d099270af79985c34b8c29eb3d2c38b756f3ceae37b311450930",
+            "evidence": "51fcac7ef092d7205707a1845dc4d4192bea0f60ed190b33e50712847d122082",
+            "state": "complete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "pass"
+            }
+          }
+        },
+        {
+          "id": "signed-question",
+          "question": "Did the question cover the whole sequence or just its last item?",
+          "senses": [
+            "sense:signed-language-simultaneity/marker-scope",
+            "sense:signed-language-simultaneity/simultaneous-expression"
+          ],
+          "changed": "cues",
+          "initial": {
+            "query": "signed-question-initial",
+            "sha256": "00cc2e16535e17101c6383538a4dbe423060e9cad1ece3bb7ff11af896e0a4bf",
+            "evidence": "ed01a0788d3f0c5fec6442526c5d2e65885d2f5cacfe66852dfb3936fd7eb84b",
+            "state": "incomplete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "signed-question-revised",
+            "sha256": "54c007973f4cc2670f16d7e26bdd5d5f7725b9fba9606dedd463cb6b0d517606",
+            "evidence": "517fcf0e587dae6c58c7f3169d23a37e38d919cc5f9a3d2e3fbc549132042c13",
+            "state": "complete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "pass"
+            }
+          }
+        },
+        {
+          "id": "some-seats",
+          "question": "Does “some seats remain” exclude the possibility that all are free?",
+          "senses": [
+            "sense:implicature-presupposition/asserted-content",
+            "sense:implicature-presupposition/cancellation-test",
+            "sense:meaning-reference-interpretation-use/use-context"
+          ],
+          "changed": "cues",
+          "initial": {
+            "query": "some-seats-initial",
+            "sha256": "0b704ef1610a938c256765057551edcd93ae96270914013de5049bb2b2e1eebc",
+            "evidence": "c5d98cca166c722e96038de3101e6b6f7ef8760d9cfa5639646d24f6dc675b98",
+            "state": "complete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "pass"
+            }
+          },
+          "revised": {
+            "query": "some-seats-revised",
+            "sha256": "0cdaf65a1fd3bb4367767cffee1172082a4c29193735fe84b8e85691fe002a0d",
+            "evidence": "1ba4db35828f99b6a7a44b2ea529625287d7c338bf220b6f9b680dea10077228",
+            "state": "incomplete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "fail"
+            }
+          }
+        },
+        {
+          "id": "changed-audience",
+          "question": "Was the switch of language an effort to include the visitors?",
+          "senses": [
+            "sense:bilingual-repertoire/audience-design",
+            "sense:bilingual-repertoire/code-switching"
+          ],
+          "changed": "anchor",
+          "initial": {
+            "query": "changed-audience-initial",
+            "sha256": "8fe0e81a7273c61fe87a7d4ace6a2cfd2e0fc969a50fcba0f60e4975db500e4a",
+            "evidence": "b6066e6a8bddd2956466c25269ffd0531ec654793bfe5c6f699f398b897e4250",
+            "state": "complete",
+            "checks": {
+              "anchor": "pass",
+              "cues": "pass"
+            }
+          },
+          "revised": {
+            "query": "changed-audience-revised",
+            "sha256": "5bcbc9fa4a58c4be6343e7dd4547f0c35d63283b5c8fecbe135fb61270482864",
+            "evidence": "95d3856f5c9430fd07ee5a8c36817abae407060d40cceda26255d0c0bbe8d95e",
+            "state": "incomplete",
+            "checks": {
+              "anchor": "fail",
+              "cues": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "controlled-variation",
+      "recipe": "8fa437d186b892e6ce8182ef632829593c91383cfd8fca0567274c3b46191690",
+      "source": "400f958a26a1bec89880843dd14b75a4460969c615245b353044e2b15f83cd2e",
+      "reading": "20f4ff28371a1a5f6ceb967502738909e4086110a55e993414981874f9741899",
+      "cases": [
+        {
+          "id": "cards-in-envelopes",
+          "question": "Did alternating class activities isolate the effect of the activity?",
+          "senses": [
+            "sense:experimental-comparison/experimental-unit",
+            "sense:random-allocation/allocation-concealment",
+            "sense:random-allocation/enrollment-commitment",
+            "sense:scenario-assumption-condition-case/control-comparison"
+          ],
+          "changed": "changes",
+          "initial": {
+            "query": "cards-in-envelopes-initial",
+            "sha256": "f6b70c6dbdf56a9009437867a1ffc886a79437cc3ee3d27b72a56008970c0ffc",
+            "evidence": "1890d24e11abc061cb9606e105a47407580d196b207ebc6353f2de0c8e651b2b",
+            "state": "incomplete",
+            "checks": {
+              "fixed": "pass",
+              "changes": "fail"
+            }
+          },
+          "revised": {
+            "query": "cards-in-envelopes-revised",
+            "sha256": "e8990622ef67e905064eef3fa3cd5a9d2ba37b7e8f062e31958126c497778faa",
+            "evidence": "1e678b436912030bc973a608bac7a570f29fc18a550fd12313c004d5f7324737",
+            "state": "complete",
+            "checks": {
+              "fixed": "pass",
+              "changes": "pass"
+            }
+          }
+        },
+        {
+          "id": "repeating-the-trial",
+          "question": "Did the second workshop replicate the first color-matching task?",
+          "senses": [
+            "sense:experimental-comparison/comparison-condition",
+            "sense:replication-reproducibility/protocol-fidelity"
+          ],
+          "changed": "fixed",
+          "initial": {
+            "query": "repeating-the-trial-initial",
+            "sha256": "148945b580fbe11e3ec5369aa0a301a7e0c79306beb0e751bc22601a27b93599",
+            "evidence": "d92a7df840362dcea40558be894aabf5fed87844452bc70ba7403d9ead7a6d75",
+            "state": "incomplete",
+            "checks": {
+              "fixed": "fail",
+              "changes": "pass"
+            }
+          },
+          "revised": {
+            "query": "repeating-the-trial-revised",
+            "sha256": "4a90ec891add82cf48372e04d934dc72318192e57eecf5b7132d7d06173ff322",
+            "evidence": "b24b4dff22004add5b584a0b4202b3e43e94acba30fc416f12c125b7092fc637",
+            "state": "complete",
+            "checks": {
+              "fixed": "pass",
+              "changes": "pass"
+            }
+          }
+        },
+        {
+          "id": "counterexample-room",
+          "question": "Does the second imagined room defeat the claim that every open route is usable?",
+          "senses": [
+            "sense:conceptual-dispute/verbal-dispute",
+            "sense:counterexamples-defeaters/counterinstance",
+            "sense:thought-experiment-idealization/idealizing-assumption",
+            "sense:validity-soundness-proof-demonstration-refutation/refutation"
+          ],
+          "changed": "changes",
+          "initial": {
+            "query": "counterexample-room-initial",
+            "sha256": "551735ea660b0cf6383892f98f63f53e58a70a35ba23335288c73ad64bfe2a34",
+            "evidence": "f58becdc4771e380fb46e937b997c1df4642dbe359d484e97f9940f0ce63c546",
+            "state": "complete",
+            "checks": {
+              "fixed": "pass",
+              "changes": "pass"
+            }
+          },
+          "revised": {
+            "query": "counterexample-room-revised",
+            "sha256": "fcefce8776f975487511022bbae9bcb1d4be08f3ef5f31d21e64c9b65adf237e",
+            "evidence": "ee86a3b7fad578e9750a4c7b204731c1dd7fa754beed61b3008d22c05734483e",
+            "state": "incomplete",
+            "checks": {
+              "fixed": "pass",
+              "changes": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "indicator-and-baseline",
+      "recipe": "8f56e955832d0cb8191e730f91e7384bb87385b6deedb26a61345665fb01490d",
+      "source": "deddbe51edc848c8de1fabf1d8c9ed0bc020aa6a649ec7df7ebce74702c21d06",
+      "reading": "c014164b0ca2f0fb82bd4a29f707e8e72f548bf8cd70cd77adab77f9acc319d0",
+      "cases": [
+        {
+          "id": "warmer-normal",
+          "question": "Does the smaller July anomaly mean that this July was cooler?",
+          "senses": [
+            "sense:climate-anomaly/climatological-normal",
+            "sense:climate-anomaly/seasonal-reference",
+            "sense:evaluation-measure-scale-criterion/baseline"
+          ],
+          "changed": "reference",
+          "initial": {
+            "query": "warmer-normal-initial",
+            "sha256": "4dead04f57f981ce78b4e6a8396244e9d7ef15be54de3ec8c920026a53828a8b",
+            "evidence": "6c6d1ceaa44c79cb338add663f5de4916daf93eb78b371c9f05dff172ce13414",
+            "state": "incomplete",
+            "checks": {
+              "reference": "fail",
+              "dimensions": "pass"
+            }
+          },
+          "revised": {
+            "query": "warmer-normal-revised",
+            "sha256": "3a5c6587dad643e507b55eed96241e6ee55714135543e1bd93653353f99608a0",
+            "evidence": "71f50a1ab0d08d72f03d3031a5d85dfa46de7499eec1b7ff2d129efa4a23765d",
+            "state": "complete",
+            "checks": {
+              "reference": "pass",
+              "dimensions": "pass"
+            }
+          }
+        },
+        {
+          "id": "trees-and-patches",
+          "question": "Did the disturbance reach more individual trees this season?",
+          "senses": [
+            "sense:ecological-disturbance/observation-grain",
+            "sense:ecological-disturbance/study-extent",
+            "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/environmental-change",
+            "sense:proxy-construct-validity/construct-underrepresentation"
+          ],
+          "changed": "dimensions",
+          "initial": {
+            "query": "trees-and-patches-initial",
+            "sha256": "a6661226cb3c9e42ff12e46bba5063f71bcb7b19d98e400d3f7a3d0f5fd8fc6e",
+            "evidence": "8354b6802a332109b65556a44c1aa78a512d1ba2e8339e37ab3af34305db91fe",
+            "state": "incomplete",
+            "checks": {
+              "reference": "pass",
+              "dimensions": "fail"
+            }
+          },
+          "revised": {
+            "query": "trees-and-patches-revised",
+            "sha256": "db9a5166884ad589b43c02ab5c542f48a04b812c302f38ee2b76ca45e9cf6495",
+            "evidence": "e8eea99a7384e1b41d958bafebacbaf11021cf5d791eb6303e411c1a78dc27df",
+            "state": "complete",
+            "checks": {
+              "reference": "pass",
+              "dimensions": "pass"
+            }
+          }
+        },
+        {
+          "id": "diverse-fields",
+          "question": "Did the cooperative expand the range of crops grown together on a field?",
+          "senses": [
+            "sense:ambiguity-vagueness/contextual-standard",
+            "sense:crop-diversification/farm-crop-portfolio",
+            "sense:crop-diversification/intercropping"
+          ],
+          "changed": "dimensions",
+          "initial": {
+            "query": "diverse-fields-initial",
+            "sha256": "b499ba8dd47d634ac6f9fc9c893f8f65da190b2b93581ca45c8d229652d0e9f8",
+            "evidence": "f04e4a991012ca23871b2b45428f9ba7e0c7998c64c8fff5544eaa77b0cd37b4",
+            "state": "incomplete",
+            "checks": {
+              "reference": "pass",
+              "dimensions": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "diverse-fields-revised",
+            "sha256": "e34d90dc4962220717db522b866c189314d7e84fc274f0c4700481aedf795cdf",
+            "evidence": "d92257f7e47f9a1dbc46d67cae13469bc397f2790728c1986b506e8cfa8a7f93",
+            "state": "complete",
+            "checks": {
+              "reference": "pass",
+              "dimensions": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "binding-capacity",
+      "recipe": "4bd9acc69a86a291625fc2533a73175fd7871614a2db7da908b8aeb3541aae38",
+      "source": "6f14bd4525ead5ca03f7151ee9dfb1fde59f398d7b5996849143630d5ad03ec3",
+      "reading": "2b50408ca1b7f7cee36ac5764c2c428bc5e593b785c42b7f69d5502f1187c2ed",
+      "cases": [
+        {
+          "id": "returns-desk",
+          "question": "Can the gallery clear every return due this hour?",
+          "senses": [
+            "sense:bottleneck-queue/arrival-process",
+            "sense:bottleneck-queue/waiting-backlog",
+            "sense:operational-resource-capacity-demand/demand"
+          ],
+          "changed": "margin",
+          "initial": {
+            "query": "returns-desk-initial",
+            "sha256": "d318df39d3d46f83c1b514e3397db961b1c3d1c4c0e219991914a2fb4d4e1de4",
+            "evidence": "9d058eb07a6d6aea17ff2295b1aedecbe4468163ffbb2a85d27c92c28cad6fb6",
+            "state": "incomplete",
+            "checks": {
+              "window": "pass",
+              "margin": "fail"
+            }
+          },
+          "revised": {
+            "query": "returns-desk-revised",
+            "sha256": "468ccc17aa4dcca8745ce7abb8375e47e9a3264fbdabfacfa5201b19b0780138",
+            "evidence": "691c6e9021b4064b2b7873d3d174aa0eed502204d20d2d7f8a3b1c3d424d5798",
+            "state": "complete",
+            "checks": {
+              "window": "pass",
+              "margin": "pass"
+            }
+          }
+        },
+        {
+          "id": "pump-window",
+          "question": "Can the reserve pump maintain the promised output through the inspection?",
+          "senses": [
+            "sense:dependability-reliability-availability-resilience/availability",
+            "sense:infrastructure-service/network-redundancy",
+            "sense:infrastructure-service/service-level",
+            "sense:maintenance-threshold/maintenance-window"
+          ],
+          "changed": "window",
+          "initial": {
+            "query": "pump-window-initial",
+            "sha256": "42f64e5250ae64234f98062d54ef6ffa337016c88394f40ba2bbb60ebbc9eedc",
+            "evidence": "a10882b041ab76eb39bb70e584da7f0a69e2c450da16ff09ee14f545013d8eda",
+            "state": "incomplete",
+            "checks": {
+              "window": "fail",
+              "margin": "pass"
+            }
+          },
+          "revised": {
+            "query": "pump-window-revised",
+            "sha256": "82f89141eae9353e250b26a88f64ef2dc2912c66e44d9025884aebe2ee8ed339",
+            "evidence": "2f9d23c991f5c9ada870b0ee14cfed48cc5222f43818577d4a6e82c7fcb966f4",
+            "state": "complete",
+            "checks": {
+              "window": "pass",
+              "margin": "pass"
+            }
+          }
+        },
+        {
+          "id": "buffer-stock",
+          "question": "Will stored energy cover demand until the next delivery?",
+          "senses": [
+            "sense:energy-service/useful-energy-output",
+            "sense:lead-time-buffer/lead-time-demand",
+            "sense:lead-time-buffer/replenishment-lead-time"
+          ],
+          "changed": "margin",
+          "initial": {
+            "query": "buffer-stock-initial",
+            "sha256": "56dac8200d3f6e7a6c63eb804a1e076b7fcc444490f72a2723de228b24ffdbbb",
+            "evidence": "c2838a4f2bc7ec84fbb9f57dd894ae079d6194c8ce9965e8e40237b568b350b4",
+            "state": "incomplete",
+            "checks": {
+              "window": "pass",
+              "margin": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "buffer-stock-revised",
+            "sha256": "7d3c394ce66233d0e365fe54ed9bb431b7514f0c6416d52e27e3d3430ac91e3b",
+            "evidence": "04cb4b67039d54816c5f4b93d21bfc4c50a2d1860852f0e476a029d08f11988a",
+            "state": "incomplete",
+            "checks": {
+              "window": "pass",
+              "margin": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "verify-the-endpoint",
+      "recipe": "99f8c096f3e2737d1648710c0b2bfd002673ff2105e47b086aca720111ecbe82",
+      "source": "7c0b98a467677260e33a3dd20cb891948dbf99250d63edeb58381c854a81a8d3",
+      "reading": "66dae421266f9cd0b0a8c58059b2d7d19d3263a1e9a88662323b1d9b80ce8bf6",
+      "cases": [
+        {
+          "id": "positive-screen",
+          "question": "Can the audit count this screening result as a confirmed case?",
+          "senses": [
+            "sense:screening-confirmation/diagnostic-confirmation",
+            "sense:screening-confirmation/screening-population"
+          ],
+          "changed": "event",
+          "initial": {
+            "query": "positive-screen-initial",
+            "sha256": "864b0dd39e7380f76557e3aab12d4d1596536951921bdb19a5e881dba9cc4a61",
+            "evidence": "75c4b1508662bf368c5d5f310f825072474f7ece4ada3948d5cad5cbe4e467c1",
+            "state": "incomplete",
+            "checks": {
+              "episode": "pass",
+              "event": "fail"
+            }
+          },
+          "revised": {
+            "query": "positive-screen-revised",
+            "sha256": "cffd2bc1f2e52e1d41f3c155ee2c532fd125379ff74a5b5c04a6dca755ca85ba",
+            "evidence": "b5461502b70c78b8130a781540b3c365082a1d1a5d06c85ea776aef2a1f51cec",
+            "state": "complete",
+            "checks": {
+              "episode": "pass",
+              "event": "pass"
+            }
+          }
+        },
+        {
+          "id": "handoff-inbox",
+          "question": "Has the receiving team accepted this handoff?",
+          "senses": [
+            "sense:care-handoff/referral-receipt",
+            "sense:care-handoff/responsibility-acceptance",
+            "sense:care-health-service-provider-recipient-pathway-continuity/care-continuity"
+          ],
+          "changed": "episode",
+          "initial": {
+            "query": "handoff-inbox-initial",
+            "sha256": "0d2c226c22d2d9eafaae9d358f79019b7eff2086d10dbb17e0bae3100a85f26c",
+            "evidence": "44285f083cf3ec963296acce462fee67f8437fdc28d7a45cf7333ac190bd1db1",
+            "state": "incomplete",
+            "checks": {
+              "episode": "fail",
+              "event": "pass"
+            }
+          },
+          "revised": {
+            "query": "handoff-inbox-revised",
+            "sha256": "0dff25878700b4f5d7b248903c04b770ce2b63b4d1f4cbb18d95436cbd574f83",
+            "evidence": "fd15a4554dd021a7ec19f34c33f0f611bb8139a9154a3d53165a3c1e19a84166",
+            "state": "complete",
+            "checks": {
+              "episode": "pass",
+              "event": "pass"
+            }
+          }
+        },
+        {
+          "id": "fee-credit",
+          "question": "Did an approved applicant actually use the travel credit?",
+          "senses": [
+            "sense:effective-access/realized-access",
+            "sense:program-take-up/award-decision",
+            "sense:program-take-up/benefit-receipt",
+            "sense:public-policy-program-service-regulation-implementation/policy-implementation"
+          ],
+          "changed": "event",
+          "initial": {
+            "query": "fee-credit-initial",
+            "sha256": "14d450f94c9c13743faf330098572a1dc50df4007d701cc32b46220eadaf94ba",
+            "evidence": "b9440fff8923e1a479c40111d7131e102aa8283c9a87aa28c08fa38cbc0db15d",
+            "state": "incomplete",
+            "checks": {
+              "episode": "pass",
+              "event": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "fee-credit-revised",
+            "sha256": "63ce1467e4f772b473c55eebb4ffb12b0b9acc9eec1c53ceadea5b37f4f6f461",
+            "evidence": "bf80fcc4773ca93373556a64ed7b84b0eec42f9cfb9609c680520a150430145b",
+            "state": "incomplete",
+            "checks": {
+              "episode": "pass",
+              "event": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "credit-the-right-role",
+      "recipe": "1587f361219b36425f9e26ed41dd4b380136a56caa9534b41755f756cd79aff2",
+      "source": "f1166cd809a6d74b6c4a28f8b3b6e8884051322ce43f15c9563d001d16e8ef21",
+      "reading": "6a8b91258cddf9c3d96d52e38d538e2ee6cac5e2e433eb1337506c165f7f9de8",
+      "cases": [
+        {
+          "id": "mural-invoice",
+          "question": "Does the invoice establish that the workshop head painted the mural?",
+          "senses": [
+            "sense:art-attribution/object-identification",
+            "sense:creation-authorship-performance-interpretation-reception/authorship",
+            "sense:workshop-production/workshop-execution"
+          ],
+          "changed": "role",
+          "initial": {
+            "query": "mural-invoice-initial",
+            "sha256": "57ef09e366a0459fafaa757cffcbc35039556742ff7ffc1343409433fb122d6e",
+            "evidence": "f6aa124d5fc54bd4d59ee2c78f8ca0d1ade8c6715c0094faa8696166b2f833c1",
+            "state": "incomplete",
+            "checks": {
+              "work": "pass",
+              "role": "fail"
+            }
+          },
+          "revised": {
+            "query": "mural-invoice-revised",
+            "sha256": "336f2350e6852466431dba75cf6966339c4b2472c83cf15a437168d8e64a4e13",
+            "evidence": "9e4d8a832fb2250a1e3ef80ba2ecd4aaf7875c99958bc846be0004bf9c01a49b",
+            "state": "complete",
+            "checks": {
+              "work": "pass",
+              "role": "pass"
+            }
+          }
+        },
+        {
+          "id": "community-banner",
+          "question": "Did residents choose the imagery on the neighborhood banner?",
+          "senses": [
+            "sense:art-commission/artistic-brief",
+            "sense:coordinated-work/task",
+            "sense:participatory-arts/creative-control"
+          ],
+          "changed": "work",
+          "initial": {
+            "query": "community-banner-initial",
+            "sha256": "aa423cafc83c5584d3ad5feacf1db8ddd18afef6afcbc56112fc9bd0ac6e0f3d",
+            "evidence": "915b0c6d81cfc520ac32a374694bdda7212afb28e91e176b7a6e3f0dcceb4d59",
+            "state": "incomplete",
+            "checks": {
+              "work": "unresolved",
+              "role": "pass"
+            }
+          },
+          "revised": {
+            "query": "community-banner-revised",
+            "sha256": "a631359d10f4ebedca2a9313d431958424b5b28b6a5904fae968c420e047f7c6",
+            "evidence": "7a2097fd2296a3d2d19f8b05b3fdbcdc4cf1b8de7fca0ebe29b1d77da8620066",
+            "state": "complete",
+            "checks": {
+              "work": "pass",
+              "role": "pass"
+            }
+          }
+        },
+        {
+          "id": "model-and-cast",
+          "question": "Should the sculptor’s shop receive the casting credit on this bronze?",
+          "senses": [
+            "sense:art-attribution/documentary-pedigree",
+            "sense:workshop-production/workshop-execution"
+          ],
+          "changed": "work",
+          "initial": {
+            "query": "model-and-cast-initial",
+            "sha256": "a5c66ac83358fffd7052e819305578be9c7f1af591c7090775a2a6b70c170414",
+            "evidence": "6b6bcdb2badf6b8ec899bd058eb570504534f91890c431eb4f932f9fdc7b9587",
+            "state": "incomplete",
+            "checks": {
+              "work": "fail",
+              "role": "pass"
+            }
+          },
+          "revised": {
+            "query": "model-and-cast-revised",
+            "sha256": "83551fbf8b0a4b919dc910ea6259207de7393790032a73cfe94029e71dee8b06",
+            "evidence": "2b9fd25687728c482314ea84d46c8f29ce017d0128c34f4a1f291d3640081132",
+            "state": "complete",
+            "checks": {
+              "work": "pass",
+              "role": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "object-or-copy",
+      "recipe": "87bd730002e0f5943131f9639ee32121b7a769bfa656f3f967a0b6032a89da7e",
+      "source": "fa1643616ccf7e8e3a0c0b4490e66461847234d35a32a133be8d042d825cb2ad",
+      "reading": "ff61258657dc339d9bf8845c425404dc0fb1f685a01c8803275f0cce7184ad69",
+      "cases": [
+        {
+          "id": "trimmed-impression",
+          "question": "Can this impression establish the original size of the printed border?",
+          "senses": [
+            "sense:edition-impression/print-impression",
+            "sense:edition-impression/print-state",
+            "sense:type-token-instantiation-realization-embodiment/token-instantiation"
+          ],
+          "changed": "retained",
+          "initial": {
+            "query": "trimmed-impression-initial",
+            "sha256": "efdaac9239536de17993bd1b3b1b62ee43b05e91d0c0dc9bd8e236b973f5385b",
+            "evidence": "26c27462dcd4c8b7c910dbf7d83cf1276e8534bdfb0acc364b3786640f064b2e",
+            "state": "incomplete",
+            "checks": {
+              "state": "pass",
+              "retained": "fail"
+            }
+          },
+          "revised": {
+            "query": "trimmed-impression-revised",
+            "sha256": "3e27ce1bb1185b470f5e57707dddae7c39394ba109c90b09b89ae03f2df48edf",
+            "evidence": "4f4ff935643975a7a6a2d64313513384cdf0629c0b346e09b1a053e35991a38e",
+            "state": "complete",
+            "checks": {
+              "state": "pass",
+              "retained": "pass"
+            }
+          }
+        },
+        {
+          "id": "foldout-map",
+          "question": "Can a digital facsimile settle the distance between two marks on the folded sheet?",
+          "senses": [
+            "sense:facsimile-reproduction/scale-fidelity",
+            "sense:facsimile-reproduction/source-exemplar"
+          ],
+          "changed": "state",
+          "initial": {
+            "query": "foldout-map-initial",
+            "sha256": "6db27d57e2a8e62e5e5cfd551d233f2381b0fe6f753338aa5b116b7a7149bd21",
+            "evidence": "767ed18c87652adaacf01c86735a80c45c16df474512f10a4cf731758b36efe0",
+            "state": "incomplete",
+            "checks": {
+              "state": "unresolved",
+              "retained": "pass"
+            }
+          },
+          "revised": {
+            "query": "foldout-map-revised",
+            "sha256": "792fe0be840b72b8b43d2f4141186aa8ab56b0680fd4188355cd7b48d3739d85",
+            "evidence": "aa5a374287edef8cc6e49854482fa97f44fb617a4633f20989fefd1899ffc0e8",
+            "state": "incomplete",
+            "checks": {
+              "state": "fail",
+              "retained": "pass"
+            }
+          }
+        },
+        {
+          "id": "cleaned-sky",
+          "question": "Can a photograph after treatment document the color of a later overpaint?",
+          "senses": [
+            "sense:conservation-restoration/historical-layer",
+            "sense:persistence-endurance-perdurance-continuity-replacement/continuity-evidence",
+            "sense:preservation-surrogate/surrogate-fidelity"
+          ],
+          "changed": "state",
+          "initial": {
+            "query": "cleaned-sky-initial",
+            "sha256": "d00f93433ebfa55cef480846143959e7d264f464873366ecf84aa1149e522d41",
+            "evidence": "96fdbdee40991f6e6f2ff6456589ea7ad26cfdf205e6f5e0f4d424754e97eecf",
+            "state": "incomplete",
+            "checks": {
+              "state": "fail",
+              "retained": "pass"
+            }
+          },
+          "revised": {
+            "query": "cleaned-sky-revised",
+            "sha256": "5c4ca3a4cd66f49e50e5bf9a03760e72adac16a01b7e5c363233df677f2a8ce5",
+            "evidence": "84df29e441302fb0069f592098c3930bb4837ea7d46ffac3733e9a22af6c384a",
+            "state": "complete",
+            "checks": {
+              "state": "pass",
+              "retained": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "experience-at-the-site",
+      "recipe": "5891da0394a9d0018791252c8fe3779cdae6d26f5f7e6e6e092f30277c673c25",
+      "source": "9c1b269c262e1db566e3e7f0565d1a499e426b9516e663002525f7d87211b82f",
+      "reading": "9c388cb9e545c087472f093c33304d8bea39f471402271882ee519eacf43ef50",
+      "cases": [
+        {
+          "id": "mirror-stair",
+          "question": "Does reinstalling every mirror recreate the stair work?",
+          "senses": [
+            "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-experience",
+            "sense:installation-display/spatial-prescription",
+            "sense:installation-display/visitor-path"
+          ],
+          "changed": "barriers",
+          "initial": {
+            "query": "mirror-stair-initial",
+            "sha256": "37ac84c901e9ce410030285ece69bb730f3e84a7c82c89e0669d2e121255f1e2",
+            "evidence": "c4a457d633ceb11ff4ef4f62c3dd64ba33cee62ec08e891d59cbc5d63d5628c4",
+            "state": "incomplete",
+            "checks": {
+              "route": "pass",
+              "barriers": "fail"
+            }
+          },
+          "revised": {
+            "query": "mirror-stair-revised",
+            "sha256": "0fffec1b81d70fbfd7e5b6efa94ffc68300601fadeda8b230b9a7a67710ed9d0",
+            "evidence": "afba6d65339ea2c67bf672784fc2e7975a5747013b0d69609d1ce2040d8af37b",
+            "state": "complete",
+            "checks": {
+              "route": "pass",
+              "barriers": "pass"
+            }
+          }
+        },
+        {
+          "id": "bench-listening",
+          "question": "Can a listener at the replacement bench still hear the two calls separately?",
+          "senses": [
+            "sense:perception-sensation-appearance-illusion-hallucination/perceptual-content",
+            "sense:sound-audition/listening-position",
+            "sense:sound-audition/propagation-path"
+          ],
+          "changed": "barriers",
+          "initial": {
+            "query": "bench-listening-initial",
+            "sha256": "eb00e52bdf5a08cdf4203b17223e3dade0ef7108e71f6bb114b91fd72c16ba9e",
+            "evidence": "143f81fa4e0746fc4980f3effeb7d61e5f194f738291817bfb081f73fbc5708c",
+            "state": "incomplete",
+            "checks": {
+              "route": "pass",
+              "barriers": "fail"
+            }
+          },
+          "revised": {
+            "query": "bench-listening-revised",
+            "sha256": "53f6bad001134c017d69d760e3c0f0dcf39b121c5bf630a0ac0e41710f7d8428",
+            "evidence": "7e42da5a38b19d905f5a5f3ef734276b946e2de7b6407f720f7ffc13d4bad049",
+            "state": "complete",
+            "checks": {
+              "route": "pass",
+              "barriers": "pass"
+            }
+          }
+        },
+        {
+          "id": "wall-pair",
+          "question": "Can visitors compare the paired portraits in one glance?",
+          "senses": [
+            "sense:curatorial-framing/display-juxtaposition",
+            "sense:visual-viewpoint/visual-occlusion"
+          ],
+          "changed": "barriers",
+          "initial": {
+            "query": "wall-pair-initial",
+            "sha256": "85a50b08b96f9f85cbd1b02fe0da1fea5043f967d4ef9b0bf346794e6141237a",
+            "evidence": "1c93cff5edc8ac336ee38c6cf22c903394b234966fc01cd32c174a1e295e3496",
+            "state": "incomplete",
+            "checks": {
+              "route": "pass",
+              "barriers": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "wall-pair-revised",
+            "sha256": "9828b9644e5f4bebeec4c2da325dda174657d9bc1ad8aaff03151077f228ebc7",
+            "evidence": "cd6cbb9e985c18b0ae1174cd10b53a635a4f70c85101578ff632c83696a6a1b4",
+            "state": "incomplete",
+            "checks": {
+              "route": "pass",
+              "barriers": "fail"
+            }
+          }
+        },
+        {
+          "id": "ferry-memorial",
+          "question": "Can the memorial retain its public role after the ferry moves?",
+          "senses": [
+            "sense:public-art-audience/audience-access",
+            "sense:site-relocation/site-dependency"
+          ],
+          "changed": "route",
+          "initial": {
+            "query": "ferry-memorial-initial",
+            "sha256": "e08440f0b36c1418c8c062e23e70db35260da1b8c293c5e6ccbb7a899da54ef8",
+            "evidence": "45a6fa911e436182e7805e5364bde8ae92519d2d57ddd6f05c9c68989657a694",
+            "state": "incomplete",
+            "checks": {
+              "route": "fail",
+              "barriers": "pass"
+            }
+          },
+          "revised": {
+            "query": "ferry-memorial-revised",
+            "sha256": "ad28e71ed8dea21d42191d7a590cee346eafad85e6730bee38613ffc52b62fcf",
+            "evidence": "734db545472d67c6d36296df60abbf18b449e08a240b27983abece2a183d32c9",
+            "state": "complete",
+            "checks": {
+              "route": "pass",
+              "barriers": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-a-design-claim",
+      "recipe": "5066e293d6959adbd028ebed48059dc5802ce3e19a2630b4512c519a67b2f755",
+      "source": "159ab44a64a2ec9279369f6ffa07d6330f4cf3d6c1b00d4e2fd6815319642ed8",
+      "reading": "64136cdda7bf45db750de806bce7735b8591a939041a6cd53e043ef59300a6d5",
+      "cases": [
+        {
+          "id": "folding-stage",
+          "question": "Can the new stage pass through the old doorway?",
+          "senses": [
+            "sense:architectural-representation/construction-detail",
+            "sense:architectural-representation/design-deviation",
+            "sense:evaluation-measure-scale-criterion/tolerance"
+          ],
+          "changed": "error",
+          "initial": {
+            "query": "folding-stage-initial",
+            "sha256": "5a0a262aaf842bb2ffdff3c4c8dd653e7071933c5bf69d223cef62aef0631cc3",
+            "evidence": "cd308afebaa191bf5642e3b26d2a4294fd6ee4b58f5f819bf682a78345f3f947",
+            "state": "incomplete",
+            "checks": {
+              "features": "pass",
+              "error": "fail"
+            }
+          },
+          "revised": {
+            "query": "folding-stage-revised",
+            "sha256": "eff336edf0db1785893a22a10ea11baa8fe3a5613b1578ca35a384bfce192556",
+            "evidence": "91ce7c2da04245b4f494f972a79d5242c16984e5b4014d9765eebba514e9a963",
+            "state": "complete",
+            "checks": {
+              "features": "pass",
+              "error": "pass"
+            }
+          }
+        },
+        {
+          "id": "cardboard-shelf",
+          "question": "Can a cardboard model settle whether two display cases fit side by side?",
+          "senses": [
+            "sense:design-prototype/prototype-fidelity",
+            "sense:design-prototype/prototype-question",
+            "sense:model-representation-simulation/representation"
+          ],
+          "changed": "error",
+          "initial": {
+            "query": "cardboard-shelf-initial",
+            "sha256": "4468751122e39f135617e591e3dde198fcf129e22ee8bf53fc8e6e0c6d766c9a",
+            "evidence": "06cf2d831112c71930c36c2dbb5ffd469d6af434aadf42405190e093ae6b4c59",
+            "state": "incomplete",
+            "checks": {
+              "features": "pass",
+              "error": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "cardboard-shelf-revised",
+            "sha256": "9a3dac7c6f3abebacec52881a4c3115208a36ab8133ef8e51ff872618d91940b",
+            "evidence": "a5a1c4bb5990b36ae5fff46e46bf860e09124b4221b96b357909b1168b3f2056",
+            "state": "complete",
+            "checks": {
+              "features": "pass",
+              "error": "pass"
+            }
+          }
+        },
+        {
+          "id": "mill-loft",
+          "question": "Can the standard mill plan establish usable height in the converted loft?",
+          "senses": [
+            "sense:adaptive-reuse/character-defining-feature",
+            "sense:architectural-representation/design-drawing",
+            "sense:architectural-typology/context-mismatch"
+          ],
+          "changed": "features",
+          "initial": {
+            "query": "mill-loft-initial",
+            "sha256": "f6dc05cfde953bfdb5a78dee2d814e40ac6a4285f2aa6fd9c0534ace444dc190",
+            "evidence": "03744677e9c3c7f31ef8acce7567d797c843b524b8b3934760205d26f69879cc",
+            "state": "incomplete",
+            "checks": {
+              "features": "fail",
+              "error": "pass"
+            }
+          },
+          "revised": {
+            "query": "mill-loft-revised",
+            "sha256": "ffb9dfb6ee4f0e2cb30f837b102a6c9176e1b23622dd9a4498031031d6c73e35",
+            "evidence": "aaf758c936baaed05f7f26ad8a3fe7b65c6079ef137401836c8382cc114bf39c",
+            "state": "complete",
+            "checks": {
+              "features": "pass",
+              "error": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "allowed-variation",
+      "recipe": "9c6d93cb2a353f87d3fd5dbe6ac1bc972147f009c5772c9b3b49f78786ea817b",
+      "source": "76b5c0f04d60b2b0887088747a8c76b0aa525e54daeb13766840cdcafbe856f0",
+      "reading": "73c37e4037ca97f52e1780e6d0bf4aac49ef3550c4ce3c4111fcafac8c0b5916",
+      "cases": [
+        {
+          "id": "diagonal-exit",
+          "question": "Does taking the diagonal exit depart from the dance?",
+          "senses": [
+            "sense:abstract-work-notational-specification-performance-instance-compliance-condition-autographic-allographic/notational-specification",
+            "sense:choreography-notation/dance-notation",
+            "sense:choreography-notation/movement-pathway"
+          ],
+          "changed": "latitude",
+          "initial": {
+            "query": "diagonal-exit-initial",
+            "sha256": "b4ef8d493249f1ae58f96f8e85b76b3cc2cba79899e125fb372fafcf293695a8",
+            "evidence": "99176eb9acd5dc0d0b332a36f06a45b80059aee2c4d12edc8d3c61c69f9a1222",
+            "state": "complete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "pass"
+            }
+          },
+          "revised": {
+            "query": "diagonal-exit-revised",
+            "sha256": "161707eb9ce94f5352a6f1a7742e3d2ae4acf9ee389033ae738bc8b7af6fbfdd",
+            "evidence": "b6933194d5f8e1661909c0763b2b8dba75db7d7a28184c5f32963efdc3ff268d",
+            "state": "incomplete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "fail"
+            }
+          }
+        },
+        {
+          "id": "held-cue",
+          "question": "Did the performer miss the entry by waiting for a reply?",
+          "senses": [
+            "sense:improvisation-convention/improvisational-latitude",
+            "sense:rehearsal-staging/production-record"
+          ],
+          "changed": "authority",
+          "initial": {
+            "query": "held-cue-initial",
+            "sha256": "0932e7d96666f3c95adb857bad986709f11fc63e1744dc6b328ef6eca38ee416",
+            "evidence": "ba7098a623bf03ba0ad9a4db80f5cd3b4c49501169b22f190de74ad1954af602",
+            "state": "incomplete",
+            "checks": {
+              "authority": "fail",
+              "latitude": "pass"
+            }
+          },
+          "revised": {
+            "query": "held-cue-revised",
+            "sha256": "1a53af6d99e535a6e64db6cd93114e39407ee083c8f8f0c892a38ded39a6eb03",
+            "evidence": "6008a3698f8295a6836ced9a0376d2a17aa2a547e95d8605ff6688d3a6b58126",
+            "state": "complete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "pass"
+            }
+          }
+        },
+        {
+          "id": "reduced-ensemble",
+          "question": "Does the touring rendition follow the authorized arrangement?",
+          "senses": [
+            "sense:abstract-work-notational-specification-performance-instance-compliance-condition-autographic-allographic/work-compliance-condition",
+            "sense:performance-arrangement/performing-forces",
+            "sense:performance-arrangement/source-version"
+          ],
+          "changed": "latitude",
+          "initial": {
+            "query": "reduced-ensemble-initial",
+            "sha256": "870dc8cdb727119f7c6f6944f7e20042beeedb6fa0f65c7f6e2ff384fe77a643",
+            "evidence": "3c573042ad5b64ac2be7da9637be15079c82061f2350ffc5eabbc330515a41cc",
+            "state": "incomplete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "reduced-ensemble-revised",
+            "sha256": "b5064a3674fb2e6ca0dc3e5123d14c103792518223e4b45f19ade8864cd245d3",
+            "evidence": "4481a3e650edef7ff13ba78babccf2e6fd4c2c8c26b4c579bb729e233ca8647e",
+            "state": "complete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "pass"
+            }
+          }
+        },
+        {
+          "id": "rerolled-die",
+          "question": "Was the winning move a legal strategy at this table?",
+          "senses": [
+            "sense:game-convention/house-rule",
+            "sense:norm-convention-custom-practice-tradition/convention",
+            "sense:skill-chance-strategy/strategic-choice"
+          ],
+          "changed": "authority",
+          "initial": {
+            "query": "rerolled-die-initial",
+            "sha256": "67c362518defcd02b991b0d7b72a25527c045887c81f6e0821b03e5ff50bff05",
+            "evidence": "2fc7a13538d5e6dfae2832955edca51ed7bea927286a4d57726b6ae8cb5b66ce",
+            "state": "incomplete",
+            "checks": {
+              "authority": "fail",
+              "latitude": "pass"
+            }
+          },
+          "revised": {
+            "query": "rerolled-die-revised",
+            "sha256": "fa5e892bd492871a394cfb308778218006e659b77f1b4db518ef039063abe383",
+            "evidence": "54c0238d295807fe55d223b2f21e847fb10e520b0d43a43192df2c6dec48cc29",
+            "state": "complete",
+            "checks": {
+              "authority": "pass",
+              "latitude": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "voice-and-access",
+      "recipe": "33cc288c60768903ad9c0939407b0bd7279e6b1da94ea9205e930d71b1dc5220",
+      "source": "b10d53a46799d5a84201c7add6561da6d542ac5463c42c32e68ab2433150dce9",
+      "reading": "90635dd712db7c33c3d690a067d71071af90c43522d4915a3668eccf8903a660",
+      "cases": [
+        {
+          "id": "closed-shutters",
+          "question": "Can the daughter see who is waiting on the quay?",
+          "senses": [
+            "sense:narrator-focalization/internal-focalization",
+            "sense:narrator-focalization/narrating-voice",
+            "sense:stance-tone-voice-mood-atmosphere/narrative-voice"
+          ],
+          "changed": "access",
+          "initial": {
+            "query": "closed-shutters-initial",
+            "sha256": "83600958a041ef60a1296f22c2d8b7dad4cfb977c051634280137691a5cb78ba",
+            "evidence": "d6e3ce5748d7b94f54bdc9157f9de6bf2f50a66116b7b66d64597a8566cbe7d8",
+            "state": "incomplete",
+            "checks": {
+              "level": "pass",
+              "access": "fail"
+            }
+          },
+          "revised": {
+            "query": "closed-shutters-revised",
+            "sha256": "dbd68ffe77a724ca3e974b57f4238bdb5ec4e11e96b1a9c1b0fec0f2871cb0a1",
+            "evidence": "4df093f23d7fdad70fafde16a52a98a8624f4095949f0ca83124857255c39cfe",
+            "state": "complete",
+            "checks": {
+              "level": "pass",
+              "access": "pass"
+            }
+          }
+        },
+        {
+          "id": "borrowed-exclamation",
+          "question": "Whose impatience colors the sentence about another endless Tuesday?",
+          "senses": [
+            "sense:free-indirect-discourse/dual-voicing",
+            "sense:free-indirect-discourse/expressive-cue",
+            "sense:free-indirect-discourse/free-indirect-style"
+          ],
+          "changed": "access",
+          "initial": {
+            "query": "borrowed-exclamation-initial",
+            "sha256": "8dbdfdd93f7781b3bb0d80eaeb761a0eb3eae3ee36f528c2b0b6ef5e94510c2f",
+            "evidence": "3fa407a3c071848d8cbd6fbed2f6ac9f63534ad02b371e453f8e01b517bf927c",
+            "state": "incomplete",
+            "checks": {
+              "level": "pass",
+              "access": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "borrowed-exclamation-revised",
+            "sha256": "8c93ae39d2454c677d75496cc7689f51ad5145295f708797c7a57a2e05e47e8b",
+            "evidence": "8dafb215ca700eaec6e96a6389906aad7538d408d65e06c369ac4e3883ea8a78",
+            "state": "complete",
+            "checks": {
+              "level": "pass",
+              "access": "pass"
+            }
+          }
+        },
+        {
+          "id": "editor-and-captain",
+          "question": "Who claims the island has no inhabitants?",
+          "senses": [
+            "sense:frame-narrative/narrative-level",
+            "sense:narratorial-reliability/narratorial-access"
+          ],
+          "changed": "level",
+          "initial": {
+            "query": "editor-and-captain-initial",
+            "sha256": "3b77b12e88a4d266bd12d31377434f3c996d71d390ccf7d739e867fa5827c20f",
+            "evidence": "551841d1fa10eeba7143a068ba8b1f8e1d9c3518337e59b47384ad5f525eb59f",
+            "state": "incomplete",
+            "checks": {
+              "level": "fail",
+              "access": "pass"
+            }
+          },
+          "revised": {
+            "query": "editor-and-captain-revised",
+            "sha256": "5257961034b2dc5aef7561527a86042f0baa2008aed55339a1cda0358d775f84",
+            "evidence": "70d74ebee24f9c295d243f7507fdd6b725f284a171fcd44f9845c4d078769f30",
+            "state": "complete",
+            "checks": {
+              "level": "pass",
+              "access": "pass"
+            }
+          }
+        },
+        {
+          "id": "preface-promise",
+          "question": "Does the opening promise of perfect accuracy express the novelist’s personal belief?",
+          "senses": [
+            "sense:implied-author/authorial-persona",
+            "sense:implied-author/implied-author",
+            "sense:narratorial-reliability/internal-discrepancy",
+            "sense:persona-self-presentation-mask-disguise-avatar/persona"
+          ],
+          "changed": "level",
+          "initial": {
+            "query": "preface-promise-initial",
+            "sha256": "375152925c981a0f9787662fd73939f936ffe24c2c3eee3585127d0fa4bcb3df",
+            "evidence": "24561fe37973ea61e7372771d98e44619ae0b05620d349e28ef04ca770384539",
+            "state": "incomplete",
+            "checks": {
+              "level": "fail",
+              "access": "pass"
+            }
+          },
+          "revised": {
+            "query": "preface-promise-revised",
+            "sha256": "c9b73536be4de38643f258ec5d70f14339febbee335331233ee686830ef41def",
+            "evidence": "e638f8958f2d91506ee7f25b26de295a5ef6aa48fc22a82a6e65295f2cd080b6",
+            "state": "complete",
+            "checks": {
+              "level": "pass",
+              "access": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "order-of-events",
+      "recipe": "6c3a78865683d46efe1d1743054a2b8d3af40ee4fa7bc09d1b496a74a6bbafec",
+      "source": "9e0aa71c30493261ee9a991ce345e5342b50b99b68cbbc00243d2fa0727d915d",
+      "reading": "ad9e7c960aa548f840171f94673d0e18b003670d224c21335cb7c70da34e1f67",
+      "cases": [
+        {
+          "id": "late-confession",
+          "question": "Did the confession precede the arrest?",
+          "senses": [
+            "sense:narrative-time/story-chronology",
+            "sense:plot-function/narrative-disclosure",
+            "sense:serialization/publication-installment",
+            "sense:temporal-organization/time-instant"
+          ],
+          "changed": "clock",
+          "initial": {
+            "query": "late-confession-initial",
+            "sha256": "83a5354e05f15b2d9638e74eef3a51afa98ded0b7c3bbd9b62b11c6b2821fc2a",
+            "evidence": "31a9e938602d6ac60cd6009434527538012fcbe8aebaa06d714b717968032b31",
+            "state": "incomplete",
+            "checks": {
+              "clock": "fail",
+              "precedence": "pass"
+            }
+          },
+          "revised": {
+            "query": "late-confession-revised",
+            "sha256": "689c2de0bda1f1c8f6bb052d5f75f01e86edf70df78a8d2c00cfb0eb658da052",
+            "evidence": "7449dd3e505185f9e75323bdb81669068a0afc848192de0987acafc2feaf442b",
+            "state": "complete",
+            "checks": {
+              "clock": "pass",
+              "precedence": "pass"
+            }
+          }
+        },
+        {
+          "id": "reverse-reaction",
+          "question": "Was the crowd filmed reacting to the flash?",
+          "senses": [
+            "sense:causal-reasoning/causal-attribution",
+            "sense:image-montage/edit-sequence",
+            "sense:image-montage/production-chronology"
+          ],
+          "changed": "precedence",
+          "initial": {
+            "query": "reverse-reaction-initial",
+            "sha256": "51fb609dd1f8e0198a6a671c439ca4f224563597ae0757e0db82b3ea78cf80a2",
+            "evidence": "af97b4f4fda77500bead053c88382c775db05d6b60e39fb735dedbe27e89d43e",
+            "state": "incomplete",
+            "checks": {
+              "clock": "pass",
+              "precedence": "fail"
+            }
+          },
+          "revised": {
+            "query": "reverse-reaction-revised",
+            "sha256": "3b1555257f576b09663269c1fe30b55578229296a692de3e2e1277cb42c9c198",
+            "evidence": "050cb13de184f77aa337071736f254a8245567ee452af0252100e5e66fb7c764",
+            "state": "complete",
+            "checks": {
+              "clock": "pass",
+              "precedence": "pass"
+            }
+          }
+        },
+        {
+          "id": "locked-garden",
+          "question": "Did the gardener change her mind before the midnight gate closure?",
+          "senses": [
+            "sense:characterization/character-development",
+            "sense:setting-storyworld/storyworld-rule"
+          ],
+          "changed": "precedence",
+          "initial": {
+            "query": "locked-garden-initial",
+            "sha256": "e92c3651063fcd27ebd0b080413b5026fdb49472d42f88d78eef68074053ee9a",
+            "evidence": "f31d4a8322d9caf230550df70319cc0abcdb5de832edc94e6ca46979a393a5ae",
+            "state": "incomplete",
+            "checks": {
+              "clock": "pass",
+              "precedence": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "locked-garden-revised",
+            "sha256": "c60c7e35444158f8bbdbbce28c879db15577813610ea801b8e78192149c4beb3",
+            "evidence": "d7b46533fe10b4e914ce7a6e1db15c31ca1d6749766fdad858b890a771b59b61",
+            "state": "incomplete",
+            "checks": {
+              "clock": "pass",
+              "precedence": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "recognize-a-pattern",
+      "recipe": "a61fc6e0660eda8ce26860299bfa31e4c07fb42395570a06f9d96095ef4c44da",
+      "source": "e1fe47adcac64dfd2f37de63f92f2202a00f67ee25f5e99015ba425e6076db61",
+      "reading": "4c4cf801bcb10fa1ddecd205110881126085d57ec1b63c84e2bc204fbced4c7f",
+      "cases": [
+        {
+          "id": "broken-fourth-line",
+          "question": "Is the short fourth line a recurring break in the meter?",
+          "senses": [
+            "sense:meter-rhythm/scansion",
+            "sense:stanza-form/stanza-grouping"
+          ],
+          "changed": "signature",
+          "initial": {
+            "query": "broken-fourth-line-initial",
+            "sha256": "20b38e02cb63fe9dff2138f864c27edc00fe165ba34bebc8c095ff41ca5c9412",
+            "evidence": "886363a86b6aa34af368f69c0844934fa1260a6f9420ffbf33c0c93a033a47a8",
+            "state": "incomplete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "broken-fourth-line-revised",
+            "sha256": "f443ab30bfb90a28882185ce3b30484b92ab516c18e004de851530ec6c1e3e09",
+            "evidence": "4c089ffc951ec9339c2dc1d3e53aaef2cbaa37c1a815722bcd0f78dd89414173",
+            "state": "incomplete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "fail"
+            }
+          }
+        },
+        {
+          "id": "mock-catalog",
+          "question": "Is the travel chapter parodying a museum catalog?",
+          "senses": [
+            "sense:artwork-medium-form-composition-style-genre/art-genre",
+            "sense:literary-genre-mode/generic-signal",
+            "sense:pastiche-parody-satire/parodic-transformation"
+          ],
+          "changed": "signature",
+          "initial": {
+            "query": "mock-catalog-initial",
+            "sha256": "29aaf4df0a35fb37f34cf2bc22bf171951f3cf5e9f75f8ae462595c87f68e806",
+            "evidence": "9e61ba53ad003c88a3e72b2310450219a9bc7877aa88b84303184ccb075cd42c",
+            "state": "complete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "pass"
+            }
+          },
+          "revised": {
+            "query": "mock-catalog-revised",
+            "sha256": "31410e4664d59589a1734ad491ea5e6a0bf91d783f4245253efdbfc1c507bd7e",
+            "evidence": "304f4980d29530440702b0b35ca89923004bc117e4a3a35903c8d8cd43c8b680",
+            "state": "incomplete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "fail"
+            }
+          }
+        },
+        {
+          "id": "three-keys",
+          "question": "Do recurring keys point to a particular earlier tale?",
+          "senses": [
+            "sense:close-reading/formal-pattern",
+            "sense:intertextuality/shared-convention",
+            "sense:pattern-regularity-motif-template-pattern-formation/motif"
+          ],
+          "changed": "signature",
+          "initial": {
+            "query": "three-keys-initial",
+            "sha256": "6e2eafd78fdea999b48e43f946d6ca34c223e40342e09d0415976cbe698b1ef0",
+            "evidence": "a99a684f41729c2000f8fdc36a2279a539f3b47fda78b0d219bbcb4ea60f7f81",
+            "state": "incomplete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "fail"
+            }
+          },
+          "revised": {
+            "query": "three-keys-revised",
+            "sha256": "d099d635ac55a3bb130850da3e329e4adf3e402e9d44b6d7494525de9d8178c3",
+            "evidence": "708e2dd1c8b57e936ff5473e9e5604bfd67439e703b8c1c41d557a5c11a37151",
+            "state": "complete",
+            "checks": {
+              "recurrence": "pass",
+              "signature": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "locate-the-reading",
+      "recipe": "fd67fd81af024bc76f172d0fe1b97b0ec114766285890ee804037f4a6cc3a12f",
+      "source": "81b3a6571a8fdc3471c25fa7f96ae14cbcf289a50ff108c1e887058da3ac8db9",
+      "reading": "7fb1a3db1c318e34ee88cd4c3f1b17879fa40b292e185f7cb15d644aa3b17c5a",
+      "cases": [
+        {
+          "id": "north-or-south",
+          "question": "Does manuscript B say that the wind came from the north?",
+          "senses": [
+            "sense:critical-edition/conjectural-emendation",
+            "sense:textual-variant/variant-locus"
+          ],
+          "changed": "layer",
+          "initial": {
+            "query": "north-or-south-initial",
+            "sha256": "2ccfba4afc778db48d64c5898eb0ff2c967e1e5889eaab713f66a5cde818fa4a",
+            "evidence": "fe8fe33a6c0329fa83d99ed848af4bef67ebb2061154d607ee5c069cae39e2c3",
+            "state": "incomplete",
+            "checks": {
+              "passage": "pass",
+              "layer": "fail"
+            }
+          },
+          "revised": {
+            "query": "north-or-south-revised",
+            "sha256": "6526c24e21a4d59790e693cf5d476dec16a17aa8ad5a4b772a5eeefd120396a9",
+            "evidence": "c235ff47717bdd03636eccaba28978ba48da541a347961d36bdfab25d8332a73",
+            "state": "complete",
+            "checks": {
+              "passage": "pass",
+              "layer": "pass"
+            }
+          }
+        },
+        {
+          "id": "two-farewells",
+          "question": "Was the final farewell shorter in the serial?",
+          "senses": [
+            "sense:identity-naming-classification-versioning/version",
+            "sense:serialization/publication-installment",
+            "sense:textual-variant/variant-locus"
+          ],
+          "changed": "passage",
+          "initial": {
+            "query": "two-farewells-initial",
+            "sha256": "2b6ad3ad9d59ce14f4f05eed9ca2620b3703b7d28416ef95feb889a1ccb954f8",
+            "evidence": "85e426c75c81635d7a2b0b46751f7c2066032624cd8c1411fb13d3e329fbd8e3",
+            "state": "incomplete",
+            "checks": {
+              "passage": "fail",
+              "layer": "pass"
+            }
+          },
+          "revised": {
+            "query": "two-farewells-revised",
+            "sha256": "918f5b31ee7efe9ffc9b770454303cf97a324cc67a40c5b296656408f3902d99",
+            "evidence": "e6b6f0e1737178bd6a6466cf566f4788af1a1b6357e58329e8e5f7c4117a437d",
+            "state": "complete",
+            "checks": {
+              "passage": "pass",
+              "layer": "pass"
+            }
+          }
+        },
+        {
+          "id": "foreword-voice",
+          "question": "Did the translator add a warning to the opening paragraph?",
+          "senses": [
+            "sense:literary-translation-reception/paratextual-framing",
+            "sense:literary-translation-reception/source-passage",
+            "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation"
+          ],
+          "changed": "layer",
+          "initial": {
+            "query": "foreword-voice-initial",
+            "sha256": "75935819ba54d553856c292153d4f6711ae8a5c9fcfbf13f92750cbf13988788",
+            "evidence": "a219c77e4d80c3ae3647d959cd8aa3f45c3708a34c4a69722a9023053b972867",
+            "state": "incomplete",
+            "checks": {
+              "passage": "pass",
+              "layer": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "foreword-voice-revised",
+            "sha256": "c40678f4669643f9742a83620ec6d0ecaddc18b2a20d43ca8bc1842e528c5d03",
+            "evidence": "f111b4c1af03057b7ab4f407bc376b56f1eb61bbf81337a896a134e8816258e2",
+            "state": "incomplete",
+            "checks": {
+              "passage": "pass",
+              "layer": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "which-public",
+      "recipe": "92a5e97094f8236e19ae1cd3cdd2d40a368eb6a02b02f83b2cd762542430d551",
+      "source": "6f44cc25695dddbcbce73bda9a9e9f7ee33c514a4a301758dbff484552e59fef",
+      "reading": "90c5e8b11b946e42c29fceec59bbdceb16b1ab76cdf2181850c9b4c1f3f1777c",
+      "cases": [
+        {
+          "id": "school-classic",
+          "question": "Did the anthology make the poem a favorite among pupils?",
+          "senses": [
+            "sense:creation-authorship-performance-interpretation-reception/reception",
+            "sense:literary-canon/curricular-transmission",
+            "sense:literary-criticism/literary-evaluation"
+          ],
+          "changed": "act",
+          "initial": {
+            "query": "school-classic-initial",
+            "sha256": "28a481320a96d29ecc0006e4238ca9aa3d13f4d877f615c661fd7dbb4a77ea00",
+            "evidence": "5fb5c99cd1f952f8ac2f0dde159cb8d3975d07cfe47dde7e06504fca6613765d",
+            "state": "incomplete",
+            "checks": {
+              "readers": "pass",
+              "act": "fail"
+            }
+          },
+          "revised": {
+            "query": "school-classic-revised",
+            "sha256": "df9a317080ce28873fb74a0c395c232d937e69927718352f6df01e817c7cb975",
+            "evidence": "96438501ca0143a1a60e988d13b1015fb1d8b0de5ccb4248e9be8d005d2836d9",
+            "state": "complete",
+            "checks": {
+              "readers": "pass",
+              "act": "pass"
+            }
+          }
+        },
+        {
+          "id": "movement-label",
+          "question": "Did writers on both sides of the bay adopt the movement’s name?",
+          "senses": [
+            "sense:literary-period-movement/declared-affiliation",
+            "sense:literary-period-movement/retrospective-grouping",
+            "sense:person-individual-social-actor-group-community-society/social-group"
+          ],
+          "changed": "readers",
+          "initial": {
+            "query": "movement-label-initial",
+            "sha256": "c393932e42fb30eef0d3ca148dae66e528c0efe0b29127747a66998a1a9b2935",
+            "evidence": "c267be2d76669bf3b810b577dbb9eae34f37eb9b1c164a7899abd305b3a3a019",
+            "state": "incomplete",
+            "checks": {
+              "readers": "fail",
+              "act": "pass"
+            }
+          },
+          "revised": {
+            "query": "movement-label-revised",
+            "sha256": "435e49f17114b9ff453651b7d4504e30f6dc117ea8bdc9b1984add457edab739",
+            "evidence": "8e2603729639181d41b6548ffb611c6871d045cd756cb485162615d13023615b",
+            "state": "complete",
+            "checks": {
+              "readers": "pass",
+              "act": "pass"
+            }
+          }
+        },
+        {
+          "id": "heritage-reader",
+          "question": "Did the new translation reach younger readers in the home-language group?",
+          "senses": [
+            "sense:language-vitality/intergenerational-transmission",
+            "sense:literary-translation-reception/receiving-readership",
+            "sense:literary-translation-reception/reception-evidence"
+          ],
+          "changed": "readers",
+          "initial": {
+            "query": "heritage-reader-initial",
+            "sha256": "2134192710e7e654bef48390bd7875e501cb985e3dea1ec9b1a4dca9472c3fff",
+            "evidence": "1ebc693477a717aa8faba9ddb018d38673e1d5144df9b31e2d5a78492b8432db",
+            "state": "incomplete",
+            "checks": {
+              "readers": "unresolved",
+              "act": "pass"
+            }
+          },
+          "revised": {
+            "query": "heritage-reader-revised",
+            "sha256": "76a38334e7a61d5f8bf6455413abe4931309f00c9c3ff5ede084b14eeff0f93f",
+            "evidence": "5e028baec4c2d3921d5e31c7b2e329d5e396c437cf8703128ee1ec11a66bedd9",
+            "state": "complete",
+            "checks": {
+              "readers": "pass",
+              "act": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "bound-an-episode",
+      "recipe": "c7018e26a44fbe5d86ff63ca680a569f3d2752f4c6f209f37381f839e22f1a75",
+      "source": "e5cacab6fe52cf2d53b895d400b039f358961a571289b7723f86b2c36250918a",
+      "reading": "690950690d9de2c55965ac2032eabafc8377667a1514fa33bf62a34faff1d3ea",
+      "cases": [
+        {
+          "id": "warehouse-fire",
+          "question": "Could the warehouse fire belong to the winter of 1872?",
+          "senses": [
+            "sense:contested-dating/earliest-possible-date",
+            "sense:contested-dating/latest-possible-date",
+            "sense:scenario-assumption-condition-case/assumption"
+          ],
+          "changed": "lower",
+          "initial": {
+            "query": "warehouse-fire-initial",
+            "sha256": "41d7900bd0b985ad4440459ea0a19e37eb67e137d3bf5a33f63662c35c166e78",
+            "evidence": "b3fbb1d7312b0fb9d4d7a2778848a05c005ebeb551910a71c3944b449be49d3d",
+            "state": "incomplete",
+            "checks": {
+              "lower": "fail",
+              "upper": "pass"
+            }
+          },
+          "revised": {
+            "query": "warehouse-fire-revised",
+            "sha256": "c5053e7dbf46626666d0c5eac585ccaf32e11f1ea5effbede4dcaa674289e8fa",
+            "evidence": "779ee8804a408f0059814a20fcc4d2a63e5993c232e95309b486f4ff70fd6fe0",
+            "state": "complete",
+            "checks": {
+              "lower": "pass",
+              "upper": "pass"
+            }
+          }
+        },
+        {
+          "id": "end-of-strike",
+          "question": "Does the march of 1913 belong to the first strike episode?",
+          "senses": [
+            "sense:historical-episode/episode-closure",
+            "sense:historical-episode/episode-onset",
+            "sense:state-event-transition-process-lifecycle/process"
+          ],
+          "changed": "upper",
+          "initial": {
+            "query": "end-of-strike-initial",
+            "sha256": "915549e389c5fed0e3d30530f0793907cca7f30fa0a1239cb7209ed4e9e101c0",
+            "evidence": "00f82bd977e75e2deb23fcf70a01a572850943e6506ee7677f2cd86ceb3f36a9",
+            "state": "complete",
+            "checks": {
+              "lower": "pass",
+              "upper": "pass"
+            }
+          },
+          "revised": {
+            "query": "end-of-strike-revised",
+            "sha256": "21b34ccb73f3812398a24d507d97910c0c148963df795edaa3c54cc98304a040",
+            "evidence": "9a1e0dc019dd3417c462c6be1cb30d782500067dd4a90f37c7a9370260d8e967",
+            "state": "incomplete",
+            "checks": {
+              "lower": "pass",
+              "upper": "fail"
+            }
+          }
+        },
+        {
+          "id": "paper-to-register",
+          "question": "Could the provincial transition to bound registers have occurred in 1840?",
+          "senses": [
+            "sense:continuity-rupture/rupture-criterion",
+            "sense:historical-periodization/uneven-transition"
+          ],
+          "changed": "upper",
+          "initial": {
+            "query": "paper-to-register-initial",
+            "sha256": "03e74dbe162d34584eb85abd8d26d3be1220200b87af4d7a180dae3f115f818c",
+            "evidence": "75ea3db58b9a3ae00a9c8c07b6805ad63be1cabf5adf4881f6c50138af3f1f43",
+            "state": "incomplete",
+            "checks": {
+              "lower": "pass",
+              "upper": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "paper-to-register-revised",
+            "sha256": "da1f0e69eb3bdc2d783ec2345ecdffb8cc24f7eae63fdb7c53a53d929207f61b",
+            "evidence": "06b77186a8a3ef24973f302f55a4986d54263717b0fa2e21eef02da960b4861e",
+            "state": "incomplete",
+            "checks": {
+              "lower": "pass",
+              "upper": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "reason-from-silence",
+      "recipe": "45b8b4e6fb7aadb88cd30109197ebc0b4933a0cef76b3393c0f1e1f593f921e0",
+      "source": "f60c0deef306d9712727c8b4274127b2a4fbd363049d4af35d7a6f0a0d9d1ed3",
+      "reading": "617d319b509886f1da1bf49a17f5089a27fa3b008af144f42ee2f6b8b083ee44",
+      "cases": [
+        {
+          "id": "unlisted-apprentice",
+          "question": "Does the missing name rule out apprenticeship in the shop?",
+          "senses": [
+            "sense:archival-silence/archival-discoverability",
+            "sense:archival-silence/record-creation-practice",
+            "sense:collection-identity-membership-arrangement-completeness/collection-completeness"
+          ],
+          "changed": "expectation",
+          "initial": {
+            "query": "unlisted-apprentice-initial",
+            "sha256": "702d83024a29d5fc62d37940e8f508ef2795c3fe45df5fbfb18f0d1c5f45a41d",
+            "evidence": "679e14ad08bb3c3840284b86e85e43cae409183d50edd2eefbba41fa7e78d349",
+            "state": "incomplete",
+            "checks": {
+              "expectation": "fail",
+              "gaps": "pass"
+            }
+          },
+          "revised": {
+            "query": "unlisted-apprentice-revised",
+            "sha256": "0f9818f9cbbcb7bc4be3aebfebdd92f068361a84bb02b50044f64138bda79be1",
+            "evidence": "6aec0259b16cd1e420b923e898b702cbe2de44b22e806fa1ce7be94d8679577b",
+            "state": "complete",
+            "checks": {
+              "expectation": "pass",
+              "gaps": "pass"
+            }
+          }
+        },
+        {
+          "id": "blank-ownership-year",
+          "question": "Does an empty transfer search prove that the collector held the vase all decade?",
+          "senses": [
+            "sense:object-provenance/object-match",
+            "sense:object-provenance/provenance-gap",
+            "sense:possession-ownership-property-interest-agreement-contract-exchange-transaction/possession"
+          ],
+          "changed": "gaps",
+          "initial": {
+            "query": "blank-ownership-year-initial",
+            "sha256": "84ee0ca881785b0310129e0471fb611880e4f382c9b6c028ae0c4f2d59905a3d",
+            "evidence": "1e973f8ce501658c31e2c5333155458ea9a07266c52fb4144fef46542fecdf6a",
+            "state": "incomplete",
+            "checks": {
+              "expectation": "pass",
+              "gaps": "fail"
+            }
+          },
+          "revised": {
+            "query": "blank-ownership-year-revised",
+            "sha256": "c7b7c959c9c3e520c3f6e01194992ac6f98d1de30cb31de1a7c2451d2c01befb",
+            "evidence": "67e128225329129da0332cb9ddafa0b08c5a9df2c25ec92ee6b54adf0c34acc1",
+            "state": "complete",
+            "checks": {
+              "expectation": "pass",
+              "gaps": "pass"
+            }
+          }
+        },
+        {
+          "id": "missing-stair",
+          "question": "Does the excavation exclude a stair on the west wall?",
+          "senses": [
+            "sense:archival-silence/record-survival",
+            "sense:historical-reconstruction/documented-feature",
+            "sense:historical-reconstruction/reconstruction-alternative"
+          ],
+          "changed": "gaps",
+          "initial": {
+            "query": "missing-stair-initial",
+            "sha256": "f5f11a74efa1a8befcda947a5dd5872da15d5f3652e4db34edbaa9e51cae7797",
+            "evidence": "23d467fc826dd69d0203ef35fb6311b95625418535271c45a9e0a3a80b7e4813",
+            "state": "incomplete",
+            "checks": {
+              "expectation": "pass",
+              "gaps": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "missing-stair-revised",
+            "sha256": "1fdf3894532791e2ce4c20868da26758c6f8284f4db306c5e9146d84a8c83ac4",
+            "evidence": "4e396ac0686c2f599913792e59624128f1111cbf6c33059c28cb9a76cb2b8406",
+            "state": "complete",
+            "checks": {
+              "expectation": "pass",
+              "gaps": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "test-the-rival-cause",
+      "recipe": "45f3d268eaacb82ae87d237b7aaa01a5c2ae50d68db22d2430a3cfad47533738",
+      "source": "0ea9d31861ccde101d2b27b9b51ab874ef4f403cb277b56ca1ae1f91aab2bfde",
+      "reading": "03730555d82d4db2219d83329bbe8f874ce28d5a18bbd415373d335265491927",
+      "cases": [
+        {
+          "id": "canal-and-mill",
+          "question": "Did the new canal bring the mill back into operation?",
+          "senses": [
+            "sense:causal-reasoning/causal-mechanism",
+            "sense:counterfactual-dependence/background-constraint",
+            "sense:historical-causation/process-evidence"
+          ],
+          "changed": "background",
+          "initial": {
+            "query": "canal-and-mill-initial",
+            "sha256": "73c8057c94d891a3161857dbf378f3b63ad1f88c4d4a78cce3b811813277d531",
+            "evidence": "67e7ee2020b410a455c3638d55a915d63f8bdac6ebb32a849efa1a7fe854523f",
+            "state": "incomplete",
+            "checks": {
+              "path": "pass",
+              "background": "fail"
+            }
+          },
+          "revised": {
+            "query": "canal-and-mill-revised",
+            "sha256": "c738a132b16e08958838acef7b5c24cdcf75631559c32624693dbe79f8727566",
+            "evidence": "e7d7406515b610069be4594cc620a8b623c63825dae7c31889de05a21bdc1e71",
+            "state": "complete",
+            "checks": {
+              "path": "pass",
+              "background": "pass"
+            }
+          }
+        },
+        {
+          "id": "memoir-vote",
+          "question": "Did the delegate oppose the plan for the reason given decades later?",
+          "senses": [
+            "sense:historical-agency/contemporary-horizon",
+            "sense:motive-desire-intention-rationale/rationale",
+            "sense:rationalization-self-explanation/motivating-consideration"
+          ],
+          "changed": "path",
+          "initial": {
+            "query": "memoir-vote-initial",
+            "sha256": "45b2051d8c0b2ecc455b14b8dd9f611dc8ee3e6614129223a997b63b35de6b08",
+            "evidence": "fe8fb55c5dce891009664a6a79151f0db698d18badaa83ca01802e7839a54771",
+            "state": "incomplete",
+            "checks": {
+              "path": "fail",
+              "background": "pass"
+            }
+          },
+          "revised": {
+            "query": "memoir-vote-revised",
+            "sha256": "4e180d527673a02428585cd79d584e7202071fc87ced46cf5d933334f09c0f0d",
+            "evidence": "7d1485644c583c677a77835be2e52c72864b554d46d79563cee2af3ffa1b823c",
+            "state": "complete",
+            "checks": {
+              "path": "pass",
+              "background": "pass"
+            }
+          }
+        },
+        {
+          "id": "backup-bridge",
+          "question": "Would closing the east bridge have stopped grain from reaching the market?",
+          "senses": [
+            "sense:counterfactual-dependence/background-constraint",
+            "sense:historical-causation/process-evidence"
+          ],
+          "changed": "background",
+          "initial": {
+            "query": "backup-bridge-initial",
+            "sha256": "da4c2273c25667c888a440cd755350d8541ed82d7f41b2d37c2a8063da6621d6",
+            "evidence": "a886610a9a6be0560ebfa7c14b5c4ba12a5e94a3532ca1c682a09521e75b5465",
+            "state": "incomplete",
+            "checks": {
+              "path": "pass",
+              "background": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "backup-bridge-revised",
+            "sha256": "384ea200c943b5b152b704715c4c1d9374b8d80e31bd11ac71cb5d82b3f5444a",
+            "evidence": "3685afaa591f44c00f42ef9c4f278f4bd86fccf82eff737a6f14c7ed4655ef08",
+            "state": "incomplete",
+            "checks": {
+              "path": "pass",
+              "background": "fail"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare-changing-boundaries",
+      "recipe": "9d9d3ac8e7a67974e7b6a7a0e72aab2773db12aaa85609c3868adcf927b22119",
+      "source": "f21133e34391e4bb9ce032aa503b5f93e0a06849e0ef3c70e656063e1f70dd6b",
+      "reading": "3e8182127163e2e32d47f20d8f71b7597ffffdc4e907030545c61ae3f63c8df1",
+      "cases": [
+        {
+          "id": "annexed-harbor",
+          "question": "Did the harbor district double in population?",
+          "senses": [
+            "sense:comparative-quantity/relative-change",
+            "sense:historical-comparison/commensurable-subset",
+            "sense:territorial-change/constant-geography"
+          ],
+          "changed": "basis",
+          "initial": {
+            "query": "annexed-harbor-initial",
+            "sha256": "d5b1ef3fa36de0253a61a89160dcdb5e41dddf9b315a29eb743d57bba98c0097",
+            "evidence": "e8a167e824800cd891d2496636d2d55ad25bebbf7f004dddf7be0cb282d2a1f5",
+            "state": "incomplete",
+            "checks": {
+              "basis": "fail",
+              "extent": "pass"
+            }
+          },
+          "revised": {
+            "query": "annexed-harbor-revised",
+            "sha256": "cbe09589c2e1685953cc845bbfdca62889d6881b40712f679f2a52cf1babab1e",
+            "evidence": "639936df468b621d06ab42a018a90b07fe7c8fef9b061bbac16841cf58e8bb30",
+            "state": "complete",
+            "checks": {
+              "basis": "pass",
+              "extent": "pass"
+            }
+          }
+        },
+        {
+          "id": "vanishing-inlet",
+          "question": "Did the inlet disappear between the two coastal surveys?",
+          "senses": [
+            "sense:historical-map/survey-vintage",
+            "sense:map-generalization/feature-selection"
+          ],
+          "changed": "extent",
+          "initial": {
+            "query": "vanishing-inlet-initial",
+            "sha256": "9b1c803f1ef016cffe085912def9ceb43b9a3f5d2d0ef05e11ee1413a99ebc19",
+            "evidence": "6bc3df7757324e74251a2b9bf9381ff4863719098a19814d50598c83adebf4c4",
+            "state": "incomplete",
+            "checks": {
+              "basis": "pass",
+              "extent": "fail"
+            }
+          },
+          "revised": {
+            "query": "vanishing-inlet-revised",
+            "sha256": "08b356eadcab826dba3a30f1da16960a2773bed4ce075d7481cc09f2c1f505f4",
+            "evidence": "89ae809e2c619065fc07ebbdbcfe3e647e91b52efd67d4e1cde69c6cfdf8f886",
+            "state": "complete",
+            "checks": {
+              "basis": "pass",
+              "extent": "pass"
+            }
+          }
+        },
+        {
+          "id": "two-assemblies",
+          "question": "Did the valley councils exercise the same powers as the old hill assemblies?",
+          "senses": [
+            "sense:historical-comparison/retrospective-crosswalk",
+            "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/institutional-arrangement",
+            "sense:institutional-comparison/functional-correspondence"
+          ],
+          "changed": "extent",
+          "initial": {
+            "query": "two-assemblies-initial",
+            "sha256": "86b72f3d9a2af683cb6e2a9b36989baafb17e840c8a6248b0c22d8a698b27af5",
+            "evidence": "e71eb457f07bb470bef9851fef6552bd428ad81118e22561c81f7fe61dca9954",
+            "state": "incomplete",
+            "checks": {
+              "basis": "pass",
+              "extent": "fail"
+            }
+          },
+          "revised": {
+            "query": "two-assemblies-revised",
+            "sha256": "a7770cd4920f40459e0de65f5d2b9591469a78356ed3f2068a2b05023d7831ed",
+            "evidence": "09f9c4dc904fdbcc998564c30363452645ff36885e6ffc7027b14d1402d401cc",
+            "state": "complete",
+            "checks": {
+              "basis": "pass",
+              "extent": "pass"
+            }
+          }
+        },
+        {
+          "id": "memorial-region",
+          "question": "Did the heritage register preserve the whole region remembered by displaced residents?",
+          "senses": [
+            "sense:collective-memory/commemorating-group",
+            "sense:heritage-significance/value-bearing-attribute",
+            "sense:regionalization/vernacular-region"
+          ],
+          "changed": "basis",
+          "initial": {
+            "query": "memorial-region-initial",
+            "sha256": "33ff2f43e81ec65760cd7ac248aee3916dce29591c7381983a7defc7bcbd0041",
+            "evidence": "8f8a0d975c98359789e0db585e3e2c7ff79dfde605915310bc338f4adf98ef3f",
+            "state": "incomplete",
+            "checks": {
+              "basis": "fail",
+              "extent": "pass"
+            }
+          },
+          "revised": {
+            "query": "memorial-region-revised",
+            "sha256": "7ef181b3d1c5affda0a4780bcf315b1af5c609aa526ae6f0dd4111a923d47ace",
+            "evidence": "6aa9249b9508f3e454d102d09e5a9c3a2a743c1a4cb7a8f4742a1190a43d4dd6",
+            "state": "complete",
+            "checks": {
+              "basis": "pass",
+              "extent": "pass"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "map-the-reach",
+      "recipe": "9d34fa3113f4a893087c685e1d8a72890135f3730e11c60dc9ae97e26767fe80",
+      "source": "c84a2cad698c238ad004ea39c55042980bb2869535a1082a74049411e940fad3",
+      "reading": "4b6e6154ed31e6451cfbf1b061d540fe86c023781b519c1ca659148a3caf459c",
+      "cases": [
+        {
+          "id": "market-town",
+          "question": "Is the hill village part of the town’s half-hour market catchment?",
+          "senses": [
+            "sense:settlement-centrality/service-centrality",
+            "sense:spatial-catchment/observed-catchment",
+            "sense:spatial-catchment/travel-impedance",
+            "sense:spatial-operating-context/route"
+          ],
+          "changed": "impedance",
+          "initial": {
+            "query": "market-town-initial",
+            "sha256": "2ac371260d64142a4589e8047c7ea7e5c22160a9e31475bde8db703f3316e530",
+            "evidence": "36e3122db3d24f830db79a31809850a6e88dc11244406eb9f12795074d4de0ff",
+            "state": "incomplete",
+            "checks": {
+              "impedance": "fail",
+              "trace": "pass"
+            }
+          },
+          "revised": {
+            "query": "market-town-revised",
+            "sha256": "4dfe07460b1361ee9f911f58712f8de8a06e0ded37b2121ad19a8b402b3f806f",
+            "evidence": "6a0685abbcc5e4053ec174bfe3b586987476ea1d959f839a39958102070bd04b",
+            "state": "complete",
+            "checks": {
+              "impedance": "pass",
+              "trace": "pass"
+            }
+          }
+        },
+        {
+          "id": "seed-exchange",
+          "question": "Did the new seed practice spread to the plateau through the weekly exchange?",
+          "senses": [
+            "sense:inference-deduction-induction-abduction-analogy/abduction",
+            "sense:spatial-catchment/service-area",
+            "sense:spatial-diffusion/common-stimulus",
+            "sense:spatial-diffusion/contagious-diffusion"
+          ],
+          "changed": "trace",
+          "initial": {
+            "query": "seed-exchange-initial",
+            "sha256": "0c94e19cc5ee6c604e8ae71a74cfbe4c9609d8b1144be6dfe23f1a614d82d324",
+            "evidence": "f3a4bf7b32c6a07649669189af11a507b5046e389b6f8f0f0824fbcf8e9fc9a3",
+            "state": "incomplete",
+            "checks": {
+              "impedance": "pass",
+              "trace": "fail"
+            }
+          },
+          "revised": {
+            "query": "seed-exchange-revised",
+            "sha256": "74937d52e39554a6d97d72ad39101f7ab9c190a3dc711abd7d926bb588c46f5e",
+            "evidence": "8d83542a3f3f1acda66d2ece29e9eeb71f9720c7d763ccf3cb91c796ed59b524",
+            "state": "complete",
+            "checks": {
+              "impedance": "pass",
+              "trace": "pass"
+            }
+          }
+        },
+        {
+          "id": "meadow-edge",
+          "question": "Did cultivation expand into the outer meadow along the cart track?",
+          "senses": [
+            "sense:landscape-change/historical-land-use-inference",
+            "sense:landscape-change/land-cover-transition",
+            "sense:spatial-catchment/travel-impedance"
+          ],
+          "changed": "trace",
+          "initial": {
+            "query": "meadow-edge-initial",
+            "sha256": "2cbd5f0a9ba0e9b896bb210b40a328d6a8420d908505e2ac10abede345e57970",
+            "evidence": "d34f49298fb50f0665aefbeff62afd1e676c140fead2f3eee232c17b8607d748",
+            "state": "incomplete",
+            "checks": {
+              "impedance": "pass",
+              "trace": "unresolved"
+            }
+          },
+          "revised": {
+            "query": "meadow-edge-revised",
+            "sha256": "be735fb057f2f7f65a42c9236bff94e56c1488c152190ef325631fef9d8cecd4",
+            "evidence": "a851d32878fbd5cfcc7db42df5b1e3c18182c2322f8e83a0f6cfad5464d6a7bb",
+            "state": "incomplete",
+            "checks": {
+              "impedance": "pass",
+              "trace": "fail"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

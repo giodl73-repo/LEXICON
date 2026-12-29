@@ -1,0 +1,181 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "verify-the-endpoint",
+    "title": "Which step has actually finished?",
+    "reader": "A reader reconciling two service records before reporting completion.",
+    "method": "Link the records using a stable episode key. Name the event that counts as completion for this question. Check that the event log contains it for this episode, keeping invitations, attempts, acknowledgments and outcomes separate.",
+    "limit": "A matching event establishes a recorded milestone only. A missing event in a partial log cannot establish nonparticipation. The examples concern record interpretation only.",
+    "checks": [
+      {
+        "id": "episode",
+        "operation": "same",
+        "observed": "Episode in the event record",
+        "criterion": "Episode in the claim",
+        "senses": [
+          "sense:care-handoff/referral-receipt",
+          "sense:program-take-up/award-decision",
+          "sense:screening-confirmation/screening-population"
+        ]
+      },
+      {
+        "id": "event",
+        "operation": "includes",
+        "observed": "Events documented",
+        "criterion": "Completion event",
+        "senses": [
+          "sense:care-handoff/responsibility-acceptance",
+          "sense:effective-access/realized-access",
+          "sense:screening-confirmation/diagnostic-confirmation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "positive-screen",
+      "question": "Can the audit count this screening result as a confirmed case?",
+      "observations": "A training register shows a positive flag and a follow-up invitation under episode S7. The audit rule counts only a separately recorded positive confirmation.",
+      "proposal": "The available evidence meets the audit’s confirmation rule.",
+      "rival": "The register shows a referral pathway with confirmation still open.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:screening-confirmation/screening-population",
+          "observed": "S7",
+          "criterion": "S7",
+          "reason": "The row belongs to the screened cohort and episode."
+        },
+        "event": {
+          "sense": "sense:screening-confirmation/diagnostic-confirmation",
+          "observed": [
+            "screen flag",
+            "invitation"
+          ],
+          "criterion": "positive confirmation",
+          "reason": "A flag and an invitation are earlier events."
+        }
+      },
+      "judgment": "Keep S7 in the screen-positive count. Check for a separate result before counting confirmation.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "screen flag",
+          "invitation",
+          "positive confirmation"
+        ],
+        "evidence": "The follow-up file adds a positive confirmation for S7 under the stated audit rule.",
+        "judgment": "The linked result supports inclusion in the confirmed count. Keep one episode even though there are now three events."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "handoff-inbox",
+      "question": "Has the receiving team accepted this handoff?",
+      "observations": "The sender’s export records receipt of a referral under H18. A separate acceptance line names H81. The receiving team uses a distinct acknowledgment for accepting responsibility.",
+      "proposal": "The similar identifiers reflect a harmless transcription error.",
+      "rival": "The team accepted a different referral.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:care-handoff/referral-receipt",
+          "observed": "H81",
+          "criterion": "H18",
+          "reason": "Resolve the key before joining the two messages."
+        },
+        "event": {
+          "sense": "sense:care-handoff/responsibility-acceptance",
+          "observed": [
+            "acceptance"
+          ],
+          "criterion": "acceptance",
+          "reason": "Acceptance would meet the criterion on the right file."
+        }
+      },
+      "judgment": "Receipt is visible for H18. Verify the identifier with the issuing log before joining the acceptance.",
+      "revision": {
+        "check": "episode",
+        "field": "observed",
+        "value": "H18",
+        "evidence": "A corrected export links the signed acceptance to H18.",
+        "judgment": "Count acceptance for H18. It does not establish that the referral is closed."
+      },
+      "context": [
+        {
+          "sense": "sense:care-health-service-provider-recipient-pathway-continuity/care-continuity",
+          "reason": "A handoff needs evidence that the receiving responsibility continues across the team boundary."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fee-credit",
+      "question": "Did an approved applicant actually use the travel credit?",
+      "observations": "The April award under P9 appears on the eligibility portal. The transport operator’s transaction feed is missing. A service desk reports that some approved applicants could not reach the collection point.",
+      "proposal": "An approval alone counts as realized use.",
+      "rival": "This credit expired without a qualifying trip.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:program-take-up/award-decision",
+          "observed": "P9",
+          "criterion": "P9",
+          "reason": "The decision is linked to the applicant’s award."
+        },
+        "event": {
+          "sense": "sense:effective-access/realized-access",
+          "observed": null,
+          "criterion": "completed trip",
+          "reason": "Usage requires a linked boarding transaction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:program-take-up/benefit-receipt",
+          "reason": "An award and receipt of the intended benefit can occur on different dates."
+        },
+        {
+          "sense": "sense:public-policy-program-service-regulation-implementation/policy-implementation",
+          "reason": "The operator’s record tests what happened in delivery beyond what the award announced."
+        }
+      ],
+      "judgment": "Count the award. Request the operator record before reporting a trip.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "issued",
+          "expired unused"
+        ],
+        "evidence": "The complete transaction log shows issue and expiry without boarding for P9.",
+        "judgment": "The linked log rules out use of this credit. It does not establish why the applicant did not travel."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

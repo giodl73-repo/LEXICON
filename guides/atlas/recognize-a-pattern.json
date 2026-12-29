@@ -1,0 +1,176 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "recognize-a-pattern",
+    "title": "When does a resemblance warrant the label?",
+    "reader": "A critic testing a formal or intertextual reading.",
+    "method": "Propose a pattern and name a plausible rival that would explain a superficial match. Count independent placements within the passage. Test for a feature that the rival would have difficulty explaining.",
+    "limit": "The recurrence threshold belongs to the proposed reading of this passage. No universal number of repetitions establishes meter, genre, parody or intention.",
+    "checks": [
+      {
+        "id": "recurrence",
+        "operation": "at-least",
+        "observed": "Distinct placements observed",
+        "criterion": "Placements predicted here",
+        "unit": "placements",
+        "senses": [
+          "sense:close-reading/formal-pattern",
+          "sense:literary-genre-mode/generic-signal",
+          "sense:stanza-form/stanza-grouping"
+        ]
+      },
+      {
+        "id": "signature",
+        "operation": "includes",
+        "observed": "Diagnostic features present",
+        "criterion": "Feature separating the readings",
+        "senses": [
+          "sense:intertextuality/shared-convention",
+          "sense:meter-rhythm/scansion",
+          "sense:pastiche-parody-satire/parodic-transformation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "broken-fourth-line",
+      "question": "Is the short fourth line a recurring break in the meter?",
+      "observations": "In a four-stanza poem, three stanzas have a short fourth line on the page. A reader predicts a missing beat in that position at least three times. Line endings are clear but stress marks are absent.",
+      "proposal": "The repeated short line interrupts the beat.",
+      "rival": "The same meter fits fewer syllables through a different stress pattern.",
+      "inputs": {
+        "recurrence": {
+          "sense": "sense:stanza-form/stanza-grouping",
+          "observed": 3,
+          "criterion": 3,
+          "reason": "Count stanza positions separately from metrical beats."
+        },
+        "signature": {
+          "sense": "sense:meter-rhythm/scansion",
+          "observed": null,
+          "criterion": "one fewer beat in each short line",
+          "reason": "A scansion is needed to distinguish length on the page from meter."
+        }
+      },
+      "judgment": "The layout recurs. Mark the stresses before calling it a metrical interruption.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": [
+          "same beat count"
+        ],
+        "evidence": "Two plausible scansions of all three short lines retain the full beat count. Each accommodates the shorter text by varying the pattern of stresses.",
+        "judgment": "The proposed break lacks support under either scan. The repeated visual shortening remains a feature worth interpreting."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "mock-catalog",
+      "question": "Is the travel chapter parodying a museum catalog?",
+      "observations": "The chapter has four numbered objects, each with a date and a provenance note. The proposed parody reading predicts at least three entries and a deliberate reversal of valuation. The ending values each empty crate above its contents.",
+      "proposal": "The repeated form and reversal parody catalog valuation.",
+      "rival": "The author may simply borrow the organization of a catalog.",
+      "inputs": {
+        "recurrence": {
+          "sense": "sense:literary-genre-mode/generic-signal",
+          "observed": 4,
+          "criterion": 3,
+          "reason": "A sequence of entries supplies a sustained genre signal."
+        },
+        "signature": {
+          "sense": "sense:pastiche-parody-satire/parodic-transformation",
+          "observed": [
+            "reversed valuation"
+          ],
+          "criterion": "reversed valuation",
+          "reason": "The reversal supplies a transformation beyond formal imitation."
+        }
+      },
+      "judgment": "The final text gives the parody reading a specific mechanism. The target of any wider satire remains open.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": [
+          "ordinary valuation"
+        ],
+        "evidence": "Compare a draft whose final table values only the contents and uses conventional estimates.",
+        "judgment": "The draft supports imitation more readily. Entry numbers alone cannot carry the same parody argument."
+      },
+      "context": [
+        {
+          "sense": "sense:artwork-medium-form-composition-style-genre/art-genre",
+          "reason": "A familiar genre supplies cues for recognition even if the new use changes their effect."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "three-keys",
+      "question": "Do recurring keys point to a particular earlier tale?",
+      "observations": "A novella mentions three keys, each beside a different gate. A critic expects three such placements plus the earlier tale’s peculiar reversed order of colors. The novella lists the keys in a common sequence.",
+      "proposal": "The keys specifically recall the earlier tale.",
+      "rival": "Both works draw on a familiar gate-and-key convention.",
+      "inputs": {
+        "recurrence": {
+          "sense": "sense:close-reading/formal-pattern",
+          "observed": 3,
+          "criterion": 3,
+          "reason": "The three encounters meet the proposed structural prediction."
+        },
+        "signature": {
+          "sense": "sense:intertextuality/shared-convention",
+          "observed": [
+            "ordinary color order"
+          ],
+          "criterion": "reversed color order",
+          "reason": "A rarer pattern would separate the candidate allusion from convention."
+        }
+      },
+      "judgment": "The repetition is real. Generic convention explains it without requiring a particular source.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": [
+          "reversed color order"
+        ],
+        "evidence": "A manuscript preserves the reversed order at all three gates.",
+        "judgment": "The manuscript gives the specific echo a stronger basis. Check dates and access before turning that resemblance into a borrowing claim."
+      },
+      "context": [
+        {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/motif",
+          "reason": "A recurring motif can organize a single text without a specific earlier source."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

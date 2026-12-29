@@ -1,0 +1,194 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "indicator-and-baseline",
+    "title": "Is the indicator measuring the claimed change?",
+    "reader": "An analyst explaining a movement in a published indicator.",
+    "method": "Name the property behind the headline and fix its operational definition. Check the comparison baseline separately from the dimensions the indicator observes. Recompute on a shared basis or narrow the headline to the observed property.",
+    "limit": "An indicator can track a useful dimension and still omit others. A common scale or baseline makes the stated comparison interpretable without identifying a cause.",
+    "checks": [
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Reference in the new series",
+        "criterion": "Reference required for comparison",
+        "senses": [
+          "sense:climate-anomaly/climatological-normal",
+          "sense:crop-diversification/farm-crop-portfolio",
+          "sense:ecological-disturbance/study-extent"
+        ]
+      },
+      {
+        "id": "dimensions",
+        "operation": "covers",
+        "observed": "Dimensions observed",
+        "criterion": "Dimensions of the stated property",
+        "senses": [
+          "sense:climate-anomaly/seasonal-reference",
+          "sense:crop-diversification/intercropping",
+          "sense:ecological-disturbance/observation-grain"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "warmer-normal",
+      "question": "Does the smaller July anomaly mean that this July was cooler?",
+      "observations": "Last July was 2 degrees above a 20 degree normal. This July is 1 degree above a 22 degree normal. Both are monthly means in degrees Celsius at the same station.",
+      "proposal": "The smaller anomaly means cooling.",
+      "rival": "The baseline changed enough to hide a higher mean.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:climate-anomaly/climatological-normal",
+          "observed": "22 C normal",
+          "criterion": "20 C normal",
+          "reason": "The zero of an anomaly is its normal."
+        },
+        "dimensions": {
+          "sense": "sense:climate-anomaly/seasonal-reference",
+          "observed": [
+            "July",
+            "station mean"
+          ],
+          "criterion": [
+            "July",
+            "station mean"
+          ],
+          "reason": "The season and station measure match."
+        }
+      },
+      "judgment": "Recover the absolute means. They are 22 and 23 degrees Celsius, so comparing the two printed anomalies reverses the direction.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "20 C normal",
+        "evidence": "Re-express this July relative to the earlier station normal.",
+        "judgment": "On the common baseline the anomalies are plus 2 and plus 3 degrees. The second July was warmer at this station. Two months do not establish a long-term trend."
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/baseline",
+          "reason": "Rebasing changes the zero used for comparison while the observed monthly mean stays fixed."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "trees-and-patches",
+      "question": "Did the disturbance reach more individual trees this season?",
+      "observations": "Two maps report affected hectares within the same reserve boundary. The second shows twice the damaged area. Tree density differs sharply across patches.",
+      "proposal": "Twice as many individual trees were hit.",
+      "rival": "The added area may consist mainly of sparse stands.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:ecological-disturbance/study-extent",
+          "observed": "same reserve",
+          "criterion": "same reserve",
+          "reason": "The survey extent is fixed."
+        },
+        "dimensions": {
+          "sense": "sense:ecological-disturbance/observation-grain",
+          "observed": [
+            "area"
+          ],
+          "criterion": [
+            "tree counts"
+          ],
+          "reason": "The target counts individuals, while the imagery counts area."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:proxy-construct-validity/construct-underrepresentation",
+          "reason": "Area alone omits variation in the density of trees."
+        },
+        {
+          "sense": "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/environmental-change",
+          "reason": "A change in mapped extent and a change in affected individuals describe different aspects of disturbance."
+        }
+      ],
+      "judgment": "Report an area increase and seek affected-tree counts at comparable resolution.",
+      "revision": {
+        "check": "dimensions",
+        "field": "observed",
+        "value": [
+          "area",
+          "tree counts"
+        ],
+        "evidence": "A matched trunk survey finds 180 affected trees in the first season and 150 in the second.",
+        "judgment": "Counts now answer the question directly. Fewer trees were affected even though mapped disturbance expanded."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "diverse-fields",
+      "question": "Did the cooperative expand the range of crops grown together on a field?",
+      "observations": "An annual catalog lists six crops instead of four. A note calls the change more diverse. Both lists have the same cooperative-wide scope. Neither includes a field calendar.",
+      "proposal": "More crop names signal more simultaneous mixtures.",
+      "rival": "Farmers expanded the portfolio by rotating single crops.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:crop-diversification/farm-crop-portfolio",
+          "observed": "cooperative year",
+          "criterion": "cooperative year",
+          "reason": "The two lists use a common reporting year and unit of aggregation."
+        },
+        "dimensions": {
+          "sense": "sense:crop-diversification/intercropping",
+          "observed": null,
+          "criterion": [
+            "field identifiers",
+            "concurrent planting counts"
+          ],
+          "reason": "Observations need both field identity and a measure of temporal overlap, even when the measured overlap is zero."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ambiguity-vagueness/contextual-standard",
+          "reason": "The local comparison standard is concurrent crops per field. A broad adjective leaves that standard unstated."
+        }
+      ],
+      "judgment": "The catalog supports greater portfolio richness. Ask what diverse means here and request the planting calendar.",
+      "revision": {
+        "check": "dimensions",
+        "field": "observed",
+        "value": [
+          "field identifiers",
+          "concurrent planting counts"
+        ],
+        "evidence": "Field calendars show one simultaneous crop per field in both years. Additional crops occur in different seasons.",
+        "judgment": "The calendar measures overlap and finds no increase. The wider annual list is consistent with rotation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+lexicon-composition-query-v2
+query rule-fairness-revised
+problem Is an equal time limit fair when applicants have different access needs?
+source cff3c191c048be61a10e50613c06f33476cdae02ef378d635dcc9515fc8bb935 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-b32b0f18156da33fe6a1aed0391cfa87b6862e06b308eec338290633c7e90c08,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
+policy direction=forward,follow=evaluative-required,stop=stable-identity
+budget depth=1,edges=1,nodes=8,work=27
+seed factor:claim-evidence/inference-rule-and-assumptions
+seed sense:comparative-quantity/proportion
+seed sense:effective-access/temporal-availability
+seed sense:equality-equity-fairness-justice-desert/fairness
+seed sense:moral-dilemma/moral-demand
+seed sense:sampling-generalization/target-population
+node factor:claim-evidence/inference-rule-and-assumptions | required | 0 | seed | none
+node factor:claim-evidence/observation-or-result | required | 1 | relation:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+node sense:comparative-quantity/proportion | required | 0 | seed | none
+node sense:effective-access/temporal-availability | required | 0 | seed | none
+node sense:equality-equity-fairness-justice-desert/fairness | required | 0 | seed | none
+node sense:moral-dilemma/moral-demand | required | 0 | seed | none
+node sense:sampling-generalization/target-population | required | 0 | seed | none
+node view:evidence-observation-inference-chain | evaluative | 1 | scope:f3-inference-observation | factor:claim-evidence/inference-rule-and-assumptions
+edge f3-inference-observation
+check base | constraint | sense:comparative-quantity/proportion | pass
+check question | constraint | sense:equality-equity-fairness-justice-desert/fairness | pass
+check reach | constraint | sense:sampling-generalization/target-population | pass
+check window | constraint | sense:effective-access/temporal-availability | pass
+projection factor:claim-evidence/inference-rule-and-assumptions | selected | retained
+projection factor:claim-evidence/observation-or-result | selected | retained
+projection sense:comparative-quantity/proportion | selected | omits-other-senses
+projection sense:effective-access/temporal-availability | selected | omits-other-senses
+projection sense:equality-equity-fairness-justice-desert/fairness | selected | omits-other-senses
+projection sense:moral-dilemma/moral-demand | selected | omits-other-senses
+projection sense:sampling-generalization/target-population | selected | omits-other-senses
+projection view:evidence-observation-inference-chain | selected | omits-full-evidence-row-detail
+state complete
+end-query
