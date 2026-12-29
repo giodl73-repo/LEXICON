@@ -1,0 +1,233 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "what-the-record-counts",
+    "title": "Can the recorded event stand for the published outcome?",
+    "reader": "A data editor reconstructing a count from an administrative file.",
+    "method": "Write the real-world unit and event named in the claim. Compare them with what generated a row. Examine the evidence that connects, distinguishes or validates the records before using the row count as an outcome count.",
+    "limit": "A consistent file can still omit relevant people, repeat events or describe a different process. These comparisons cannot establish individual circumstances outside the record.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit or event represented",
+        "criterion": "Unit or event being counted",
+        "senses": [
+          "sense:record-deduplication/duplicate-target",
+          "sense:administrative-data-purpose/record-creation-trigger",
+          "sense:data-validation-rule/validation-scope",
+          "sense:clinical-sign-symptom-syndrome-diagnosis-differential-diagnosis-prognosis/clinical-sign"
+        ]
+      },
+      {
+        "id": "check",
+        "operation": "includes",
+        "observed": "Evidence from the record",
+        "criterion": "Required check on this interpretation",
+        "senses": [
+          "sense:record-deduplication/duplicate-decision",
+          "sense:administrative-data-purpose/statistical-reuse-fit",
+          "sense:data-validation-rule/cross-field-condition",
+          "sense:prevention-intervention-treatment-therapy-rehabilitation/health-intervention"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-mondays",
+      "question": "Should the editor collapse the two Monday rows in the visit count?",
+      "observations": "The report counts visits. Two rows have the same visitor and day. The local rule requires confirmation that the transactions describe one visit. The clerk confirms only the shared visitor.",
+      "proposal": "The rows should be combined as one visit.",
+      "rival": "The visitor may have left and returned.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:record-deduplication/duplicate-target",
+          "observed": "visit",
+          "criterion": "visit",
+          "reason": "The output is an event count."
+        },
+        "check": {
+          "sense": "sense:record-deduplication/duplicate-decision",
+          "observed": [
+            "same visitor"
+          ],
+          "criterion": "same visit confirmed",
+          "reason": "A person match leaves the number of visits open."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:record-linkage-quality/link-target",
+          "reason": "The linkage target must be the occurrence under review."
+        }
+      ],
+      "judgment": "Flag the pair for review without collapsing it on this evidence.",
+      "revision": {
+        "check": "check",
+        "field": "observed",
+        "value": [
+          "same visitor",
+          "same visit confirmed"
+        ],
+        "evidence": "The clerk finds a documented repeat submission of the first transaction.",
+        "judgment": "Combine these rows for the visit count and retain their source identifiers."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "delivered-books",
+      "question": "Can the library count the rows as completed deliveries?",
+      "observations": "The dashboard claims deliveries. The administrative file creates a row on approval. It also carries a separate receipt confirmation, verified for every displayed row.",
+      "proposal": "The count is explicitly based on delivery events.",
+      "rival": "The table is organized around approvals.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:administrative-data-purpose/record-creation-trigger",
+          "observed": "approval",
+          "criterion": "delivery",
+          "reason": "The event creating the selected row differs from the event named in the report."
+        },
+        "check": {
+          "sense": "sense:administrative-data-purpose/statistical-reuse-fit",
+          "observed": [
+            "receipt verified"
+          ],
+          "criterion": "receipt verified",
+          "reason": "The separate receipt field could support an outcome-specific selection."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:proxy-construct-validity/operational-indicator",
+          "reason": "Approval is an operational indicator that can diverge from receipt."
+        }
+      ],
+      "judgment": "The totals may coincide here. Define the measure using confirmed delivery events to avoid a misleading series.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "delivery",
+        "evidence": "The query now counts one confirmed delivery event per receipt, independently of how applications were grouped.",
+        "judgment": "The event and confirmation fit the delivery measure. Check coverage outside this service separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "return-before-loan",
+      "question": "Does the report document a passed date-order check for this loan?",
+      "observations": "The file concerns the correct loan. A completed format check is visible. The cross-field rule compares return and issue dates but the results page is missing.",
+      "proposal": "The record has passed the order rule.",
+      "rival": "The visible result may cover formatting alone.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:data-validation-rule/validation-scope",
+          "observed": "selected loan",
+          "criterion": "selected loan",
+          "reason": "The rule and record must concern the same event."
+        },
+        "check": {
+          "sense": "sense:data-validation-rule/cross-field-condition",
+          "observed": null,
+          "criterion": "date order passed",
+          "reason": "A format result cannot settle the relationship between dates."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/verification",
+          "reason": "The required verification is a specific field comparison."
+        }
+      ],
+      "judgment": "Hold the order result open pending the report.",
+      "revision": {
+        "check": "check",
+        "field": "observed",
+        "value": [
+          "format passed",
+          "date order failed"
+        ],
+        "evidence": "The restored page records a return date earlier than the loan date.",
+        "judgment": "The dates need review under the rule. The file alone cannot identify which date is wrong."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "visit-or-sign",
+      "question": "Does the teaching register count delivery of an intervention?",
+      "observations": "The fictional terminology exercise asks for delivered interventions. The file contains only observations coded as clinical signs. The event dictionary requires a separate delivery code.",
+      "proposal": "The file supports a count of interventions delivered.",
+      "rival": "The rows describe observations alone.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:clinical-sign-symptom-syndrome-diagnosis-differential-diagnosis-prognosis/clinical-sign",
+          "observed": "observed sign",
+          "criterion": "delivered action",
+          "reason": "A sign is recorded as an observation in this codebook."
+        },
+        "check": {
+          "sense": "sense:prevention-intervention-treatment-therapy-rehabilitation/health-intervention",
+          "observed": [
+            "observation code"
+          ],
+          "criterion": "delivery code",
+          "reason": "The intervention category requires evidence of a documented action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:administrative-data-purpose/record-creation-trigger",
+          "reason": "The encounter record can contain observations without any intervention entry."
+        }
+      ],
+      "judgment": "The file does not establish an intervention count.",
+      "revision": {
+        "check": "check",
+        "field": "observed",
+        "value": [
+          "observation code",
+          "delivery code"
+        ],
+        "evidence": "A separate delivery code appears in an associated register. The current query still selects sign rows.",
+        "judgment": "The linked evidence is now available. The counting unit still needs to change to delivered actions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

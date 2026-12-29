@@ -10,6 +10,7 @@ const { read, root, reference, relations, native, loadReference, compare, compil
   require("../tools/lexicon_atlas");
 const { loadCollection } = require("../tools/build_lexicon_atlas");
 
+const { atlasUsage, readerOrder } = require("../tools/lexicon_atlas_usage");
 const atlas = "guides/atlas";
 const catalog = loadReference();
 const guide = id => JSON.parse(read(`${atlas}/${id}.json`));
@@ -131,7 +132,40 @@ test("each revised case changes exactly one operand without changing its graph",
       total++;
     }
   }
-  assert.equal(total, 275);
+  assert.equal(total, 500);
+});
+
+test("transfers bind earlier senses and keep explanatory context outside the comparisons", () => {
+  const { guides } = loadCollection(catalog);
+  const usage = atlasUsage(catalog, guides);
+  const { casePages } = readerOrder(guides);
+  const booking = usage.owners.get("service-recovery");
+  assert.equal(usage.transfers.size, 50);
+  assert(usage.transfers.has("booking-reply"));
+  assert(!usage.transfers.has("lost-seat"));
+  assert.equal(casePages.get("lost-seat"), 632);
+  assert.equal(casePages.get("booking-reply"), 635);
+  assert.equal(booking.links.get("lost-seat").tests.length, 2);
+  assert.deepEqual(booking.links.get("booking-reply").tests, []);
+  assert.deepEqual(booking.links.get("booking-reply").context, ["sense:service-recovery/individual-redress"]);
+  const contract = usage.owners.get("software-transaction-message-contract");
+  assert.deepEqual(contract.links.get("booking-reply").tests, ["sense:software-transaction-message-contract/software-contract"]);
+  assert.equal(usage.use("sense:voter-turnout/turnout-reference-round"), "unused");
+  const register = guides.get("audit-the-count").results.at(-1);
+  assert.equal(register.item.id, "club-register");
+  assert.equal(register.revision.state, "incomplete");
+  assert.deepEqual(register.revision.checks.map(c => c.outcome), ["pass", "fail"]);
+});
+
+test("a context label cannot substitute for evidence in a transfer", () => {
+  const data = guide("confirm-service-continuity");
+  const item = data.cases.at(-1);
+  item.inputs.chain.sense = item.context[0].sense;
+  assert.throws(() => run(data), /sense outside role/);
+  const repeated = guide("audit-the-count");
+  const last = repeated.cases.at(-1);
+  last.context[0].sense = last.inputs.unit.sense;
+  assert.throws(() => run(repeated), /sense binding/);
 });
 
 test("the native checker rejects tampered sources, sense references and completion", () => {

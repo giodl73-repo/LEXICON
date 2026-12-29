@@ -1,0 +1,271 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-a-tender",
+    "title": "Can these offers be compared on the stated terms?",
+    "reader": "A purchasing reviewer deciding whether to return a comparison for correction.",
+    "method": "List the documents that place the offers on common terms. Compare recorded departures with the exclusions in the brief. Recompute a ranking only after fixing any difference in scope or method.",
+    "limit": "The comparison can clear a documentary check while the merits, authority to contract and actual cost remain unsettled.",
+    "checks": [
+      {
+        "id": "file",
+        "operation": "covers",
+        "observed": "Materials in the record",
+        "criterion": "Minimum comparison file",
+        "senses": [
+          "sense:procurement-competition/invitation-pool",
+          "sense:tender-award-criteria/tender-scoring-scale",
+          "sense:whole-life-cost/cost-stream",
+          "sense:assurance-assessment-audit-certification/audit"
+        ]
+      },
+      {
+        "id": "departure",
+        "operation": "disjoint",
+        "observed": "Departures found in the audit",
+        "criterion": "Departures that bar comparison",
+        "senses": [
+          "sense:procurement-competition/bid-notice",
+          "sense:tender-award-criteria/award-weight",
+          "sense:whole-life-cost/cost-study-period",
+          "sense:requirement-specification-verification-validation/verification"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "east-hall",
+      "question": "Did every shortlisted carpenter receive the same chance to price the hall?",
+      "observations": "The hall invites four qualified shops. The local brief requires the same drawing for each shop. The list and dispatch log survive, but a correction went to only three.",
+      "proposal": "The four prices can be compared on equal terms.",
+      "rival": "A missing drawing update changes the scope for one shop.",
+      "inputs": {
+        "file": {
+          "sense": "sense:procurement-competition/invitation-pool",
+          "observed": [
+            "shortlist",
+            "dispatch log"
+          ],
+          "criterion": [
+            "shortlist",
+            "dispatch log"
+          ],
+          "reason": "The invitation list and log identify the four recipients."
+        },
+        "departure": {
+          "sense": "sense:procurement-competition/bid-notice",
+          "observed": [
+            "different drawings"
+          ],
+          "criterion": [
+            "different drawings",
+            "late notice"
+          ],
+          "reason": "The updated drawing changes the number of cabinets."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:effective-access/practical-usability",
+          "reason": "Possessing the latest specification determines whether a shop can prepare a comparable bid."
+        }
+      ],
+      "judgment": "Although four shops received invitations, the fourth priced a different drawing.",
+      "revision": {
+        "check": "departure",
+        "field": "observed",
+        "value": [],
+        "evidence": "A signed delivery receipt shows the fourth shop received the identical correction by courier before pricing.",
+        "judgment": "The recorded drawing discrepancy is resolved. The panel may proceed to its other checks."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bus-shelters",
+      "question": "Does the ranking of the shelter bids follow the published scoring method?",
+      "observations": "The board filed its rubric, individual scores and total sheet. A note says durability was given twice the announced weight. The rules exclude a ranking with changed weights.",
+      "proposal": "The ranking follows the stated method.",
+      "rival": "Durability has acquired extra influence.",
+      "inputs": {
+        "file": {
+          "sense": "sense:tender-award-criteria/tender-scoring-scale",
+          "observed": [
+            "rubric",
+            "scores",
+            "totals"
+          ],
+          "criterion": [
+            "rubric",
+            "scores",
+            "totals"
+          ],
+          "reason": "The component scores are needed to retrace the total."
+        },
+        "departure": {
+          "sense": "sense:tender-award-criteria/award-weight",
+          "observed": [
+            "changed weight"
+          ],
+          "criterion": [
+            "changed weight",
+            "changed scale"
+          ],
+          "reason": "A multiplier can change rank even if component marks stay fixed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/score",
+          "reason": "The score condenses several observations about each offer."
+        }
+      ],
+      "judgment": "Withhold the ranking while the weight discrepancy stands.",
+      "revision": {
+        "check": "file",
+        "field": "observed",
+        "value": [
+          "rubric",
+          "totals"
+        ],
+        "evidence": "The apparent individual score sheet proves to be a blank template.",
+        "judgment": "The weight discrepancy remains and the ranking can no longer be reconstructed from the file."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reading-lamps",
+      "question": "May the library compare the two lamp cost totals as filed?",
+      "observations": "Both totals cover the specified light output and include purchases, energy and disposal. The summary identifies a common six-year period and the same price basis.",
+      "proposal": "The cost totals meet the library's comparison rule.",
+      "rival": "One ledger covers fewer years.",
+      "inputs": {
+        "file": {
+          "sense": "sense:whole-life-cost/cost-stream",
+          "observed": [
+            "purchase",
+            "energy",
+            "disposal"
+          ],
+          "criterion": [
+            "purchase",
+            "energy",
+            "disposal"
+          ],
+          "reason": "The library requires all three types of payment for these lamps."
+        },
+        "departure": {
+          "sense": "sense:whole-life-cost/cost-study-period",
+          "observed": [],
+          "criterion": [
+            "different periods",
+            "different price bases"
+          ],
+          "reason": "Equal service periods prevent an apparent saving from ending the calculation early."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:asset-life-cycle-plan/life-cycle-comparison",
+          "reason": "The alternatives must deliver the same planned lighting service."
+        }
+      ],
+      "judgment": "The summary supplies common terms and the listed cost categories.",
+      "revision": {
+        "check": "departure",
+        "field": "observed",
+        "value": [
+          "different periods"
+        ],
+        "evidence": "The second workbook stops after year four, despite its six-year summary heading.",
+        "judgment": "Return the second estimate for the missing years. Its cheaper total cannot yet rank the lamps."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "studio-review",
+      "question": "Can the design school accept a review as verification of its accessibility specification?",
+      "observations": "The school requires the specification and the completed inspection report. A file holds the specification and an appointment letter. Both refer to the right studio and edition.",
+      "proposal": "The file documents verification.",
+      "rival": "An appointment alone leaves the inspection unproved.",
+      "inputs": {
+        "file": {
+          "sense": "sense:assurance-assessment-audit-certification/audit",
+          "observed": [
+            "specification",
+            "appointment"
+          ],
+          "criterion": [
+            "specification",
+            "inspection report"
+          ],
+          "reason": "An audit needs evidence of the inspection actually performed."
+        },
+        "departure": {
+          "sense": "sense:requirement-specification-verification-validation/verification",
+          "observed": [],
+          "criterion": [
+            "wrong studio",
+            "wrong edition"
+          ],
+          "reason": "Verification compares the particular studio with the specified requirements."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:tender-award-criteria/tender-scoring-scale",
+          "reason": "A declared assessment method makes the missing scored record distinguishable from a plan to assess."
+        }
+      ],
+      "judgment": "Keep the review pending. Matching identifiers cannot substitute for a completed inspection.",
+      "revision": {
+        "check": "file",
+        "field": "observed",
+        "value": [
+          "specification",
+          "appointment",
+          "inspection report"
+        ],
+        "evidence": "The examiner supplies the signed report with a result for every requirement.",
+        "judgment": "The record now documents verification. Users' experience of the studio remains a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

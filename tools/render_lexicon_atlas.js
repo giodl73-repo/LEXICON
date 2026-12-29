@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { loadCollection, clause } = require("./build_lexicon_atlas");
+const { atlasUsage, readerOrder } = require("./lexicon_atlas_usage");
 const { renderCoverage } = require("./render_lexicon_atlas_coverage");
 const { prepareCollectionBook } = require("./prepare_lexicon_atlas_book");
 const { read, sha, digest, loadReference } = require("./lexicon_atlas");
@@ -43,8 +44,8 @@ function render(directory) {
   let number = 0;
   const sidebar = [];
   const articles = [];
-  const firstWave = new Set(collection.sections.slice(0, 7).flatMap(s => s.guides));
-  const firstCount = [...firstWave].reduce((n, id) => n + guides.get(id).results.length, 0);
+  const usage = atlasUsage(catalog, guides);
+  const waveCount = number => [...usage.cases.values()].filter(c => c.wave === number).length;
   const topics = collection.sections.map(s => {
     const count = s.guides.reduce((n, id) => n + guides.get(id).results.length, 0);
     return `<option value="topic-${collection.sections.indexOf(s)}">${esc(s.title)} · ${count}</option>`;
@@ -60,6 +61,7 @@ function render(directory) {
       assert.equal(receipt.reading, sha(read(`guides/atlas/${id}.md`)));
       const guidePage = href(`guides/atlas/${id}.md`);
       const items = [];
+      const transferCase = results.find(r => usage.transfers.has(r.item.id))?.item;
       for (const { item, base, revision, senses } of results) {
         const saved = receipt.cases.find(c => c.id === item.id);
         assert.equal(base.sha256, saved.initial.sha256);
@@ -86,15 +88,19 @@ function render(directory) {
           const [input, test, criterion, unit] = clause(r);
           return `<tr><th scope="row">${title(r.id)}</th><td>${esc(input)}</td><td>${test}</td><td>${esc(criterion)}</td><td>${esc(unit)}</td></tr>`;
         }).join("");
+        const isTransfer = transferCase?.id === item.id;
+        const route = !transferCase ? "" : isTransfer ?
+          `<span class="at-bridge">Transfer case · Checks use earlier Tables</span>` :
+          `<a class="at-bridge" href="#${transferCase.id}">Try the transfer case →</a>`;
         const transfer = results.filter(row => row.item.id !== item.id).map(row =>
           `<li><a href="#${row.item.id}">${esc(row.item.question)}</a></li>`).join("");
         const search = [section.title, recipe.title, item.question, item.observations, item.proposal, item.rival,
           ...senses.flatMap(ref => [ref, catalog.senses.get(ref).title, catalog.senses.get(ref).owner.title])].join(" ");
-        items.push(`<a href="#${item.id}" data-case="${item.id}" data-wave="${firstWave.has(id) ? 1 : 2}" data-topic="topic-${collection.sections.indexOf(section)}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
+        items.push(`<a href="#${item.id}" data-case="${item.id}" data-wave="${usage.waveOf.get(id)}" data-transfer="${isTransfer}" data-topic="topic-${collection.sections.indexOf(section)}" data-search="${esc(search)}"><span>${String(index).padStart(2, "0")}</span>${esc(name)}</a>`);
         articles.push(`<article class="at-case" id="${item.id}" tabindex="-1" aria-labelledby="q-${item.id}">
 <div class="at-path"><span>${esc(section.title)}</span><span>${esc(name)} · ${index} / ${all.length}</span></div>
 <h2 id="q-${item.id}">${esc(item.question)}</h2>
-<div class="at-recipe-line">Recipe <a href="${guidePage}">${esc(recipe.title)}</a></div>
+<div class="at-recipe-line">Recipe <a href="${guidePage}">${esc(recipe.title)}</a>${route}</div>
 <section class="at-evidence"><h3>Synthetic observations</h3><p>${esc(item.observations)}</p></section>
 <div class="at-toolbar">
 <h3>Two readings</h3><div role="group" aria-label="Evidence view"><button type="button" data-mode="initial" aria-pressed="false">Initial</button><button type="button" data-mode="compare" aria-pressed="true">Compare</button></div>
@@ -110,7 +116,8 @@ function render(directory) {
 <button type="button" class="at-reveal" data-reveal>Reveal the changed input and compare</button>
 <details><summary>How to reuse this recipe</summary><p>${esc(recipe.method)}</p><table><thead><tr><th>Check</th><th>Input</th><th>Test</th><th>Criterion</th><th>Unit</th></tr></thead><tbody>${rules}</tbody></table><p><b>Where to stop</b> · ${esc(recipe.limit)}</p>
 <a href="${guidePage}#guides__atlas__${id}md__${item.id}">Open the full Factor Guide</a></details>
-<details><summary>Concepts in this case · ${senses.length}</summary><ul>${[...base.checks, ...item.context || []].map(sense).join("")}</ul></details>
+<details><summary>Concepts in this case · ${senses.length}</summary><h3>Tested inputs</h3><ul>${base.checks.map(sense).join("")}</ul>
+${item.context?.length ? `<h3>Supporting context</h3><ul>${item.context.map(sense).join("")}</ul>` : ""}</details>
 <details><summary>Inspect the two query traces</summary>
 <p>The local checks compare the recorded inputs. Lexicon validates each trace against the same reference and relation set. Complete means every listed check passed. Incomplete keeps failed and missing inputs visible. The readings are editorial judgments.</p>
 ${trace(base, "Initial")}${trace(revision, "Revised")}</details>
@@ -148,8 +155,10 @@ ${index < all.length ? `<a href="#${all[index].item.id}">${title(all[index].item
 <input id="at-query" type="search" autocomplete="off" placeholder="Search the Atlas">
 <select id="at-scope" aria-label="Filter cases by wave or subject">
 <option value="">All collections · ${all.length}</option>
-<option value="2">New in Wave 2 · ${all.length - firstCount}</option>
-<option value="1">Wave 1 · ${firstCount}</option>
+<option value="3">New in Wave 3 · ${waveCount(3)}</option>
+<option value="transfer">Wave 3 transfer cases · ${usage.transfers.size}</option>
+<option value="2">Wave 2 · ${waveCount(2)}</option>
+<option value="1">Wave 1 · ${waveCount(1)}</option>
 <optgroup label="By subject">${topics.join("")}</optgroup>
 </select>
 <div><output for="at-query at-scope" id="at-count" aria-live="polite">${all.length} cases</output> <button type="button" id="at-reset">Clear</button></div></div>
@@ -170,9 +179,10 @@ ${articles.join("\n")}
   fs.writeFileSync(path.join(directory, "atlas.html"), body);
   fs.writeFileSync(path.join(directory, "assets", "atlas-coverage.js"),
     read("volumes/01-structure-quantity-choice/proof-set-atlas-coverage.js").replace(/\r\n/g, "\n"));
-  fs.writeFileSync(path.join(directory, "coverage.html"), renderCoverage({ catalog, ledger, esc, href }));
+  fs.writeFileSync(path.join(directory, "coverage.html"), renderCoverage({ catalog, ledger, esc, href, usage }));
   const book = path.join(directory, "book.html");
-  fs.writeFileSync(book, prepareCollectionBook(fs.readFileSync(book, "utf8").replace(/\r\n/g, "\n"), catalog, ledger.counts));
+  fs.writeFileSync(book, prepareCollectionBook(fs.readFileSync(book, "utf8").replace(/\r\n/g, "\n"), catalog, ledger.counts,
+    usage, readerOrder(guides).casePages, esc));
 }
 
 if (require.main === module) render(path.resolve(process.argv[2]));

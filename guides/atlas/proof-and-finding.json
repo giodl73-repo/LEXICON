@@ -1,0 +1,247 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "proof-and-finding",
+    "title": "Has the stated proof requirement been met?",
+    "reader": "A moot panel secretary preparing a finding sheet.",
+    "method": "Write the proposition and identify who carries which burden at this stage. Copy the applicable evidentiary requirement. Compare the panel's actual recorded treatment with that requirement and preserve any gap in the record.",
+    "limit": "The comparisons check the panel's account of its work. They cannot independently weigh testimony or set a standard for a real proceeding.",
+    "checks": [
+      {
+        "id": "allocation",
+        "operation": "same",
+        "observed": "Responsibility used by the panel",
+        "criterion": "Responsibility under the exercise",
+        "senses": [
+          "sense:proof-burden/production-burden",
+          "sense:evidentiary-standard/issue-specific-standard",
+          "sense:rebuttable-presumption/responsive-production",
+          "sense:statement-proposition-premise-conclusion-argument/premise"
+        ]
+      },
+      {
+        "id": "showing",
+        "operation": "covers",
+        "observed": "Elements of the recorded showing",
+        "criterion": "Elements demanded at this stage",
+        "senses": [
+          "sense:proof-burden/unmet-burden",
+          "sense:evidentiary-standard/relative-likelihood-finding",
+          "sense:rebuttable-presumption/presumption-effect",
+          "sense:knowledge-belief-justification-doubt-ignorance-understanding/epistemic-justification"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "coat-ticket",
+      "question": "May the panel hear the claim for a missing coat?",
+      "observations": "The moot rule requires the claimant to produce a dated check ticket. The clerk records the claimant's ticket number but omits the date.",
+      "proposal": "The production requirement is satisfied.",
+      "rival": "The clerk has documented only part of the showing.",
+      "inputs": {
+        "allocation": {
+          "sense": "sense:proof-burden/production-burden",
+          "observed": "claimant produces",
+          "criterion": "claimant produces",
+          "reason": "The clerk tests the claimant's production obligation."
+        },
+        "showing": {
+          "sense": "sense:proof-burden/unmet-burden",
+          "observed": [
+            "ticket"
+          ],
+          "criterion": [
+            "ticket",
+            "date"
+          ],
+          "reason": "The absence of a required element matters at intake."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/evidence-item",
+          "reason": "The ticket is evidence of a particular deposit."
+        }
+      ],
+      "judgment": "The entry alone cannot establish the required showing.",
+      "revision": {
+        "check": "showing",
+        "field": "observed",
+        "value": [
+          "ticket",
+          "date"
+        ],
+        "evidence": "A duplicate scan supplies the date on that ticket.",
+        "judgment": "Send the claim to the panel. Entitlement to compensation remains undecided."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "folded-banner",
+      "question": "Did the board record the finding required for late delivery?",
+      "observations": "The practice charter puts the risk on the organizer and asks whether delay is more likely than timely delivery. The signed minutes expressly prefer delay.",
+      "proposal": "The record meets the charter test.",
+      "rival": "The minutes may stop at mere possibility.",
+      "inputs": {
+        "allocation": {
+          "sense": "sense:evidentiary-standard/issue-specific-standard",
+          "observed": "organizer bears risk",
+          "criterion": "organizer bears risk",
+          "reason": "The issue concerns delay under the organizer's claim."
+        },
+        "showing": {
+          "sense": "sense:evidentiary-standard/relative-likelihood-finding",
+          "observed": [
+            "delay plausible",
+            "delay preferred"
+          ],
+          "criterion": [
+            "delay preferred"
+          ],
+          "reason": "A comparison between accounts is required."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:knowledge-belief-justification-doubt-ignorance-understanding/belief",
+          "reason": "Believing delay possible would be weaker than the prescribed finding."
+        }
+      ],
+      "judgment": "The stated comparison meets the exercise standard.",
+      "revision": {
+        "check": "showing",
+        "field": "observed",
+        "value": [
+          "delay plausible"
+        ],
+        "evidence": "An approved correction removes the preference and records that both accounts are plausible.",
+        "judgment": "The minutes no longer support the required comparison. Return the question to the panel."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "returned-invitation",
+      "question": "Has the host answered the presumption of receipt?",
+      "observations": "After a logged dispatch, a moot rule requires the host to show a returned envelope bearing the invitation number. The response lists a return but the exhibit index is unreadable.",
+      "proposal": "The host has answered the presumption.",
+      "rival": "The return may concern another invitation.",
+      "inputs": {
+        "allocation": {
+          "sense": "sense:rebuttable-presumption/responsive-production",
+          "observed": "host responds",
+          "criterion": "host responds",
+          "reason": "Dispatch puts the next production task on the host."
+        },
+        "showing": {
+          "sense": "sense:rebuttable-presumption/presumption-effect",
+          "observed": null,
+          "criterion": [
+            "return",
+            "matching number"
+          ],
+          "reason": "Only a matched return ends the shortcut in this exercise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterexamples-defeaters/undercutting-defeater",
+          "reason": "A return can undermine the link from dispatch to receipt."
+        }
+      ],
+      "judgment": "Reserve the question until the exhibit can be identified.",
+      "revision": {
+        "check": "showing",
+        "field": "observed",
+        "value": [
+          "return",
+          "matching number"
+        ],
+        "evidence": "The original exhibit shows both the return stamp and matching number.",
+        "judgment": "The presumption ceases to settle receipt. The final burden remains where the rule placed it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bell-explanation",
+      "question": "Is the report justified in using the bell as a premise?",
+      "observations": "The exercise assigns the reporter a duty to document the bell with a dated recording and independent timing log. The editor charges the critic with disproving it. The file contains a dated recording alone.",
+      "proposal": "The report satisfies the stated rule for accepting this premise.",
+      "rival": "The bell remains a contested starting point.",
+      "inputs": {
+        "allocation": {
+          "sense": "sense:statement-proposition-premise-conclusion-argument/premise",
+          "observed": "critic must disprove bell",
+          "criterion": "reporter must document bell",
+          "reason": "The argument starts from the occurrence of the bell."
+        },
+        "showing": {
+          "sense": "sense:knowledge-belief-justification-doubt-ignorance-understanding/epistemic-justification",
+          "observed": [
+            "dated recording"
+          ],
+          "criterion": [
+            "dated recording",
+            "timing log"
+          ],
+          "reason": "The exercise specifies the support required for this belief."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:proof-burden/persuasion-burden",
+          "reason": "A failure of persuasion has been charged to the wrong participant."
+        }
+      ],
+      "judgment": "The editor reversed the responsibility and the file lacks corroboration.",
+      "revision": {
+        "check": "showing",
+        "field": "observed",
+        "value": [
+          "dated recording",
+          "timing log"
+        ],
+        "evidence": "The station supplies its independent timing log.",
+        "judgment": "The evidence list is complete. Correct the editor's allocation before accepting the review as compliant."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

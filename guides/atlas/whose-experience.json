@@ -1,0 +1,231 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "whose-experience",
+    "title": "What can we infer about the person's experience from this report?",
+    "reader": "A facilitator interpreting reflections on a voluntary workshop.",
+    "method": "Identify whose experience is at issue and the exact question asked. Compare the kind of report with the proposed interpretation. Look for the specific statement or action that distinguishes that interpretation from a rival.",
+    "limit": "Descriptions of a particular experience are local to the person, setting and time. They cannot establish a stable trait, an exclusive motive or a clinical assessment.",
+    "checks": [
+      {
+        "id": "report",
+        "operation": "same",
+        "observed": "Kind of evidence",
+        "criterion": "Evidence required",
+        "senses": [
+          "sense:intrinsic-extrinsic-motivation/activity-enjoyment",
+          "sense:self-efficacy/efficacy-task",
+          "sense:emotion-regulation/cognitive-reappraisal",
+          "sense:appraisal-emotion-episode-phenomenal-feeling/emotion-episode"
+        ]
+      },
+      {
+        "id": "marker",
+        "operation": "includes",
+        "observed": "Content of the account",
+        "criterion": "Feature distinguishing the reading",
+        "senses": [
+          "sense:intrinsic-extrinsic-motivation/mixed-motivation",
+          "sense:self-efficacy/capability-judgment",
+          "sense:emotion-regulation/regulation-goal",
+          "sense:health-disease-disorder-condition-well-being/health-related-well-being"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "photo-sorting",
+      "question": "Does Mae report enjoying the sorting itself?",
+      "observations": "Mae describes sorting photographs as satisfying and also mentions the certificate. The coding rule requires a first-person reason referring to the activity.",
+      "proposal": "Mae reports an intrinsic reason alongside an external goal.",
+      "rival": "The satisfaction may concern the certificate alone.",
+      "inputs": {
+        "report": {
+          "sense": "sense:intrinsic-extrinsic-motivation/activity-enjoyment",
+          "observed": "personal account",
+          "criterion": "personal account",
+          "reason": "The account comes from the participant."
+        },
+        "marker": {
+          "sense": "sense:intrinsic-extrinsic-motivation/mixed-motivation",
+          "observed": [
+            "enjoys sorting",
+            "certificate"
+          ],
+          "criterion": "enjoys sorting",
+          "reason": "An additional goal does not cancel the report of enjoyment."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motive-desire-intention-rationale/motive",
+          "reason": "Both statements offer reasons for taking part."
+        }
+      ],
+      "judgment": "Code enjoyment of sorting alongside the certificate goal.",
+      "revision": {
+        "check": "marker",
+        "field": "observed",
+        "value": [
+          "certificate"
+        ],
+        "evidence": "The complete sentence locates the satisfaction entirely in receiving the certificate. Mae gives no view on sorting.",
+        "judgment": "Record the certificate motive and leave interest in sorting open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "five-minutes",
+      "question": "Does the reflection state confidence in giving a short talk?",
+      "observations": "The prompt asks what would happen if the speaker delivered a clear five-minute talk. The learner answers that the panel would understand. The code requires a judgment of personal ability.",
+      "proposal": "The learner expresses confidence in delivering the talk.",
+      "rival": "The answer concerns an expected effect on the panel.",
+      "inputs": {
+        "report": {
+          "sense": "sense:self-efficacy/efficacy-task",
+          "observed": "outcome question",
+          "criterion": "ability question",
+          "reason": "The prompt supplies successful delivery as an assumption."
+        },
+        "marker": {
+          "sense": "sense:self-efficacy/capability-judgment",
+          "observed": [
+            "panel understands"
+          ],
+          "criterion": "can deliver in time",
+          "reason": "The answer predicts a consequence for listeners."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/conditional-projection",
+          "reason": "The prediction is conditional on giving the talk."
+        }
+      ],
+      "judgment": "Record an outcome expectation without inferring confidence in the action.",
+      "revision": {
+        "check": "report",
+        "field": "observed",
+        "value": "ability question",
+        "evidence": "The original form asks whether the learner can deliver in time. The recorded answer about the panel is unchanged.",
+        "judgment": "The prompt now targets ability. The answer still leaves the capability judgment unanswered."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "difficult-question",
+      "question": "Does the diary document a change in interpretation?",
+      "observations": "The diarist describes a question first as criticism and then as a request for detail. The coding guide requires the writer's own description of a revised meaning.",
+      "proposal": "The entry reports reappraisal.",
+      "rival": "The writer may only have hidden a reaction.",
+      "inputs": {
+        "report": {
+          "sense": "sense:emotion-regulation/cognitive-reappraisal",
+          "observed": "first person description",
+          "criterion": "first person description",
+          "reason": "The writer describes what the question meant to them."
+        },
+        "marker": {
+          "sense": "sense:emotion-regulation/regulation-goal",
+          "observed": [
+            "new meaning"
+          ],
+          "criterion": "new meaning",
+          "reason": "The reported change concerns interpretation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:appraisal-emotion-episode-phenomenal-feeling/affective-appraisal",
+          "reason": "The event is appraised in two different ways."
+        }
+      ],
+      "judgment": "Annotate reappraisal and keep the effect on felt worry open.",
+      "revision": {
+        "check": "marker",
+        "field": "observed",
+        "value": [
+          "expression hidden"
+        ],
+        "evidence": "The transcription is corrected. The writer still heard criticism and describes holding back a frown.",
+        "judgment": "Record management of expression. The entry now supplies no change of interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "one-good-evening",
+      "question": "Does the journal support a claim about well-being throughout the month?",
+      "observations": "The reading exercise requires a monthly reflection covering everyday functioning and felt well-being. The author describes feeling at ease during a single concert and discusses no other day.",
+      "proposal": "The entry supports a month-long assessment.",
+      "rival": "It describes one pleasant episode.",
+      "inputs": {
+        "report": {
+          "sense": "sense:appraisal-emotion-episode-phenomenal-feeling/emotion-episode",
+          "observed": "one evening",
+          "criterion": "monthly reflection",
+          "reason": "The observation has the time span of a particular episode."
+        },
+        "marker": {
+          "sense": "sense:health-disease-disorder-condition-well-being/health-related-well-being",
+          "observed": [
+            "feeling at ease"
+          ],
+          "criterion": "monthly well-being and functioning",
+          "reason": "A broader assessment would need the author's account across ordinary activities."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:emotion-regulation/regulation-outcome",
+          "reason": "Evidence of one reported feeling has a narrower scope than a sustained outcome."
+        }
+      ],
+      "judgment": "Keep the concert report at the level of one episode.",
+      "revision": {
+        "check": "report",
+        "field": "observed",
+        "value": "monthly reflection",
+        "evidence": "The complete page is a monthly reflection but records only concert memories and omits everyday functioning.",
+        "judgment": "The date range now fits. The broader claim still exceeds what the reflection covers."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

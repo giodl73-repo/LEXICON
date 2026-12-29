@@ -9,6 +9,12 @@ const { read, root, sha, loadReference } = require("./lexicon_atlas");
 const { loadCollection } = require("./build_lexicon_atlas");
 const { searchRecords } = require("../volumes/01-structure-quantity-choice/proof-set-search-families");
 
+// A Wave 2 proof must be checked against the Wave 2 reference and guides.
+if (JSON.parse(read("guides/atlas/collection.json")).wave > 2) {
+  require("./lexicon_wave_1_source").historical("check", process.argv.slice(2), 77);
+  return;
+}
+
 const wave = "context/waves/2026-08-21-funded-domain-gap-roadmap";
 const volume = "volumes/01-structure-quantity-choice/LEXICON-COLLECTION-WAVE-2";
 const base = wave + "/LEXICON-COLLECTION-WAVE-1-DEWEY";

@@ -51,7 +51,8 @@
   function filter() {
     const words = normalize(query.value).split(" ").filter(Boolean);
     links.forEach((a, i) => {
-      const matches = !scope.value || a.dataset.wave === scope.value || a.dataset.topic === scope.value;
+      const matches = !scope.value || a.dataset.wave === scope.value || a.dataset.topic === scope.value ||
+        (scope.value === "transfer" && a.dataset.transfer === "true");
       a.hidden = !matches || !words.every(word => terms[i].includes(word));
     });
     nav.querySelectorAll(".at-group, .at-topic").forEach(group => {
@@ -94,6 +95,15 @@
   window.addEventListener("hashchange", () => displayCase(false));
   mobile.addEventListener("change", () => { directory.open = !mobile.matches; });
   document.documentElement.classList.add("at-ready");
+  const initialScope = new URLSearchParams(location.search).get("scope");
+  if ([...scope.options].some(option => option.value === initialScope)) {
+    scope.value = initialScope;
+    filter();
+    if (!byId.has(location.hash.slice(1))) {
+      const first = links.find(a => !a.hidden);
+      if (first) history.replaceState(null, "", first.hash);
+    }
+  }
   displayCase(true);
   // A file opened with a fragment may receive a second browser anchor scroll.
   window.addEventListener("load", () => window.scrollTo(0, 0), { once: true });

@@ -1,0 +1,250 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "evidence-from-a-corpus",
+    "title": "Can the corpus display support the usage claim?",
+    "reader": "An editor evaluating a usage note built from a text collection.",
+    "method": "Restate the claim as a query and identify the population of texts. Match the unit of retrieval to the claim. Check the contextual and comparative information needed to interpret the output before citing a pattern.",
+    "limit": "A finding is conditional on the corpus, query and analysis. A sample frequency supplies no rule about how everyone should speak or write.",
+    "checks": [
+      {
+        "id": "query",
+        "operation": "same",
+        "observed": "Search or sample used",
+        "criterion": "Search or sample required",
+        "senses": [
+          "sense:corpus-frequency/query-unit",
+          "sense:concordance/concordance-node",
+          "sense:collocation/cooccurrence-span",
+          "sense:register-style-genre-variety-idiolect/register"
+        ]
+      },
+      {
+        "id": "report",
+        "operation": "covers",
+        "observed": "Information visible in the report",
+        "criterion": "Information needed to interpret it",
+        "senses": [
+          "sense:corpus-frequency/frequency-normalization",
+          "sense:concordance/expanded-passage",
+          "sense:collocation/association-baseline",
+          "sense:number-numeral-quantity-magnitude-measurement/quantitative-measurement-route"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "letters-or-news",
+      "question": "Is harbor more frequent per token in letters than in news?",
+      "observations": "The search returns 30 matches in a million letter tokens and 40 in two million news tokens. The brief requires the exact spelling harbor and both denominators.",
+      "proposal": "The reported comparison supports the claim about harbor.",
+      "rival": "The search may include other spellings.",
+      "inputs": {
+        "query": {
+          "sense": "sense:corpus-frequency/query-unit",
+          "observed": "exact harbor",
+          "criterion": "exact harbor",
+          "reason": "The claim concerns one spelling."
+        },
+        "report": {
+          "sense": "sense:corpus-frequency/frequency-normalization",
+          "observed": [
+            "letter size",
+            "news size",
+            "counts"
+          ],
+          "criterion": [
+            "letter size",
+            "news size",
+            "counts"
+          ],
+          "reason": "The rates are 30 and 20 per million."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:register-style-genre-variety-idiolect/genre",
+          "reason": "Letters and news are the two genres being compared."
+        }
+      ],
+      "judgment": "The reported rate for the exact spelling is higher in letters on this output.",
+      "revision": {
+        "check": "query",
+        "field": "observed",
+        "value": "harbor and harbour",
+        "evidence": "The saved query shows automatic inclusion of harbour in both samples.",
+        "judgment": "The rates describe a broader query. Separate the two spellings before repeating the claim."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "bank-window",
+      "question": "Can this line be coded as referring to a riverbank?",
+      "observations": "The codebook requires the matched word bank, a waterway cue and the passage location. The displayed line ends at bank and includes a location only.",
+      "proposal": "The occurrence can be assigned the river sense.",
+      "rival": "The cropped view leaves the sense open.",
+      "inputs": {
+        "query": {
+          "sense": "sense:concordance/concordance-node",
+          "observed": "bank",
+          "criterion": "bank",
+          "reason": "The target token is correctly retrieved."
+        },
+        "report": {
+          "sense": "sense:concordance/expanded-passage",
+          "observed": [
+            "location"
+          ],
+          "criterion": [
+            "location",
+            "waterway cue"
+          ],
+          "reason": "The short context supplies no cue for the required sense."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:semantic-change/sense-coexistence",
+          "reason": "Several senses can coexist in the same collection."
+        }
+      ],
+      "judgment": "Leave the token unclassified under this codebook.",
+      "revision": {
+        "check": "report",
+        "field": "observed",
+        "value": [
+          "location",
+          "waterway cue"
+        ],
+        "evidence": "Expanding the passage reveals the river eroding the bank at the recorded location.",
+        "judgment": "Classify this occurrence as a riverbank. The frequency of that sense requires more lines."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "heavy-rain",
+      "question": "Can the editor call heavy a distinctive modifier of rain from this table?",
+      "observations": "The analysis asks for adjective modifiers of rain. The report includes joint and marginal counts and a comparison score but retrieves every neighbor within five words.",
+      "proposal": "The table supports a modifier-specific association.",
+      "rival": "The table describes proximity alone.",
+      "inputs": {
+        "query": {
+          "sense": "sense:collocation/cooccurrence-span",
+          "observed": "five word window",
+          "criterion": "modifier relation",
+          "reason": "A nearby word need not modify the target."
+        },
+        "report": {
+          "sense": "sense:collocation/association-baseline",
+          "observed": [
+            "joint count",
+            "marginals",
+            "score"
+          ],
+          "criterion": [
+            "joint count",
+            "marginals",
+            "score"
+          ],
+          "reason": "The report gives a basis for interpreting association within its search."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/phrase",
+          "reason": "The proposed claim is about a relation inside a phrase."
+        }
+      ],
+      "judgment": "Limit the claim to neighbors under the window definition.",
+      "revision": {
+        "check": "report",
+        "field": "observed",
+        "value": [
+          "joint count"
+        ],
+        "evidence": "An export loses the marginal counts and score while retaining the neighbor count.",
+        "judgment": "The export now supports only a raw proximity count. Rebuild the modifier query and its comparison before ranking partners."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "informal-rate",
+      "question": "Can the display support a comparison of an expression in casual and formal talk?",
+      "observations": "The brief requires comparable speech samples measured in occurrences per thousand words. The chart includes both normalized rates but compares casual speech with formal letters.",
+      "proposal": "The difference compares spoken registers.",
+      "rival": "The comparison mixes medium and register.",
+      "inputs": {
+        "query": {
+          "sense": "sense:register-style-genre-variety-idiolect/register",
+          "observed": "casual speech and formal letters",
+          "criterion": "casual and formal speech",
+          "reason": "The intended difference concerns register within speech."
+        },
+        "report": {
+          "sense": "sense:number-numeral-quantity-magnitude-measurement/quantitative-measurement-route",
+          "observed": [
+            "rates",
+            "common unit"
+          ],
+          "criterion": [
+            "rates",
+            "common unit"
+          ],
+          "reason": "The quantities share an exposure unit."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:corpus-frequency/corpus-composition",
+          "reason": "The sampling frame determines which usage contrast the rates describe."
+        }
+      ],
+      "judgment": "The common unit does not isolate a spoken-register difference.",
+      "revision": {
+        "check": "query",
+        "field": "observed",
+        "value": "casual and formal speech",
+        "evidence": "The curator switches to a matched speech collection and supplies its normalized rates.",
+        "judgment": "The display now supports a comparison within speech. Check speakers and topics before explaining the difference."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

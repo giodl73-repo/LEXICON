@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "form-in-its-environment",
+    "title": "Is this the expected word form in this context?",
+    "reader": "A language tutor annotating a learner's example.",
+    "method": "Identify the part of the form that varies. Name the local condition that licenses the proposed variant. Look for a feature that blocks that analysis before generalizing beyond the example.",
+    "limit": "Each example specifies its own language and construction. A pattern in one language supplies no rule for another.",
+    "checks": [
+      {
+        "id": "trigger",
+        "operation": "includes",
+        "observed": "Features present",
+        "criterion": "Feature licensing the form",
+        "senses": [
+          "sense:french-elision/following-vowel",
+          "sense:allomorphy/morpheme-identity",
+          "sense:spanish-adjective-agreement/grammatical-gender",
+          "sense:syntax-grammar-acceptability-grammaticality-usage/syntax"
+        ]
+      },
+      {
+        "id": "block",
+        "operation": "disjoint",
+        "observed": "Other features identified",
+        "criterion": "Features blocking this reading",
+        "senses": [
+          "sense:french-elision/aspirate-h",
+          "sense:allomorphy/realization-set",
+          "sense:spanish-adjective-agreement/grammatical-number",
+          "sense:morpheme-inflection-derivation-compounding-word-formation/inflection"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "hotel-heading",
+      "question": "Should the singular article in the heading be written l’?",
+      "observations": "The heading names hôtel. The exercise treats a vowel onset as licensing elision unless the noun has h aspiré. The lookup marks h muet.",
+      "proposal": "Use the elided article.",
+      "rival": "A lexical exception might block the elision.",
+      "inputs": {
+        "trigger": {
+          "sense": "sense:french-elision/following-vowel",
+          "observed": [
+            "vowel onset"
+          ],
+          "criterion": "vowel onset",
+          "reason": "The spoken form begins with a vowel sound."
+        },
+        "block": {
+          "sense": "sense:french-elision/aspirate-h",
+          "observed": [
+            "h muet"
+          ],
+          "criterion": [
+            "h aspiré"
+          ],
+          "reason": "The dictionary class permits elision for hôtel."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/orthography",
+          "reason": "The apostrophe is the spelling consequence of this analysis."
+        }
+      ],
+      "judgment": "Write l’hôtel for this heading.",
+      "revision": {
+        "check": "block",
+        "field": "observed",
+        "value": [
+          "h aspiré"
+        ],
+        "evidence": "The author replaces hôtel with héros. The new noun also begins with a vowel sound but belongs to the blocking class.",
+        "judgment": "Write le héros. The silent initial alone cannot determine the result."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "plural-labels",
+      "question": "Does the second sound belong in the set of regular plural realizations?",
+      "observations": "The first token is cats. The second is transcribed as dogs in a list of animals. The exercise requires a plural noun context and excludes possessive and verb endings.",
+      "proposal": "Both endings realize plural number.",
+      "rival": "The second ending might do a different job.",
+      "inputs": {
+        "trigger": {
+          "sense": "sense:allomorphy/morpheme-identity",
+          "observed": [
+            "plural noun"
+          ],
+          "criterion": "plural noun",
+          "reason": "The second label names more than one animal in this list."
+        },
+        "block": {
+          "sense": "sense:allomorphy/realization-set",
+          "observed": [
+            "noun number"
+          ],
+          "criterion": [
+            "possessive",
+            "verb agreement"
+          ],
+          "reason": "The context distinguishes the ending from other similar sounds."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:morpheme-inflection-derivation-compounding-word-formation/morpheme",
+          "reason": "The proposed common unit is grammatical plural number."
+        }
+      ],
+      "judgment": "Group the two pronunciations as variants for this exercise.",
+      "revision": {
+        "check": "trigger",
+        "field": "observed",
+        "value": [
+          "singular noun"
+        ],
+        "evidence": "The audio log identifies the second token as dog without an ending. A final sound came from the next word.",
+        "judgment": "Remove the second token. No second plural realization is established by this recording."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "white-houses",
+      "question": "Does blancas agree with the intended noun here?",
+      "observations": "The learner captions a picture with casas blancas. For this adjective the tutor requires feminine gender and treats a singular controller as incompatible with blancas.",
+      "proposal": "Blancas fits the intended noun.",
+      "rival": "The noun may require a singular form.",
+      "inputs": {
+        "trigger": {
+          "sense": "sense:spanish-adjective-agreement/grammatical-gender",
+          "observed": [
+            "feminine"
+          ],
+          "criterion": "feminine",
+          "reason": "Casa is grammatically feminine."
+        },
+        "block": {
+          "sense": "sense:spanish-adjective-agreement/grammatical-number",
+          "observed": [
+            "plural"
+          ],
+          "criterion": [
+            "singular"
+          ],
+          "reason": "The plural form fits casas."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:morpheme-inflection-derivation-compounding-word-formation/inflection",
+          "reason": "The ending expresses features within the same adjective."
+        }
+      ],
+      "judgment": "Accept the agreement in casas blancas.",
+      "revision": {
+        "check": "block",
+        "field": "observed",
+        "value": [
+          "singular"
+        ],
+        "evidence": "The editor changes the caption to name one casa and leaves the adjective unchanged.",
+        "judgment": "Use blanca with casa. The required gender remains the same."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "past-or-new-word",
+      "question": "Is walked an inflected form in this English line?",
+      "observations": "The line says the children walked home yesterday. The exercise requires a tense contrast on a verb and excludes formation of a new lexeme.",
+      "proposal": "Walked is an inflection here.",
+      "rival": "The ending may have created a different lexical item.",
+      "inputs": {
+        "trigger": {
+          "sense": "sense:syntax-grammar-acceptability-grammaticality-usage/syntax",
+          "observed": [
+            "verb carrying tense"
+          ],
+          "criterion": "verb carrying tense",
+          "reason": "The predicate supplies a grammatical position for past tense."
+        },
+        "block": {
+          "sense": "sense:morpheme-inflection-derivation-compounding-word-formation/inflection",
+          "observed": [
+            "same lexeme"
+          ],
+          "criterion": [
+            "new lexeme"
+          ],
+          "reason": "The word changes tense while keeping the lexical verb."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:allomorphy/morpheme-identity",
+          "reason": "Identify the grammatical function before analyzing the sound of the ending."
+        }
+      ],
+      "judgment": "Describe walked as a past-tense form in this line.",
+      "revision": {
+        "check": "trigger",
+        "field": "observed",
+        "value": [
+          "modifier"
+        ],
+        "evidence": "A new example under review reads the much-walked path. The form now modifies a noun.",
+        "judgment": "The finite-tense test no longer applies. Investigate the participial construction before classifying its formation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

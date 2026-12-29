@@ -1,0 +1,306 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "count-production-once",
+    "title": "Does this account measure the intended output once?",
+    "reader": "An editor tracing a production total through linked workshops.",
+    "method": "Draw the boundary of the activity, period and unit being measured. Match it to the proposed total. Identify the components, deductions or inputs needed to prevent double counting and check the supporting records.",
+    "limit": "These simplified ledgers omit adjustments outside their stated boundaries. A balanced account does not measure welfare, explain productivity or establish a cause of change.",
+    "checks": [
+      {
+        "id": "boundary",
+        "operation": "same",
+        "observed": "Boundary used",
+        "criterion": "Boundary of the claim",
+        "senses": [
+          "sense:value-added/producer-boundary",
+          "sense:intermediate-consumption/use-period",
+          "sense:gross-domestic-product/domestic-production-boundary",
+          "sense:output-per-hour/productivity-scope",
+          "sense:thermodynamic-system-state-phase/thermodynamic-boundary"
+        ]
+      },
+      {
+        "id": "components",
+        "operation": "covers",
+        "observed": "Accounting evidence available",
+        "criterion": "Evidence needed to reconcile",
+        "senses": [
+          "sense:value-added/input-deduction",
+          "sense:intermediate-consumption/transformed-input",
+          "sense:gross-domestic-product/gdp-reconciliation",
+          "sense:output-per-hour/labor-input-hours",
+          "sense:decomposition-modes-combination-contracts/combination-contract"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "flour-twice",
+      "question": "Does the bakery's worksheet support a contribution of fifty?",
+      "observations": "The bakery records ninety in output and forty in flour used. The worksheet is for the bakery alone and deducts the flour once. There are no other inputs in the exercise.",
+      "proposal": "The fifty-unit result is supported.",
+      "rival": "The worksheet may count the flour twice.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:value-added/producer-boundary",
+          "observed": "bakery stage",
+          "criterion": "bakery stage",
+          "reason": "The proposed contribution concerns baking alone."
+        },
+        "components": {
+          "sense": "sense:value-added/input-deduction",
+          "observed": [
+            "output recorded",
+            "flour deducted once"
+          ],
+          "criterion": [
+            "output recorded",
+            "flour deducted once"
+          ],
+          "reason": "Ninety less forty leaves fifty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/production",
+          "reason": "The baking stage transforms an intermediate product into bread."
+        }
+      ],
+      "judgment": "The worksheet supports fifty for this stage.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": [
+          "output recorded",
+          "flour deducted twice"
+        ],
+        "evidence": "The formula audit shows the flour invoice was included again in a duplicate deduction.",
+        "judgment": "The worksheet understates the contribution. Remove the duplicate to recover fifty."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "twelve-packs",
+      "question": "Can the print shop count twelve packs as intermediate use this week?",
+      "observations": "There was no opening stock. The sheet shows twenty packs purchased and eight on hand at closing. The paper is a production input. The exercise requires a closing count and confirmation of production use.",
+      "proposal": "The ledger supports twelve packs used in production.",
+      "rival": "A reduction in stock could include another use.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:intermediate-consumption/use-period",
+          "observed": "current week",
+          "criterion": "current week",
+          "reason": "The opening and closing observations refer to the same period."
+        },
+        "components": {
+          "sense": "sense:intermediate-consumption/transformed-input",
+          "observed": [
+            "closing count"
+          ],
+          "criterion": [
+            "closing count",
+            "production use"
+          ],
+          "reason": "A stock reduction alone leaves the destination of the paper open."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/production",
+          "reason": "Only packs going into the firm's production qualify for this calculation."
+        }
+      ],
+      "judgment": "The balance shows twelve packs leaving stock. Production use is unconfirmed.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": [
+          "closing count",
+          "production use"
+        ],
+        "evidence": "The shop supplies a press log showing all twelve packs used for the week's print run.",
+        "judgment": "Include twelve packs in current inputs. A monetary account would still need their valuation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "imported-wood",
+      "question": "Does the teaching account reconcile the domestic contribution to the table?",
+      "observations": "The account has final expenditure of 100 and imported wood of 30, no taxes or other flows. The exercise asks for a domestic total. The calculation includes the purchase alone.",
+      "proposal": "The expenditure calculation gives the domestic contribution.",
+      "rival": "It includes production that occurred abroad.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:gross-domestic-product/domestic-production-boundary",
+          "observed": "domestic economy",
+          "criterion": "domestic economy",
+          "reason": "The target excludes production abroad."
+        },
+        "components": {
+          "sense": "sense:gross-domestic-product/gdp-reconciliation",
+          "observed": [
+            "final purchase"
+          ],
+          "criterion": [
+            "final purchase",
+            "imports removed"
+          ],
+          "reason": "Imported wood remains in the purchase price."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:system-composition-dependency/boundary",
+          "reason": "The production boundary determines which contribution belongs in the total."
+        }
+      ],
+      "judgment": "The purchase alone overstates domestic production by thirty in this model.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": [
+          "final purchase",
+          "imports removed"
+        ],
+        "evidence": "The revised expenditure line subtracts the imported wood once.",
+        "judgment": "The resulting seventy reconciles with the domestic contribution. This is a simplified account of one chain."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-shifts",
+      "question": "Does the ratio of completed parts to hours cover the entire workshop?",
+      "observations": "The shop made 240 parts during two shifts. The denominator lists forty hours for the morning crew. The evening crew contributed twenty more hours not yet entered.",
+      "proposal": "The calculation is workshop output per hour.",
+      "rival": "The denominator covers one shift only.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:output-per-hour/productivity-scope",
+          "observed": "morning shift",
+          "criterion": "both shifts",
+          "reason": "The denominator must cover the shifts producing the output."
+        },
+        "components": {
+          "sense": "sense:output-per-hour/labor-input-hours",
+          "observed": [
+            "morning hours"
+          ],
+          "criterion": [
+            "morning hours",
+            "evening hours"
+          ],
+          "reason": "Twenty hours of labor are missing."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/unit-rate",
+          "reason": "The ratio measures parts per labor hour."
+        }
+      ],
+      "judgment": "The apparent six parts per hour uses an incomplete denominator.",
+      "revision": {
+        "check": "boundary",
+        "field": "observed",
+        "value": "both shifts",
+        "evidence": "The payroll heading is corrected to cover both shifts, but the evening hours have yet to be entered.",
+        "judgment": "The heading now matches. Add the missing hours to obtain 240 divided by sixty, or four per hour."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "thermal-ledger",
+      "question": "Can a model sum the energy contributions of two nonoverlapping compartments?",
+      "observations": "The teaching ledger specifies the whole vessel and requires two distinct subsystem contributions on one reference basis. It records only the left compartment's contribution.",
+      "proposal": "The ledger supports a whole-vessel sum.",
+      "rival": "An unrecorded compartment may leave the sum incomplete.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:thermodynamic-system-state-phase/thermodynamic-boundary",
+          "observed": "whole vessel",
+          "criterion": "whole vessel",
+          "reason": "The chosen boundary contains both compartments."
+        },
+        "components": {
+          "sense": "sense:decomposition-modes-combination-contracts/combination-contract",
+          "observed": [
+            "left contribution",
+            "common basis"
+          ],
+          "criterion": [
+            "left contribution",
+            "right contribution",
+            "common basis"
+          ],
+          "reason": "The model permits addition of the two distinct contributions on a shared basis."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:value-added/producer-boundary",
+          "reason": "Changing the unit of account from a component to the whole changes what must be included."
+        }
+      ],
+      "judgment": "The stated scope is right but the component list is incomplete.",
+      "revision": {
+        "check": "components",
+        "field": "observed",
+        "value": [
+          "left contribution",
+          "right contribution",
+          "common basis"
+        ],
+        "evidence": "The right compartment's entry is restored and the model confirms there is no additional interaction term.",
+        "judgment": "The sum now satisfies the model's rule. This conclusion is specific to its stated decomposition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

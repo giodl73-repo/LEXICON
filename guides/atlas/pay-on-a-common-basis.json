@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "pay-on-a-common-basis",
+    "title": "Can these two earnings figures be compared as stated?",
+    "reader": "A researcher checking the caption on an earnings chart.",
+    "method": "Choose the pay concept and unit of comparison. Match the numbers to that basis, then check which workers, periods and calculation details are documented. Restate a narrower claim if the broader comparison fails.",
+    "limit": "The cases use fictional payroll amounts. A descriptive difference cannot identify its causes or determine the pay due to a particular person.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Comparison basis in the data",
+        "criterion": "Basis in the caption",
+        "senses": [
+          "sense:gross-net-earnings/net-earnings-basis",
+          "sense:hourly-earnings/hourly-aggregation",
+          "sense:pay-gap/pay-gap-reference",
+          "sense:market-competition-production-labor-capital-finance/labor"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Documented elements",
+        "criterion": "Elements needed for the calculation",
+        "senses": [
+          "sense:gross-net-earnings/worker-deductions",
+          "sense:hourly-earnings/rate-period-match",
+          "sense:pay-gap/pay-comparison-groups",
+          "sense:distribution-shape-skewness-tail-outlier-extreme-value/tail"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "train-ticket",
+      "question": "Does the editor's displayed figure represent weekly net earnings?",
+      "observations": "The exercise counts gross pay less deductions. The statement gives 500 gross, 70 deducted and 20 of reimbursed travel. The editor used the deposit of 450.",
+      "proposal": "The display matches the net pay rule.",
+      "rival": "The displayed figure includes a reimbursement.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:gross-net-earnings/net-earnings-basis",
+          "observed": "bank deposit",
+          "criterion": "gross less deductions",
+          "reason": "The deposit includes a separate flow."
+        },
+        "support": {
+          "sense": "sense:gross-net-earnings/worker-deductions",
+          "observed": [
+            "gross",
+            "deductions",
+            "week"
+          ],
+          "criterion": [
+            "gross",
+            "deductions",
+            "week"
+          ],
+          "reason": "The file supports reconstruction of the requested figure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/accounting-basis",
+          "reason": "The boundary between pay and other transfers matters to the account."
+        }
+      ],
+      "judgment": "Replace the displayed figure. The calculation gives 430 for the week.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "gross less deductions",
+        "evidence": "The editor uses the payslip calculation and changes the display to 430.",
+        "judgment": "The revised display now reports weekly net earnings under the exercise convention."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-branches",
+      "question": "Does the figure of 12.50 match the chart's current rule?",
+      "observations": "Two branches report 100 for ten hours and 300 for twenty hours in the same week. The chart calls for earnings divided by all hours. The editor averages the two branch rates.",
+      "proposal": "The editor has used the requested basis.",
+      "rival": "The editor gives the branches equal weight.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:hourly-earnings/hourly-aggregation",
+          "observed": "mean of branch rates",
+          "criterion": "ratio of totals",
+          "reason": "The branch hours differ, so the two calculations diverge."
+        },
+        "support": {
+          "sense": "sense:hourly-earnings/rate-period-match",
+          "observed": [
+            "pay",
+            "hours",
+            "same week"
+          ],
+          "criterion": [
+            "pay",
+            "hours",
+            "same week"
+          ],
+          "reason": "The records align in time and unit."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "reason": "The ratio of totals weights each branch rate by hours."
+        }
+      ],
+      "judgment": "Use 400 divided by 30, about 13.33, for the original caption.",
+      "revision": {
+        "check": "basis",
+        "field": "criterion",
+        "value": "mean of branch rates",
+        "evidence": "The editor changes the caption to the unweighted mean of the two branch rates.",
+        "judgment": "The existing 12.50 fits the revised caption. It still differs from the combined rate per hour."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "museum-pay",
+      "question": "Can the museum report a ten percent median hourly gap relative to A?",
+      "observations": "The same-year medians are 20 for A and 18 for B in the same hourly series. The calculation divides the difference by 20. The release requires the group labels, period and an hourly basis.",
+      "proposal": "The release can describe B as ten percent below A.",
+      "rival": "The percentage might use B as the base.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:pay-gap/pay-gap-reference",
+          "observed": "A base",
+          "criterion": "A base",
+          "reason": "Two divided by twenty gives ten percent."
+        },
+        "support": {
+          "sense": "sense:pay-gap/pay-comparison-groups",
+          "observed": [
+            "group labels",
+            "period",
+            "hourly series"
+          ],
+          "criterion": [
+            "group labels",
+            "period",
+            "hourly series"
+          ],
+          "reason": "The comparison concerns the named groups in one period."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/median",
+          "reason": "The reported figures are medians of hourly earnings."
+        }
+      ],
+      "judgment": "Publish the descriptive comparison in the exercise. It gives no causal decomposition.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "B base",
+        "evidence": "The underlying calculation switches its denominator to 18 while the proposed caption stays the same.",
+        "judgment": "The new calculation is about 11.1 percent on a B base. Restore the A base or change the direction and caption."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "tail-premium",
+      "question": "Can the analyst describe the upper tail of individual labor earnings?",
+      "observations": "The brief requires worker-level earnings, individual weights and the same year. The report gives workplace revenue with year and workplace weights.",
+      "proposal": "The report supports a statement about the upper tail for workers.",
+      "rival": "It describes a distribution over workplaces.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:market-competition-production-labor-capital-finance/labor",
+          "observed": "workplace revenue",
+          "criterion": "worker earnings",
+          "reason": "The target is remuneration of individual labor."
+        },
+        "support": {
+          "sense": "sense:distribution-shape-skewness-tail-outlier-extreme-value/tail",
+          "observed": [
+            "year",
+            "workplace weights"
+          ],
+          "criterion": [
+            "year",
+            "worker weights"
+          ],
+          "reason": "The upper tail depends on the population and its weights."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pay-gap/pay-comparison-groups",
+          "reason": "Group definitions must be fixed before comparing earnings distributions."
+        }
+      ],
+      "judgment": "The report supplies neither the intended amount nor worker weights.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "worker earnings",
+        "evidence": "The author links individual earnings for the year but retains the workplace weights.",
+        "judgment": "The amount is now relevant. The requested worker distribution still needs its own weighting basis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

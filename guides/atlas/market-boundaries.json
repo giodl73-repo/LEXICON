@@ -1,0 +1,306 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "market-boundaries",
+    "title": "Does this claim survive the stated market boundary?",
+    "reader": "A policy student reviewing a fictional trade and competition brief.",
+    "method": "Write down the product set, place, period and side of the market the claim concerns. Match that scope to the evidence. Look for the response, flow or calculation needed to support the specific inference before interpreting a summary statistic.",
+    "limit": "These are descriptive teaching exercises. A market statistic or trading balance cannot by itself resolve a competition case or determine whether a policy is desirable.",
+    "checks": [
+      {
+        "id": "scope",
+        "operation": "same",
+        "observed": "Scope in the evidence",
+        "criterion": "Scope of the claim",
+        "senses": [
+          "sense:market-concentration/market-denominator",
+          "sense:entry-barrier/potential-entrant",
+          "sense:product-substitution/buyer-use-case",
+          "sense:trade-balance/trade-coverage",
+          "sense:tipping-point-critical-transition-cascade-contagion-spillover/spillover"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "covers",
+        "observed": "Elements documented",
+        "criterion": "Elements needed for the inference",
+        "senses": [
+          "sense:market-concentration/squared-share-index",
+          "sense:entry-barrier/entry-delay",
+          "sense:product-substitution/diversion-pattern",
+          "sense:trade-balance/external-trade-balance",
+          "sense:path-dependence-lock-in-switching-cost-increasing-returns-critical-juncture-reactive-sequence/switching-cost"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "three-printers",
+      "question": "Does the local print ledger support an index of 3,800?",
+      "observations": "The local market is defined by revenue. Three independent printers account for 50, 30 and 20 percent. The worksheet squares percentage shares. The exercise requires a complete distribution on this basis.",
+      "proposal": "The quoted local concentration is supported.",
+      "rival": "The worksheet might describe another market.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:market-concentration/market-denominator",
+          "observed": "local printing revenue",
+          "criterion": "local printing revenue",
+          "reason": "The scope determines the shares in the calculation."
+        },
+        "basis": {
+          "sense": "sense:market-concentration/squared-share-index",
+          "observed": [
+            "all participants",
+            "percentage shares",
+            "squares"
+          ],
+          "criterion": [
+            "all participants",
+            "percentage shares",
+            "squares"
+          ],
+          "reason": "The sum is 2500 plus 900 plus 400."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/percentage",
+          "reason": "Each share is measured in percentage points for this formula."
+        }
+      ],
+      "judgment": "Report 3,800 for the defined market. Competitive behavior needs separate evidence.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "regional printing revenue",
+        "evidence": "The source heading is corrected to the entire region and no local split is available.",
+        "judgment": "The calculation still describes the regional distribution. The local index remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "empty-warehouse",
+      "question": "Can a new printer supply the local market within the semester?",
+      "observations": "The project asks for local textbook printing this semester. A potential entrant has suitable equipment and enough capacity but reports that premises open next year.",
+      "proposal": "The planned entrant could deliver this semester.",
+      "rival": "The wait for premises blocks the stated response.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:entry-barrier/potential-entrant",
+          "observed": "local textbooks",
+          "criterion": "local textbooks",
+          "reason": "The planned service matches the requested market."
+        },
+        "basis": {
+          "sense": "sense:entry-barrier/entry-delay",
+          "observed": [
+            "equipment",
+            "adequate capacity"
+          ],
+          "criterion": [
+            "equipment",
+            "adequate capacity",
+            "premises this term"
+          ],
+          "reason": "The earlier start depends on access to a site."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/competition",
+          "reason": "The claim concerns an additional supplier available during this period."
+        }
+      ],
+      "judgment": "The site delay defeats the proposed timetable.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "equipment",
+          "adequate capacity",
+          "premises this term"
+        ],
+        "evidence": "An existing facility grants the entrant use of its vacant room for the semester, with the other conditions unchanged.",
+        "judgment": "The stated timing and scale tests are met. Actual demand and profitability remain uncertain."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lost-booklets",
+      "question": "Do the records show that departing buyers switched to the electronic booklet?",
+      "observations": "A shop records fewer printed sales after a price rise. The study covers the same course and term and requires a linked alternative purchase among the departing buyers. The follow-up file is unreadable.",
+      "proposal": "There is evidence of switching to electronic copies.",
+      "rival": "The buyers may have delayed purchase.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:product-substitution/buyer-use-case",
+          "observed": "same course and term",
+          "criterion": "same course and term",
+          "reason": "The alternative must serve the same students' needs."
+        },
+        "basis": {
+          "sense": "sense:product-substitution/diversion-pattern",
+          "observed": null,
+          "criterion": [
+            "departing buyers",
+            "electronic purchases linked"
+          ],
+          "reason": "A decline alone gives no destination."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "reason": "An electronic option exists, but choice of it requires evidence."
+        }
+      ],
+      "judgment": "Keep diversion unresolved until the follow-up is available.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "departing buyers",
+          "electronic purchases linked"
+        ],
+        "evidence": "An aggregate follow-up documents electronic purchases by part of the departing group.",
+        "judgment": "Some substitution is supported. It does not account for every lost sale or identify a sole cause."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "island-trade",
+      "question": "Does the island report show a deficit on goods and services together?",
+      "observations": "The bulletin calls the combined balance a deficit. The calculation uses goods exports of 80 and goods imports of 100 in the same year and units. The services table is absent.",
+      "proposal": "The reported deficit is established for combined trade.",
+      "rival": "The reported deficit concerns goods alone.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:trade-balance/trade-coverage",
+          "observed": "goods only",
+          "criterion": "goods and services",
+          "reason": "The headline has a broader boundary than the calculation."
+        },
+        "basis": {
+          "sense": "sense:trade-balance/external-trade-balance",
+          "observed": [
+            "goods flows"
+          ],
+          "criterion": [
+            "goods flows",
+            "services flows"
+          ],
+          "reason": "The missing component can reverse the sign."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "The amounts are flows during the same accounting year."
+        }
+      ],
+      "judgment": "The file establishes a goods deficit of twenty only.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "goods flows",
+          "services flows"
+        ],
+        "evidence": "The services table arrives with exports of forty and imports of ten. The headline still uses the original goods calculation.",
+        "judgment": "The original calculation still covers goods only. Recomputing both components yields a surplus of ten, reversing the headline."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "nearby-stalls",
+      "question": "Can the team attribute spillover to customers switching between neighboring stalls?",
+      "observations": "The study follows the same market block. A customer panel records a fee change at one stall and extra visits to the neighboring stall. The brief requires linked switching and the cost of moving.",
+      "proposal": "The evidence supports a switching route for the spillover.",
+      "rival": "The adjacent gain could concern other shoppers.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:tipping-point-critical-transition-cascade-contagion-spillover/spillover",
+          "observed": "same market block",
+          "criterion": "same market block",
+          "reason": "The proposed secondary effect lies at a neighboring stall."
+        },
+        "basis": {
+          "sense": "sense:path-dependence-lock-in-switching-cost-increasing-returns-critical-juncture-reactive-sequence/switching-cost",
+          "observed": [
+            "moving cost measured"
+          ],
+          "criterion": [
+            "moving cost measured",
+            "switch linked"
+          ],
+          "reason": "The cost of changing stalls matters alongside evidence that the same buyers moved."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:product-substitution/switching-evidence",
+          "reason": "A change in the destination of purchases needs linked observations."
+        }
+      ],
+      "judgment": "The added visits alone cannot establish the proposed route.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "moving cost measured",
+          "switch linked"
+        ],
+        "evidence": "The panel verifies that former customers crossed to the neighbor and records the cost they faced.",
+        "judgment": "The route is documented for those panel members. Other explanations for the full increase remain possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

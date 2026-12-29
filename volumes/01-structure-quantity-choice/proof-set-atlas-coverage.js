@@ -5,12 +5,17 @@
   const group = field("class");
   const division = field("division");
   const scope = field("set");
+  const use = field("use");
   const search = field("search");
   const normal = s => s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, " ").trim();
   const rows = [...field("rows").children].map(li => ({
-    li, code: li.dataset.division, recent: li.dataset.new === "true", used: li.dataset.used === "true",
-    text: normal([...li.querySelectorAll("a")].map(a => a.textContent).join(" ")),
+    li, code: li.dataset.division, recent: li.dataset.new === "true",
+    tested: li.dataset.tested === "true", recovered: li.dataset.recovered === "true",
+    unused: !!li.querySelector('[data-role="unused"]'), links: [...li.querySelectorAll(".cv-uses a")],
+    names: [...li.querySelectorAll("[data-role]")].map(span => normal(span.lastChild.textContent)),
+    detail: li.querySelector("details"),
+    text: normal([...li.querySelectorAll("a")].map(a => a.lastChild.textContent).join(" ")),
   }));
   const bars = document.querySelectorAll(".cv-range");
   function update() {
@@ -21,13 +26,17 @@
       const selected = (!group.value || group.value[0] === row.code[0])
         && (!division.value || division.value === row.code)
         && (scope.value !== "new" || row.recent)
-        && (scope.value !== "used" || row.used)
-        && (scope.value !== "gap" || !row.used)
-        && words.every(word => row.text.includes(word));
+        && (scope.value !== "earlier" || !row.recent)
+        && (scope.value !== "recovered" || row.recovered)
+        && (use.value !== "tested" || row.tested)
+        && (use.value !== "context" || !row.tested)
+        && (use.value !== "unused" || row.unused)
+        && words.every(word => row.text.includes(word) || row.names.some(name => name.includes(word)));
       row.li.hidden = !selected;
       if (selected) {
         visible++;
-        for (const a of row.li.querySelectorAll(":scope > div a")) cases.add(a.hash);
+        for (const a of row.links) cases.add(a.hash);
+        if (use.value === "unused" || words.some(word => !row.text.includes(word))) row.detail.open = true;
       }
     }
     field("total").textContent = visible ?
@@ -49,6 +58,8 @@
   }
   function reset(value) {
     scope.value = "";
+    use.value = "";
+    for (const row of rows) row.detail.open = false;
     search.value = "";
     chooseClass(value);
   }
@@ -57,7 +68,7 @@
     field("heading").focus({ preventScroll: true });
   });
   group.addEventListener("change", () => chooseClass(group.value));
-  for (const control of [scope, division]) control.addEventListener("change", update);
+  for (const control of [scope, division, use]) control.addEventListener("change", update);
   search.addEventListener("input", update);
   field("clear").addEventListener("click", () => { reset(""); group.focus(); });
   document.querySelector(".cv-filter").hidden = false;

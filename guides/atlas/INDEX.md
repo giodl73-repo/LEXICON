@@ -1,10 +1,12 @@
 # Lexicon Atlas
 
-Seventy-five ways to compare two readings of a question. In each of the 275 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.
+One hundred and twenty-five ways to compare two readings of a question. In each of the 500 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.
 
 Start with [road safety](who-is-counted.md#road-safety), transfer the checks to [program effectiveness](who-is-counted.md#program-effectiveness), then find their limit in [rule fairness](who-is-counted.md#rule-fairness).
 
 For Wave 2, compare [a waiting-time claim](align-the-care-clock.md#earlier-offer), [shared electricity reserves](stress-a-shared-power-budget.md#library-and-studio) and [what an exhibition catalog proves](follow-a-museum-object.md#second-stop). Follow a case back to the exact senses used in its checks.
+
+For Wave 3, try [a missing reservation](confirm-service-continuity.md#lost-seat), [the order of two events](confirm-service-continuity.md#closed-too-soon) and [a reply without a booking](confirm-service-continuity.md#booking-reply). The last case in each new guide transfers the question to earlier Tables. A comparison tests an input. A context note explains a connection without deciding the result.
 
 A selected reading has support for the stated purpose. A retained option stays plausible. A rejected reading fails on the stated evidence, an unresolved one needs information, and a reading outside a changed question is marked not applicable.
 
@@ -458,3 +460,344 @@ A selected reading has support for the stated purpose. A retained option stays p
     - [Does the passage map establish how the school edition abridges the named novel?](track-a-book-across-institutions.md#school-reader)
     - [Does this copy document the first owner's objection to the ending?](track-a-book-across-institutions.md#pencil-reader)
     - [Does the committee file establish that the library withdrew the book?](track-a-book-across-institutions.md#reading-list)
+
+## Institutions and collective decisions
+
+76. [Which count belongs in the election result?](audit-the-count.md)
+    - [Did registered turnout rise even though fewer people voted?](audit-the-count.md#smaller-roll)
+    - [May the treasurer vote survive two selections for chair?](audit-the-count.md#treasurer-mark)
+    - [Does the harbor election fill all six positions at once?](audit-the-count.md#rotating-council)
+    - [Can the list enter the regional allocation with 50 of 1,000 votes?](audit-the-count.md#exactly-five)
+    - [Do the two chapter rolls establish forty distinct members?](audit-the-count.md#club-register)
+
+77. [Does this record establish the status of the text?](follow-the-bill.md)
+    - [Can the editor put the new reporting date into clause seven?](follow-the-bill.md#clause-seven)
+    - [Did the two chambers accept the same ferry schedule?](follow-the-bill.md#annex-b)
+    - [Can the register mark the pier pilot as expired on review day?](follow-the-bill.md#pier-pilot)
+    - [Did the fictional licensing office gain a new power to suspend permits?](follow-the-bill.md#suspension-power)
+
+78. [Which days belong to this service measure?](read-a-service-clock.md)
+    - [Can the office mark this request timely under its five-day answer standard?](read-a-service-clock.md#first-reply)
+    - [May the renewal desk keep an eight-day open file outside its overdue count?](read-a-service-clock.md#renewal-queue)
+    - [Did the records office stay within a twelve-day limit?](read-a-service-clock.md#clarification-slip)
+    - [Did the redesign bring applicant preparation down to two days or less?](read-a-service-clock.md#document-days)
+    - [Can a resident count on a response from the named authority in seven days?](read-a-service-clock.md#return-letter)
+
+79. [Can these offers be compared on the stated terms?](audit-a-tender.md)
+    - [Did every shortlisted carpenter receive the same chance to price the hall?](audit-a-tender.md#east-hall)
+    - [Does the ranking of the shelter bids follow the published scoring method?](audit-a-tender.md#bus-shelters)
+    - [May the library compare the two lamp cost totals as filed?](audit-a-tender.md#reading-lamps)
+    - [Can the design school accept a review as verification of its accessibility specification?](audit-a-tender.md#studio-review)
+
+80. [Whose decision or presence does the record show?](locate-the-public-voice.md)
+    - [Does the file document action on the tenant council's repair request?](locate-the-public-voice.md#tenant-seats)
+    - [Did district voters give separate approval to the swimming pool?](locate-the-public-voice.md#pool-and-park)
+    - [Did the petition qualify for a removal vote in River Ward?](locate-the-public-voice.md#river-ward)
+    - [Can the conveners document recruitment from every adult resident?](locate-the-public-voice.md#night-panel)
+    - [Did the studio's rule give every apprentice the same choice of rooms?](locate-the-public-voice.md#studio-choice)
+
+81. [What can one participant's use tell us about the others?](test-the-shared-benefit.md)
+    - [Do harvesters compete for this week's cut reeds?](test-the-shared-benefit.md#reed-bank)
+    - [Is simultaneous use of the hill signal nonrival in the stated range?](test-the-shared-benefit.md#hill-beacon)
+    - [Did a cross-group tie provide the borrowed press?](test-the-shared-benefit.md#tool-circle)
+    - [Did reciprocal shifts keep the community gauge staffed on both nights?](test-the-shared-benefit.md#rain-gauge)
+
+## Rules, evidence and remedies
+
+82. [Can this citation carry the proposed reading?](authority-for-a-reading.md)
+    - [Did the notice decision require green type?](authority-for-a-reading.md#green-type)
+    - [Must Bay follow the island decision on port dues?](authority-for-a-reading.md#bay-circuit)
+    - [Does the stall definition govern the festival fee?](authority-for-a-reading.md#stall-scope)
+    - [Was the map annex operative at the June meeting?](authority-for-a-reading.md#map-annex)
+    - [Can the ferry operator choose its own paint under the charter?](authority-for-a-reading.md#fresh-permission)
+
+83. [Has the stated proof requirement been met?](proof-and-finding.md)
+    - [May the panel hear the claim for a missing coat?](proof-and-finding.md#coat-ticket)
+    - [Did the board record the finding required for late delivery?](proof-and-finding.md#folded-banner)
+    - [Has the host answered the presumption of receipt?](proof-and-finding.md#returned-invitation)
+    - [Is the report justified in using the bell as a premise?](proof-and-finding.md#bell-explanation)
+
+84. [What may this reviewing body decide on the supplied file?](review-route.md)
+    - [Can Mira ask the panel to restore the studio booking?](review-route.md#unused-studio)
+    - [Can the panel consult exhibit nine in its ordinary review?](review-route.md#numbered-photo)
+    - [Can the board independently read the closing clause?](review-route.md#closing-hour)
+    - [Does the moot rule foreclose the April demand?](review-route.md#april-rent)
+    - [May the board require an explanation under the earlier order?](review-route.md#written-account)
+
+85. [Who can expect what performance on this record?](map-the-promise.md)
+    - [Was a tent booked under the society's message rule?](map-the-promise.md#tent-reply)
+    - [Is the gallery owed an extra rehearsal by the studio?](map-the-promise.md#open-gallery)
+    - [Can the van operator collect the poster fee?](map-the-promise.md#poster-van)
+    - [Can the niece claim the chest through the costume club's succession rule?](map-the-promise.md#costume-chest)
+
+86. [Does the documented permission cover this use?](trace-permission.md)
+    - [Does the mural grant cover the printed postcard?](trace-permission.md#mural-card)
+    - [Does this caption pass the archive's CC BY 4.0 checklist?](trace-permission.md#cropped-plan)
+    - [Can the visitor consult box twelve today?](trace-permission.md#box-twelve)
+    - [Can the portal show the grant as covering the scan?](trace-permission.md#scan-export)
+    - [May the registrar share a closed inventory with this guest?](trace-permission.md#guest-curator)
+
+87. [What does the disposition actually settle?](settled-or-decided.md)
+    - [Have the clubs settled both rehearsal days?](settled-or-decided.md#shared-stage)
+    - [Did the panel direct both storage and inspection until the hearing?](settled-or-decided.md#banner-storage)
+    - [Did the award compensate for fabric and labor?](settled-or-decided.md#torn-curtain)
+    - [Did the hearing assign responsibility for both losses?](settled-or-decided.md#loss-without-blame)
+
+## Learning and assessment
+
+88. [What opportunity to learn did this lesson actually provide?](opportunity-in-the-lesson.md)
+    - [Does the final task sample the route choice students practiced?](opportunity-in-the-lesson.md#route-defense)
+    - [Did both halves of the scheduled drawing exercise take place?](opportunity-in-the-lesson.md#twenty-minutes)
+    - [Could the west station practice tracing a ridge?](opportunity-in-the-lesson.md#relief-map)
+    - [Can the teacher credit Jo with a question used by a peer?](opportunity-in-the-lesson.md#question-slip)
+    - [Could Lee join the route-planning task and exercise the intended skill?](opportunity-in-the-lesson.md#planning-table)
+
+89. [Does this mark survive the scoring check?](recheck-the-mark.md)
+    - [Can the portfolio receive the studio's combined distinction?](recheck-the-mark.md#two-traits)
+    - [Did the judges reach eight exact matches in ten independent pairs?](recheck-the-mark.md#ten-posters)
+    - [Can the panel sign off the borderline review?](recheck-the-mark.md#four-borders)
+    - [Can the department attest that both mapping requirements were checked?](recheck-the-mark.md#map-specification)
+
+90. [Which interpretation of the score survives a change of reference?](score-in-context.md)
+    - [Does the placement report establish the map skill standard?](score-in-context.md#new-class)
+    - [May the analyst report this blue form result on the amber scale?](score-in-context.md#blue-form)
+    - [Does the learner's converted 40 qualify for the workshop?](score-in-context.md#exact-forty)
+    - [Can the report place the learner at 70 under the half-tie convention?](score-in-context.md#four-equals)
+    - [Does first place establish an unusually large lead?](score-in-context.md#tail-of-the-class)
+
+91. [Which items deserve a second look under this screening rule?](flag-an-item.md)
+    - [Should the map item enter the local matched-gap review?](flag-an-item.md#three-bands)
+    - [Should the class review the item for low success?](flag-an-item.md#blank-answers)
+    - [Should option C receive a wording review?](flag-an-item.md#wrong-ferry)
+    - [Does the algebra item meet the review trigger for extra selections?](flag-an-item.md#root-picker)
+
+92. [Who belongs in this education indicator?](count-the-cohort.md)
+    - [Does Tessa belong in the school's October snapshot?](count-the-cohort.md#october-roll)
+    - [Should Tuesday morning add one attended session to the return?](count-the-cohort.md#snow-morning)
+    - [Can the school include Max in the four-year numerator?](count-the-cohort.md#late-diploma)
+    - [Does a March departure qualify as a dropout event here?](count-the-cohort.md#march-move)
+    - [Does Pat enter the family succession cohort for the alumni exhibit?](count-the-cohort.md#alumni-chair)
+
+93. [Does this comparison test the proposed practice strategy?](practice-and-retention.md)
+    - [Can the tutor compare retrieval with rereading after a week?](practice-and-retention.md#visible-key)
+    - [Does the log support the planned delayed spacing comparison?](practice-and-retention.md#two-thursdays)
+    - [Can the tile exercise test mixed against blocked practice after two days?](practice-and-retention.md#tile-orders)
+    - [Did the learner demonstrate independent recovery a week after coaching?](practice-and-retention.md#repair-a-route)
+
+94. [What can this performance demonstrate in a new setting?](evidence-of-learning.md)
+    - [Does the drawing show unaided transfer of proportional scaling?](evidence-of-learning.md#stage-drawing)
+    - [Was the exit slip used to adjust the next lesson?](evidence-of-learning.md#reverse-scale)
+    - [Can Sol now choose an equation without the teacher's cue?](evidence-of-learning.md#equation-card)
+    - [Can the registrar post credit for resolving schedule conflicts?](evidence-of-learning.md#festival-credit)
+    - [Do the learner's labels show that a diagram skill traveled to a new notation?](evidence-of-learning.md#symbol-cards)
+
+## Language and interaction
+
+95. [What is the next speaker doing here?](sequence-of-talk.md)
+    - [Did Ali select June to answer before she began?](sequence-of-talk.md#name-at-end)
+    - [Did the passenger repair the number after the clerk asked?](sequence-of-talk.md#thirty-or-thirteen)
+    - [Does the next recorded turn establish acceptance of the invitation?](sequence-of-talk.md#friday-dinner)
+    - [Has the volunteer answered the request for a room number?](sequence-of-talk.md#receipt-or-answer)
+
+96. [What sound pattern does this comparison support?](contrast-in-the-recording.md)
+    - [Do the two labels demonstrate an initial consonant contrast?](contrast-in-the-recording.md#pin-and-bin)
+    - [Is the sample consistent with a predictable aspiration pattern?](contrast-in-the-recording.md#puff-after-s)
+    - [Do the two recorded words share a rime?](contrast-in-the-recording.md#rime-on-the-tape)
+    - [Does the sample show a stress change between two uses of record?](contrast-in-the-recording.md#record-shelf)
+    - [Can this comparison support a register change in pronunciation?](contrast-in-the-recording.md#same-speaker)
+
+97. [Is this the expected word form in this context?](form-in-its-environment.md)
+    - [Should the singular article in the heading be written l’?](form-in-its-environment.md#hotel-heading)
+    - [Does the second sound belong in the set of regular plural realizations?](form-in-its-environment.md#plural-labels)
+    - [Does blancas agree with the intended noun here?](form-in-its-environment.md#white-houses)
+    - [Is walked an inflected form in this English line?](form-in-its-environment.md#past-or-new-word)
+
+98. [Which reading fits the structure and context of this sentence?](reading-a-sentence.md)
+    - [Does the marked span pass the pronoun test?](reading-a-sentence.md#red-key)
+    - [Is the location selected by the verb in this line?](reading-a-sentence.md#on-the-shelf)
+    - [Can the editor expand she to Bea in the arrival sentence?](reading-a-sentence.md#late-arrival)
+    - [Does the line establish that the door was finished?](reading-a-sentence.md#unfinished-door)
+    - [Does the sentence entail completion of one circuit?](reading-a-sentence.md#full-circuit)
+
+99. [Can the corpus display support the usage claim?](evidence-from-a-corpus.md)
+    - [Is harbor more frequent per token in letters than in news?](evidence-from-a-corpus.md#letters-or-news)
+    - [Can this line be coded as referring to a riverbank?](evidence-from-a-corpus.md#bank-window)
+    - [Can the editor call heavy a distinctive modifier of rain from this table?](evidence-from-a-corpus.md#heavy-rain)
+    - [Can the display support a comparison of an expression in casual and formal talk?](evidence-from-a-corpus.md#informal-rate)
+
+100. [At what level does this language pattern hold?](language-across-settings.md)
+    - [Does the survey support a sustained division of functions across town?](language-across-settings.md#two-voices)
+    - [Can the study include this learner in its early-exposure group?](language-across-settings.md#home-record)
+    - [Can the tutor compare the learner's reading performance in both languages?](language-across-settings.md#two-readings)
+    - [Does the portfolio show a shared idea carried across languages?](language-across-settings.md#map-caption)
+    - [Can the editor describe river as a metaphor developed in this exchange?](language-across-settings.md#river-of-voices)
+
+101. [Does the annotation preserve what this part of the exchange conveys?](preserve-the-message.md)
+    - [Does the annotation preserve the vehicle's route around the post?](preserve-the-message.md#around-the-post)
+    - [Can the editor enter the surname Lane on the evidence of this clip?](preserve-the-message.md#surname-index)
+    - [Does the log support simultaneous delivery of the address?](preserve-the-message.md#overlapping-address)
+    - [Can the caption describe the mark as a written word?](preserve-the-message.md#star-or-word)
+
+## Mind, judgment and action
+
+102. [Which memory claim does the task actually test?](what-was-remembered.md)
+    - [Does this result demonstrate free recall of station names?](what-was-remembered.md#station-list)
+    - [Does the test establish who the listener remembers as the source?](what-was-remembered.md#radio-or-neighbor)
+    - [Does this trial document an older response intruding on a later target?](what-was-remembered.md#old-times)
+    - [Did this exercise require reversing a retained sequence?](what-was-remembered.md#reverse-stops)
+    - [Can the editor distinguish a remembered belief from a later conclusion?](what-was-remembered.md#archive-belief)
+
+103. [What does a missed signal tell us about attention?](what-was-noticed.md)
+    - [Can the teacher use this miss as an example of overlooking a competing signal?](what-was-noticed.md#blue-bells)
+    - [Does the observer's answer qualify as a missed scene change?](what-was-noticed.md#missing-lamp)
+    - [Is this run suitable for estimating the cost of concurrent demands?](what-was-noticed.md#tone-and-dot)
+    - [Does the slip establish an experienced feeling after the unexpected cue?](what-was-noticed.md#surprise-report)
+
+104. [Which relation could account for the learned response?](relation-behind-learning.md)
+    - [Is the chime response consistent with the notebook's predictive-cue account?](relation-behind-learning.md#lunch-chime)
+    - [Does the club record meet its descriptive reinforcement screen?](relation-behind-learning.md#club-stickers)
+    - [Does the first light-blue card count as a generalization example?](relation-behind-learning.md#lighter-border)
+    - [Is a newly copied fold plausible on this timeline?](relation-behind-learning.md#map-fold)
+    - [Does a current tendency establish the historical origin claimed for a trait?](relation-behind-learning.md#borrowed-function)
+
+105. [Which difference could explain the changed judgment?](decision-before-and-after.md)
+    - [Is the park survey a usable comparison of retained and lost wording?](decision-before-and-after.md#ten-trees)
+    - [Can the class compare estimates after making the same delays easier to recall?](decision-before-and-after.md#delay-posters)
+    - [Does the interview give a retrospective estimate of the same contest?](decision-before-and-after.md#poster-prize)
+    - [Are the switching offers equivalent enough to compare their wording?](decision-before-and-after.md#switching-credit)
+
+106. [What justifies this statement of confidence or logical force?](test-a-confidence-claim.md)
+    - [Can the reviewer document overestimation of the score?](test-a-confidence-claim.md#first-in-class)
+    - [Is the plotted point at seven tenths supported?](test-a-confidence-claim.md#fourteen-showers)
+    - [Does the student's calculation answer the question about a starred envelope?](test-a-confidence-claim.md#starred-envelope)
+    - [Does the rule make a ticket sufficient for entry?](test-a-confidence-claim.md#ticket-only)
+    - [Does the record support a charge of inconsistent forecasts?](test-a-confidence-claim.md#contradictory-forecast)
+
+107. [What can we infer about the person's experience from this report?](whose-experience.md)
+    - [Does Mae report enjoying the sorting itself?](whose-experience.md#photo-sorting)
+    - [Does the reflection state confidence in giving a short talk?](whose-experience.md#five-minutes)
+    - [Does the diary document a change in interpretation?](whose-experience.md#difficult-question)
+    - [Does the journal support a claim about well-being throughout the month?](whose-experience.md#one-good-evening)
+
+108. [Which social explanation fits the observed difference?](social-setting.md)
+    - [Did the judge publicly move toward the panel?](social-setting.md#blue-ribbon)
+    - [Can the class compare one observer's helping with and without classmates?](social-setting.md#fallen-cards)
+    - [Does the record offer a specific situational challenge to the impatience judgment?](social-setting.md#strict-bell)
+    - [Does the team audit permit a test of lower individual effort?](social-setting.md#duplicate-leaflets)
+    - [Can the exhibition describe the volunteers' cooperation as spreading along a chain?](social-setting.md#chain-of-help)
+
+## Work and organizations
+
+109. [Who belongs in the labor indicator for this period?](count-the-reference-week.md)
+    - [Should the survey count Eli in both the base and the participating group?](count-the-reference-week.md#town-base)
+    - [Does the respondent meet the ordinary search route?](count-the-reference-week.md#watching-listings)
+    - [Does the employee enter this broader measure through the hours component?](count-the-reference-week.md#extra-shift)
+    - [Should the project count a captioner in its paid participation return?](count-the-reference-week.md#paid-captioning)
+
+110. [Which time belongs in the working-hours total?](audit-the-hours.md)
+    - [Can the analyst count the early hour as work this week?](audit-the-hours.md#setup-hour)
+    - [May the interviewer record forty as usual main-job hours?](audit-the-hours.md#festival-week)
+    - [Do these four credited hours count as paid leave used in May?](audit-the-hours.md#four-hours)
+    - [Does the second shift count as a second job?](audit-the-hours.md#evening-stall)
+    - [Can the timekeeper retain the corrected duration in the total?](audit-the-hours.md#clock-repair)
+
+111. [Can these two earnings figures be compared as stated?](pay-on-a-common-basis.md)
+    - [Does the editor's displayed figure represent weekly net earnings?](pay-on-a-common-basis.md#train-ticket)
+    - [Does the figure of 12.50 match the chart's current rule?](pay-on-a-common-basis.md#two-branches)
+    - [Can the museum report a ten percent median hourly gap relative to A?](pay-on-a-common-basis.md#museum-pay)
+    - [Can the analyst describe the upper tail of individual labor earnings?](pay-on-a-common-basis.md#tail-premium)
+
+112. [Which kind of worker participation does this record establish?](identify-worker-voice.md)
+    - [Do the seasonal guides enter the agreement count?](identify-worker-voice.md#gallery-guides)
+    - [Can the factory use the register as its current member count?](identify-worker-voice.md#two-unions)
+    - [Should the archive group the depot closures into one stoppage?](identify-worker-voice.md#three-depots)
+    - [Can the minutes show that the technician's proposal influenced the rota?](identify-worker-voice.md#start-time)
+    - [Has the delegation agreed to explain the group's use of the meeting fund?](identify-worker-voice.md#joint-account)
+
+113. [What movement belongs in this staffing report?](staffing-events.md)
+    - [Does a transfer out of the east branch count in company turnover?](staffing-events.md#second-branch)
+    - [Can the transfer report classify Nia's move as a promotion?](staffing-events.md#new-desk)
+    - [Is the curator post an opening in the month-end count?](staffing-events.md#three-adverts)
+    - [Does the service roster show an effective reassignment of the vacant shift?](staffing-events.md#service-transfer)
+
+114. [Which claim about the design of a job does this evidence support?](who-controls-the-work.md)
+    - [Can the team justify record matching as a requirement for the catalog post?](who-controls-the-work.md#catalog-match)
+    - [Can the diagram support a direct span of fifteen for the director?](who-controls-the-work.md#fifteen-people)
+    - [Does the roster establish a rotation for Bea?](who-controls-the-work.md#intake-week)
+    - [Can the printer choose the production method in practice?](who-controls-the-work.md#press-choice)
+    - [Can the catalog call this an exposure-reduction duty of the sorting desk?](who-controls-the-work.md#dusty-desk)
+
+## Markets and economic measurement
+
+115. [Which cost belongs in this choice?](what-would-it-cost.md)
+    - [Does Rui have the lower cost of binding a book?](what-would-it-cost.md#maps-for-books)
+    - [Does holding the workshop cost at most 25 more than cancelling?](what-would-it-cost.md#returnable-deposit)
+    - [Does the eleventh print meet a ceiling of five units of additional cost?](what-would-it-cost.md#eleventh-print)
+    - [Can the club move meetings within its allowance for switching?](what-would-it-cost.md#switching-shelter)
+
+116. [What changed in this market comparison?](move-or-shift.md)
+    - [Do the two buyer schedules show increased demand at five tokens?](move-or-shift.md#exhibition-tickets)
+    - [Does the seller file show a smaller offer at two tokens?](move-or-shift.md#paper-cost)
+    - [Does the register prove the three-token price clears the market?](move-or-shift.md#sold-out-show)
+    - [Does the fare worksheet calculate the signed midpoint elasticity of demand?](move-or-shift.md#midpoint-fares)
+    - [Does the model project twenty purchases when the fare is five?](move-or-shift.md#linear-tickets)
+
+117. [Does this household meet the stated comparison threshold?](resources-and-thresholds.md)
+    - [Does this household reach a disposable income floor of 100 units?](resources-and-thresholds.md#shared-kitchen)
+    - [Does the two-adult household reach 90 on the course scale?](resources-and-thresholds.md#second-adult)
+    - [Is a resource value of 100 on or above this year's line?](resources-and-thresholds.md#moving-line)
+    - [Does the published result meet the study's floor for self-reported well-being?](resources-and-thresholds.md#wellbeing-scale)
+
+118. [Does this account measure the intended output once?](count-production-once.md)
+    - [Does the bakery's worksheet support a contribution of fifty?](count-production-once.md#flour-twice)
+    - [Can the print shop count twelve packs as intermediate use this week?](count-production-once.md#twelve-packs)
+    - [Does the teaching account reconcile the domestic contribution to the table?](count-production-once.md#imported-wood)
+    - [Does the ratio of completed parts to hours cover the entire workshop?](count-production-once.md#two-shifts)
+    - [Can a model sum the energy contributions of two nonoverlapping compartments?](count-production-once.md#thermal-ledger)
+
+119. [Which comparison does this index or reference value permit?](read-the-index.md)
+    - [Does the four percent figure describe the town's teaching basket?](read-the-index.md#food-share)
+    - [Can the editor say the grant is unchanged in first-year prices?](read-the-index.md#flat-grant)
+    - [Does the conversion support a household consumption volume of 150 common units?](read-the-index.md#basket-abroad)
+    - [Can the editor print this number as a recommended physical constant from the specified edition?](read-the-index.md#constant-edition)
+
+120. [Does this claim survive the stated market boundary?](market-boundaries.md)
+    - [Does the local print ledger support an index of 3,800?](market-boundaries.md#three-printers)
+    - [Can a new printer supply the local market within the semester?](market-boundaries.md#empty-warehouse)
+    - [Do the records show that departing buyers switched to the electronic booklet?](market-boundaries.md#lost-booklets)
+    - [Does the island report show a deficit on goods and services together?](market-boundaries.md#island-trade)
+    - [Can the team attribute spillover to customers switching between neighboring stalls?](market-boundaries.md#nearby-stalls)
+
+## Public data and accountability
+
+121. [Can a reader recover the object the author meant?](identify-the-release.md)
+    - [Does the old reference still identify the harbor map?](identify-the-release.md#harbor-map)
+    - [Can the catalog recover which date describes publication?](identify-the-release.md#two-dates)
+    - [Can a reader recover the eastern-district subset of release four?](identify-the-release.md#east-district)
+    - [Does the exported value describe the publication state of the entry?](identify-the-release.md#entry-export)
+
+122. [Does this proposed disclosure fit the recorded release terms?](release-within-scope.md)
+    - [Does the planning extract meet the museum's minimum-data rule?](release-within-scope.md#age-band)
+    - [Does the release packet match the reviewed regional output?](release-within-scope.md#region-review)
+    - [Does the proposed work session fit the controlled access route?](release-within-scope.md#restricted-room)
+    - [Does the draft fit the newsroom's agreed attribution rule?](release-within-scope.md#staff-description)
+    - [Does the visitor's verification cover the proposed disclosure?](release-within-scope.md#registered-visitor)
+
+123. [Can the recorded event stand for the published outcome?](what-the-record-counts.md)
+    - [Should the editor collapse the two Monday rows in the visit count?](what-the-record-counts.md#two-mondays)
+    - [Can the library count the rows as completed deliveries?](what-the-record-counts.md#delivered-books)
+    - [Does the report document a passed date-order check for this loan?](what-the-record-counts.md#return-before-loan)
+    - [Does the teaching register count delivery of an intervention?](what-the-record-counts.md#visit-or-sign)
+
+124. [What does the offered reason actually support?](check-the-reasons.md)
+    - [Is the first library a useful precedent for shortening the second queue?](check-the-reasons.md#two-libraries)
+    - [Does the second review independently support the register's accuracy?](check-the-reasons.md#register-loop)
+    - [Has the board justified its two-option claim for Saturday cover?](check-the-reasons.md#saturday-desk)
+    - [Can the disagreement be treated as a comparison of equally informed reviews?](check-the-reasons.md#errata-sheet)
+    - [Does the explanation justify treating speed and delay as independent dimensions?](check-the-reasons.md#hidden-dependency)
+
+125. [What would show that the service obligation was carried through?](confirm-service-continuity.md)
+    - [Did the archive resolve the visitor's missing reservation?](confirm-service-continuity.md#lost-seat)
+    - [Did the evening desk accept the rebooking task?](confirm-service-continuity.md#blue-shift)
+    - [Does the K6 trace conform to the closure rule?](confirm-service-continuity.md#closed-too-soon)
+    - [Does a successful reply prove the booking service met its contract for this request?](confirm-service-continuity.md#booking-reply)

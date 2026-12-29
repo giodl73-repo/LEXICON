@@ -1,0 +1,281 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "authority-for-a-reading",
+    "title": "Can this citation carry the proposed reading?",
+    "reader": "A reader annotating authorities in a fictional court file.",
+    "method": "Write down the exact question the source must answer. Locate the passage in its decision or instrument. Match that scope and look for affirmative evidence of the force it has in the forum on the relevant date.",
+    "limit": "This is a reading exercise. Conflicts between authorities and exceptions outside the exercise require further research.",
+    "checks": [
+      {
+        "id": "reach",
+        "operation": "same",
+        "observed": "Reach of cited material",
+        "criterion": "Reach needed for the claim",
+        "senses": [
+          "sense:holding-and-dictum/issue-resolved",
+          "sense:legal-hierarchy/receiving-forum",
+          "sense:statutory-definition/definition-reach",
+          "sense:effective-date/phased-application",
+          "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-liberty"
+        ]
+      },
+      {
+        "id": "weight",
+        "operation": "includes",
+        "observed": "Attributes documented in the file",
+        "criterion": "Required attribute",
+        "senses": [
+          "sense:holding-and-dictum/decisional-ground",
+          "sense:legal-hierarchy/vertical-precedent",
+          "sense:statutory-definition/defining-provision",
+          "sense:effective-date/commencement-mechanism",
+          "sense:force/operative-validity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "green-type",
+      "question": "Did the notice decision require green type?",
+      "observations": "In the moot archive a panel discussed green type when deciding an appeal. The extract labels that passage a suggestion. The exercise counts only grounds the panel used to dispose of the case.",
+      "proposal": "Green type belongs in the digest of holdings.",
+      "rival": "It belongs in the notes on suggestions.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:holding-and-dictum/issue-resolved",
+          "observed": "color requirement",
+          "criterion": "color requirement",
+          "reason": "The passage speaks directly to the proposed topic."
+        },
+        "weight": {
+          "sense": "sense:holding-and-dictum/decisional-ground",
+          "observed": [
+            "suggestion"
+          ],
+          "criterion": "ground of decision",
+          "reason": "A recommendation alone does not explain the disposition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:law-legal-rule-precedent-judgment-remedy-enforcement/legal-judgment",
+          "reason": "The panel's order is the outcome that needs explaining."
+        }
+      ],
+      "judgment": "Keep the color passage in the notes pending the complete reasons.",
+      "revision": {
+        "check": "weight",
+        "field": "observed",
+        "value": [
+          "ground of decision"
+        ],
+        "evidence": "The complete reasons explicitly reverse for the absence of required green type. The suggestion label was an indexing error.",
+        "judgment": "Record the narrow color holding for that form. The reach of the decision in other forums is open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bay-circuit",
+      "question": "Must Bay follow the island decision on port dues?",
+      "observations": "Bay must follow the superior panel of its own circuit on port dues. The digest identifies the island panel as Bay's superior on this question.",
+      "proposal": "The ruling binds Bay in the exercise.",
+      "rival": "Bay may treat the reasoning as persuasive only.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:legal-hierarchy/receiving-forum",
+          "observed": "Bay port dues",
+          "criterion": "Bay port dues",
+          "reason": "The question is specific to the law Bay applies."
+        },
+        "weight": {
+          "sense": "sense:legal-hierarchy/vertical-precedent",
+          "observed": [
+            "circuit superior"
+          ],
+          "criterion": "circuit superior",
+          "reason": "A direct upward link is the charter's test."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "reason": "The charter assigns authority over Bay to a particular panel."
+        }
+      ],
+      "judgment": "The digest supports a duty to follow the decision in this file.",
+      "revision": {
+        "check": "weight",
+        "field": "observed",
+        "value": [
+          "neighboring panel"
+        ],
+        "evidence": "A corrected circuit map puts the issuer in a neighboring circuit. Both panels interpret the same port code.",
+        "judgment": "The shared code keeps the argument relevant. The revised map removes the duty under this charter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "stall-scope",
+      "question": "Does the stall definition govern the festival fee?",
+      "observations": "The teaching code adds stalls to shops for lighting. The index labels the addition operative and shows no provision extending it to fees.",
+      "proposal": "Apply the addition to fees.",
+      "rival": "Confine this definition to lighting.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:statutory-definition/definition-reach",
+          "observed": "lighting",
+          "criterion": "fees",
+          "reason": "A definition confined to one chapter cannot settle the other chapter."
+        },
+        "weight": {
+          "sense": "sense:statutory-definition/defining-provision",
+          "observed": [
+            "operative provision"
+          ],
+          "criterion": "operative provision",
+          "reason": "The words are part of the adopted text."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/version-citation",
+          "reason": "The index and excerpt must refer to the same edition."
+        }
+      ],
+      "judgment": "The operative lighting rule supplies no basis for adding stalls to the fee list.",
+      "revision": {
+        "check": "weight",
+        "field": "observed",
+        "value": [
+          "editorial gloss"
+        ],
+        "evidence": "The proofreader finds the phrase in a margin note excluded from the adopted text.",
+        "judgment": "Neither the scope nor the status supports the fee reading. Even its effect on lighting now needs a fresh citation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "map-annex",
+      "question": "Was the map annex operative at the June meeting?",
+      "observations": "The hall charter starts the map annex by a separate notice before the meeting. The index names the correct annex but its notice field was lost in scanning.",
+      "proposal": "The annex was in force then.",
+      "rival": "The condition may have remained outstanding.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:effective-date/phased-application",
+          "observed": "map annex",
+          "criterion": "map annex",
+          "reason": "Other sections start on signature."
+        },
+        "weight": {
+          "sense": "sense:effective-date/commencement-mechanism",
+          "observed": null,
+          "criterion": "earlier notice",
+          "reason": "The timing rule calls for a dated notice for this part."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:force/operative-validity",
+          "reason": "The inquiry concerns force on the meeting day."
+        }
+      ],
+      "judgment": "The index locates the relevant part but cannot settle commencement.",
+      "revision": {
+        "check": "weight",
+        "field": "observed",
+        "value": [
+          "earlier notice"
+        ],
+        "evidence": "The missing line records a notice issued the day before the meeting.",
+        "judgment": "The commencement test passes. The meeting's substantive decision needs its own record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fresh-permission",
+      "question": "Can the ferry operator choose its own paint under the charter?",
+      "observations": "A fictional harbor charter frees an operator from a duty to use blue paint once an order is in effect. The file shows an operative order for freight barges alone.",
+      "proposal": "The ferry now has the specified liberty.",
+      "rival": "The ferry is still subject to the color duty under this file.",
+      "inputs": {
+        "reach": {
+          "sense": "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-liberty",
+          "observed": "freight barges",
+          "criterion": "ferries",
+          "reason": "The liberty claimed concerns the ferry operator's choice."
+        },
+        "weight": {
+          "sense": "sense:force/operative-validity",
+          "observed": [
+            "operative order"
+          ],
+          "criterion": "operative order",
+          "reason": "The exemption needs current force."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:effective-date/phased-application",
+          "reason": "The order can release vessel groups at different stages."
+        }
+      ],
+      "judgment": "Keep the ferry duty. The order reaches another group.",
+      "revision": {
+        "check": "reach",
+        "field": "observed",
+        "value": "ferries",
+        "evidence": "An authenticated correction replaces the mistaken vessel heading with ferries.",
+        "judgment": "The operator can choose under the color rule. Other paint requirements remain outside the exercise."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

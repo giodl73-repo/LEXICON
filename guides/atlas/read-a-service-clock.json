@@ -1,0 +1,266 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-service-clock",
+    "title": "Which days belong to this service measure?",
+    "reader": "A service analyst reconciling the public promise with case histories.",
+    "method": "Specify the event or task that starts the clock. Recover the included days under the published rule and compare with the limit, preserving any excluded time in a separate record.",
+    "limit": "A compliant service clock can coexist with a long wait for the person. The supplied limit governs only this comparison.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Clock reconstructed from the file",
+        "criterion": "Clock named in the claim",
+        "senses": [
+          "sense:service-standard/standard-endpoint",
+          "sense:case-backlog/pending-age",
+          "sense:administrative-clock/administrative-calendar",
+          "sense:administrative-burden/compliance-effort",
+          "sense:state-government-polity-administration-public-authority/public-authority"
+        ]
+      },
+      {
+        "id": "days",
+        "operation": "at-most",
+        "observed": "Days charged on that clock",
+        "criterion": "Maximum allowed for this comparison",
+        "senses": [
+          "sense:service-standard/standard-limit",
+          "sense:case-backlog/backlog-allowance",
+          "sense:administrative-clock/elapsed-charge",
+          "sense:administrative-burden/burden-distribution",
+          "sense:interaction-request-response-correlation/response"
+        ],
+        "unit": "days"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "first-reply",
+      "question": "Can the office mark this request timely under its five-day answer standard?",
+      "observations": "A desk counts from receipt to a substantive answer. The case meets ordinary conditions. A report lists four days to automatic acknowledgment without the answer date.",
+      "proposal": "The report establishes a timely answer.",
+      "rival": "It times an earlier communication.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:service-standard/standard-endpoint",
+          "observed": "acknowledgment",
+          "criterion": "substantive answer",
+          "reason": "An automatic receipt is a separate event in the log."
+        },
+        "days": {
+          "sense": "sense:service-standard/standard-limit",
+          "observed": 4,
+          "criterion": 5,
+          "reason": "The desk allows five elapsed days for the answer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/target",
+          "reason": "The office sets a separate target for the percentage of timely cases."
+        }
+      ],
+      "judgment": "Four days to acknowledgment cannot establish the response time to a substantive answer.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "substantive answer",
+        "evidence": "The caseworker confirms the four-day stamp is on a signed answer. The automatic message was sent immediately.",
+        "judgment": "This request qualifies as timely. A single request cannot settle the office's attainment rate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "renewal-queue",
+      "question": "May the renewal desk keep an eight-day open file outside its overdue count?",
+      "observations": "The file was open at close on Friday. Eight chargeable days had passed. The entries initially classify it under the ten-day renewal standard.",
+      "proposal": "The file is within its allowance.",
+      "rival": "It has already crossed the applicable limit.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:case-backlog/pending-age",
+          "observed": "age at Friday close",
+          "criterion": "age at Friday close",
+          "reason": "Later processing cannot alter the age at the snapshot."
+        },
+        "days": {
+          "sense": "sense:case-backlog/backlog-allowance",
+          "observed": 8,
+          "criterion": 10,
+          "reason": "Ten days is the allowance on the first classification."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:bottleneck-queue/waiting-backlog",
+          "reason": "An item may still be waiting while it remains within time."
+        }
+      ],
+      "judgment": "Leave it among pending files outside the overdue subset.",
+      "revision": {
+        "check": "days",
+        "field": "criterion",
+        "value": 7,
+        "evidence": "The classification audit places this renewal in a seven-day service tier without changing its dates.",
+        "judgment": "Count one overdue file at Friday close. A changed allowance explains the difference."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "clarification-slip",
+      "question": "Did the records office stay within a twelve-day limit?",
+      "observations": "The office reports fourteen elapsed days on a calendar-day clock. Only documented requests for clarification may suspend it. The suspension register was unavailable.",
+      "proposal": "The chargeable time meets the limit.",
+      "rival": "The office may owe more days to the clock than allowed.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:administrative-clock/administrative-calendar",
+          "observed": "calendar days",
+          "criterion": "calendar days",
+          "reason": "The service rule uses consecutive calendar days."
+        },
+        "days": {
+          "sense": "sense:administrative-clock/elapsed-charge",
+          "observed": null,
+          "criterion": 12,
+          "reason": "The fourteen-day span needs the authorized deduction before comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "The case history records elapsed duration independently of the allowed exclusion."
+        }
+      ],
+      "judgment": "Without the suspension register the fourteen days cannot be converted to chargeable time.",
+      "revision": {
+        "check": "days",
+        "field": "observed",
+        "value": 11,
+        "evidence": "The register documents a single qualifying pause of three days within the fourteen.",
+        "judgment": "Eleven chargeable days fit. The applicant still waited fourteen calendar days."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "document-days",
+      "question": "Did the redesign bring applicant preparation down to two days or less?",
+      "observations": "A pilot tracks days spent acquiring required documents. Its dashboard shows three days, measured from office intake to approval. The goal concerns preparation by the applicant.",
+      "proposal": "The available measure demonstrates the two-day goal.",
+      "rival": "The dashboard times the office instead.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:administrative-burden/compliance-effort",
+          "observed": "office processing",
+          "criterion": "applicant preparation",
+          "reason": "The work in question happens before office intake."
+        },
+        "days": {
+          "sense": "sense:administrative-burden/burden-distribution",
+          "observed": 3,
+          "criterion": 2,
+          "reason": "The pilot sets a two-day ceiling for the applicant side."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:effective-access/practical-usability",
+          "reason": "Document collection affects whether the procedure is practically usable."
+        }
+      ],
+      "judgment": "The clock follows the wrong participant. The office figure also exceeds two days.",
+      "revision": {
+        "check": "days",
+        "field": "observed",
+        "value": 2,
+        "evidence": "A corrected time export removes a duplicate day from the office interval.",
+        "judgment": "The number now fits the ceiling but still concerns office processing. Obtain the applicant log."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "return-letter",
+      "question": "Can a resident count on a response from the named authority in seven days?",
+      "observations": "The charter promises a response from the issuing authority. The file contains a letter dated six days after the request, attributed to that authority.",
+      "proposal": "The letter meets the local service promise.",
+      "rival": "The letter came from a body outside the promise.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:state-government-polity-administration-public-authority/public-authority",
+          "observed": "issuing authority",
+          "criterion": "issuing authority",
+          "reason": "The charter assigns the reply to a specific public authority."
+        },
+        "days": {
+          "sense": "sense:interaction-request-response-correlation/response",
+          "observed": 6,
+          "criterion": 7,
+          "reason": "The response is paired with the original request to time the exchange."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:service-standard/service-promise",
+          "reason": "The promise specifies both a respondent and a service to be performed."
+        }
+      ],
+      "judgment": "The attribution and interval support the promise as recorded.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "advisory office",
+        "evidence": "The signed original identifies an advisory office with no authority to issue this response.",
+        "judgment": "The letter is prompt but cannot satisfy the named authority's commitment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

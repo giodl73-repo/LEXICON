@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-bill",
+    "title": "Does this record establish the status of the text?",
+    "reader": "A legislative librarian preparing an annotated history of a measure.",
+    "method": "Fix the version and the date of interest. Identify which recorded actions can establish the claimed status. Follow amendments into the text actually considered and check later time provisions.",
+    "limit": "The test uses the process described in the file. A positive result cannot resolve application to a person's conduct.",
+    "checks": [
+      {
+        "id": "version",
+        "operation": "same",
+        "observed": "Object identified in the record",
+        "criterion": "Object whose status is claimed",
+        "senses": [
+          "sense:legislative-amendment/amendment-target",
+          "sense:bicameral-agreement/common-text",
+          "sense:legislative-sunset/sunset-scope",
+          "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-power"
+        ]
+      },
+      {
+        "id": "act",
+        "operation": "includes",
+        "observed": "Events shown for that object",
+        "criterion": "Event needed for this status",
+        "senses": [
+          "sense:legislative-amendment/amendment-disposition",
+          "sense:bicameral-agreement/concurrence-record",
+          "sense:legislative-sunset/expiry-trigger",
+          "sense:force/operative-validity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "clause-seven",
+      "question": "Can the editor put the new reporting date into clause seven?",
+      "observations": "Proposal 18 replaces August with October in print B. The journal index says it was filed and called. The house requires recorded adoption before incorporation.",
+      "proposal": "The date belongs in print B as amended.",
+      "rival": "The item may only have reached debate.",
+      "inputs": {
+        "version": {
+          "sense": "sense:legislative-amendment/amendment-target",
+          "observed": "print B",
+          "criterion": "print B",
+          "reason": "The text bearing the clause number must match the motion."
+        },
+        "act": {
+          "sense": "sense:legislative-amendment/amendment-disposition",
+          "observed": [
+            "filed",
+            "called"
+          ],
+          "criterion": "adopted",
+          "reason": "Calling the item opens debate under this procedure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/textual-revision",
+          "reason": "The proposed substitution changes the words of the clause."
+        }
+      ],
+      "judgment": "Keep October in the proposal history pending a disposition.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "filed",
+          "called",
+          "adopted"
+        ],
+        "evidence": "The missing journal leaf records adoption of proposal 18 without further change.",
+        "judgment": "Enter October in the house text. The other chamber's decision remains separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "annex-b",
+      "question": "Did the two chambers accept the same ferry schedule?",
+      "observations": "The first chamber accepted the blue annex. The second clerk's digest reports concurrence in blue. Under this charter both chambers must approve the identical annex.",
+      "proposal": "The two approvals establish a common schedule.",
+      "rival": "A different annex may have been accepted in the second chamber.",
+      "inputs": {
+        "version": {
+          "sense": "sense:bicameral-agreement/common-text",
+          "observed": "blue annex",
+          "criterion": "blue annex",
+          "reason": "The first approval fixes the comparison text."
+        },
+        "act": {
+          "sense": "sense:bicameral-agreement/concurrence-record",
+          "observed": [
+            "second chamber concurrence"
+          ],
+          "criterion": "second chamber concurrence",
+          "reason": "An accepted annex needs an affirmative second decision."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "reason": "Both bodies have authority over the schedule in this charter."
+        }
+      ],
+      "judgment": "The digest supports agreement on blue, subject to its identification of the print.",
+      "revision": {
+        "check": "version",
+        "field": "observed",
+        "value": "green annex",
+        "evidence": "The signed second record identifies green, which omits the island stop. It records the same affirmative decision.",
+        "judgment": "The votes now concern different annexes. Return the discrepancy to the history of negotiations."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "pier-pilot",
+      "question": "Can the register mark the pier pilot as expired on review day?",
+      "observations": "The index assigns 1 July to the pilot. The excerpt says a review must be delivered by then. The register requires an express cessation event to mark expiry.",
+      "proposal": "The entry supports closing the pilot on 1 July.",
+      "rival": "The available words specify only a review.",
+      "inputs": {
+        "version": {
+          "sense": "sense:legislative-sunset/sunset-scope",
+          "observed": "pier pilot",
+          "criterion": "pier pilot",
+          "reason": "The pilot is the particular program being indexed."
+        },
+        "act": {
+          "sense": "sense:legislative-sunset/expiry-trigger",
+          "observed": [
+            "review due"
+          ],
+          "criterion": "cessation on 1 July",
+          "reason": "An obligation to report lacks the consequence required for expiry."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-obligation",
+          "reason": "The named reviewer owes a report on the scheduled day."
+        }
+      ],
+      "judgment": "Leave expiry unconfirmed. A review date by itself establishes a duty.",
+      "revision": {
+        "check": "version",
+        "field": "observed",
+        "value": "harbor grants",
+        "evidence": "A corrected heading assigns the review line to harbor grants, a different program.",
+        "judgment": "Even the review date now belongs elsewhere. The pilot needs its own provision and date."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "suspension-power",
+      "question": "Did the fictional licensing office gain a new power to suspend permits?",
+      "observations": "The enabling rule allows suspension on notice after an amendment comes into force. A binder names the correct rule and records adoption, with the commencement entry blank.",
+      "proposal": "The office can invoke the amendment under the supplied rule.",
+      "rival": "The change in power may still await commencement.",
+      "inputs": {
+        "version": {
+          "sense": "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-power",
+          "observed": "suspension amendment",
+          "criterion": "suspension amendment",
+          "reason": "The office would acquire the ability to alter a permit holder's position."
+        },
+        "act": {
+          "sense": "sense:force/operative-validity",
+          "observed": [
+            "adopted"
+          ],
+          "criterion": "in force",
+          "reason": "Operative force is the condition for exercising that power."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:legislative-sunset/expiry-trigger",
+          "reason": "A temporal trigger can govern the end or the start of authority. The relevant trigger here is commencement."
+        }
+      ],
+      "judgment": "The text supports future authority. Its operation on the review date remains open.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "adopted",
+          "in force"
+        ],
+        "evidence": "An authenticated register supplies a commencement entry dated before the review.",
+        "judgment": "The time condition for the office's power is met. The facts of any suspension and notice still need review."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

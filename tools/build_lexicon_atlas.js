@@ -75,9 +75,10 @@ function renderGuide({ recipe, results }, catalog) {
 function renderIndex(collection, guides) {
   const lines = [
     "# Lexicon Atlas", "",
-    "Seventy-five ways to compare two readings of a question. In each of the 275 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
+    "One hundred and twenty-five ways to compare two readings of a question. In each of the 500 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
     "Start with [road safety](who-is-counted.md#road-safety), transfer the checks to [program effectiveness](who-is-counted.md#program-effectiveness), then find their limit in [rule fairness](who-is-counted.md#rule-fairness).", "",
     "For Wave 2, compare [a waiting-time claim](align-the-care-clock.md#earlier-offer), [shared electricity reserves](stress-a-shared-power-budget.md#library-and-studio) and [what an exhibition catalog proves](follow-a-museum-object.md#second-stop). Follow a case back to the exact senses used in its checks.", "",
+    "For Wave 3, try [a missing reservation](confirm-service-continuity.md#lost-seat), [the order of two events](confirm-service-continuity.md#closed-too-soon) and [a reply without a booking](confirm-service-continuity.md#booking-reply). The last case in each new guide transfers the question to earlier Tables. A comparison tests an input. A context note explains a connection without deciding the result.", "",
     "A selected reading has support for the stated purpose. A retained option stays plausible. A rejected reading fails on the stated evidence, an unresolved one needs information, and a reading outside a changed question is marked not applicable.", "",
   ];
   let n = 0;
@@ -118,10 +119,10 @@ function loadCollection(catalog) {
       guides.set(id, { recipe, results, file });
     }
   }
-  assert.equal(collection.wave, 2);
-  assert.equal(collection.sections.length, 13);
-  assert.equal(guides.size, 75);
-  assert.equal(cases.size, 275);
+  assert.equal(collection.wave, 3);
+  assert.equal(collection.sections.length, 21);
+  assert.equal(guides.size, 125);
+  assert.equal(cases.size, 500);
   const actual = fs.readdirSync(path.join(root, folder)).filter(file =>
     file.endsWith(".json") && !["collection.json", "ledger.json"].includes(file)).sort();
   assert.deepEqual(actual, [...guides.keys()].map(id => id + ".json").sort(), "unregistered guide file");
@@ -182,9 +183,9 @@ function build(check) {
     ledger.guides.push(receipt);
   }
   assert.equal(sha(fs.readFileSync(binary)), nativeSha, "native binary changed during replay");
-  const added = [1, 2].flatMap(wave =>
+  const added = [1, 2, 3].flatMap(wave =>
     load("reference/lexicon-collection-wave-" + wave + "-admissions-v1.json").entries);
-  assert.equal(added.length, 317);
+  assert.equal(added.length, 492);
   for (const record of added) assert(entries.has(record.id), "new entry without any case " + record.id);
   counts.entriesUsed = entries.size;
   counts.sensesUsed = [...matrix.values()].filter(m => m.size > 0).length;

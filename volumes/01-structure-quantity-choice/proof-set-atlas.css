@@ -193,7 +193,7 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
 }
 
 /* Use short PDF destinations for the internal collection proof. */
-.at-print-routes { display: none; }
+.at-print-routes, .at-print-case { display: none; }
 @media print {
   .at-print-routes {
     display: block;
@@ -235,6 +235,20 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
     widows: 3;
   }
   .at-companion { font-style: italic; }
+  .at-print-case {
+    display: block;
+    break-inside: avoid;
+    border-left: 2.25pt solid #205e45;
+    padding: .08in .16in;
+    margin: .15in 0 .1in;
+    background: #f1f6f2;
+    color: #1d352e;
+    font: 9pt/1.35 "Segoe UI", sans-serif;
+  }
+  .at-print-case > div:first-child { color: #205e45; font-weight: 650; }
+  .at-print-case > strong { display:block; margin: .04in 0; font: 700 11.5pt/1.24 Georgia, serif; }
+  .at-print-pages > span { margin-right: .18in; }
+  .at-print-pages b { margin-right: .04in; }
 }
 
 /* The bars share a scale within each class, with explicit values for print. */
@@ -277,7 +291,7 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
 .cv-gap, .cv-note, #cv-rows li div span { color: var(--proof-ink-soft); font-size: .9rem; font-weight: 400; }
 .cv-note { line-height: 1.55; }
 #concepts { margin-top: 2rem; scroll-margin-top: 6rem; }
-.cv-filter { display: grid; grid-template-columns: 1fr .66fr .9fr 1fr auto; gap: .7rem; align-items: end; margin: 1.25rem 0; }
+.cv-filter { display: grid; grid-template-columns: 1fr .68fr 1fr .9fr 1fr auto; gap: .7rem; align-items: end; margin: 1.25rem 0; }
 .cv-filter label, #cv-total { font-size: .9rem; font-weight: 650; }
 .cv-filter :is(button, select, input) {
   display: block;
@@ -303,8 +317,18 @@ html:not(.at-ready) :is(.at-toolbar [role=group], .at-filter, .at-trace button) 
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
-#cv-rows div a { display: block; font-size: .94rem; }
+#cv-rows .cv-uses a { display: block; font-size: .94rem; }
 #cv-rows div a + a { margin-top: .6rem; }
+.at-bridge { display: inline-block; margin: .25rem 0 0 .6rem; padding: .25rem .5rem; font-size: .86rem; background: var(--proof-accent-soft); border-radius: .25rem; }
+.cv-keyline { display: flex; flex-wrap: wrap; gap: .65rem 1.6rem; margin: .85rem 0; font-variant-numeric: tabular-nums; }
+.cv-keyline b, #cv-rows [data-use="test"] b, #cv-rows [data-role="tested"] b { color: var(--cv-earlier); }
+#cv-rows [data-use] b, #cv-rows [data-role] b { font-size: .78rem; margin-right: .25rem; }
+#cv-rows [data-use="context"] b, #cv-rows [data-role="context"] b { color: var(--cv-new); }
+#cv-rows .cv-owner summary { font-size: .86rem; font-weight: 550; cursor: pointer; margin: .3rem 0; }
+#cv-rows .cv-owner span { display: block; margin-top: .18rem; overflow-wrap: anywhere; }
+@media (min-width: 48rem) and (max-width: 68rem) {
+  .cv-filter { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .cv-code, .cv-title { font-weight: 650; }
 .cv-code { font-variant-numeric: tabular-nums; font-size: .9rem; }
 .cv-code small { display: block; letter-spacing: .03em; }

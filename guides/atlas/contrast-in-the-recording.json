@@ -1,0 +1,306 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "contrast-in-the-recording",
+    "title": "What sound pattern does this comparison support?",
+    "reader": "A tutor preparing a listening exercise from a transcribed sample.",
+    "method": "Identify the unit under comparison and the variety being described. Match the transcribed unit with the claim. Look for the contrast or environmental evidence that distinguishes the proposed pattern from its nearest rival.",
+    "limit": "The sample supports a local analysis. Another variety or a larger inventory may call for a different account.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit identified",
+        "criterion": "Unit at issue",
+        "senses": [
+          "sense:minimal-pair/matched-environment",
+          "sense:allophony/phonetic-variant",
+          "sense:syllable-structure/syllable-rime",
+          "sense:english-stress-shift/noun-use",
+          "sense:phone-phoneme-grapheme-orthography-pronunciation/pronunciation"
+        ]
+      },
+      {
+        "id": "distribution",
+        "operation": "covers",
+        "observed": "Evidence in the sample",
+        "criterion": "Evidence needed for this pattern",
+        "senses": [
+          "sense:minimal-pair/single-substitution",
+          "sense:allophony/complementary-environments",
+          "sense:syllable-structure/syllable-nucleus",
+          "sense:english-stress-shift/lexical-stress-alternation",
+          "sense:register-style-genre-variety-idiolect/register"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "pin-and-bin",
+      "question": "Do the two labels demonstrate an initial consonant contrast?",
+      "observations": "The initial transcript gives pin and bin, words with different meanings. The first transcription records identical vowels and endings. The class asks for one changed position and different meanings.",
+      "proposal": "The sample gives a minimal pair.",
+      "rival": "A further sound difference may make it a near pair.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:minimal-pair/matched-environment",
+          "observed": "initial consonant",
+          "criterion": "initial consonant",
+          "reason": "The initial sound is the proposed site of substitution."
+        },
+        "distribution": {
+          "sense": "sense:minimal-pair/single-substitution",
+          "observed": [
+            "one difference",
+            "different meanings"
+          ],
+          "criterion": [
+            "one difference",
+            "different meanings"
+          ],
+          "reason": "Only the first sound changes in the initial alignment."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/phoneme",
+          "reason": "The exercise seeks evidence for contrastive categories."
+        }
+      ],
+      "judgment": "Use the pair as evidence for this speaker's initial contrast.",
+      "revision": {
+        "check": "distribution",
+        "field": "observed",
+        "value": [
+          "two differences",
+          "different meanings"
+        ],
+        "evidence": "A corrected recording shows the second label was bun, changing the vowel as well as the first consonant.",
+        "judgment": "The larger difference removes the minimal comparison. The initial contrast can be checked with another pair."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "puff-after-s",
+      "question": "Is the sample consistent with a predictable aspiration pattern?",
+      "observations": "The pilot list contrasts strong and weak releases of p. The analyst requires separate environments and a common place of articulation. The position column is missing.",
+      "proposal": "The releases follow the proposed positional pattern.",
+      "rival": "The two releases may occur in the same environment.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:allophony/phonetic-variant",
+          "observed": "release of p",
+          "criterion": "release of p",
+          "reason": "The comparison concerns two realizations of the target consonant."
+        },
+        "distribution": {
+          "sense": "sense:allophony/complementary-environments",
+          "observed": null,
+          "criterion": [
+            "separate environments",
+            "common place"
+          ],
+          "reason": "The missing column prevents a distribution check."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/phone",
+          "reason": "Both realizations are heard in the recorded sample."
+        }
+      ],
+      "judgment": "The recordings establish variation. Its relation to position is unresolved.",
+      "revision": {
+        "check": "distribution",
+        "field": "observed",
+        "value": [
+          "separate environments",
+          "common place"
+        ],
+        "evidence": "The restored chart places the strong releases at stressed word beginnings and weak ones after s throughout this sample.",
+        "judgment": "The pattern is consistent with conditioning. A phonemic analysis still needs broader evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "rime-on-the-tape",
+      "question": "Do the two recorded words share a rime?",
+      "observations": "For these single-syllable tokens the exercise requires identical nuclei and codas. The first transcript gives late and light. It shows different vowels and the same final t.",
+      "proposal": "The pair shares a rime.",
+      "rival": "Only the coda matches under this rule.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:syllable-structure/syllable-rime",
+          "observed": "rime",
+          "criterion": "rime",
+          "reason": "The proposed comparison includes the vowel and final consonant."
+        },
+        "distribution": {
+          "sense": "sense:syllable-structure/syllable-nucleus",
+          "observed": [
+            "matching coda"
+          ],
+          "criterion": [
+            "matching nucleus",
+            "matching coda"
+          ],
+          "reason": "The two vowel sounds are distinct."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/pronunciation",
+          "reason": "The exercise compares this speaker's pronunciations."
+        }
+      ],
+      "judgment": "Retain the coda match and reject the full rime match.",
+      "revision": {
+        "check": "distribution",
+        "field": "observed",
+        "value": [
+          "matching nucleus",
+          "matching coda"
+        ],
+        "evidence": "The recording reveals late and mate. The transcription used a word from the previous row.",
+        "judgment": "The two words share the vowel and final consonant. Their onsets differ."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "record-shelf",
+      "question": "Does the sample show a stress change between two uses of record?",
+      "observations": "A recording labels a record and to record. The tutor wants a noun and verb pair from one speaker with distinct primary stress locations. The transcript marks both on the first syllable.",
+      "proposal": "The two uses show the target alternation.",
+      "rival": "This record shows the same stress twice.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:english-stress-shift/noun-use",
+          "observed": "noun and verb",
+          "criterion": "noun and verb",
+          "reason": "The article and infinitive marker identify the two uses in these phrases."
+        },
+        "distribution": {
+          "sense": "sense:english-stress-shift/lexical-stress-alternation",
+          "observed": [
+            "one speaker",
+            "same stress"
+          ],
+          "criterion": [
+            "one speaker",
+            "different stress"
+          ],
+          "reason": "The stress marks fail to distinguish the two forms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:morpheme-inflection-derivation-compounding-word-formation/lexeme-word-form",
+          "reason": "The exercise compares grammatical uses sharing a written shape."
+        }
+      ],
+      "judgment": "Do not infer a stress difference from the two contexts alone.",
+      "revision": {
+        "check": "distribution",
+        "field": "observed",
+        "value": [
+          "one speaker",
+          "different stress"
+        ],
+        "evidence": "The listener corrects the verb mark to the second syllable after checking the audio.",
+        "judgment": "The revised transcription supports the alternation for this speaker and word."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "same-speaker",
+      "question": "Can this comparison support a register change in pronunciation?",
+      "observations": "The exercise compares a formal reading and casual conversation by one speaker on the same word. The audio credits two speakers, one per setting.",
+      "proposal": "The speaker changes pronunciation with register.",
+      "rival": "A difference between speakers could explain the contrast.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/pronunciation",
+          "observed": "spoken form",
+          "criterion": "spoken form",
+          "reason": "The target is a change in the word's pronunciation."
+        },
+        "distribution": {
+          "sense": "sense:register-style-genre-variety-idiolect/register",
+          "observed": [
+            "two speakers",
+            "formal and casual"
+          ],
+          "criterion": [
+            "one speaker",
+            "formal and casual"
+          ],
+          "reason": "The settings vary along with speaker identity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:english-stress-shift/contrastive-emphasis",
+          "reason": "An emphatic correction would be another source of prominence."
+        }
+      ],
+      "judgment": "The file confounds speaker and setting.",
+      "revision": {
+        "check": "distribution",
+        "field": "observed",
+        "value": [
+          "one speaker",
+          "formal and casual"
+        ],
+        "evidence": "A corrected credit identifies the same speaker in both settings and the same word is audible.",
+        "judgment": "The pair now supports a within-speaker comparison. More examples would be needed to attribute the difference to register."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

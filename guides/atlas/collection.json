@@ -1,7 +1,7 @@
 {
   "schema": "lexicon.atlas-collection.v1",
   "name": "Lexicon Atlas",
-  "wave": 2,
+  "wave": 3,
   "sections": [
     {
       "title": "Evidence and records",
@@ -141,6 +141,96 @@
         "read-a-passage-in-context",
         "follow-a-museum-object",
         "track-a-book-across-institutions"
+      ]
+    },
+    {
+      "title": "Institutions and collective decisions",
+      "guides": [
+        "audit-the-count",
+        "follow-the-bill",
+        "read-a-service-clock",
+        "audit-a-tender",
+        "locate-the-public-voice",
+        "test-the-shared-benefit"
+      ]
+    },
+    {
+      "title": "Rules, evidence and remedies",
+      "guides": [
+        "authority-for-a-reading",
+        "proof-and-finding",
+        "review-route",
+        "map-the-promise",
+        "trace-permission",
+        "settled-or-decided"
+      ]
+    },
+    {
+      "title": "Learning and assessment",
+      "guides": [
+        "opportunity-in-the-lesson",
+        "recheck-the-mark",
+        "score-in-context",
+        "flag-an-item",
+        "count-the-cohort",
+        "practice-and-retention",
+        "evidence-of-learning"
+      ]
+    },
+    {
+      "title": "Language and interaction",
+      "guides": [
+        "sequence-of-talk",
+        "contrast-in-the-recording",
+        "form-in-its-environment",
+        "reading-a-sentence",
+        "evidence-from-a-corpus",
+        "language-across-settings",
+        "preserve-the-message"
+      ]
+    },
+    {
+      "title": "Mind, judgment and action",
+      "guides": [
+        "what-was-remembered",
+        "what-was-noticed",
+        "relation-behind-learning",
+        "decision-before-and-after",
+        "test-a-confidence-claim",
+        "whose-experience",
+        "social-setting"
+      ]
+    },
+    {
+      "title": "Work and organizations",
+      "guides": [
+        "count-the-reference-week",
+        "audit-the-hours",
+        "pay-on-a-common-basis",
+        "identify-worker-voice",
+        "staffing-events",
+        "who-controls-the-work"
+      ]
+    },
+    {
+      "title": "Markets and economic measurement",
+      "guides": [
+        "what-would-it-cost",
+        "move-or-shift",
+        "resources-and-thresholds",
+        "count-production-once",
+        "read-the-index",
+        "market-boundaries"
+      ]
+    },
+    {
+      "title": "Public data and accountability",
+      "guides": [
+        "identify-the-release",
+        "release-within-scope",
+        "what-the-record-counts",
+        "check-the-reasons",
+        "confirm-service-continuity"
       ]
     }
   ]

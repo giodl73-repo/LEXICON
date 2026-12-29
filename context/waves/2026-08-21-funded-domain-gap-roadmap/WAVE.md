@@ -5,8 +5,8 @@ Status: internal implementation complete; external reader round pending
 ## Collection program
 
 The later [collection program](LEXICON-COLLECTION-PROGRAM.md) has its own wave
-numbers. Collection Wave 2 is delivered at internal candidate maturity with
-450 canonical entries, 75 recipes and 275 worked cases in `sim-77`. The earlier
+numbers. Collection Wave 3 is delivered at internal candidate maturity with
+625 canonical entries, 125 recipes and 500 worked cases in `sim-78`. The earlier
 six funded roadmap waves and their external reader boundary remain intact.
 
 - [Atlas design and review](LEXICON-ATLAS-PLAN.md)
@@ -19,7 +19,11 @@ six funded roadmap waves and their external reader boundary remain intact.
 - [Wave 2 admission register](LEXICON-COLLECTION-WAVE-2-REGISTER.md)
 - [Wave 2 result and Dewey audit](LEXICON-COLLECTION-WAVE-2-RESULT.md)
 - [Wave 2 execution review](LEXICON-COLLECTION-WAVE-2-ROLES-REVIEW.md)
-- [All 275 worked cases](../../../guides/atlas/INDEX.md)
+- [Wave 3 plan](LEXICON-COLLECTION-WAVE-3-PLAN.md) and [commissioning review](LEXICON-COLLECTION-WAVE-3-PLAN-REVIEW.md)
+- [Wave 3 admission register](LEXICON-COLLECTION-WAVE-3-REGISTER.md) and [sense uses](LEXICON-COLLECTION-WAVE-3-SENSES.tsv)
+- [Wave 3 result and Dewey audit](LEXICON-COLLECTION-WAVE-3-RESULT.md)
+- [Wave 3 execution review](LEXICON-COLLECTION-WAVE-3-ROLES-REVIEW.md)
+- [All 500 worked cases](../../../guides/atlas/INDEX.md)
 
 ## Owner decision
 

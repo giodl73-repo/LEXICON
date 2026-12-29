@@ -1,0 +1,291 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-reasons",
+    "title": "What does the offered reason actually support?",
+    "reader": "A seminar reader comparing an argument with a serious alternative.",
+    "method": "Write the conclusion and the proposed source of support. Match the reasoning task to the claim, then look for a specific defect such as a decisive difference, dependence on the conclusion or an overlooked alternative. Test a repaired argument on the same question.",
+    "limit": "Removing one defect can strengthen a reason without proving the conclusion. Disagreement and analogy can be informative even where no deductive guarantee is available.",
+    "checks": [
+      {
+        "id": "task",
+        "operation": "same",
+        "observed": "Question the reason addresses",
+        "criterion": "Question the conclusion requires",
+        "senses": [
+          "sense:argument-by-analogy/relevance-bridge",
+          "sense:circular-reasoning/conclusion-under-challenge",
+          "sense:false-dilemma/feasibility-constraint",
+          "sense:peer-disagreement/disputed-question",
+          "sense:statement-proposition-premise-conclusion-argument/premise"
+        ]
+      },
+      {
+        "id": "defect",
+        "operation": "disjoint",
+        "observed": "Features found on inspection",
+        "criterion": "Defects defeating this reason",
+        "senses": [
+          "sense:argument-by-analogy/material-disanalogy",
+          "sense:circular-reasoning/dependency-cycle",
+          "sense:false-dilemma/omitted-option",
+          "sense:peer-disagreement/evidential-parity",
+          "sense:factorization-quality/factor-independence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-libraries",
+      "question": "Is the first library a useful precedent for shortening the second queue?",
+      "observations": "The first library separated pickups from requests and its mixed queue shortened. A study says both queues mix the same tasks and neither has a separate bottleneck.",
+      "proposal": "The comparison supports trying a pickup desk.",
+      "rival": "A different bottleneck may defeat the analogy.",
+      "inputs": {
+        "task": {
+          "sense": "sense:argument-by-analogy/relevance-bridge",
+          "observed": "mixed queue delay",
+          "criterion": "mixed queue delay",
+          "reason": "The proposed mechanism addresses interference between the two tasks."
+        },
+        "defect": {
+          "sense": "sense:argument-by-analogy/material-disanalogy",
+          "observed": [
+            "similar staffing"
+          ],
+          "criterion": [
+            "different bottleneck"
+          ],
+          "reason": "The notes record no condition breaking the proposed connection."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:inference-deduction-induction-abduction-analogy/analogical-inference",
+          "reason": "The first case supplies the projected effect for the second."
+        }
+      ],
+      "judgment": "The analogy supports a trial. The size of any effect in the second library remains uncertain.",
+      "revision": {
+        "check": "defect",
+        "field": "observed",
+        "value": [
+          "different bottleneck"
+        ],
+        "evidence": "An observation at the second branch locates the delay entirely in a common exit check after service.",
+        "judgment": "The projected queue benefit loses its support from this analogy. Investigate the exit stage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "register-loop",
+      "question": "Does the second review independently support the register's accuracy?",
+      "observations": "The review is about the same register. Its sole basis is a certificate produced by copying the register's own assurance. The exercise excludes such dependence.",
+      "proposal": "The review adds an independent reason.",
+      "rival": "The assurance returns to the original claim.",
+      "inputs": {
+        "task": {
+          "sense": "sense:circular-reasoning/conclusion-under-challenge",
+          "observed": "register accuracy",
+          "criterion": "register accuracy",
+          "reason": "The documents address the proposition being assessed."
+        },
+        "defect": {
+          "sense": "sense:circular-reasoning/dependency-cycle",
+          "observed": [
+            "returns to original claim"
+          ],
+          "criterion": [
+            "returns to original claim"
+          ],
+          "reason": "The support chain ends at the claim it was supposed to test."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:knowledge-belief-justification-doubt-ignorance-understanding/epistemic-justification",
+          "reason": "The issue is what grounds the reader has for accepting the claim."
+        }
+      ],
+      "judgment": "Do not count the certificate as independent evidence.",
+      "revision": {
+        "check": "defect",
+        "field": "observed",
+        "value": [
+          "external sample check"
+        ],
+        "evidence": "The revised review compares entries with original receipts obtained independently of the register.",
+        "judgment": "The sample check supplies independent evidence. Its coverage and accuracy still matter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "saturday-desk",
+      "question": "Has the board justified its two-option claim for Saturday cover?",
+      "observations": "The board offers paid cover or a volunteer for a staffed desk within budget. It rules out rotation because the required shift exceeds the staffing allowance. The exercise stipulates that rotation is the only other candidate.",
+      "proposal": "The proposed menu exhausts the feasible alternatives in this file.",
+      "rival": "A rotation could meet the same constraints.",
+      "inputs": {
+        "task": {
+          "sense": "sense:false-dilemma/feasibility-constraint",
+          "observed": "Saturday staffing",
+          "criterion": "Saturday staffing",
+          "reason": "The rule applies to the desk and hours in question."
+        },
+        "defect": {
+          "sense": "sense:false-dilemma/omitted-option",
+          "observed": [
+            "rotation over budget"
+          ],
+          "criterion": [
+            "feasible rotation"
+          ],
+          "reason": "A candidate outside the budget cannot refute this restricted menu."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "reason": "A proposed alternative must meet the same decision conditions."
+        }
+      ],
+      "judgment": "Given the exercise's complete list, the stated exclusion supports the menu.",
+      "revision": {
+        "check": "defect",
+        "field": "observed",
+        "value": [
+          "feasible rotation"
+        ],
+        "evidence": "The payroll office corrects the shift allowance and confirms that a rotation can meet both the hours and budget.",
+        "judgment": "The menu omits a feasible option. Its use as an exhaustive choice is no longer justified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "errata-sheet",
+      "question": "Can the disagreement be treated as a comparison of equally informed reviews?",
+      "observations": "Two editors have comparable expertise and worked independently. One assessed the original edition, the other the revised edition with an extra correction sheet. The target is the revised edition.",
+      "proposal": "This is disagreement on the same evidence.",
+      "rival": "The two readers assessed different material.",
+      "inputs": {
+        "task": {
+          "sense": "sense:peer-disagreement/disputed-question",
+          "observed": "original edition",
+          "criterion": "revised edition",
+          "reason": "The first reader's question concerns another text."
+        },
+        "defect": {
+          "sense": "sense:peer-disagreement/evidential-parity",
+          "observed": [
+            "unequal evidence"
+          ],
+          "criterion": [
+            "unequal evidence"
+          ],
+          "reason": "Only the second reader saw the correction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:trust-credibility-reputation-legitimacy-reliance/credibility",
+          "reason": "Both readers can be credible even when the evidence differs."
+        }
+      ],
+      "judgment": "The question and information conditions both fail.",
+      "revision": {
+        "check": "task",
+        "field": "observed",
+        "value": "revised edition",
+        "evidence": "The first reader confirms reviewing the revised edition but still lacks its correction sheet.",
+        "judgment": "The question now matches. Compare informed judgments after both readers receive the same material."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "hidden-dependency",
+      "question": "Does the explanation justify treating speed and delay as independent dimensions?",
+      "observations": "A draft calls the two measures independent because they have different names. The method derives delay directly from travel speed over a fixed distance. The evaluator requires an argument for independent variation.",
+      "proposal": "The reason supports separate independent factors.",
+      "rival": "The measures may be linked by construction.",
+      "inputs": {
+        "task": {
+          "sense": "sense:statement-proposition-premise-conclusion-argument/premise",
+          "observed": "different labels",
+          "criterion": "independent variation",
+          "reason": "A premise about names does not address variation."
+        },
+        "defect": {
+          "sense": "sense:factorization-quality/factor-independence",
+          "observed": [
+            "fixed dependency"
+          ],
+          "criterion": [
+            "fixed dependency"
+          ],
+          "reason": "Changing speed changes the derived duration in this stated model."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:circular-reasoning/support-dependency",
+          "reason": "Trace the derivation behind each supposed reason before counting it as new support."
+        }
+      ],
+      "judgment": "The offered premise misses the question and the formula links the proposed factors.",
+      "revision": {
+        "check": "task",
+        "field": "observed",
+        "value": "independent variation",
+        "evidence": "The author now argues for independent variation by presenting two sliders, without changing the fixed-distance formula.",
+        "judgment": "The argument addresses the right issue but the constraint still defeats independence. Expose the dependency in the model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

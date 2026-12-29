@@ -1,0 +1,307 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "language-across-settings",
+    "title": "At what level does this language pattern hold?",
+    "reader": "A teacher reading a language-use survey and classroom notes.",
+    "method": "Identify the unit of the proposed claim, such as a community, a learner or one exchange. Match that unit to the evidence. Require observations of the domains or history that distinguish the proposed interpretation.",
+    "limit": "The checks support a description of use in specified settings. They cannot assign an identity or infer general proficiency from a single observation.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Level observed",
+        "criterion": "Level of the interpretation",
+        "senses": [
+          "sense:diglossia/community-repertoire",
+          "sense:heritage-language/family-language-connection",
+          "sense:language-dominance/dominance-dimension",
+          "sense:translanguaging/meaning-making-sequence",
+          "sense:communication-conversation-discourse-narrative-dialogue/dialogue"
+        ]
+      },
+      {
+        "id": "contexts",
+        "operation": "covers",
+        "observed": "Contexts documented",
+        "criterion": "Contexts needed for the claim",
+        "senses": [
+          "sense:diglossia/allocation-stability",
+          "sense:heritage-language/early-language-exposure",
+          "sense:language-dominance/matched-language-task",
+          "sense:translanguaging/cross-language-uptake",
+          "sense:metaphor-metonymy-symbol-allegory-allusion/metaphor"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-voices",
+      "question": "Does the survey support a sustained division of functions across town?",
+      "observations": "The study requires a town sample with observations of public notices and home talk across years. The notes meet those conditions but come from one family.",
+      "proposal": "The notes document the town pattern.",
+      "rival": "They describe one household's allocation of varieties.",
+      "inputs": {
+        "level": {
+          "sense": "sense:diglossia/community-repertoire",
+          "observed": "household",
+          "criterion": "town sample",
+          "reason": "The community claim extends beyond a household."
+        },
+        "contexts": {
+          "sense": "sense:diglossia/allocation-stability",
+          "observed": [
+            "notices",
+            "home talk",
+            "repeated years"
+          ],
+          "criterion": [
+            "notices",
+            "home talk",
+            "repeated years"
+          ],
+          "reason": "The relevant settings and times are represented."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:register-style-genre-variety-idiolect/variety-dialect",
+          "reason": "The researchers distinguish two named varieties."
+        }
+      ],
+      "judgment": "The household illustrates the pattern. Its representativeness is open.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "town sample",
+        "evidence": "The archive supplies the full town sample with the same documented allocation across neighborhoods.",
+        "judgment": "The survey supports a recurring town pattern. Check acquisition and codification before using the classic classification."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "home-record",
+      "question": "Can the study include this learner in its early-exposure group?",
+      "observations": "The study requires the learner's own report of regular home exposure before school. An interview mentions a family language and regular use, but the timing page is missing.",
+      "proposal": "The learner fits the study definition.",
+      "rival": "The regular use could have begun later.",
+      "inputs": {
+        "level": {
+          "sense": "sense:heritage-language/family-language-connection",
+          "observed": "individual interview",
+          "criterion": "individual interview",
+          "reason": "The report concerns the learner's own history."
+        },
+        "contexts": {
+          "sense": "sense:heritage-language/early-language-exposure",
+          "observed": null,
+          "criterion": [
+            "regular home use",
+            "before school"
+          ],
+          "reason": "Timing and use must both be established for this group."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:language-vitality/intergenerational-transmission",
+          "reason": "The study concerns language experience across generations."
+        }
+      ],
+      "judgment": "Leave group membership open and retain the reported connection.",
+      "revision": {
+        "check": "contexts",
+        "field": "observed",
+        "value": [
+          "regular home use",
+          "before school"
+        ],
+        "evidence": "The missing page records regular conversations at home from preschool years.",
+        "judgment": "Include the learner under the study definition. No level of literacy follows from this decision."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-readings",
+      "question": "Can the tutor compare the learner's reading performance in both languages?",
+      "observations": "The tutor requires one learner's profile and matched reading tasks in languages A and B. Both tests are marked as parallel passages with the same response format.",
+      "proposal": "The scores can be compared as reading samples.",
+      "rival": "The two scores might refer to different skills.",
+      "inputs": {
+        "level": {
+          "sense": "sense:language-dominance/dominance-dimension",
+          "observed": "individual reading",
+          "criterion": "individual reading",
+          "reason": "The comparison concerns the same learner's reading profile."
+        },
+        "contexts": {
+          "sense": "sense:language-dominance/matched-language-task",
+          "observed": [
+            "A reading",
+            "B reading",
+            "parallel format"
+          ],
+          "criterion": [
+            "A reading",
+            "B reading",
+            "parallel format"
+          ],
+          "reason": "Both administrations need comparable tasks."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/skill",
+          "reason": "The target capability is comprehension of written material."
+        }
+      ],
+      "judgment": "Compare the two reading results within the stated design.",
+      "revision": {
+        "check": "contexts",
+        "field": "observed",
+        "value": [
+          "A reading",
+          "B listening",
+          "parallel format"
+        ],
+        "evidence": "The administrator confirms that passage B was read aloud without written text.",
+        "judgment": "The second result concerns listening. It cannot establish relative reading strength under this rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "map-caption",
+      "question": "Does the portfolio show a shared idea carried across languages?",
+      "observations": "The brief requires evidence within one group of discussion, a final caption and a traceable link between them. Both artifacts are present but the caption deals with another route.",
+      "proposal": "The group carried the reasoning into its caption.",
+      "rival": "The documents show separate activities.",
+      "inputs": {
+        "level": {
+          "sense": "sense:translanguaging/meaning-making-sequence",
+          "observed": "one group task",
+          "criterion": "one group task",
+          "reason": "Both contributions are filed under the group's map project."
+        },
+        "contexts": {
+          "sense": "sense:translanguaging/cross-language-uptake",
+          "observed": [
+            "discussion",
+            "caption"
+          ],
+          "criterion": [
+            "discussion",
+            "caption",
+            "linked idea"
+          ],
+          "reason": "The link matters more than the simple presence of two languages."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:communication-conversation-discourse-narrative-dialogue/discourse",
+          "reason": "The proposed connection spans several parts of the group's discourse."
+        }
+      ],
+      "judgment": "Retain the artifacts and reserve judgment on the proposed connection.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "two unrelated groups",
+        "evidence": "A file audit assigns the caption to a different group working on a different task.",
+        "judgment": "The portfolio now lacks a common group as well as a linked idea. Seek the original caption."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "river-of-voices",
+      "question": "Can the editor describe river as a metaphor developed in this exchange?",
+      "observations": "The note concerns one bilingual dialogue. One speaker calls the crowd a river. Another describes its current carrying them along. The codebook requires a figurative mapping and a response extending it.",
+      "proposal": "The speakers build a shared metaphor.",
+      "rival": "The quoted image may belong to a single speaker.",
+      "inputs": {
+        "level": {
+          "sense": "sense:communication-conversation-discourse-narrative-dialogue/dialogue",
+          "observed": "one dialogue",
+          "criterion": "one dialogue",
+          "reason": "The utterances must be linked as contributions to one conversation."
+        },
+        "contexts": {
+          "sense": "sense:metaphor-metonymy-symbol-allegory-allusion/metaphor",
+          "observed": [
+            "crowd as water",
+            "extension by respondent"
+          ],
+          "criterion": [
+            "crowd as water",
+            "extension by respondent"
+          ],
+          "reason": "The image maps properties of flowing water to a crowd and is extended by a reply."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:translanguaging/meaning-making-sequence",
+          "reason": "The analysis follows one idea across contributions."
+        }
+      ],
+      "judgment": "Annotate a shared metaphor on the evidence in this transcript.",
+      "revision": {
+        "check": "contexts",
+        "field": "observed",
+        "value": [
+          "crowd as water",
+          "extension by first speaker"
+        ],
+        "evidence": "A speaker correction assigns the second image to the first speaker before anyone replied.",
+        "judgment": "The metaphor remains. The claim that another participant developed it lacks support."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

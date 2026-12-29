@@ -1,0 +1,297 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "what-was-remembered",
+    "title": "Which memory claim does the task actually test?",
+    "reader": "A tutor comparing exercises that all carry the label memory.",
+    "method": "Describe what the participant had to supply. Match that operation to the claim and check the available cues, timing and scoring record. A change in the task can change what a correct answer means.",
+    "limit": "The examples describe performance on classroom exercises. They give no diagnosis and cannot establish a general limit on memory.",
+    "checks": [
+      {
+        "id": "operation",
+        "operation": "same",
+        "observed": "Response required",
+        "criterion": "Memory operation claimed",
+        "senses": [
+          "sense:recognition-recall/retrieval-demand",
+          "sense:source-memory/source-attribution",
+          "sense:proactive-retroactive-interference/target-material",
+          "sense:working-memory/mental-manipulation",
+          "sense:knowledge-belief-justification-doubt-ignorance-understanding/belief"
+        ]
+      },
+      {
+        "id": "design",
+        "operation": "covers",
+        "observed": "Features documented",
+        "criterion": "Features needed to support the interpretation",
+        "senses": [
+          "sense:recognition-recall/free-recall",
+          "sense:source-memory/source-scoring",
+          "sense:proactive-retroactive-interference/proactive-direction",
+          "sense:working-memory/temporary-maintenance",
+          "sense:learning-memory-attention-reasoning-skill/memory"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "station-list",
+      "question": "Does this result demonstrate free recall of station names?",
+      "observations": "The teacher needs a response produced after study without item hints. A worksheet displays candidate stations for a yes or no response. The timing log shows a post-study test with no hints beyond those candidates.",
+      "proposal": "The score is a free recall result.",
+      "rival": "The learner recognized displayed names.",
+      "inputs": {
+        "operation": {
+          "sense": "sense:recognition-recall/retrieval-demand",
+          "observed": "judge candidates",
+          "criterion": "generate names",
+          "reason": "The response is a judgment about presented answers."
+        },
+        "design": {
+          "sense": "sense:recognition-recall/free-recall",
+          "observed": [
+            "after study",
+            "no item hints"
+          ],
+          "criterion": [
+            "after study",
+            "no item hints"
+          ],
+          "reason": "There are no separate item cues in this exercise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/memory",
+          "reason": "The target is retrieval of previously encountered names."
+        }
+      ],
+      "judgment": "The operation is recognition even without extra hints.",
+      "revision": {
+        "check": "operation",
+        "field": "observed",
+        "value": "generate names",
+        "evidence": "The scoring record shows that only the blank first page, completed before the candidate list appeared, contributed to the result.",
+        "judgment": "The scored response now meets the free recall requirement. Keep any later recognition score separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "radio-or-neighbor",
+      "question": "Does the test establish who the listener remembers as the source?",
+      "observations": "Listeners assign the closure statement to one of two speakers. A codebook identifies the original speaker and stores a separate source decision. The protocol requires both fields.",
+      "proposal": "The result can be used to score source memory.",
+      "rival": "The file might retain only recognition of the statement.",
+      "inputs": {
+        "operation": {
+          "sense": "sense:source-memory/source-attribution",
+          "observed": "name the speaker",
+          "criterion": "name the speaker",
+          "reason": "The task calls for an origin judgment."
+        },
+        "design": {
+          "sense": "sense:source-memory/source-scoring",
+          "observed": [
+            "original source",
+            "source response"
+          ],
+          "criterion": [
+            "original source",
+            "source response"
+          ],
+          "reason": "The response can be checked against the actual presentation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:testimony-dependence/transmission-chain",
+          "reason": "A statement may reach the listener through more than one route."
+        }
+      ],
+      "judgment": "The file supports scoring the listener's source attribution.",
+      "revision": {
+        "check": "design",
+        "field": "observed",
+        "value": [
+          "original source"
+        ],
+        "evidence": "A data audit shows the only saved response was recognition of the content. The speaker response was discarded.",
+        "judgment": "The item response survives. Source accuracy cannot be recovered from this export."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "old-times",
+      "question": "Does this trial document an older response intruding on a later target?",
+      "observations": "The group learned list A then B. The response contains a time unique to A. The test header says recall B. The exercise requires the study order and a verified A response.",
+      "proposal": "This is an older intrusion on a later target.",
+      "rival": "The response may be a correct answer to an A test.",
+      "inputs": {
+        "operation": {
+          "sense": "sense:proactive-retroactive-interference/target-material",
+          "observed": "recall B",
+          "criterion": "recall B",
+          "reason": "The test header determines the target list."
+        },
+        "design": {
+          "sense": "sense:proactive-retroactive-interference/proactive-direction",
+          "observed": [
+            "A before B",
+            "A response"
+          ],
+          "criterion": [
+            "A before B",
+            "A response"
+          ],
+          "reason": "The response belongs to the older list."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/learning",
+          "reason": "Two distinct learning episodes precede the trial."
+        }
+      ],
+      "judgment": "The pattern fits an earlier intrusion. It does not measure the size of an effect.",
+      "revision": {
+        "check": "operation",
+        "field": "observed",
+        "value": "recall A",
+        "evidence": "The original prompt shows the participant was asked for A. The B header belonged to another trial.",
+        "judgment": "The A response now fits the target. No intrusion is shown by this trial."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reverse-stops",
+      "question": "Did this exercise require reversing a retained sequence?",
+      "observations": "The learner must name three stops in reverse after the list disappears. The script requests reversal but the display log is missing. The protocol requires a hidden list and a delay.",
+      "proposal": "The task required reversal from memory.",
+      "rival": "The learner might have read the visible list backward.",
+      "inputs": {
+        "operation": {
+          "sense": "sense:working-memory/mental-manipulation",
+          "observed": "reverse stops",
+          "criterion": "reverse stops",
+          "reason": "The instruction requires a transformation."
+        },
+        "design": {
+          "sense": "sense:working-memory/temporary-maintenance",
+          "observed": null,
+          "criterion": [
+            "list hidden",
+            "delay"
+          ],
+          "reason": "The retention requirement depends on what was visible at response."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/attention",
+          "reason": "A visible list would allow a different use of attention."
+        }
+      ],
+      "judgment": "The operation is clear. The memory demand remains uncertain.",
+      "revision": {
+        "check": "design",
+        "field": "observed",
+        "value": [
+          "list hidden",
+          "delay"
+        ],
+        "evidence": "A recording shows the list disappears before the delay and stays hidden.",
+        "judgment": "The task calls for retention and reversal. The score alone cannot separate the two demands."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "archive-belief",
+      "question": "Can the editor distinguish a remembered belief from a later conclusion?",
+      "observations": "The exercise asks what a witness believed before seeing a correction. A dated account gives the earlier belief and a separate later judgment. The interviewer asks only for the present conclusion.",
+      "proposal": "The response reports the earlier belief.",
+      "rival": "The answer describes what the witness now thinks.",
+      "inputs": {
+        "operation": {
+          "sense": "sense:knowledge-belief-justification-doubt-ignorance-understanding/belief",
+          "observed": "present judgment",
+          "criterion": "earlier belief",
+          "reason": "The content of a belief depends on the time specified."
+        },
+        "design": {
+          "sense": "sense:learning-memory-attention-reasoning-skill/memory",
+          "observed": [
+            "dated account",
+            "later judgment"
+          ],
+          "criterion": [
+            "dated account",
+            "later judgment"
+          ],
+          "reason": "Two records permit comparison with the memory report."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:source-memory/encoded-source",
+          "reason": "The correction is a later source that could alter the account."
+        }
+      ],
+      "judgment": "The records are available, but the interview elicits a present judgment.",
+      "revision": {
+        "check": "operation",
+        "field": "observed",
+        "value": "earlier belief",
+        "evidence": "The unabridged interview contains a separate response explicitly recalling the prior belief. The editor selects that response.",
+        "judgment": "The response can be compared with the dated account. Agreement still needs to be checked."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "confirm-service-continuity",
+    "title": "What would show that the service obligation was carried through?",
+    "reader": "A service owner examining the ticket, the shift log and the user's experience.",
+    "method": "Follow one request through the record. Match the service or case identifier to the obligation under review. Check the events needed for the particular claim, separating restoration, transfer of responsibility and completion of the prescribed process.",
+    "limit": "The exercise establishes only what the supplied record can support. A closed ticket cannot by itself establish recovery, a satisfied user or uninterrupted service.",
+    "checks": [
+      {
+        "id": "instance",
+        "operation": "same",
+        "observed": "Service or case traced",
+        "criterion": "Service or case claimed",
+        "senses": [
+          "sense:service-recovery/service-failure",
+          "sense:operational-handoff/incoming-owner",
+          "sense:process-conformance/process-instance",
+          "sense:software-module-service-resource/service"
+        ]
+      },
+      {
+        "id": "chain",
+        "operation": "covers",
+        "observed": "Events confirmed",
+        "criterion": "Events needed for this conclusion",
+        "senses": [
+          "sense:service-recovery/recovery-confirmation",
+          "sense:operational-handoff/handoff-acceptance",
+          "sense:process-conformance/permitted-sequence",
+          "sense:software-transaction-message-contract/software-contract"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lost-seat",
+      "question": "Did the archive resolve the visitor's missing reservation?",
+      "observations": "The exercise requires the original request, a working service and confirmation of the replacement seat. The portal has restarted and the ticket names request K6. The replacement is still a proposal.",
+      "proposal": "The service has recovered for this visitor.",
+      "rival": "The portal works but the seat is unconfirmed.",
+      "inputs": {
+        "instance": {
+          "sense": "sense:service-recovery/service-failure",
+          "observed": "request K6",
+          "criterion": "request K6",
+          "reason": "The complaint is about one visitor's reservation."
+        },
+        "chain": {
+          "sense": "sense:service-recovery/recovery-confirmation",
+          "observed": [
+            "portal working"
+          ],
+          "criterion": [
+            "portal working",
+            "seat confirmed"
+          ],
+          "reason": "The visitor needs a particular outcome in addition to general availability."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:infrastructure-service/service-disruption",
+          "reason": "The original disruption affected a shared service."
+        }
+      ],
+      "judgment": "Report the restart and keep the visitor's request open.",
+      "revision": {
+        "check": "chain",
+        "field": "observed",
+        "value": [
+          "portal working",
+          "seat confirmed"
+        ],
+        "evidence": "The visitor confirms receipt of a replacement reservation tied to K6.",
+        "judgment": "The documented remedy meets this recovery check. It leaves the cause of the outage open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blue-shift",
+      "question": "Did the evening desk accept the rebooking task?",
+      "observations": "The handoff rule requires a pending action and acceptance by the evening desk. The record for K6 lists the action and an acknowledgment attributed to that desk.",
+      "proposal": "Responsibility moved to the evening desk.",
+      "rival": "The log may show delivery alone.",
+      "inputs": {
+        "instance": {
+          "sense": "sense:operational-handoff/incoming-owner",
+          "observed": "evening desk K6",
+          "criterion": "evening desk K6",
+          "reason": "The named receiver and request must match."
+        },
+        "chain": {
+          "sense": "sense:operational-handoff/handoff-acceptance",
+          "observed": [
+            "pending action",
+            "desk accepts"
+          ],
+          "criterion": [
+            "pending action",
+            "desk accepts"
+          ],
+          "reason": "Acceptance changes responsibility under the stated rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interaction-request-response-correlation/acknowledgment",
+          "reason": "The relevant acknowledgment concerns assumption of the task."
+        }
+      ],
+      "judgment": "Treat the handoff as effective. The seat is still to be rebooked.",
+      "revision": {
+        "check": "chain",
+        "field": "observed",
+        "value": [
+          "pending action",
+          "delivery receipt"
+        ],
+        "evidence": "A log correction identifies the acknowledgment as an automatic receipt without any desk acceptance.",
+        "judgment": "The message arrived. Under this rule the original desk retains responsibility until acceptance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "closed-too-soon",
+      "question": "Does the K6 trace conform to the closure rule?",
+      "observations": "The model requires an acceptance event and confirmation before closure. All three events are present on K6. The log shows confirmation after closure and no authorized exception.",
+      "proposal": "The trace follows the required path.",
+      "rival": "The correct events occur in the wrong order.",
+      "inputs": {
+        "instance": {
+          "sense": "sense:process-conformance/process-instance",
+          "observed": "K6",
+          "criterion": "K6",
+          "reason": "The log must describe the same process instance."
+        },
+        "chain": {
+          "sense": "sense:process-conformance/permitted-sequence",
+          "observed": [
+            "acceptance",
+            "closure",
+            "late confirmation"
+          ],
+          "criterion": [
+            "acceptance",
+            "closure",
+            "confirmation before closure"
+          ],
+          "reason": "The ordering requirement must be established as well as event presence."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:state-event-transition-process-lifecycle/transition",
+          "reason": "Closure is the transition constrained by confirmation."
+        }
+      ],
+      "judgment": "Flag the recorded order as a deviation under this model.",
+      "revision": {
+        "check": "instance",
+        "field": "observed",
+        "value": "K9",
+        "evidence": "The import audit shows the entire event sequence belongs to K9.",
+        "judgment": "The observed deviation concerns another case. Recover the K6 trace before assessing its conformance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        }
+      }
+    },
+    {
+      "id": "booking-reply",
+      "question": "Does a successful reply prove the booking service met its contract for this request?",
+      "observations": "The contract requires a confirmed allocation and a reply referring to the same request. The service log for K6 contains a reply and lacks a matching allocation record.",
+      "proposal": "The contract is fulfilled for K6.",
+      "rival": "The reply may acknowledge a request still awaiting allocation.",
+      "inputs": {
+        "instance": {
+          "sense": "sense:software-module-service-resource/service",
+          "observed": "booking service K6",
+          "criterion": "booking service K6",
+          "reason": "The obligation belongs to the service handling the named booking."
+        },
+        "chain": {
+          "sense": "sense:software-transaction-message-contract/software-contract",
+          "observed": [
+            "reply"
+          ],
+          "criterion": [
+            "reply",
+            "allocation"
+          ],
+          "reason": "The contract specifies both a response and a confirmed reservation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:service-recovery/individual-redress",
+          "reason": "The visitor's actual remedy depends on the booking, beyond the message."
+        }
+      ],
+      "judgment": "Keep the contract outcome unresolved on this record.",
+      "revision": {
+        "check": "chain",
+        "field": "observed",
+        "value": [
+          "reply",
+          "allocation"
+        ],
+        "evidence": "A confirmed allocation tied to K6 is located in the service record alongside the reply.",
+        "judgment": "The supplied events meet the stated contract. Check whether the visitor could use the seat separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

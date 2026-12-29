@@ -1,0 +1,308 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "count-the-cohort",
+    "title": "Who belongs in this education indicator?",
+    "reader": "A school data officer reconciling student records for an internal report.",
+    "method": "Write the inclusion event, population and time window. Check the record for the required event and for exclusions under that indicator. Keep uncertain departures visible and distinguish a membership count from a measure of attendance.",
+    "limit": "The fictional rules govern each report. A missed day, a transfer and an exit from schooling have different consequences.",
+    "checks": [
+      {
+        "id": "include",
+        "operation": "includes",
+        "observed": "Events recorded",
+        "criterion": "Inclusion event",
+        "senses": [
+          "sense:school-enrollment/enrollment-event",
+          "sense:attendance-rate/attendance-credit",
+          "sense:cohort-graduation/qualifying-credential",
+          "sense:school-dropout/dropout-event",
+          "sense:inheritance-transmission-succession-bequest/succession"
+        ]
+      },
+      {
+        "id": "exclude",
+        "operation": "disjoint",
+        "observed": "Other recorded circumstances",
+        "criterion": "Circumstances excluding this count",
+        "senses": [
+          "sense:school-enrollment/enrollment-span",
+          "sense:attendance-rate/expected-attendance",
+          "sense:cohort-graduation/completion-window",
+          "sense:school-dropout/exit-destination",
+          "sense:descent-kinship-pedigree-genealogy/kinship"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "october-roll",
+      "question": "Does Tessa belong in the school's October snapshot?",
+      "observations": "The school counts a registration by October 1 unless withdrawal took effect before then. The file lists September entry and departure on October 3.",
+      "proposal": "Tessa belongs in the snapshot.",
+      "rival": "The departure may remove her from the count.",
+      "inputs": {
+        "include": {
+          "sense": "sense:school-enrollment/enrollment-event",
+          "observed": [
+            "registered by October 1"
+          ],
+          "criterion": "registered by October 1",
+          "reason": "Entry precedes the reference day."
+        },
+        "exclude": {
+          "sense": "sense:school-enrollment/enrollment-span",
+          "observed": [
+            "later withdrawal"
+          ],
+          "criterion": [
+            "earlier withdrawal"
+          ],
+          "reason": "The enrollment interval includes October 1 on these dates."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "reason": "This is membership in a dated set of learners."
+        }
+      ],
+      "judgment": "Include Tessa in the October snapshot.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "earlier withdrawal"
+        ],
+        "evidence": "A transfer document corrects the effective withdrawal date to September 28.",
+        "judgment": "Remove Tessa from the snapshot. She remains part of the term's distinct enrollment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "snow-morning",
+      "question": "Should Tuesday morning add one attended session to the return?",
+      "observations": "The rule credits a check-in during a scheduled open session. The electronic register contains a check-in and the calendar flags a weather closure that morning.",
+      "proposal": "Credit the session.",
+      "rival": "The closure removes the whole session from the measure.",
+      "inputs": {
+        "include": {
+          "sense": "sense:attendance-rate/attendance-credit",
+          "observed": [
+            "check in"
+          ],
+          "criterion": "check in",
+          "reason": "The learner has a recorded arrival."
+        },
+        "exclude": {
+          "sense": "sense:attendance-rate/expected-attendance",
+          "observed": [
+            "weather closure"
+          ],
+          "criterion": [
+            "weather closure",
+            "holiday"
+          ],
+          "reason": "Expected time excludes a closure even when a badge entry exists."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/record",
+          "reason": "The register documents an arrival rather than the school's operating status."
+        }
+      ],
+      "judgment": "Exclude the morning from both time counts under this rule.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "open session"
+        ],
+        "evidence": "The office corrects the closure to Wednesday and confirms Tuesday was open.",
+        "judgment": "Tuesday contributes one attended and one eligible session. Reconcile Wednesday separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "late-diploma",
+      "question": "Can the school include Max in the four-year numerator?",
+      "observations": "Max is in the adjusted cohort. The rule requires a diploma by June 30 of year four. The diploma file is complete but the award date is unreadable.",
+      "proposal": "Max contributes an on-time graduation.",
+      "rival": "Max may have finished after the cutoff.",
+      "inputs": {
+        "include": {
+          "sense": "sense:cohort-graduation/qualifying-credential",
+          "observed": [
+            "diploma"
+          ],
+          "criterion": "diploma",
+          "reason": "The credential is of the kind accepted by this report."
+        },
+        "exclude": {
+          "sense": "sense:cohort-graduation/completion-window",
+          "observed": null,
+          "criterion": [
+            "after June 30"
+          ],
+          "reason": "The award date determines timeliness."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "reason": "Cohort membership has already been verified."
+        }
+      ],
+      "judgment": "Hold the numerator decision open until the date can be read.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "after June 30"
+        ],
+        "evidence": "The registrar confirms the award on July 2.",
+        "judgment": "Exclude this diploma from the four-year numerator and retain Max in the adjusted cohort under this rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "march-move",
+      "question": "Does a March departure qualify as a dropout event here?",
+      "observations": "The exercise requires a term exit and excludes a verified transfer or completion. A March exit is recorded with an acknowledged transfer.",
+      "proposal": "Count a dropout event.",
+      "rival": "The transfer excludes this exit.",
+      "inputs": {
+        "include": {
+          "sense": "sense:school-dropout/dropout-event",
+          "observed": [
+            "term exit"
+          ],
+          "criterion": "term exit",
+          "reason": "The recorded departure falls in the reporting period."
+        },
+        "exclude": {
+          "sense": "sense:school-dropout/exit-destination",
+          "observed": [
+            "verified transfer"
+          ],
+          "criterion": [
+            "verified transfer",
+            "completion"
+          ],
+          "reason": "Continued enrollment is a local exclusion."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/record",
+          "reason": "The receiving school's acknowledgment supplies destination evidence."
+        }
+      ],
+      "judgment": "Exclude the verified transfer from this event count.",
+      "revision": {
+        "check": "include",
+        "field": "observed",
+        "value": [
+          "exit before term"
+        ],
+        "evidence": "A correction places the exit in February, before the reporting term began.",
+        "judgment": "The exit also falls outside the period. Keep the two reasons for exclusion separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "alumni-chair",
+      "question": "Does Pat enter the family succession cohort for the alumni exhibit?",
+      "observations": "The exhibit counts new officeholders who succeeded a relative this year and excludes acting appointments. The record shows succession to Pat's aunt and a permanent appointment.",
+      "proposal": "Pat qualifies for the family succession display.",
+      "rival": "The claimed family connection may be informal.",
+      "inputs": {
+        "include": {
+          "sense": "sense:inheritance-transmission-succession-bequest/succession",
+          "observed": [
+            "assumed office this year"
+          ],
+          "criterion": "assumed office this year",
+          "reason": "The display follows a change of office during the year."
+        },
+        "exclude": {
+          "sense": "sense:descent-kinship-pedigree-genealogy/kinship",
+          "observed": [
+            "aunt",
+            "permanent office"
+          ],
+          "criterion": [
+            "unrelated predecessor",
+            "acting appointment"
+          ],
+          "reason": "The predecessor is a relative and the role is substantive."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cohort-graduation/cohort-entry",
+          "reason": "A specific entry event defines the display cohort."
+        }
+      ],
+      "judgment": "Include Pat in the exhibit under the stated terms.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "unrelated predecessor",
+          "permanent office"
+        ],
+        "evidence": "The archivist confirms the earlier chair was an unrelated person called Aunt as a nickname.",
+        "judgment": "Keep the succession in the office history and remove it from the family display."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

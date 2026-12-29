@@ -1,0 +1,280 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-worker-voice",
+    "title": "Which kind of worker participation does this record establish?",
+    "reader": "A workplace historian coding an archive of agreements, meetings and disputes.",
+    "method": "Name the unit being counted and the time covered. Determine whether the record establishes the relevant relationship or event. Require a link to the person, group or action named in the claim.",
+    "limit": "The cases classify records under supplied conventions. They establish no particular legal entitlement, degree of bargaining power or effect on working conditions.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Record describes",
+        "criterion": "Unit in the claim",
+        "senses": [
+          "sense:collective-bargaining-coverage/agreement-population",
+          "sense:union-density/multiple-affiliations",
+          "sense:work-stoppage/dispute-event",
+          "sense:employee-voice/decision-influence",
+          "sense:cooperation-solidarity-reciprocity-conflict-reconciliation/cooperation"
+        ]
+      },
+      {
+        "id": "link",
+        "operation": "includes",
+        "observed": "Evidence available",
+        "criterion": "Required connection",
+        "senses": [
+          "sense:collective-bargaining-coverage/agreement-extension",
+          "sense:union-density/density-population",
+          "sense:work-stoppage/stoppage-origin",
+          "sense:employee-voice/voice-response",
+          "sense:responsibility-answerability-blame-liability-excuse/answerability"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "gallery-guides",
+      "question": "Do the seasonal guides enter the agreement count?",
+      "observations": "The agreement applies to listed gallery roles. Seasonal guides appear in the employee roster, but the attached scope list covers permanent guides only. The archive counts people in covered roles.",
+      "proposal": "Seasonal guides are covered by the agreement.",
+      "rival": "Their roles fall outside its listed scope.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:collective-bargaining-coverage/agreement-population",
+          "observed": "employees in guide roles",
+          "criterion": "employees in guide roles",
+          "reason": "The headcount concerns employees assigned as guides."
+        },
+        "link": {
+          "sense": "sense:collective-bargaining-coverage/agreement-extension",
+          "observed": [
+            "permanent guides"
+          ],
+          "criterion": "seasonal guides",
+          "reason": "The record must extend to the seasonal roles."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:possession-ownership-property-interest-agreement-contract-exchange-transaction/agreement",
+          "reason": "The agreement's stated terms determine its reach in this example."
+        }
+      ],
+      "judgment": "Exclude the seasonal guides from this instrument's coverage count.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "permanent guides",
+          "seasonal guides"
+        ],
+        "evidence": "A signed addendum effective for the reference month extends the agreement to seasonal guides.",
+        "judgment": "Include the newly covered guides once. Check membership through a different source."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-unions",
+      "question": "Can the factory use the register as its current member count?",
+      "observations": "The survey counts distinct current employees. The file documents current employment for all records and the steward reports a count of people after removing duplicate memberships.",
+      "proposal": "The count fits the person-based measure.",
+      "rival": "It could count affiliations more than once.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:union-density/multiple-affiliations",
+          "observed": "distinct people",
+          "criterion": "distinct people",
+          "reason": "A person may appear on two union rolls."
+        },
+        "link": {
+          "sense": "sense:union-density/density-population",
+          "observed": [
+            "current employment verified"
+          ],
+          "criterion": "current employment verified",
+          "reason": "The numerator must be drawn from the reference workforce."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/target-population",
+          "reason": "The target group is the current factory workforce."
+        }
+      ],
+      "judgment": "Use the deduplicated count under this coverage rule.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "affiliations",
+        "evidence": "The export is the earlier sum of both rolls before overlapping names were reconciled.",
+        "judgment": "Return to a distinct member count. The total of affiliations can overstate density."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "three-depots",
+      "question": "Should the archive group the depot closures into one stoppage?",
+      "observations": "The archive groups linked depots under a single dispute notice. The entries concern a work interruption, but the notice field is missing.",
+      "proposal": "There is one multi-site stoppage.",
+      "rival": "Several events may have been grouped together.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:work-stoppage/dispute-event",
+          "observed": "dispute event",
+          "criterion": "dispute event",
+          "reason": "The unit is the event across sites."
+        },
+        "link": {
+          "sense": "sense:work-stoppage/stoppage-origin",
+          "observed": null,
+          "criterion": "common dispute notice",
+          "reason": "The notice connects the three interruptions to the same initiating action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cooperation-solidarity-reciprocity-conflict-reconciliation/social-conflict",
+          "reason": "A labor dispute supplies the background to the interruption."
+        }
+      ],
+      "judgment": "Leave the number of events open pending the notice record.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "common dispute notice"
+        ],
+        "evidence": "All three depot logs refer to the same notice under the archive rule.",
+        "judgment": "Count a single event and compute the workers and time separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "start-time",
+      "question": "Can the minutes show that the technician's proposal influenced the rota?",
+      "observations": "The record concerns the final start-time decision and includes a request for later hours. It contains a reply declining the request. The archive requires a documented change tied to the proposal.",
+      "proposal": "The proposal changed the rota.",
+      "rival": "The file shows a response without adoption.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:employee-voice/decision-influence",
+          "observed": "rota decision",
+          "criterion": "rota decision",
+          "reason": "The eventual decision is the target of the influence claim."
+        },
+        "link": {
+          "sense": "sense:employee-voice/voice-response",
+          "observed": [
+            "reasoned refusal"
+          ],
+          "criterion": "change attributed to proposal",
+          "reason": "A reply documents consideration without the requested change."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/authority",
+          "reason": "The supervisor holds the power to change the rota."
+        }
+      ],
+      "judgment": "Record a contribution and refusal only.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "draft discussion",
+        "evidence": "The clerk identifies the minutes as a preliminary discussion before the actual rota decision.",
+        "judgment": "The reply remains documented at the draft stage. Locate the final decision before assessing the outcome."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "joint-account",
+      "question": "Has the delegation agreed to explain the group's use of the meeting fund?",
+      "observations": "The charter asks the delegates to report jointly to the membership. Minutes assign the duty to the delegation and name the shared account to be explained.",
+      "proposal": "The delegation owes a joint explanation.",
+      "rival": "The delegates may have agreed only to work together.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:cooperation-solidarity-reciprocity-conflict-reconciliation/cooperation",
+          "observed": "joint delegation",
+          "criterion": "joint delegation",
+          "reason": "The charter assigns the activity to a cooperating group."
+        },
+        "link": {
+          "sense": "sense:responsibility-answerability-blame-liability-excuse/answerability",
+          "observed": [
+            "report to members"
+          ],
+          "criterion": "report to members",
+          "reason": "The report names the audience to whom an account is due."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:employee-voice/representative-voice",
+          "reason": "A collective voice may carry a responsibility back to the represented group."
+        }
+      ],
+      "judgment": "Treat the report as assigned under the recorded charter.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "coordinate purchases"
+        ],
+        "evidence": "The signed version assigns joint purchasing alone. The reporting clause was proposed and omitted.",
+        "judgment": "Cooperation remains documented. This version does not assign the proposed explanation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

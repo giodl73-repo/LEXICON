@@ -1,0 +1,300 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "who-controls-the-work",
+    "title": "Which claim about the design of a job does this evidence support?",
+    "reader": "A team comparing position descriptions with accounts of daily work.",
+    "method": "Name the role, decision or reporting relation under review. Match the observation to that object and require the evidence that separates a formal design from actual practice. Keep the two descriptions when they differ.",
+    "limit": "A description of job design cannot by itself explain a worker's performance or establish the effects of redesign.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Object observed",
+        "criterion": "Object under review",
+        "senses": [
+          "sense:job-analysis/task-inventory",
+          "sense:span-of-control/supervisory-position",
+          "sense:job-rotation/rotation-itinerary",
+          "sense:work-design-autonomy/method-discretion",
+          "sense:disposition-power-designed-function/designed-function"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "covers",
+        "observed": "Evidence on file",
+        "criterion": "Evidence needed for the claim",
+        "senses": [
+          "sense:job-analysis/competency-link",
+          "sense:span-of-control/direct-reporting-line",
+          "sense:job-rotation/assignment-interval",
+          "sense:work-design-autonomy/exercised-discretion",
+          "sense:hazard-exposure-harm-safety/exposure"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "catalog-match",
+      "question": "Can the team justify record matching as a requirement for the catalog post?",
+      "observations": "The post description includes duplicate resolution. The team requires a verified task and an explicit capability link. A supervisor confirms the task and explains how matching distinguishes duplicate records.",
+      "proposal": "The skill is supported as a job requirement.",
+      "rival": "It may merely be a strength of the current worker.",
+      "inputs": {
+        "object": {
+          "sense": "sense:job-analysis/task-inventory",
+          "observed": "catalog post",
+          "criterion": "catalog post",
+          "reason": "The evidence concerns the position being specified."
+        },
+        "basis": {
+          "sense": "sense:job-analysis/competency-link",
+          "observed": [
+            "task verified",
+            "capability link"
+          ],
+          "criterion": [
+            "task verified",
+            "capability link"
+          ],
+          "reason": "The supervisor identifies how the skill is used."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/competency",
+          "reason": "The requirement concerns a capability for carrying out the work."
+        }
+      ],
+      "judgment": "Retain the skill as relevant to this post.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "acquisitions post",
+        "evidence": "The signed interview identifies the work and skill as belonging to another position in acquisitions.",
+        "judgment": "The task link remains useful for acquisitions. The catalog post needs its own evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "fifteen-people",
+      "question": "Can the diagram support a direct span of fifteen for the director?",
+      "observations": "The chart counts three leads and twelve assistants. Only the leads report to the director. The exercise requires immediate lines for all fifteen and occupied posts.",
+      "proposal": "The director has fifteen direct reports.",
+      "rival": "The count includes the leads' reports.",
+      "inputs": {
+        "object": {
+          "sense": "sense:span-of-control/supervisory-position",
+          "observed": "director",
+          "criterion": "director",
+          "reason": "All relationships are being counted from the director's post."
+        },
+        "basis": {
+          "sense": "sense:span-of-control/direct-reporting-line",
+          "observed": [
+            "occupied posts",
+            "three direct lines"
+          ],
+          "criterion": [
+            "occupied posts",
+            "fifteen direct lines"
+          ],
+          "reason": "Reporting through another supervisor is an indirect path."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "reason": "The target is the count of people with a qualifying link."
+        }
+      ],
+      "judgment": "Report three direct relationships under the original chart.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "occupied posts",
+          "fifteen direct lines"
+        ],
+        "evidence": "A later chart for the review date removes the intermediate reporting layer and lists all fifteen as direct reports.",
+        "judgment": "The current span is fifteen under the new chart. Preserve the earlier value with its own date."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "intake-week",
+      "question": "Does the roster establish a rotation for Bea?",
+      "observations": "The exercise requires dated placements at two stations for one worker. The intake and dispatch weeks appear on a sheet headed team totals. No individual assignment is visible.",
+      "proposal": "Bea rotates between stations.",
+      "rival": "The team may have separate permanent assignments.",
+      "inputs": {
+        "object": {
+          "sense": "sense:job-rotation/rotation-itinerary",
+          "observed": "team roster",
+          "criterion": "Bea's roster",
+          "reason": "Rotation follows a person over time."
+        },
+        "basis": {
+          "sense": "sense:job-rotation/assignment-interval",
+          "observed": [
+            "intake week",
+            "dispatch week"
+          ],
+          "criterion": [
+            "intake week",
+            "dispatch week"
+          ],
+          "reason": "Both intervals are named on the sheet."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:coordinated-work/task",
+          "reason": "The two stations involve distinct tasks."
+        }
+      ],
+      "judgment": "A team schedule cannot identify Bea's sequence.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "Bea's roster",
+        "evidence": "The dated individual sheet assigns both listed weeks to Bea.",
+        "judgment": "The schedule shows a planned rotation. Attendance records would establish whether it occurred."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "press-choice",
+      "question": "Can the printer choose the production method in practice?",
+      "observations": "The role grants a choice of press. The audit requires formal authority and two usable options. Only one press is available during the observed shift.",
+      "proposal": "The printer has a practical choice of method.",
+      "rival": "Authority exists without an available alternative.",
+      "inputs": {
+        "object": {
+          "sense": "sense:work-design-autonomy/method-discretion",
+          "observed": "press selection",
+          "criterion": "press selection",
+          "reason": "The decision concerns equipment and method."
+        },
+        "basis": {
+          "sense": "sense:work-design-autonomy/exercised-discretion",
+          "observed": [
+            "formal authority"
+          ],
+          "criterion": [
+            "formal authority",
+            "two usable options"
+          ],
+          "reason": "A single working option leaves no practical choice between presses."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:labor-status-quality/operational-autonomy",
+          "reason": "A broad autonomy label needs checking against actual control."
+        }
+      ],
+      "judgment": "Report formal discretion and a constraint on its use.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "formal authority",
+          "two usable options"
+        ],
+        "evidence": "The dated equipment record confirms the second press was available for that shift as well.",
+        "judgment": "The stated conditions support a practical choice. Which press was used and why remain open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "dusty-desk",
+      "question": "Can the catalog call this an exposure-reduction duty of the sorting desk?",
+      "observations": "The fictional equipment register requires a documented design purpose and an identified route of exposure. The team recorded the dust source and a route to the operator. The desk was designed only for sorting.",
+      "proposal": "The desk was assigned a protective function.",
+      "rival": "The register identifies an exposure without assigning that function.",
+      "inputs": {
+        "object": {
+          "sense": "sense:disposition-power-designed-function/designed-function",
+          "observed": "sorting only",
+          "criterion": "exposure reduction",
+          "reason": "Design intent must include the claimed purpose."
+        },
+        "basis": {
+          "sense": "sense:hazard-exposure-harm-safety/exposure",
+          "observed": [
+            "source",
+            "route"
+          ],
+          "criterion": [
+            "source",
+            "route"
+          ],
+          "reason": "A route of contact distinguishes possible exposure from the mere presence of dust."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:job-analysis/job-purpose",
+          "reason": "A purpose claim needs an explicit link to the assigned work."
+        }
+      ],
+      "judgment": "The exposure entry supplies no design mandate for the desk.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "exposure reduction",
+        "evidence": "The original design statement lists exposure reduction as an intended function alongside sorting.",
+        "judgment": "Record the intended function. The file gives no evidence of effectiveness or actual exposure levels."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

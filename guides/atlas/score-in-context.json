@@ -1,0 +1,281 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "score-in-context",
+    "title": "Which interpretation of the score survives a change of reference?",
+    "reader": "A teacher explaining a score report to a family.",
+    "method": "Copy the proposed interpretation. Identify the basis of comparison and any rule needed to translate a result. Test the reported basis and the supporting information separately before interpreting a number.",
+    "limit": "No conversion or cut follows from the number alone. These checks describe the local report and leave uncertainty about individual performance visible.",
+    "checks": [
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Reported basis",
+        "criterion": "Basis required by the claim",
+        "senses": [
+          "sense:norm-criterion-interpretation/criterion-domain",
+          "sense:score-equating/alternate-forms",
+          "sense:cut-score/cut-location",
+          "sense:percentile-rank/reference-distribution",
+          "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/relational-rank"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "includes",
+        "observed": "Information supplied",
+        "criterion": "Evidence needed for this interpretation",
+        "senses": [
+          "sense:norm-criterion-interpretation/achievement-description",
+          "sense:score-equating/score-conversion",
+          "sense:cut-score/equality-at-cut",
+          "sense:percentile-rank/tie-treatment",
+          "sense:distribution-shape-skewness-tail-outlier-extreme-value/extreme-value"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "new-class",
+      "question": "Does the placement report establish the map skill standard?",
+      "observations": "The program requires a comparison with a performance standard and a skill profile. The table compares the learner with classmates and attaches a complete skill profile.",
+      "proposal": "This is a criterion-based placement decision.",
+      "rival": "The table gives standing among classmates.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:norm-criterion-interpretation/criterion-domain",
+          "observed": "classmates",
+          "criterion": "map standard",
+          "reason": "The reference for placement should be a capability."
+        },
+        "support": {
+          "sense": "sense:norm-criterion-interpretation/achievement-description",
+          "observed": [
+            "skill profile"
+          ],
+          "criterion": "skill profile",
+          "reason": "The attachment supplies evidence about individual skills."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/relational-rank",
+          "reason": "A rank can be read from the comparison with classmates."
+        }
+      ],
+      "judgment": "Keep the profile but describe the displayed placement as relative.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "map standard",
+        "evidence": "A corrected decision table compares the profile directly with the program standard.",
+        "judgment": "A criterion interpretation of placement is supported. Read the comparison result to determine whether the learner met it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blue-form",
+      "question": "May the analyst report this blue form result on the amber scale?",
+      "observations": "A study supports a named pair of forms with a common design. The exercise requires the blue-to-amber table. The file identifies the right pair and supplies the forward table.",
+      "proposal": "The conversion is documented for this direction.",
+      "rival": "The supplied table may work in the reverse direction only.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:score-equating/alternate-forms",
+          "observed": "blue and amber",
+          "criterion": "blue and amber",
+          "reason": "The study must concern these two forms."
+        },
+        "support": {
+          "sense": "sense:score-equating/score-conversion",
+          "observed": [
+            "blue to amber"
+          ],
+          "criterion": "blue to amber",
+          "reason": "The source score is on blue and the destination is amber."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/specification",
+          "reason": "The study identifies the specifications of the forms covered."
+        }
+      ],
+      "judgment": "Use the listed conversion within its documented range.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "amber to blue"
+        ],
+        "evidence": "The appendix headings reveal that only the reverse table was supplied.",
+        "judgment": "The pair still matches. Seek the authorized forward conversion before reporting the result."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "exact-forty",
+      "question": "Does the learner's converted 40 qualify for the workshop?",
+      "observations": "The reported score is 40 on the converted scale. The printed rule says the cut is 40. The edge of the scan containing the equality instruction is missing.",
+      "proposal": "A score of 40 qualifies.",
+      "rival": "The rule might require a score above 40.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:cut-score/cut-location",
+          "observed": "converted scale",
+          "criterion": "converted scale",
+          "reason": "The result and cut share a scale."
+        },
+        "support": {
+          "sense": "sense:cut-score/equality-at-cut",
+          "observed": null,
+          "criterion": "equality qualifies",
+          "reason": "A boundary score needs the equality rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/ordinal-scale-value",
+          "reason": "The decision assigns a category on either side of a cut."
+        }
+      ],
+      "judgment": "Leave this boundary case open pending the complete rule.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "equality qualifies"
+        ],
+        "evidence": "The signed manual includes 40 in the upper category.",
+        "judgment": "Place the learner in the eligible category under this rule. Precision near the cut is a separate issue."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "four-equals",
+      "question": "Can the report place the learner at 70 under the half-tie convention?",
+      "observations": "In the district group of twenty, twelve are below and four tied. The printed calculation counts only lower scores. The district report requires half the ties.",
+      "proposal": "The calculation supports 70 under the district rule.",
+      "rival": "The printed method supports 60.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:percentile-rank/reference-distribution",
+          "observed": "district group",
+          "criterion": "district group",
+          "reason": "The report specifies the twenty reference scores."
+        },
+        "support": {
+          "sense": "sense:percentile-rank/tie-treatment",
+          "observed": [
+            "strictly lower"
+          ],
+          "criterion": "half of ties",
+          "reason": "The treatment of four equal scores changes the numerator by two."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:distribution-shape-skewness-tail-outlier-extreme-value/distribution",
+          "reason": "The scores in the group supply this relative comparison."
+        }
+      ],
+      "judgment": "The printed method gives twelve out of twenty, or 60.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "half of ties"
+        ],
+        "evidence": "The amended method adds two of the four ties to the lower count.",
+        "judgment": "Fourteen out of twenty gives 70 under the specified convention. The raw test score has not changed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tail-of-the-class",
+      "question": "Does first place establish an unusually large lead?",
+      "observations": "A contest defines a large lead as a gap of ten or more points over second place in the final. The final ranking confirms first place and the score sheet reports a gap of two.",
+      "proposal": "The winner has a large lead under the contest rule.",
+      "rival": "The lead is small despite first place.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/relational-rank",
+          "observed": "first in final",
+          "criterion": "first in final",
+          "reason": "The order identifies the pair to compare."
+        },
+        "support": {
+          "sense": "sense:distribution-shape-skewness-tail-outlier-extreme-value/extreme-value",
+          "observed": [
+            "two point gap"
+          ],
+          "criterion": "gap at least ten",
+          "reason": "The maximum needs its neighboring value to establish separation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:percentile-rank/percentile-interpretation",
+          "reason": "Position and distance convey different information about a result."
+        }
+      ],
+      "judgment": "Report first place with a two-point lead.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "gap at least ten"
+        ],
+        "evidence": "A corrected total raises the winning margin to eleven without changing the order.",
+        "judgment": "The large-lead criterion now holds. Nothing in this comparison measures the rest of the distribution."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

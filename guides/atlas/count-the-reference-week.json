@@ -1,0 +1,271 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "count-the-reference-week",
+    "title": "Who belongs in the labor indicator for this period?",
+    "reader": "An analyst reconciling a household survey with a public chart.",
+    "method": "Write the indicator's population, reference week and eligibility rule. Check the required activities or statuses. Then inspect exclusions that can override an apparent match. Keep the denominator beside the reported count.",
+    "limit": "The examples use stated survey conventions. Classification for a statistical measure does not determine legal status, the quality of a job or entitlement to support.",
+    "checks": [
+      {
+        "id": "qualify",
+        "operation": "covers",
+        "observed": "Qualifying features documented",
+        "criterion": "Features required for inclusion",
+        "senses": [
+          "sense:labor-force-participation/labor-force-membership",
+          "sense:unemployment-classification/active-search",
+          "sense:labor-underutilization/time-related-underemployment",
+          "sense:market-competition-production-labor-capital-finance/labor"
+        ]
+      },
+      {
+        "id": "exclude",
+        "operation": "disjoint",
+        "observed": "Other statuses on record",
+        "criterion": "Exclusions under this measure",
+        "senses": [
+          "sense:labor-force-participation/participation-population",
+          "sense:unemployment-classification/employment-screen",
+          "sense:labor-underutilization/overlap-control",
+          "sense:function-impairment-activity-limitation-disability-participation/participation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "town-base",
+      "question": "Should the survey count Eli in both the base and the participating group?",
+      "observations": "Town coverage requires an eligible resident in the reference week and excludes temporary visitors. Eli meets the study's unemployment definition and the form records residence and eligible age.",
+      "proposal": "Include Eli in both counts.",
+      "rival": "Eli may be outside the town population.",
+      "inputs": {
+        "qualify": {
+          "sense": "sense:labor-force-participation/labor-force-membership",
+          "observed": [
+            "eligible age",
+            "resident",
+            "in labor force"
+          ],
+          "criterion": [
+            "eligible age",
+            "resident",
+            "in labor force"
+          ],
+          "reason": "Qualifying unemployment counts toward participation."
+        },
+        "exclude": {
+          "sense": "sense:labor-force-participation/participation-population",
+          "observed": [
+            "ordinary resident"
+          ],
+          "criterion": [
+            "temporary visitor"
+          ],
+          "reason": "The residence rule governs both counts."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/target-population",
+          "reason": "The survey is intended to describe a particular resident population."
+        }
+      ],
+      "judgment": "Include Eli in the population and labor force.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "temporary visitor"
+        ],
+        "evidence": "A coverage audit finds a temporary visitor exception for Eli's otherwise qualifying residence record.",
+        "judgment": "Exclude Eli from both counts for this town. The recorded activity status remains separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "watching-listings",
+      "question": "Does the respondent meet the ordinary search route?",
+      "observations": "The respondent is available, has no qualifying employment or layoff exception and only read advertisements in the four-week search period. The local survey requires active contact.",
+      "proposal": "Include the respondent as unemployed.",
+      "rival": "The ordinary search criterion is missing.",
+      "inputs": {
+        "qualify": {
+          "sense": "sense:unemployment-classification/active-search",
+          "observed": [
+            "available",
+            "read listings"
+          ],
+          "criterion": [
+            "available",
+            "active contact"
+          ],
+          "reason": "Passive reading alone does not meet the stated rule."
+        },
+        "exclude": {
+          "sense": "sense:unemployment-classification/employment-screen",
+          "observed": [
+            "no qualifying job"
+          ],
+          "criterion": [
+            "employed"
+          ],
+          "reason": "The employment screen is clear on this file."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:labor-status-quality/statistical-labor-status",
+          "reason": "The category is assigned under the named survey convention."
+        }
+      ],
+      "judgment": "Leave the respondent outside this route.",
+      "revision": {
+        "check": "qualify",
+        "field": "observed",
+        "value": [
+          "available",
+          "active contact"
+        ],
+        "evidence": "A dated log documents an application sent during the search window.",
+        "judgment": "The ordinary route now qualifies. It says nothing about whether a job offer followed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "extra-shift",
+      "question": "Does the employee enter this broader measure through the hours component?",
+      "observations": "The exercise includes a part-time employee wanting and available for more hours unless the short schedule was voluntary. Kai works part time and wants more hours. Availability is unknown and the schedule was imposed.",
+      "proposal": "Kai meets the hours component.",
+      "rival": "Availability might prevent inclusion.",
+      "inputs": {
+        "qualify": {
+          "sense": "sense:labor-underutilization/time-related-underemployment",
+          "observed": null,
+          "criterion": [
+            "part time",
+            "wants more",
+            "available"
+          ],
+          "reason": "All three properties are needed for the exercise category."
+        },
+        "exclude": {
+          "sense": "sense:labor-underutilization/overlap-control",
+          "observed": [
+            "imposed schedule"
+          ],
+          "criterion": [
+            "voluntary schedule",
+            "already counted"
+          ],
+          "reason": "The exclusions guard the scope and prevent duplicate entries."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/labor",
+          "reason": "The worker is already providing labor in this period."
+        }
+      ],
+      "judgment": "Keep Kai employed and leave the additional component open.",
+      "revision": {
+        "check": "qualify",
+        "field": "observed",
+        "value": [
+          "part time",
+          "wants more",
+          "available"
+        ],
+        "evidence": "The interviewer verifies availability for another shift during the specified week.",
+        "judgment": "Count Kai once in the broader numerator and retain the existing place in its base."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "paid-captioning",
+      "question": "Should the project count a captioner in its paid participation return?",
+      "observations": "The project counts people with a paid assignment who took part this week. A signed assignment and a contribution to the captions are recorded. Duplicate claims and cancellations are excluded.",
+      "proposal": "Include the captioner in paid participation.",
+      "rival": "The contribution may be outside an active assignment.",
+      "inputs": {
+        "qualify": {
+          "sense": "sense:market-competition-production-labor-capital-finance/labor",
+          "observed": [
+            "assignment issued",
+            "work supplied"
+          ],
+          "criterion": [
+            "assignment issued",
+            "work supplied"
+          ],
+          "reason": "The entry identifies labor supplied under an assignment."
+        },
+        "exclude": {
+          "sense": "sense:function-impairment-activity-limitation-disability-participation/participation",
+          "observed": [
+            "active participation"
+          ],
+          "criterion": [
+            "assignment cancelled",
+            "duplicate claim"
+          ],
+          "reason": "The person joined the captioning activity in the reference week."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:labor-force-participation/labor-force-membership",
+          "reason": "Membership depends on the named activity rule for this return."
+        }
+      ],
+      "judgment": "Include the contributor once under this local rule.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "assignment cancelled"
+        ],
+        "evidence": "A cancellation notice predates the week's session. The person still contributed as a volunteer.",
+        "judgment": "The contribution counts as participation in the activity. The cancelled assignment excludes it from the paid return."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

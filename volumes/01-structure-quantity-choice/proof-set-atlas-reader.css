@@ -28,7 +28,9 @@ h3 { margin:23px 0 9px; }
 .contents b,.route b { color:var(--ink); font-weight:550; }
 .contents em { font-size:10pt; font-style:normal; color:var(--dim); text-align:right; }
 strong { text-align:right; }
-.direction { margin-top:22px; }
+.direction { margin-top:22px; display:flex; justify-content:space-between; align-items:center; font-size:10pt; }
+.direction b { background:var(--light); padding:4px 6px; }
+.senses p span { color:var(--accent); font-weight:600; font-size:9pt; display:inline-block; margin-right:5px; }
 .route a { grid-template-columns:8% 1fr 7%; padding:11px 0; }
 .methodtext { margin:18px 0 28px; font-size:12pt; }
 .stop { margin:22px 0 26px; background:var(--light); padding:16px 19px; border-left:3pt solid var(--green); }

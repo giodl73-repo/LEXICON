@@ -1,0 +1,230 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "map-the-promise",
+    "title": "Who can expect what performance on this record?",
+    "reader": "A facilitator reading the terms of an invented exchange.",
+    "method": "Write the particular performance and the person claiming it. Match the person to the relevant promise, right or succession rule. Test for the recorded act that makes this claim available now.",
+    "limit": "These checks assume the supplied exchange rules. Capacity, defenses and competing claims require separate treatment.",
+    "checks": [
+      {
+        "id": "person",
+        "operation": "same",
+        "observed": "Capacity shown in the record",
+        "criterion": "Capacity needed for this claim",
+        "senses": [
+          "sense:contract-formation/manifested-assent",
+          "sense:contractual-condition/dependent-duty",
+          "sense:assignment-delegation/recipient-of-right",
+          "sense:descent-kinship-pedigree-genealogy/kinship"
+        ]
+      },
+      {
+        "id": "act",
+        "operation": "includes",
+        "observed": "Steps documented for the exchange",
+        "criterion": "Step required for this reading",
+        "senses": [
+          "sense:contract-formation/proposed-bargain",
+          "sense:contractual-condition/event-satisfaction",
+          "sense:assignment-delegation/assigned-entitlement",
+          "sense:inheritance-transmission-succession-bequest/succession"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "tent-reply",
+      "question": "Was a tent booked under the society's message rule?",
+      "observations": "The society offers a blue tent. Only an unchanged acceptance by the named group completes a booking. That group replies asking for a larger tent.",
+      "proposal": "The group booked the blue tent.",
+      "rival": "The reply opens another negotiation.",
+      "inputs": {
+        "person": {
+          "sense": "sense:contract-formation/manifested-assent",
+          "observed": "named group",
+          "criterion": "named group",
+          "reason": "The reply comes from the intended recipient."
+        },
+        "act": {
+          "sense": "sense:contract-formation/proposed-bargain",
+          "observed": [
+            "request for larger tent"
+          ],
+          "criterion": "unchanged acceptance",
+          "reason": "The reply addresses different terms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-power",
+          "reason": "The named recipient can complete the deal by the specified act."
+        }
+      ],
+      "judgment": "Leave the booking open. The larger tent remains a proposal.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "unchanged acceptance"
+        ],
+        "evidence": "The complete thread shows an earlier unconditional acceptance of blue followed by a separate inquiry.",
+        "judgment": "Record the original booking. Whether the parties later changed it remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "open-gallery",
+      "question": "Is the gallery owed an extra rehearsal by the studio?",
+      "observations": "The studio promised the gallery an extra session if the hall released a room. The diary records a release and a request by the gallery.",
+      "proposal": "The gallery may call for the extra session.",
+      "rival": "The studio may only have had to inquire about vacancies.",
+      "inputs": {
+        "person": {
+          "sense": "sense:contractual-condition/dependent-duty",
+          "observed": "gallery beneficiary",
+          "criterion": "gallery beneficiary",
+          "reason": "The extra session was promised to this gallery."
+        },
+        "act": {
+          "sense": "sense:contractual-condition/event-satisfaction",
+          "observed": [
+            "room released"
+          ],
+          "criterion": "room released",
+          "reason": "The diary supplies the triggering event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-obligation",
+          "reason": "The studio owes performance when the agreed condition holds."
+        }
+      ],
+      "judgment": "Treat the extra session as due under this agreement.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "release requested"
+        ],
+        "evidence": "The hall corrects the diary. It received a request and kept the room.",
+        "judgment": "The extra session has yet to become due. Check the inquiry promise separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "poster-van",
+      "question": "Can the van operator collect the poster fee?",
+      "observations": "The workshop rule pays only a named recipient of an assigned fee after registration. The van operator holds a delivery delegation. The registration page is unavailable.",
+      "proposal": "The operator may collect the poster fee.",
+      "rival": "The operator has been asked to carry posters.",
+      "inputs": {
+        "person": {
+          "sense": "sense:assignment-delegation/recipient-of-right",
+          "observed": "delivery delegate",
+          "criterion": "recipient of fee right",
+          "reason": "A delivery role alone gives no payment entitlement in this file."
+        },
+        "act": {
+          "sense": "sense:assignment-delegation/assigned-entitlement",
+          "observed": null,
+          "criterion": "fee transfer registered",
+          "reason": "The register controls recognition of this transfer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hohfeldian-incidents-claim-liberty-power-immunity/hohfeld-claim",
+          "reason": "A claim to payment would place another party under a corresponding duty."
+        }
+      ],
+      "judgment": "The delivery instruction supports carrying the posters. It leaves collection unsupported.",
+      "revision": {
+        "check": "person",
+        "field": "observed",
+        "value": "recipient of fee right",
+        "evidence": "A separate signed paper assigns the fee to the operator as well.",
+        "judgment": "The paper establishes the intended payee. Verify registration before authorizing collection."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "costume-chest",
+      "question": "Can the niece claim the chest through the costume club's succession rule?",
+      "observations": "The fictional club passes custody to a recorded relative on a succession vote. The niece is listed in the family register and the vote book records her selection.",
+      "proposal": "The niece can claim club custody.",
+      "rival": "The register might document family ties alone.",
+      "inputs": {
+        "person": {
+          "sense": "sense:descent-kinship-pedigree-genealogy/kinship",
+          "observed": "recorded relative",
+          "criterion": "recorded relative",
+          "reason": "Kinship meets the club's eligibility requirement."
+        },
+        "act": {
+          "sense": "sense:inheritance-transmission-succession-bequest/succession",
+          "observed": [
+            "succession vote"
+          ],
+          "criterion": "succession vote",
+          "reason": "The vote selects the person who takes over the role."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:assignment-delegation/recipient-of-right",
+          "reason": "The recipient of a right can differ from the person transporting the chest."
+        }
+      ],
+      "judgment": "Recognize the new custodian under the charter. Ownership remains with the club.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "nomination"
+        ],
+        "evidence": "The minutes show a nomination awaiting a vote.",
+        "judgment": "Family eligibility remains intact. The change of custodian is pending."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

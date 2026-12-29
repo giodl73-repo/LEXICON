@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query delegated-compliance-frontier
 problem Which authority and obligation concepts are needed to review a delegated compliance approval when traversal permits only one typed join?
-source 90947366d25942531f8ef7431e8477cfc45b339d00dd9ebe81a360a591c9a503 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source aefb2c53d35f27a16c5c87da6ca9bf877b818d2467e2ae24186b4f7fb05ce112 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context synthetic-delegated-compliance-review | jurisdiction=declared-policy-domain,reference-frame=not-applicable
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=4,work=13

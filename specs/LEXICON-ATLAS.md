@@ -1,6 +1,6 @@
 # Lexicon Atlas
 
-**Internal candidate contract · Collection Wave 2**
+**Internal candidate contract · Collection Wave 3**
 
 The public repository is `LEXICON`. The active product is Lexicon. A local
 checkout can still be `repos/knowledge-systems/factorium`. The historical
@@ -15,24 +15,34 @@ different consequences in each setting. The [road trace](../guides/atlas/fixture
 shows exactly which group is missing. In the [revision](../guides/atlas/fixtures/road-safety-revised.lexicon-query)
 the scope of the claim changes. Nobody collected more traffic data.
 
-In the rendered `sim-77` companion, `atlas.html#road-safety` opens that case
+In the rendered `sim-78` companion, `atlas.html#road-safety` opens that case
 directly. Compare readings, switch one input, inspect the unchanged checks,
 and follow a sense to the owning Table. Download either query for replay.
 The [coverage matrix](../guides/atlas/coverage.tsv) indexes the reverse trip.
 A cell names the case and check or a contextual use. A dash means no use.
 
-Select **New in Wave 2** for the 175 new cases. Select a subject to narrow
-the list, then search within that selection. In [a water account](../guides/atlas/close-a-water-account.md#ridge-town),
-fixing the drainage boundary still leaves an unrecorded import. In
-[a power budget](../guides/atlas/stress-a-shared-power-budget.md#library-and-studio),
-a five-kilowatt correction changes the outcome. Follow the recipe to try a
-different service with the same checks.
+Select **New in Wave 3** to browse 225 new cases. Open
+`atlas.html?scope=3#lost-seat`. A portal is running again. What would
+establish that the visitor has a seat? Use **Try the transfer case** to
+ask whether a reply establishes a contract outcome. The same checks
+apply to earlier Tables in a different role. Open `atlas.html?scope=transfer`
+for all 50 transfers. Both examples are in
+[the service guide](../guides/atlas/confirm-service-continuity.md).
 
 The offline `coverage.html` joins all primary placements to the case
-ledger. Its bars show the earlier and added counts against the target for
-each class. A case is counted once across all matching Tables. A concept
-without a worked case can still have a reference entry and specialist
-views. Use **No case yet** to inspect this gap.
+ledger. Select a class or division and filter by collection, use, sense
+or case. Each matching case counts once. **First case in Wave 3** finds
+the 56 earlier concepts that had no case before this edition. **Context only**
+finds 82 concepts with a connection but no comparison. **Has unused senses**
+includes entries that also have a tested sense. Expand a title’s sense
+count to see how its senses are used.
+
+The [sense register](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-SENSES.tsv)
+lists exact case IDs in two columns per sense. The headline role is
+`tested` when at least one check binds that sense, even when the check
+fails or evidence is missing. A sense confined to explanations receives
+`context`. A dash means no cases in that column. A sense with neither
+use receives `unused`. These roles are derived from the guide records.
 
 ## Authority and identity
 
@@ -60,7 +70,7 @@ and digests. It is generated alongside the reading copies.
 
 [collection.json](../guides/atlas/collection.json) uses `lexicon.atlas-collection.v1`.
 Its sections order the guide IDs. Each ID names one adjacent JSON file.
-The Wave 2 build expects exactly 75 guides and 275 cases. Unlisted guide files,
+The Wave 3 build expects exactly 125 guides and 500 cases. Unlisted guide files,
 repeated questions and exact repeats of the observation text fail the build.
 Editorial review also checks for disguised repetitions.
 
@@ -146,11 +156,12 @@ Use a recent Node with the built-in test runner, Rust with the lockfile,
 PowerShell 7 and Pandoc. For the offline browser check, install the locked
 dependencies in `browser/inspector` and its Playwright Chromium. DEWEY is a
 separate project. Adjust the executable path to its local checkout. Keep
-the Git history through `e7a8b4d63681a88bc2624251b8eaf4664b1faed6`. The
-`sim-76` render and Wave 1 check each use a temporary detached checkout
-of that commit under `target/`. They leave the active checkout in place.
-The Wave 2 check reconstructs each old query with its original reference
-digest and verifies it against the archived ledger.
+Git history for `e7a8b4d63681a88bc2624251b8eaf4664b1faed6` (Wave 1) and
+`2f09491ea9254ce6c4e5026c0371beca79450975` (Wave 2). The historical
+`sim-76` and `sim-77` renderers and checkers each use a temporary detached
+checkout of the matching commit under `target/`. They leave the active
+checkout in place. The Wave 3 check reconstructs each earlier query with
+its original reference digest and verifies it against its archived ledger.
 
 ```powershell
 cargo build --locked
@@ -162,21 +173,28 @@ node tools/build_lexicon_collection_crosswalk.js --check
 node tools/check_lexicon_collection_wave_1.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
 ./tools/render_proof_set.ps1 -Edition sim-77
 node tools/check_lexicon_collection_wave_2.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
+./tools/render_proof_set.ps1 -Edition sim-78
+node tools/check_lexicon_collection_wave_3.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
 node tools/check_lexicon_atlas_browser.js
 node tools/render_lexicon_atlas_reader.js --require-clean-source
 ```
 
-The final command requires a clean checkout. It renders a 357-page Reader
+The final command requires a clean checkout. It renders a 636-page Reader
 supplement with linked contents, one sheet per recipe and one sheet per
 worked case. It verifies source pins and case order before printing, checks
 each page's bounds and local destinations, then writes the PDF with its
-own manifest beside the site. The main reference proof uses the separate
+own manifest beside the site. The [page order](../tools/lexicon_atlas_usage.js)
+also gives each Table in the reference its Reader pages. Test pages
+are listed separately from context pages. The main reference proof uses the separate
 `render_book_proof_pdf.ps1` and `check_book_proof_pdf.ps1` checks in the README.
+With both proofs rendered, run `python tools/check_lexicon_atlas_books.py`
+with Poppler on PATH. This checks the actual PDF text and page references
+against the original case bindings.
 
 The Atlas build always writes replay material under `target/lexicon-atlas/`
 and calls `composition-query-check` on each trace. Set `LEXICON_BINARY` for
 a different build of the native checker. Without `--check` the builders also
 refresh their tracked projections. Eight representative native queries are
-retained in `guides/atlas/fixtures/`. The site lives at `target/proof-set-sim-77/`.
+retained in `guides/atlas/fixtures/`. The site lives at `target/proof-set-sim-78/`.
 Review custody and reader validation have their own gates. See the
-[collection result](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-2-RESULT.md).
+[collection result](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-3-RESULT.md).

@@ -6,11 +6,14 @@ const path = require("node:path");
 const { root, loadReference, read } = require("./lexicon_atlas");
 
 const wave = "context/waves/2026-08-21-funded-domain-gap-roadmap";
-const base = wave + "/LEXICON-COLLECTION-WAVE-1-DEWEY";
-const dest = wave + "/LEXICON-COLLECTION-WAVE-2";
-const admissions = JSON.parse(read("reference/lexicon-collection-wave-2-admissions-v1.json"));
+const base = wave + "/LEXICON-COLLECTION-WAVE-2-DEWEY";
+const dest = wave + "/LEXICON-COLLECTION-WAVE-3";
+const admissions = JSON.parse(read("reference/lexicon-collection-wave-3-admissions-v1.json"));
 const snapshot = JSON.parse(read(base + ".meta.json"));
-const { entries, pins } = loadReference();
+const catalog = loadReference();
+const { entries, pins } = catalog;
+const { guides } = require("./build_lexicon_atlas").loadCollection(catalog);
+const usage = require("./lexicon_atlas_usage").atlasUsage(catalog, guides);
 const [fields, ...rows] = read(base + ".tsv").trimEnd().split(/\r?\n/);
 const byPath = new Map([...entries.values()].map(entry => [entry.file, entry]));
 const placements = new Map();
@@ -39,9 +42,9 @@ for (const item of admissions.entries) {
   counts[Number(item.division[0])]++;
 }
 assert.equal(placements.size, entries.size);
-assert.equal(rows.length, 275);
-assert.equal(entries.size, 450);
-assert.deepEqual(counts, [10, 6, 4, 16, 5, 50, 65, 7, 4, 8]);
+assert.equal(rows.length, 450);
+assert.equal(entries.size, 625);
+assert.deepEqual(counts, [12, 32, 0, 93, 24, 3, 11, 0, 0, 0]);
 const additions = ["class\tcount", ...counts.map((n, i) => i + "00\t" + n)];
 const lines = [fields, ...Array.from(entries.keys(), id => placements.get(id))];
 function meta(file, source, count, rules) {
@@ -54,6 +57,19 @@ meta("-ADDITIONS", admissions.contract, admissions.entries.length,
 emit(dest + "-DEWEY.tsv", lines.join("\n") + "\n");
 meta("-DEWEY", "Lexicon v4 reference sha256 " + pins.reference, entries.size,
   "One provisional primary placement per entry. Baseline retained by path plus the collection admissions. Alternate placements, cases and senses are excluded. Independent classification review remains open.");
+// One row per scoped sense, including those without a worked example.
+// Lists of case IDs keep tests and context discoverable independently.
+const matrix = ["dewey_division\tentry_path\tsense_ref\tuse\ttested_cases\tcontext_cases"];
+for (const { id, file, senses } of entries.values()) {
+  const division = placements.get(id).slice(0, 3);
+  for (const ref of senses) {
+    const { tests, context } = usage.senses.get(ref);
+    matrix.push([division, file, ref, usage.use(ref), tests.join(",") || "-", context.join(",") || "-"].join("\t"));
+  }
+}
+assert.equal(matrix.length, catalog.senses.size + 1);
+emit(dest + "-SENSES.tsv", matrix.join("\n") + "\n");
+
 // Give every original commission a visible decision, neighbor and use.
 function renderRegister() {
   const ledger = JSON.parse(read("guides/atlas/ledger.json"));
@@ -63,14 +79,16 @@ function renderRegister() {
     for (const item of guide.cases) {
       for (const id of new Set(item.senses.map(ref => ref.split("/")[0].slice(6)))) {
         if (!cases.has(id)) cases.set(id, []);
-        cases.get(id).push("[" + item.id + "](../../../guides/atlas/" + guide.id + ".md#" + item.id + ")");
+        const role = usage.owners.get(id).links.get(item.id);
+        const label = role.tests.length ? "Test" : "Context";
+        cases.get(id).push(label + " [" + item.id + "](../../../guides/atlas/" + guide.id + ".md#" + item.id + ")");
       }
     }
   }
   const table = [
-    "# Collection Wave 2 admission register", "",
-    "All 175 commissions have a canonical owner at candidate maturity. The first two columns identify the entry and its lookup question. The next two record its boundary with neighboring entries. The final column leads to the worked cases that use its senses.", "",
-    "The primary divisions are editorial crosswalks. The [result review](LEXICON-COLLECTION-WAVE-2-RESULT.md) retains alternate interpretations and the distinction between checks and observed readers.", "",
+    "# Collection Wave 3 admission register", "",
+    "All 175 commissions have a canonical owner at candidate maturity. The first two columns identify the entry and its lookup question. The next two record its boundary with neighboring entries. The final column separates comparisons from context. The [sense register](LEXICON-COLLECTION-WAVE-3-SENSES.tsv) lists every sense and its case IDs, including senses without a case. A dash means no case in that role.", "",
+    "The primary divisions are editorial crosswalks. The [result review](LEXICON-COLLECTION-WAVE-3-RESULT.md) retains alternate interpretations and the distinction between checks and observed readers.", "",
   ];
   let previous;
   for (let i = 0; i < admissions.entries.length; i++) {
@@ -90,7 +108,7 @@ function renderRegister() {
     const neighbors = [...text.matchAll(/\]\(([a-z0-9-]+)\.md\)/g)].map(m => m[1]);
     assert(question && boundary && neighbors.length >= 2 && cases.get(id)?.length, "incomplete register " + id);
     const link = key => "[" + key + "](../../../" + entries.get(key).file + ")";
-    table.push("| C2-" + String(i + 1).padStart(3, "0") + " · " + division + " | [" + entry.title +
+    table.push("| C3-" + String(i + 1).padStart(3, "0") + " · " + division + " | [" + entry.title +
       "](../../../" + entry.file + ") — " + question + " | " + neighbors.map(link).join(", ") +
       " | " + boundary + " | " + cases.get(id).join(", ") + " |");
   }

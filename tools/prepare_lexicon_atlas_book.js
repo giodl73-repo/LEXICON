@@ -4,7 +4,7 @@
 // projection. Links in the latter must work without a checkout or local path.
 const assert = require("node:assert/strict");
 
-function prepareCollectionBook(html, catalog, counts) {
+function prepareCollectionBook(html, catalog, counts, usage, casePages, esc) {
   const split = html.indexOf('<section class="dictionary-book__print-body"');
   const finish = html.indexOf("</main>", split);
   assert(split > 0 && finish > split, "missing print projection");
@@ -49,17 +49,44 @@ function prepareCollectionBook(html, catalog, counts) {
       return `<span class="at-companion">${text}</span>`;
     });
   assert(!/href="(?!#|https?:)/.test(print), "unconverted local path in print projection");
+  // Each Table names a worked question and gives the matching Reader
+  // pages by role. Prefer a direct test to an explanatory mention.
+  const entryByHead = new Map([...heads].map(([id, head]) => [head, id]));
+  const routed = new Set();
+  print = print.replace(/(<article class="dictionary-book__print-table-item"[^>]*>\s*<div class="dictionary-book__content"><h2 id="([^"]+)">[\s\S]*?)(<section class="dictionary-book__print-provenance")/g,
+    (_, table, head, provenance) => {
+      const id = entryByHead.get(head);
+      assert(id && !routed.has(id) && !table.includes("</article>"), "bad Table route " + head);
+      routed.add(id);
+      const links = [...usage.owners.get(id).links];
+      const [example, { question }] = links.find(([, l]) => l.tests.length) || links[0];
+      const list = (role, tested) => {
+        const matches = links.filter(([, l]) => !!l.tests.length === tested);
+        if (!matches.length) return "";
+        const pages = matches.map(([key]) => {
+          assert(casePages.has(key), key);
+          return `<span data-reader-case="${key}">${casePages.get(key)}</span>`;
+        });
+        return `<span><b>${role}</b> ${pages.join(", ")}</span>`;
+      };
+      const card = `<aside class="at-print-case" data-reader-entry="${id}">
+<div>Lexicon Reader · p. ${casePages.get(example)} · ${example}</div>
+<strong>${esc(question)}</strong>
+<div class="at-print-pages">${list("Test", true)}${list("Context", false)}</div></aside>`;
+      return table + card + "\n" + provenance;
+    });
+  assert.equal(routed.size, heads.size, "missing Reader route");
   const letters = [...first].map(([letter, anchor]) => `<a href="#${anchor}">${letter}</a>`).join(" ");
   const route = `<section class="at-print-routes">
 <h2>Find a Table</h2><p class="at-print-letters">${letters}</p>
 <h2>Four ways into the collection</h2><ul>
-<li>${visit("care-waiting-time", "Waiting time and the care clock")} · Which event stops the clock?</li>
-<li>${visit("installation-display", "Collection display and installation")} · Does the visitor meet the same work after a move?</li>
-<li>${visit("narrator-focalization", "Narrator and focalization")} · Who speaks, and who could see the quay?</li>
-<li>${visit("site-occupancy", "Site occupancy and imperfect detection")} · Was a silent survey evidence of absence?</li>
+<li>${visit("voter-turnout", "Voter turnout")} · Whose votes and which population count?</li>
+<li>${visit("french-elision", "French elision")} · Why does the article change before some silent initials?</li>
+<li>${visit("percentile-rank", "Percentile ranks")} · What happens to the students who tie?</li>
+<li>${visit("service-recovery", "Service recovery")} · Did the visitor get the promised seat?</li>
 </ul>
 <p>Links within this proof open a Table or the <a href="#${target("print-pointer-heading")}">pointer index</a>.
-Titles for material outside these pages refer to the companion files.
+Each Table lists pages in the companion <strong>Lexicon Reader</strong>. Test marks a comparison and Context marks a supporting use.
 Open <strong>atlas.html</strong> in the same edition for ${counts.recipes} recipes and ${counts.cases} synthetic worked cases.</p></section>`;
   front = front.replace("</head>", '<link rel="stylesheet" href="assets/atlas.css">\n</head>')
     .replace('<a href="reader.html">Reader</a>', '<a href="reader.html">Reader</a>\n<a href="atlas.html">Atlas</a>')

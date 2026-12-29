@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "what-would-it-cost",
+    "title": "Which cost belongs in this choice?",
+    "reader": "A workshop planner comparing two feasible uses of limited resources.",
+    "method": "Fix the next decision and its alternative. Express the relevant sacrifice in the same units as the ceiling. Check both the basis of the number and whether it stays inside the limit. When the question concerns a strict advantage, preserve ties separately.",
+    "limit": "The ceiling is part of each exercise. Meeting it leaves feasibility, other benefits and the consequences for other people open.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Cost basis reported",
+        "criterion": "Cost basis required",
+        "senses": [
+          "sense:comparative-advantage/unit-sacrifice",
+          "sense:sunk-cost/recoverable-amount",
+          "sense:marginal-cost/output-increment",
+          "sense:choice-alternative-selection/trade-off"
+        ]
+      },
+      {
+        "id": "ceiling",
+        "operation": "at-most",
+        "observed": "Units counted",
+        "criterion": "Highest acceptable count",
+        "senses": [
+          "sense:comparative-advantage/relative-cost-advantage",
+          "sense:sunk-cost/continuation-comparison",
+          "sense:marginal-cost/total-cost-change",
+          "sense:incentive-alignment-externality-moral-hazard-adverse-selection/incentive"
+        ],
+        "unit": "units of sacrifice"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "maps-for-books",
+      "question": "Does Rui have the lower cost of binding a book?",
+      "observations": "Lea forgoes three maps per book. Rui forgoes two. Output changes in whole map units in the exercise, so a strict advantage over three requires at most two.",
+      "proposal": "Rui has the comparative advantage in binding.",
+      "rival": "The two producers may have equal costs.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:comparative-advantage/unit-sacrifice",
+          "observed": "maps per book",
+          "criterion": "maps per book",
+          "reason": "The forgone product is measured in the same units for both people."
+        },
+        "ceiling": {
+          "sense": "sense:comparative-advantage/relative-cost-advantage",
+          "observed": 2,
+          "criterion": 2,
+          "reason": "Rui's sacrifice is below Lea's by one indivisible map."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/opportunity-cost",
+          "reason": "Maps are the best available alternative for each binder in this exercise."
+        }
+      ],
+      "judgment": "Rui has the lower opportunity cost for this output.",
+      "revision": {
+        "check": "ceiling",
+        "field": "observed",
+        "value": 3,
+        "evidence": "A corrected folding trial puts Rui's sacrifice at three maps per book.",
+        "judgment": "The schedules now tie on opportunity cost. Productivity per hour still differs."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "returnable-deposit",
+      "question": "Does holding the workshop cost at most 25 more than cancelling?",
+      "observations": "The club paid 60, would recover 20 by cancelling and must pay 10 more to use the room. Its ceiling is 25. The comparison includes the foregone refund.",
+      "proposal": "Holding the event meets the ceiling.",
+      "rival": "The extra outlay and foregone refund together exceed it.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:sunk-cost/recoverable-amount",
+          "observed": "cost versus cancelling",
+          "criterion": "cost versus cancelling",
+          "reason": "Cancellation makes twenty units recoverable."
+        },
+        "ceiling": {
+          "sense": "sense:sunk-cost/continuation-comparison",
+          "observed": 30,
+          "criterion": 25,
+          "reason": "The additional ten plus the sacrificed twenty gives thirty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "reason": "Cancellation is an available alternative with a stated value."
+        }
+      ],
+      "judgment": "The relative cost exceeds the ceiling by five.",
+      "revision": {
+        "check": "ceiling",
+        "field": "observed",
+        "value": 10,
+        "evidence": "The club discovers the refund deadline has passed. The full booking payment is irrecoverable and the room still costs ten more.",
+        "judgment": "The remaining incremental cost now fits the ceiling. Whether attendance makes the event worthwhile remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "eleventh-print",
+      "question": "Does the eleventh print meet a ceiling of five units of additional cost?",
+      "observations": "The bill rises from 70 to 74 as output rises from ten to eleven. The analyst enters the average for the first ten, seven, in a column intended for the eleventh print.",
+      "proposal": "The entered amount is a qualifying cost for one extra print.",
+      "rival": "The entry uses the wrong basis and exceeds five.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:marginal-cost/output-increment",
+          "observed": "average of first ten",
+          "criterion": "one additional print",
+          "reason": "The decision concerns a specific change of output."
+        },
+        "ceiling": {
+          "sense": "sense:marginal-cost/total-cost-change",
+          "observed": 7,
+          "criterion": 5,
+          "reason": "The number in the column is above the limit."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/production",
+          "reason": "The charged amount must relate to a change in production."
+        }
+      ],
+      "judgment": "The entry fails both checks. The bills themselves imply a four-unit increment.",
+      "revision": {
+        "check": "ceiling",
+        "field": "observed",
+        "value": 4,
+        "evidence": "A clerk changes the number to four but leaves the column explicitly defined as the average of the first ten.",
+        "judgment": "The value passes the numerical test. Correct the inconsistent column definition before using the entry."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "switching-shelter",
+      "question": "Can the club move meetings within its allowance for switching?",
+      "observations": "The alternative hall has the same rent and offers a four-unit moving credit. Moving costs twelve units including the booking change. The cap on net switching cost is nine.",
+      "proposal": "The move fits the allowance.",
+      "rival": "Moving costs may exceed the cap.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:choice-alternative-selection/trade-off",
+          "observed": "net cost of moving",
+          "criterion": "net cost of moving",
+          "reason": "The decision weighs the cost of changing halls against the available credit."
+        },
+        "ceiling": {
+          "sense": "sense:incentive-alignment-externality-moral-hazard-adverse-selection/incentive",
+          "observed": 8,
+          "criterion": 9,
+          "reason": "The four-unit incentive reduces the twelve-unit cost to eight."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sunk-cost/avoidable-commitment",
+          "reason": "Only consequences that differ between the options enter this allowance."
+        }
+      ],
+      "judgment": "The move fits under the stated cap.",
+      "revision": {
+        "check": "ceiling",
+        "field": "observed",
+        "value": 12,
+        "evidence": "The organizer learns the moving credit applies only to a longer contract. The selected term receives no credit.",
+        "judgment": "The same move now exceeds the cap by three. The club can assess a different term separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

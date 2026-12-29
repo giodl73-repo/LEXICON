@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "flag-an-item",
+    "title": "Which items deserve a second look under this screening rule?",
+    "reader": "An item writer reviewing a small fictional assessment.",
+    "method": "State the comparison group and unit. Confirm that the computation uses that group, then compare the relevant count with the local screening threshold. Name the feature that triggered review and one rival explanation.",
+    "limit": "A screen prioritizes inspection. It cannot establish bias, diagnose an individual misconception or justify dropping an item by itself.",
+    "checks": [
+      {
+        "id": "comparison",
+        "operation": "same",
+        "observed": "Population or comparison used",
+        "criterion": "Required comparison",
+        "senses": [
+          "sense:differential-item-functioning/matching-measure",
+          "sense:item-difficulty/item-denominator",
+          "sense:distractor-analysis/distractor-profile",
+          "sense:mathematical-set-collection-membership-relation-function-structure/set-membership"
+        ]
+      },
+      {
+        "id": "trigger",
+        "operation": "at-least",
+        "observed": "Screening count",
+        "criterion": "Minimum to flag",
+        "senses": [
+          "sense:differential-item-functioning/conditional-response-gap",
+          "sense:item-difficulty/omitted-answer",
+          "sense:distractor-analysis/alternative-appeal",
+          "sense:mathematical-relation-solving/root"
+        ],
+        "unit": "observations"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "three-bands",
+      "question": "Should the map item enter the local matched-gap review?",
+      "observations": "Reviewers flag two or more bands meeting a preset gap rule after matching on map skill. Three bands meet it in a report grouped by age alone.",
+      "proposal": "The item triggers this matched review.",
+      "rival": "The count comes from the wrong comparison.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:differential-item-functioning/matching-measure",
+          "observed": "age bands",
+          "criterion": "map skill bands",
+          "reason": "Matching on age need not hold map proficiency comparable."
+        },
+        "trigger": {
+          "sense": "sense:differential-item-functioning/conditional-response-gap",
+          "observed": 3,
+          "criterion": 2,
+          "reason": "Three bands exceed the numeric screen in the available report."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/limitation",
+          "reason": "A limitation of the matching design restricts interpretation of the count."
+        }
+      ],
+      "judgment": "The count clears the threshold but the required comparison is missing.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "map skill bands",
+        "evidence": "The analyst reruns the screen by map skill and again finds three qualifying bands.",
+        "judgment": "Send the item for substantive review. A flag leaves the source of the gap unexplained."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blank-answers",
+      "question": "Should the class review the item for low success?",
+      "observations": "The teacher screens for at least eight noncorrect outcomes among twenty assigned learners, including blanks. The file records three errors and five blanks in the assigned class.",
+      "proposal": "The item's success rate triggers review.",
+      "rival": "The count may fall short once the responses are reconciled.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:item-difficulty/item-denominator",
+          "observed": "assigned class",
+          "criterion": "assigned class",
+          "reason": "All twenty learners enter the denominator."
+        },
+        "trigger": {
+          "sense": "sense:item-difficulty/omitted-answer",
+          "observed": 8,
+          "criterion": 8,
+          "reason": "The rule counts five blanks with three incorrect responses."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "reason": "The counts concern distinct learners for this one item."
+        }
+      ],
+      "judgment": "Flag the item. Twelve of twenty responses count as correct.",
+      "revision": {
+        "check": "trigger",
+        "field": "observed",
+        "value": 7,
+        "evidence": "One apparent blank is a correct response on the back of the sheet.",
+        "judgment": "Thirteen of twenty now count as correct. Seven noncorrect outcomes fall below this screen."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "wrong-ferry",
+      "question": "Should option C receive a wording review?",
+      "observations": "The team flags a distractor chosen by six or more members of the top band. Seven top-band learners chose C according to a preliminary table.",
+      "proposal": "C triggers the team's screen.",
+      "rival": "The concentration may lie outside the top band.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:distractor-analysis/distractor-profile",
+          "observed": "top band",
+          "criterion": "top band",
+          "reason": "The rule targets a specified performance group."
+        },
+        "trigger": {
+          "sense": "sense:distractor-analysis/alternative-appeal",
+          "observed": 7,
+          "criterion": 6,
+          "reason": "The choice count clears the local trigger."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:assurance-assessment-audit-certification/assessment",
+          "reason": "The scoring used to form bands is an assessment of performance elsewhere on the test."
+        }
+      ],
+      "judgment": "Review C and its rivals. The count supplies no explanation of the choices.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "middle band",
+        "evidence": "The header was reversed. The seven responses belong to the middle band.",
+        "judgment": "This count no longer establishes the top-band trigger. Obtain that row before closing the review."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "root-picker",
+      "question": "Does the algebra item meet the review trigger for extra selections?",
+      "observations": "The item asks for all roots from a printed set. Review starts when four learners include a nonroot. The worksheet records four learners who omitted a root instead.",
+      "proposal": "The review of extra selections should open.",
+      "rival": "The sheet is counting omissions.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "observed": "missing member",
+          "criterion": "extra member",
+          "reason": "The direction of the membership error matters."
+        },
+        "trigger": {
+          "sense": "sense:mathematical-relation-solving/root",
+          "observed": 4,
+          "criterion": 4,
+          "reason": "Each comparison uses the set of roots as the answer key."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:differential-item-functioning/item-fairness-review",
+          "reason": "The kind of discrepancy determines what the item writer examines next."
+        }
+      ],
+      "judgment": "The count meets the threshold for a different event. Inspect the original selections.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "extra member",
+        "evidence": "The coder corrects the heading. Each of the four learners selected a value that fails the equation.",
+        "judgment": "Open the review of extra selections. Errors in constructing the equation remain a separate possibility."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}
