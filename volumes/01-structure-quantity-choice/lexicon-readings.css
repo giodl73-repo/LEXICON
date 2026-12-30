@@ -96,7 +96,7 @@ main.lx-reading h2,.lx-prompt h2 {font-size:clamp(1.3rem,2.7vw,1.7rem);margin:1.
 .lx-inbound li {margin:0}
 .lx-windows {margin:.6rem 0;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .lx-windows span {font-size:.9rem;font-weight:600}
-.lx-windows button::first-letter {text-transform:uppercase}
+.lx-limit span {color:var(--lx-fade);font-variant-numeric:tabular-nums}
 .lx-match-note p.lx-full-question {font:italic 1rem/1.4 var(--lx-serif);max-width:70ch;color:CanvasText}
 #search .proof-search__controls label:first-child {grid-column:1/-1}
 @media(max-width:56rem){
@@ -119,3 +119,20 @@ main.lx-reading h2,.lx-prompt h2 {font-size:clamp(1.3rem,2.7vw,1.7rem);margin:1.
   .lx-reading .lx-sources {border-left:0;padding:0}
   .lx-experiment,.lx-shelf {break-inside:avoid}
 }
+/* Scope of a search and the passage selected by the reader. */
+#search .lx-match-note .lx-caution,.lx-extract p.lx-absent {
+  color:var(--lx-rust);font-weight:600;overflow-wrap:anywhere
+}
+#search .lx-match-note .lx-caution {border-left:.2rem solid currentColor;padding:.25rem .8rem}
+.lx-extract p.lx-absent,.lx-evidence {font-size:.88rem;margin:.4rem 0 0}
+.lx-evidence summary {font-weight:650;color:var(--lx-leaf);cursor:pointer}
+.lx-evidence ul {padding:0 0 0 1.4rem;line-height:1.7}
+.lx-evidence li {overflow-wrap:anywhere}
+.lx-prose [id^="lx-passage-"] {scroll-margin-top:4rem}
+.lx-prose [id^="lx-passage-"]:target {
+  background:var(--lx-wash);box-shadow:-.28rem 0 var(--lx-leaf);
+  outline:1px solid var(--lx-edge);border-radius:.1rem;padding:.7rem
+}
+.lx-prose code {font:.87em/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;
+  background:var(--lx-wash);overflow-wrap:anywhere}
+.lx-prose p.lx-block>code {display:block;border:1px solid var(--lx-edge);padding:.85rem}

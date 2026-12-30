@@ -1,0 +1,322 @@
+[
+  {
+    "id": "computing",
+    "title": "Computing and learning",
+    "description": "Trace the work from an input to a decision. Look for hidden state, evidence that leaked into a model, and costs paid at different times.",
+    "readings": [
+      "learning-signals",
+      "validation",
+      "search-and-extraction",
+      "tail-calls",
+      "compiler-and-program",
+      "sorting-costs",
+      "growth-bounds",
+      "memory-and-machines",
+      "processes-and-threads",
+      "type-checks",
+      "decisions-and-certificates"
+    ]
+  },
+  {
+    "id": "scholarship",
+    "title": "Writing and research",
+    "description": "Work out what a scholarly document promises, what supports the claim, and which version a reader can recover.",
+    "readings": [
+      "paper-parts",
+      "citation-lists",
+      "manuscript-thesis",
+      "software-citation",
+      "research-progress",
+      "article-versions",
+      "review-decision",
+      "credit-and-authorship",
+      "doctorate-milestones",
+      "publication-venues"
+    ]
+  },
+  {
+    "id": "reasoning",
+    "title": "Knowledge and reasoning",
+    "description": "Ask what follows from a premise, which evidence bears on a claim and how the answer changes under intervention.",
+    "readings": [
+      "belief-and-warrant",
+      "information-and-signals",
+      "implication-and-cause",
+      "prediction-and-intervention",
+      "independent-trials",
+      "invented-or-discovered",
+      "valid-and-sound",
+      "diagnosing-a-fallacy",
+      "free-will",
+      "ethical-reasons",
+      "experience-and-reason"
+    ]
+  },
+  {
+    "id": "attention",
+    "title": "Memory and choice",
+    "description": "Distinguish retaining something from using it. Test how the task and the timing of a measurement change the interpretation.",
+    "readings": [
+      "visual-memory",
+      "choice-overload",
+      "writing-to-remember",
+      "incubation",
+      "conditioning",
+      "perceiving-a-signal",
+      "remembering-and-doing",
+      "brain-inference"
+    ]
+  },
+  {
+    "id": "faith",
+    "title": "Christian institutions and symbols",
+    "description": "Separate the membership of a community from an office, a symbol, a calendar or a doctrinal claim.",
+    "readings": [
+      "protestant-and-evangelical",
+      "parish-responsibility",
+      "christian-flag",
+      "sabbath-and-sunday",
+      "trinitarian-reading",
+      "bible-and-canon",
+      "incarnation-and-trinity",
+      "eucharistic-language"
+    ]
+  },
+  {
+    "id": "buddhism",
+    "title": "Buddhist thought and practice",
+    "description": "Compare interpretations within named traditions. Ask what is being practiced, what is being asserted and what remains open.",
+    "readings": [
+      "two-truths",
+      "attention-in-practice",
+      "not-self",
+      "rebirth-and-practice",
+      "four-truths",
+      "calm-and-insight",
+      "karma-and-result",
+      "nibbana"
+    ]
+  },
+  {
+    "id": "economy",
+    "title": "Work, prices and production",
+    "description": "Track who participates, what gets counted and what must happen for a benefit to travel from one person to another.",
+    "readings": [
+      "labor-margins",
+      "prices-and-money",
+      "tax-incidence",
+      "production-boundary",
+      "displaced-work",
+      "demand-and-price",
+      "value-at-the-margin",
+      "comparative-advantage",
+      "deposit-money",
+      "strategic-choice"
+    ]
+  },
+  {
+    "id": "politics",
+    "title": "Representation and public opinion",
+    "description": "Separate a count of ballots from the power to govern, and a visible opinion from a measure of the public.",
+    "readings": [
+      "ballots-and-turnout",
+      "governing-parties",
+      "political-directions",
+      "opinion-and-networks",
+      "policy-opposition",
+      "electors",
+      "seats-and-votes",
+      "government-and-parliament",
+      "dividing-power"
+    ]
+  },
+  {
+    "id": "usage",
+    "title": "Language on the page",
+    "description": "Choose a term, mark or editorial convention by the job it needs to do for a reader.",
+    "readings": [
+      "complex-and-complicated",
+      "graphs-charts-plots",
+      "transposed-letters",
+      "dashes",
+      "quotation-editing",
+      "less-and-fewer",
+      "relative-clauses",
+      "singular-they",
+      "apostrophes"
+    ]
+  },
+  {
+    "id": "linguistics",
+    "title": "Speech and language",
+    "description": "Move from a sound to a system of contrasts, and from the written record to the evidence it can support.",
+    "readings": [
+      "syntax-and-grammar",
+      "speech-and-transcription",
+      "grammatical-case",
+      "thorn-and-eth",
+      "dialect-and-language",
+      "family-and-borrowing",
+      "roots-and-affixes",
+      "speech-articulation",
+      "meaning-and-inference"
+    ]
+  },
+  {
+    "id": "statistics",
+    "title": "Statistical evidence",
+    "description": "Pin down what was fixed and what could vary, then check what the resulting number can say.",
+    "readings": [
+      "probability-likelihood",
+      "sampling-and-tests",
+      "principal-components",
+      "spread-and-error",
+      "regression-and-correlation",
+      "odds-and-regression",
+      "updating-evidence",
+      "network-training"
+    ]
+  },
+  {
+    "id": "physics",
+    "title": "Motion, light and heat",
+    "description": "Identify a reference frame, a boundary and an observation that distinguishes the competing explanations.",
+    "readings": [
+      "describing-motion",
+      "collision-accounts",
+      "fields-in-space",
+      "mirror-axes",
+      "coffee-and-heat",
+      "mass-and-weight",
+      "turning-at-speed",
+      "charge-and-voltage",
+      "light-at-a-boundary",
+      "quantum-spread"
+    ]
+  },
+  {
+    "id": "engineering",
+    "title": "Engineering decisions",
+    "description": "Connect a material or signal to its job. Consider how the result would change with the load, setting or receiver.",
+    "readings": [
+      "power-factor",
+      "foundation-loads",
+      "window-materials",
+      "television-snow",
+      "pressure-and-stress",
+      "stiffness-and-strength",
+      "pipe-flow",
+      "feedback-control",
+      "moving-heat"
+    ]
+  },
+  {
+    "id": "kitchen",
+    "title": "Cooking and ingredients",
+    "description": "Follow an ingredient into the dish. Sort culinary names, changes in flavor and the conditions behind a technique.",
+    "readings": [
+      "fruit-and-vegetables",
+      "leavening",
+      "neutral-oil",
+      "seasoning-pasta",
+      "onion-tears",
+      "flour-and-protein",
+      "emulsion",
+      "browning",
+      "cake-fat"
+    ]
+  },
+  {
+    "id": "music",
+    "title": "Musical structure",
+    "description": "Test how a pulse, a group of beats or a set of pitches changes what a listener hears or a performer can play.",
+    "readings": [
+      "meter-and-tempo",
+      "offbeat",
+      "consonance",
+      "transposition",
+      "root-and-bass",
+      "pitch-and-spelling",
+      "minor-and-major",
+      "timbre"
+    ]
+  },
+  {
+    "id": "photography",
+    "title": "Reading a photograph",
+    "description": "Use evidence in the frame to diagnose focus, movement, exposure and the limits of an edit.",
+    "readings": [
+      "diagnosing-blur",
+      "lens-choices",
+      "exposure-controls",
+      "histograms-and-raw",
+      "sensor-crop",
+      "depth-and-bokeh",
+      "pixels-and-print",
+      "white-balance"
+    ]
+  },
+  {
+    "id": "writing",
+    "title": "Authorship and publication",
+    "description": "Identify the voice behind a sentence, the object named by an identifier and the work an opening line must do.",
+    "readings": [
+      "person-and-access",
+      "serial-and-book",
+      "character-error",
+      "opening-a-letter",
+      "scene-and-summary",
+      "protagonist-and-opposition",
+      "story-and-plot",
+      "source-voices"
+    ]
+  },
+  {
+    "id": "literature",
+    "title": "Literary interpretation",
+    "description": "Compare the workings of a story with the evidence for a claim about its maker, its genre or its reception.",
+    "readings": [
+      "tales-and-lessons",
+      "act-structure",
+      "byronic-hero",
+      "intention-and-evidence",
+      "orwell-date",
+      "metaphor-and-simile",
+      "forms-of-irony",
+      "motif-and-theme",
+      "forms-of-verse"
+    ]
+  },
+  {
+    "id": "history",
+    "title": "Historical evidence",
+    "description": "Separate a label from a period, a source from an inference and a motive from a constraint.",
+    "readings": [
+      "middle-ages",
+      "historical-practice",
+      "roman-filiation",
+      "pronouncing-names",
+      "eastern-front",
+      "sources-and-questions",
+      "calendar-conventions",
+      "early-writing",
+      "july-crisis"
+    ]
+  },
+  {
+    "id": "mapping",
+    "title": "Maps and coordinates",
+    "description": "Follow a point from a reference system through a software interface to a map. Check where precision and accuracy part ways.",
+    "readings": [
+      "datum-and-projection",
+      "layer-and-data",
+      "coordinate-order",
+      "position-error",
+      "vector-and-raster",
+      "geography-and-geometry",
+      "shapefile-parts",
+      "joins-by-location",
+      "assign-and-transform"
+    ]
+  }
+]

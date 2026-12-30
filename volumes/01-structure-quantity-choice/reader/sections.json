@@ -14,7 +14,13 @@
       "memory-and-machines",
       "processes-and-threads",
       "type-checks",
-      "decisions-and-certificates"
+      "decisions-and-certificates",
+      "operator-notation",
+      "hardware-boundaries",
+      "two-guarantees",
+      "deciding-instances",
+      "loop-proof",
+      "shortest-route"
     ]
   },
   {
@@ -31,7 +37,14 @@
       "review-decision",
       "credit-and-authorship",
       "doctorate-milestones",
-      "publication-venues"
+      "publication-venues",
+      "chapter-and-article",
+      "graduate-appointments",
+      "exam-permissions",
+      "spoken-and-shared",
+      "publishing-algorithms",
+      "results-discussion",
+      "advisor-mentor"
     ]
   },
   {
@@ -49,7 +62,13 @@
       "diagnosing-a-fallacy",
       "free-will",
       "ethical-reasons",
-      "experience-and-reason"
+      "experience-and-reason",
+      "identity-and-elimination",
+      "thinking-and-contingency",
+      "conceptions-of-god",
+      "observer-selection",
+      "atheism-and-argument",
+      "tautology-and-definition"
     ]
   },
   {
@@ -64,7 +83,13 @@
       "conditioning",
       "perceiving-a-signal",
       "remembering-and-doing",
-      "brain-inference"
+      "brain-inference",
+      "depth-from-two-eyes",
+      "apparent-movement",
+      "seeing-again",
+      "returning-to-a-task",
+      "mathematics-and-wellbeing",
+      "study-schedule"
     ]
   },
   {
@@ -79,7 +104,14 @@
       "trinitarian-reading",
       "bible-and-canon",
       "incarnation-and-trinity",
-      "eucharistic-language"
+      "eucharistic-language",
+      "love-and-desire",
+      "christological-labels",
+      "divine-language",
+      "years-before-the-flood",
+      "atonement",
+      "baptism-and-profession",
+      "justification"
     ]
   },
   {
@@ -94,7 +126,13 @@
       "four-truths",
       "calm-and-insight",
       "karma-and-result",
-      "nibbana"
+      "nibbana",
+      "contemplation-and-thought",
+      "awakened-titles",
+      "rahula-and-the-bond",
+      "source-languages",
+      "just-sitting",
+      "sangha"
     ]
   },
   {
@@ -111,7 +149,14 @@
       "value-at-the-margin",
       "comparative-advantage",
       "deposit-money",
-      "strategic-choice"
+      "strategic-choice",
+      "banks-and-leverage",
+      "public-debt",
+      "no-free-lunch",
+      "retirement-and-population",
+      "economics-in-2021",
+      "real-exchange-rates",
+      "price-and-revenue"
     ]
   },
   {
@@ -127,7 +172,14 @@
       "electors",
       "seats-and-votes",
       "government-and-parliament",
-      "dividing-power"
+      "dividing-power",
+      "communist-traditions",
+      "government-by-lot",
+      "sticker-candidate",
+      "privacy-and-public-opinion",
+      "containment-and-interests",
+      "constitutions-and-conventions",
+      "poll-and-vote"
     ]
   },
   {
@@ -143,7 +195,14 @@
       "less-and-fewer",
       "relative-clauses",
       "singular-they",
-      "apostrophes"
+      "apostrophes",
+      "sardonic-or-sarcastic",
+      "one-move",
+      "using-resources",
+      "number-after-zero",
+      "adjective-endings",
+      "dates-on-the-page",
+      "joining-clauses"
     ]
   },
   {
@@ -159,7 +218,14 @@
       "family-and-borrowing",
       "roots-and-affixes",
       "speech-articulation",
-      "meaning-and-inference"
+      "meaning-and-inference",
+      "three-word-relations",
+      "parts-and-names",
+      "pronoun-patterns",
+      "h-in-english",
+      "scripts-and-sound",
+      "description-and-advice",
+      "case-in-context"
     ]
   },
   {
@@ -174,7 +240,14 @@
       "regression-and-correlation",
       "odds-and-regression",
       "updating-evidence",
-      "network-training"
+      "network-training",
+      "filtering",
+      "chance-and-count",
+      "deviance-in-trees",
+      "sparse-coefficients",
+      "effects-without-correlation",
+      "test-errors",
+      "repeated-means"
     ]
   },
   {
@@ -191,7 +264,13 @@
       "turning-at-speed",
       "charge-and-voltage",
       "light-at-a-boundary",
-      "quantum-spread"
+      "quantum-spread",
+      "time-from-rotation",
+      "state-and-representation",
+      "qcd-scale",
+      "wet-surfaces",
+      "colored-flames",
+      "blue-sky"
     ]
   },
   {
@@ -207,7 +286,13 @@
       "stiffness-and-strength",
       "pipe-flow",
       "feedback-control",
-      "moving-heat"
+      "moving-heat",
+      "tool-steel",
+      "drawings-for-production",
+      "turning-a-turbine",
+      "reynolds-length",
+      "fuel-on-descent",
+      "controller-terms"
     ]
   },
   {
@@ -223,7 +308,13 @@
       "flour-and-protein",
       "emulsion",
       "browning",
-      "cake-fat"
+      "cake-fat",
+      "layered-shells",
+      "pot-and-stew",
+      "cream-soups",
+      "scallion-cut",
+      "resting-flavor",
+      "garlic-cuts"
     ]
   },
   {
@@ -238,7 +329,14 @@
       "root-and-bass",
       "pitch-and-spelling",
       "minor-and-major",
-      "timbre"
+      "timbre",
+      "bow-rosin",
+      "ionian",
+      "staff-ruling",
+      "bow-length",
+      "seated-flute",
+      "triplets",
+      "key-labels"
     ]
   },
   {
@@ -253,7 +351,13 @@
       "sensor-crop",
       "depth-and-bokeh",
       "pixels-and-print",
-      "white-balance"
+      "white-balance",
+      "png-and-raw",
+      "film-to-file",
+      "kicker",
+      "panorama-tools",
+      "zoom-and-focus",
+      "zoom-aperture"
     ]
   },
   {
@@ -268,7 +372,13 @@
       "scene-and-summary",
       "protagonist-and-opposition",
       "story-and-plot",
-      "source-voices"
+      "source-voices",
+      "interruptions",
+      "detail-or-filler",
+      "third-person-thought",
+      "ebook-copies",
+      "writing-games",
+      "suspense-and-irony"
     ]
   },
   {
@@ -284,7 +394,13 @@
       "metaphor-and-simile",
       "forms-of-irony",
       "motif-and-theme",
-      "forms-of-verse"
+      "forms-of-verse",
+      "limits-of-third-person",
+      "cheese",
+      "starry-pole",
+      "zweig-imprint",
+      "eighty-days",
+      "reply-poem"
     ]
   },
   {
@@ -300,7 +416,13 @@
       "sources-and-questions",
       "calendar-conventions",
       "early-writing",
-      "july-crisis"
+      "july-crisis",
+      "battle-sizes",
+      "papyrus-and-clay",
+      "cliodynamics",
+      "outlet-history",
+      "soyuz-eleven",
+      "cuneiform"
     ]
   },
   {
@@ -316,7 +438,13 @@
       "geography-and-geometry",
       "shapefile-parts",
       "joins-by-location",
-      "assign-and-transform"
+      "assign-and-transform",
+      "transit-trip",
+      "spatial-overlap",
+      "mac-command-line",
+      "island-centroids",
+      "no-intersection",
+      "nearby-features"
     ]
   }
 ]

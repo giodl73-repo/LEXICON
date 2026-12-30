@@ -13,11 +13,22 @@ const write = (f,s)=>fs.writeFileSync(f,s,"utf8");
 const digest = f=>createHash("sha256").update(fs.readFileSync(f)).digest("hex");
 const esc = x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const dir = path.join(root,volume);
-const shelves = JSON.parse(read(path.join(dir,"sections.json")));
+// sim-80 keeps its original order, sources, CSS and search API. Only the
+// inventory and assets differ. The Markdown is shared across editions.
+const edition = require.main===module && process.argv[4] || "sim-81";
+assert(["sim-80","sim-81"].includes(edition),"Unknown Reader edition");
+const legacy = edition==="sim-80";
+const inventory = legacy ? path.posix.dirname(volume)+"/editions/sim-80/sections.json" : volume+"/sections.json";
+const shelves = JSON.parse(read(path.join(root,inventory)));
 const ledger = JSON.parse(read(path.join(root,"guides/atlas/ledger.json")));
 const cases = new Map(ledger.guides.flatMap(g=>g.cases.map(c=>[c.id, {...c, guide:g.id}])));
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const para = a=>a.map(t=>'<p>'+esc(t)+'</p>').join("\n");
+function inline(t) {
+  const pieces=t.split("\x60");
+  assert(pieces.length%2===1,"Unclosed code span");
+  return pieces.map((p,i)=>i%2?"<code>"+esc(p)+"</code>":esc(p)).join("");
+}
+const prose=t=>t.replace(/\x60/g,"");
 
 function split(s,marker,where) {
   const parts=s.split(marker);
@@ -74,13 +85,13 @@ function parse(source,raw,books) {
 function collect(records) {
   const books=new Map(records.map(r=>[r.path,r]));
   const all=[];
-  const manifest=[{path:volume+"/sections.json",sha256:digest(path.join(dir,"sections.json"))}];
+  const manifest=[{path:inventory,sha256:digest(path.join(root,inventory))}];
   const seen=new Set();
   const ids=new Set();
   for (const section of shelves) {
     assert(slug.test(section.id) && !seen.has(section.id) && section.title && section.description);
     seen.add(section.id);
-    assert.deepEqual(fs.readdirSync(path.join(dir,section.id)).filter(f=>f.endsWith(".md")).sort(),
+    if (!legacy) assert.deepEqual(fs.readdirSync(path.join(dir,section.id)).filter(f=>f.endsWith(".md")).sort(),
                      section.readings.map(id=>id+".md").sort(),section.id+" inventory");
     for (const id of section.readings) {
       assert(slug.test(id) && !ids.has(id),id);
@@ -93,18 +104,18 @@ function collect(records) {
   }
   assert(all.length && new Set(all.map(n=>n.title)).size===all.length,"unique readings");
   const otherDirs=fs.readdirSync(dir,{withFileTypes:true}).filter(d=>d.isDirectory()&&!seen.has(d.name));
-  assert(!otherDirs.length,"unregistered reading sections");
+  if (!legacy) assert(!otherDirs.length,"unregistered reading sections");
   return {all,manifest};
 }
 
 function toRecord(note) {
   const headings=note.sections.map(s=>s.label);
-  const passages=[note.summary,...note.sections.flatMap(s=>s.paragraphs)];
+  const passages=[note.summary,...note.sections.flatMap(s=>s.paragraphs)].map(prose);
   const text=[note.title,note.summary,...note.sections.flatMap(s=>[s.label,...s.paragraphs]),note.question,note.reason].join(" ");
   const related=[...note.tables.slice(0,1).map(t=>({title:"Table · "+t.title,href:t.href})),
     ...note.examples.slice(0,1).map(e=>({title:"Try a case",href:e.href}))];
   return {title:note.title,path:note.source,kind:"reader",domain:note.section.id,
-    recordClass:"reader-record",maturity:"candidate",summary:note.summary,text,headings,passages,
+    recordClass:"reader-record",maturity:"candidate",summary:prose(note.summary),text:prose(text),headings,passages,
     anchor:"read-"+note.id,href:note.href,familyKey:note.source,familyKind:"reader",
     familyTitle:note.title,familyHref:note.href,related};
 }
@@ -167,9 +178,26 @@ function page(title,content,prefix) {
 </body></html>\n`;
 }
 
+function sameSense(note,neighbors) {
+  // A cross-reference here must identify the same Table AND the same named sense.
+  const rows=neighbors.filter(n=>n!==note).map(n=>{
+    const common=n.tables.filter(t=>note.tables.some(a=>a.href===t.href));
+    return {n,common};
+  }).filter(r=>r.common.length).sort((a,b)=>b.common.length-a.common.length ||
+      a.n.id.localeCompare(b.n.id,"en")).slice(0,2);
+  if (!rows.length) return "";
+  return '<h2>Same sense, another example</h2><ul>'+rows.map(({n,common})=>
+    "<li>"+a(n.id+".html",n.title)+"<small>"+esc(common[0].sense.replaceAll("-"," "))+
+    "</small></li>").join("")+"</ul>";
+}
+
 function article(note,all,index) {
   const perShelf=all.filter(n=>n.section===note.section);
   const local=perShelf.indexOf(note);
+  let ordinal=0;
+  const target=()=>legacy?"":' id="lx-passage-'+(++ordinal)+'" tabindex="-1"';
+  const para=rows=>rows.map(t=>'<p'+(/^\x60[^\x60]+\x60$/.test(t)?' class="lx-block"':'')+
+    target()+'>'+inline(t)+'</p>').join("\n");
   const previous=all[index-1],next=all[index+1];
   const side=note.tables.map(t=>`<li>${a("../"+t.href,t.title)}<small>${esc(t.sense.replaceAll("-"," "))}</small></li>`).join("");
   const casesSection=note.examples.length?`<h2>Open a worked case</h2>
@@ -182,7 +210,7 @@ function article(note,all,index) {
   <div class="lx-prose">
     <p class="lx-cap">Lexicon Reader</p>
     <h1>${esc(note.title)}</h1>
-    <p class="lx-lead">${esc(note.summary)}</p>
+    <p class="lx-lead"${target()}>${inline(note.summary)}</p>
     ${note.sections.map(s=>"<h2>"+esc(s.label)+"</h2>\n"+para(s.paragraphs)).join("\n")}
     <section class="lx-experiment" aria-label="Self check">
       <h2>Change one thing</h2>
@@ -192,7 +220,7 @@ function article(note,all,index) {
   </div>
   <aside class="lx-sources">
     <h2>Follow the Tables</h2><ul>${side}</ul>
-    ${casesSection}
+    ${casesSection}${legacy?"":sameSense(note,perShelf)}
     <h2>Sources</h2>
     <ol>${note.sources.map(s=>"<li>"+a(s.url,s.label)+"</li>").join("")}</ol>
     <p class="lx-small">Source links open online. This reading applies the linked senses to a bounded example. The worked exercise is editorial.</p>
@@ -308,4 +336,4 @@ if (require.main===module) {
   assert(output && proof,"Usage: node tools/render_lexicon_readings.js <site> <proof file>");
   console.log(JSON.stringify(render(path.resolve(output),path.resolve(proof))));
 }
-module.exports={senseIndex,parse,collect,publication,toRecord,article,contents,render};
+module.exports={senseIndex,parse,collect,publication,toRecord,article,contents,render,inline,sameSense};

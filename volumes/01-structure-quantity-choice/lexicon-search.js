@@ -28,11 +28,21 @@
   function analyze(text) {
     const all = words(text);
     const plain = all.filter(t=>!STOP.has(t));
-    const subjects = plain.filter(t=>!REQUEST.has(t));
+    // "Mean" is often a noun. Drop it as a request only when the
+    // surrounding words actually form a question about meaning.
+    const askMeaning=/\b(?:what|whats|how) (?:do|did|does|would|could|can)\b.*\bmean(?:s)?(?: by\b.*)?$/.test(all.join(" "));
+    const subjects = plain.filter(t=>t==="mean" ? !askMeaning : !REQUEST.has(t));
     const tokens = subjects.length ? subjects : plain.length ? plain : all;
     const original = new Map();
     for (const t of tokens) if (!original.has(stem(t))) original.set(stem(t), t);
-    return {phrase:all.join(" "), original, terms:[...original.keys()]};
+    const labels=new Map();
+    const raw=String(text || "").replace(/['’]s\b/giu,"").replace(/['’]/gu,"");
+    for(const word of raw.match(/[\p{L}\p{M}\p{N}]+/gu) || []){
+      const key=stem(normalize(word));
+      if (original.has(key) && !labels.has(key)) labels.set(key,word);
+    }
+    for(const [key,word] of original) if(!labels.has(key)) labels.set(key,word);
+    return {phrase:all.join(" "), original, labels, terms:[...original.keys()]};
   }
 
   function indexFor(records) {
@@ -98,7 +108,7 @@
     function hit(i) {
       let h = candidates.get(i);
       if (!h) {
-        h = {i, r:docs[i].r, matched:[], score:0, prominent:0};
+        h = {i, r:docs[i].r, matched:[], front:[], score:0, prominent:0};
         candidates.set(i,h);
       }
       return h;
@@ -120,7 +130,7 @@
           (p.flags&8 ? 0.9 : 0);
         h.score += weight * (prominent + 2.2 * tf / (tf + 1.2));
         h.matched.push(term);
-        if (p.flags) h.prominent++;
+        if (p.flags) { h.prominent++; h.front.push(term); }
       }
     }
 
@@ -147,6 +157,15 @@
       // A short lookup is more likely to be the subject of a page when its
       // title and opening words both name the concept, in the same order.
       if (together && (" "+doc.topic+" ").includes(" "+ordered+" ")) h.score+=9;
+      // A short definition at the start is a stronger signal than the
+      // beginning of a longer compound noun. Keep unqualified senses visible.
+      if (together && spec.terms.length===1) {
+        const lead=doc.lead.split(" ",4);
+        if (/^(?:a|an|the)$/.test(lead[0])) lead.shift();
+        if (lead.length>1 && stem(lead[0])===ordered &&
+            /^(?:is|are|has|have|means|refers|names|marks|measures|describes|denotes|identifies|expresses)$/.test(lead[1]))
+          h.score+=6;
+      }
       if (together && spec.terms.length<=2) h.score+=12;
       else if ((" "+doc.title+" ").includes(phrase)) h.score += 16;
       else if ((" "+doc.lead+" ").includes(phrase)) h.score += 5;
@@ -188,8 +207,9 @@
     const consider=(text,n,to)=>{
       if (n>score) { best=text;score=n;route=to || null; }
     };
+    const reader=record.recordClass==="reader-record";
+    if (!reader && !record.caseIds) consider(best,overlap(best));
     if (record.senses) {
-      consider(best,overlap(best));
       for (const [key,explanation] of record.senses) {
         const label=key.replace(/-/g," ");
         const count=overlap(label+" "+explanation);
@@ -201,10 +221,54 @@
     for (const [i,text] of (record.passages || []).entries()) {
       const n=overlap(text);
       const id=record.caseIds && record.caseIds[i];
-      consider(text,n + (id && words(text).join(" ")===spec.phrase ? 10 : 0),
-        id ? {title:"Open this case",href:"atlas.html#"+id} : null);
+      const target=id ? {title:"Open this case",href:"atlas.html#"+id} :
+        reader ? {title:"Read this passage",href:record.href+"#lx-passage-"+(i+1)} : null;
+      consider(text,n + (id && words(text).join(" ")===spec.phrase ? 10 : 0),target);
+    }
+    // A view or a large Table may mention the subject only in running text.
+    // Quote a bounded piece of its index, with omissions marked explicitly.
+    if (!reader && !record.caseIds && score<wanted.size && record.text) {
+      const chunks=record.text.split(/\s+/u);
+      const width=44;
+      const matched=[];
+      for(let i=0;i<chunks.length;i++){
+        const terms=words(chunks[i]).map(stem).filter(t=>wanted.has(t));
+        if(terms.length) matched.push([i,terms]);
+      }
+      for(let i=0;i<matched.length && score<wanted.size;i++){
+        const at=matched[i][0];
+        const left=Math.max(0,Math.min(at-8,chunks.length-width));
+        const right=Math.min(chunks.length,left+width);
+        const n=overlap(chunks.slice(left,right).join(" "));
+        if (n>score) consider((left?"… ":"")+chunks.slice(left,right).join(" ")+(right<chunks.length?" …":""),
+          n,{title:"Open matching page",href:record.href});
+      }
     }
     return {sample:best,route};
+  }
+
+  // Scope is calculated after applying the visitor's filters and before
+  // truncating results. A lexical match says nothing about factual adequacy.
+  function inspectTerms(spec,hits) {
+    const info = new Map(spec.terms.map(t=>[t,{word:spec.labels.get(t),any:0,prominent:0}]));
+    for(const h of hits){
+      for(const t of h.matched) info.get(t).any++;
+      for(const t of h.front || []) info.get(t).prominent++;
+    }
+    return [...info.values()];
+  }
+  function evidence(spec,h) {
+    const missing=[],matched=[],mentions=[];
+    for(const t of spec.terms) {
+      const label=spec.labels.get(t);
+      if (!h.matched.includes(t)) missing.push(label);
+      else {
+        matched.push(label);
+        if (!h.front?.includes(t)) mentions.push(label);
+      }
+    }
+    return {matched,missing,mentions,thin:!h.exact && !!matched.length &&
+      (missing.length>0 || mentions.length===matched.length)};
   }
 
   // Suggestions are explicit second queries. An unknown term never counts as a hit.
@@ -261,9 +325,11 @@
       }
     }
     const loc = root.location;
+    let requireAll=false;
     function restore() {
       const params=new URLSearchParams(loc.search);
       input.value=params.get("q") || "";
+      requireAll=params.get("match")==="all";
       for (const [key,node] of [["kind",kind],["domain",domain],["view",view]]) {
         const value=params.get(key);
         node.value=[...node.options].some(o=>o.value===value)?value:node.options[0].value;
@@ -272,7 +338,7 @@
     function setQuery() {
       const url=new URL(loc.href);
       for (const [param,value] of [["q",input.value.trim()],["kind",kind.value],["domain",domain.value],
-                                   ["view",view.value==="records"?"records":""]]) {
+                                   ["view",view.value==="records"?"records":""],["match",requireAll?"all":""]]) {
         if (value) url.searchParams.set(param,value);
         else url.searchParams.delete(param);
       }
@@ -288,7 +354,7 @@
     status.after(notice);
     const kinds={canonical:"Owning Table",guide:"Factor Guide",reader:"Lexicon Reader",curated:"Curated record"};
     const currentFilters=()=>kind.value || domain.value;
-    function explain(spec,hits) {
+    function explain(spec,hits,available) {
       const top=hits[0];
       notice.replaceChildren();
       notice.hidden=true;
@@ -297,17 +363,45 @@
         notice.hidden=false;
         notice.append(element("p","lx-full-question",input.value.trim()));
       }
-      const label=t=>spec.original.get(t);
+      const label=t=>spec.labels.get(t);
       const missing=spec.terms.filter(t=>!top || !top.matched.includes(t));
+      const terms=inspectTerms(spec,available);
+      const absent=terms.filter(x=>!x.any).map(x=>x.word);
+      const show=list=>list.slice(0,7).join(", ")+(list.length>7?" and "+(list.length-7)+" more":"");
       let text="";
-      if (!top) {
+      if (!available.length) {
         text="No matching words here. Try the main terms individually or check the spelling.";
+      } else if (!top && !absent.length) {
+        text="No single record contains all the terms. Try one term or include partial matches.";
+      } else if (!top?.exact && absent.length) {
+        text="No indexed match "+(currentFilters()?"in this selection ":"")+"for "+show(absent)+
+          (top?". The results cover other words in the question.":".");
       } else if (!top.exact && missing.length) {
-        text="The first result matches only some terms. It missed "+missing.map(label).join(", ")+".";
+        text=hits.some(h=>h.coverage===1) ?
+          "The first result misses "+show(missing.map(label))+". Choose all terms to narrow the list." :
+          "The terms occur on separate pages. No single record contains them all.";
       } else if (!top.exact && !top.prominent) {
-        text="The words appear in the text. Check the passage for the intended meaning.";
+        text="These words appear only in the running text of the first result. Check the passage for the intended meaning.";
       }
-      if (text) {notice.hidden=false;notice.append(element("p","",text));}
+      if (text) {notice.hidden=false;notice.append(element("p","lx-caution",text));}
+      if (spec.terms.length>1 && (requireAll || available.some(h=>h.coverage<1))) {
+        notice.hidden=false;
+        const together=available.filter(h=>h.coverage===1).length;
+        const bar=element("div","lx-windows lx-limit");
+        bar.append(element("span","",together.toLocaleString("en")+" of "+available.length.toLocaleString("en")+
+          " records contain all "+spec.terms.length+" terms"));
+        if (requireAll || together) {
+          const button=element("button","lx-term",requireAll?"Include partial matches":"Require all terms");
+          button.type="button";
+          button.addEventListener("click",()=>{
+            requireAll=!requireAll;
+            render();
+            (notice.querySelector(".lx-limit button") || input).focus();
+          });
+          bar.append(button);
+        }
+        notice.append(bar);
+      }
       if (currentFilters()) {
         notice.hidden=false;
         const clear=element("button","lx-bare","Search all sections");
@@ -332,7 +426,7 @@
         }
         notice.append(box);
       };
-      if (missing.length && spec.terms.length<=5) {
+      if (absent.length && spec.terms.length<=12) {
         options("Possible spelling", suggestions(records,spec), value=>{input.value=value;});
       }
       if (!domain.value && spec.terms.length<=3) {
@@ -343,10 +437,28 @@
       if (spec.terms.length>1 && spec.terms.length<=9) {
         options("Search one term",spec.terms.map(label),value=>{input.value=value;});
       }
+      if (terms.length) {
+        notice.hidden=false;
+        const disclosure=element("details","lx-evidence");
+        disclosure.append(element("summary","","How these words matched"));
+        disclosure.append(element("p","","Counts cover records in this selection before grouping. " +
+          "Search favors names, headings and nearby terms. It folds accents and common plurals. " +
+          "Check the page for the meaning and for any exceptions."));
+        const list=element("ul");
+        for (const t of terms) {
+          const item=element("li");
+          item.append(element("strong","",t.word),doc.createTextNode(" · "+t.any+" total · "+t.prominent+
+            " in a title, heading, summary or sense name"));
+          list.append(item);
+        }
+        disclosure.append(list);
+        notice.append(disclosure);
+      }
     }
 
     function render() {
       const q=input.value.trim(), isFlat=view.value==="records";
+      if (requireAll && analyze(q).terms.length<2) requireAll=false;
       setQuery();
       results.replaceChildren();
       results.dataset.resultView=view.value;
@@ -355,7 +467,8 @@
         notice.hidden=true;
         return;
       }
-      const {spec,hits}=lookup(records,q,kind.value,domain.value);
+      const {spec,hits:available}=lookup(records,q,kind.value,domain.value);
+      const hits=requireAll ? available.filter(h=>h.coverage===1) : available;
       const slice=hits.slice(0,20);
       const info=new Map(slice.map(h=>[h.r,h]));
       const groups=isFlat?slice.map(h=>({title:h.r.title, kind:h.r.kind,href:h.r.href,records:[h.r]})):
@@ -364,7 +477,7 @@
       status.textContent=plural(hits.length,"matching record")+
         (isFlat?(hits.length>20?". Showing the first 20.":"."):
         ". "+plural(groups.length,"group")+" in "+(hits.length>20?"the first 20 records.":"these results."));
-      explain(spec,hits);
+      explain(spec,hits,available);
       for (const group of groups) {
         const r=group.records[0], h=info.get(r);
         const row=element("li",isFlat?"proof-search__result lx-flat":"proof-search__family");
@@ -372,7 +485,10 @@
         else {row.dataset.familyKey=group.key;row.dataset.familyKind=group.kind;}
         const header=element("div",isFlat?"lx-result-head":"proof-search__family-heading");
         const label=[kinds[group.kind] || group.kind,r.domain].filter(Boolean).join(" · ");
-        const count=spec.terms.length?plural(h.matched.length,"term")+" of "+spec.terms.length:r.domain;
+        const e=evidence(spec,h);
+        const count=h.exact===2?"Exact title":h.exact===1?"Exact heading":
+          spec.terms.length?h.matched.length+" of "+plural(spec.terms.length,"term"):"";
+        if (e.thin) row.classList.add("lx-thin");
         header.append(element("span","",label),link(group.href,group.title),element("small","",count));
         row.append(header);
         const quotation=element("p","proof-search__summary lx-answer");
@@ -384,17 +500,22 @@
         }
         const shown=element("div","lx-extract");
         shown.append(quotation);
-        if (h.matched.length) {
-          const terms=h.matched.map(t=>spec.original.get(t));
-          shown.append(element("p","lx-found","Matched · "+terms.join(" · ")));
+        if (e.missing.length) {
+          shown.append(element("p","lx-absent","Missing here · "+e.missing.join(" · ")));
+        } else if (!h.exact && e.mentions.length && e.matched.length===e.mentions.length) {
+          shown.append(element("p","lx-absent","Mention in the text only"));
+        } else if (e.matched.length) {
+          shown.append(element("p","lx-found","Matched · "+e.matched.join(" · ")));
         }
         if (r.path!==group.key && !isFlat) {
           shown.prepend(link(r.href,"Matching view · "+r.title,"lx-view"));
         }
         if (route || (r.related && r.related.length)) {
           const trail=element("div","lx-takeaway");
-          for (const jump of [route,...(r.related || [])].filter(Boolean).slice(0,2)) {
-            trail.append(link(jump.href,jump.title));
+          for (const jump of [route,...(r.related || [])].filter(Boolean).slice(0,3)) {
+            const a=link(jump.href,jump.title);
+            a.setAttribute("aria-label",jump.title+" · "+r.title);
+            trail.append(a);
           }
           shown.append(trail);
         }
@@ -419,16 +540,16 @@
       if (r) a.setAttribute("href",r.href);
     }
     restore();
-    input.addEventListener("input",render);
+    input.addEventListener("input",()=>{requireAll=false;render();});
     for (const node of [kind,domain,view]) node.addEventListener("change",render);
     root.addEventListener("popstate",()=>{
       restore();
-      input.dispatchEvent(new Event("input",{bubbles:true}));
+      render();
     });
     render();
   }
 
-  const api={normalize,searchRecords,groupRecords,pickSurprise,lookup,analyze,excerpt,suggestions};
+  const api={normalize,searchRecords,groupRecords,pickSurprise,lookup,analyze,excerpt,suggestions,evidence,inspectTerms};
   if (typeof module!=="undefined" && module.exports) module.exports=api;
   if (root) root.LexiconSearchFamilies=api;
   if (root && root.document && root.LEXICON_SEARCH_INDEX) initialize(root.LEXICON_SEARCH_INDEX,root.document);

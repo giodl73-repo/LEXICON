@@ -15,7 +15,7 @@ const fixture=(title,text="",meta={})=>Object.freeze({title,summary:text,text,
 const shelf=Object.freeze([
   fixture("A café in the hills","Beside the market, two cafes accept tokens."),
   fixture("Timber","The builder stacks boards in a shed.",{domain:"craft"}),
-  fixture("Boats","A press releases timber. Timber timber timber."),
+  fixture("Boats","A press at work.",{text:"A press releases timber. Timber timber timber."}),
   fixture("Poetry","A line and a meter.",{senses:[["short-line","Where is the break?"]]}),
   fixture("Refills","Options.",{headings:["How far is the next fountain?"],
     passages:["How far is the next fountain?"],caseIds:["fountain"],kind:"guide",recordClass:"guide"}),
@@ -110,7 +110,13 @@ test("Reader inventory and references can be rebuilt without the frozen question
     return {title,path:key,recordClass:"canonical-entry",familyKey:key,href:"entries/"+file+".html"};
   });
   const {all,manifest}=build.collect(catalog);
-  assert.equal(all.length,180);
+  assert.equal(all.length,308);
+  const previous=JSON.parse(fs.readFileSync(path.join(root,volume,"editions/sim-80/sections.json"),"utf8"));
+  assert.equal(previous.flatMap(s=>s.readings).length,180);
+  for (const s of previous) {
+    const now=all.filter(r=>r.section.id===s.id).map(r=>r.id);
+    assert.deepEqual(now.slice(0,s.readings.length),s.readings);
+  }
   assert.equal(manifest.length,all.length+1);
   assert.equal(new Set(all.map(n=>n.section)).size,20);
   const refs=new Set();
@@ -125,9 +131,17 @@ test("Reader inventory and references can be rebuilt without the frozen question
     assert.equal((rendered.match(/<main\b/g)||[]).length,1);
     assert.equal((rendered.match(/<h1>/g)||[]).length,1);
     assert.ok(rendered.includes("Check your reasoning"));
-    assert.ok(!rendered.includes("undefined"));
+    // The mathematical term "undefined" can be valid prose.
+    assert.doesNotMatch(rendered,/(?:="[^"]*undefined|>\s*undefined\s*<)/);
     const record=build.toRecord(note);
     assert.equal(record.path,record.familyKey);
+    assert.equal(record.passages[0],record.summary);
+    assert.ok(rendered.includes(build.inline(note.summary)));
+    assert.equal(record.passages.length,(rendered.match(/id="lx-passage-/g)||[]).length);
+    for (const [i,p] of record.passages.entries()) {
+      assert.ok(rendered.includes('id="lx-passage-'+(i+1)+'"'));
+      assert.equal(p.includes("\x60"),false);
+    }
     assert.ok(!record.text.includes("https://"));
   }
   assert.ok(refs.size>=200);
@@ -137,4 +151,63 @@ test("Reader integration has no study, network or application storage dependency
     const source=fs.readFileSync(path.join(root,p),"utf8");
     assert.doesNotMatch(source,/fixtures\/|[\\/]target[\\/]|lexicon-reach|questions\.json|fetch\(|localStorage|XMLHttpRequest/);
   }
+});
+
+test("record evidence separates common words, incidental mentions and gaps",()=>{
+  const {spec,hits}=search.lookup(shelf,"Timber meteor options");
+  const info=search.inspectTerms(spec,hits);
+  assert.deepEqual(info.map(t=>[t.any,t.prominent]),[[2,1],[0,0],[1,1]]);
+  const [owner,mention]=[1,2].map(i=>search.evidence(spec,hits.find(h=>h.r===shelf[i])));
+  assert.deepEqual(owner.missing,["meteor","options"]);
+  assert.deepEqual(owner.mentions,[]);
+  assert.equal(owner.thin,true);
+  assert.deepEqual(mention.mentions,["Timber"]);
+  const filtered=search.lookup(shelf,"timber","entry","space");
+  assert.equal(search.inspectTerms(filtered.spec,filtered.hits)[0].any,0);
+});
+test("a standalone definition can lead a longer compound, exact titles still win",()=>{
+  const bank=fixture("Pool and pond","Pool names a body of water.");
+  const table=fixture("Pool table","Pool table dimensions. Pool, pool, pool.");
+  const rows=[table,bank];
+  assert.equal(search.lookup(rows,"pool").hits[0].r,bank);
+  assert.equal(search.lookup(rows,"pool table").hits[0].r,table);
+  const single=fixture("Pool","A surface.");
+  assert.equal(search.lookup([...rows,single],"pool").hits[0].r,single);
+});
+test("an ordinary body mention has a readable, bounded excerpt",()=>{
+  const entry=fixture("Buttons","How to repair a coat.",{text:"thread ".repeat(128)+" coral clasp "+" sleeve".repeat(140)});
+  const result=search.lookup([entry],"coral clasps");
+  const {sample,route}=search.excerpt(entry,result.spec);
+  assert.ok(sample.includes("coral clasp"));
+  assert.ok(sample.length<350);
+  assert.equal(route.href,entry.href);
+  assert.equal(search.evidence(result.spec,result.hits[0]).thin,true);
+});
+test("reading excerpts link to their actual paragraph and code stays inert",()=>{
+  const reading=fixture("Tide","Water moves.",{recordClass:"reader-record",
+    passages:["Water moves.","The moon appears.","Check a winter tide."]});
+  assert.equal(search.excerpt(reading,search.analyze("moon")).route.href,reading.href+"#lx-passage-2");
+  assert.equal(search.excerpt(reading,search.analyze("winter tide")).route.href,reading.href+"#lx-passage-3");
+  assert.equal(build.inline("In \x60x < y && z\x60"),"In <code>x &lt; y &amp;&amp; z</code>");
+  assert.throws(()=>build.inline("An open \x60code"),/Unclosed/);
+});
+test("another example must share both a Table and a sense",()=>{
+  const note=(id,href)=>({id,title:id,tables:[{href,sense:href.split("#")[1]}]});
+  const [current,other,sibling,peer]=[note("base","a#heat"),note("other","b#heat"),
+    note("sibling","a#cool"),note("peer","a#heat")];
+  assert.equal(build.sameSense(current,[current,other,sibling]),"");
+  const html=build.sameSense(current,[current,other,sibling,peer]);
+  assert.ok(html.includes("peer.html") && !html.includes("sibling.html") && !html.includes("base.html"));
+});
+
+test("the labels preserve the query's own capitals, script and accent marks",()=>{
+  const terms=search.analyze("Which Écoles use GIS and R?");
+  assert.deepEqual([...terms.labels.values()],["Écoles","use","GIS","R"]);
+  assert.deepEqual(search.inspectTerms(terms,[]).map(t=>t.word),["Écoles","use","GIS","R"]);
+});
+test("a mathematical mean remains a topic while a request verb can drop out",()=>{
+  assert.deepEqual(search.analyze("sample mean").terms,["sample","mean"]);
+  assert.deepEqual(search.analyze("mean vs median").terms,["mean","median"]);
+  assert.deepEqual(search.analyze("what does pressure mean?").terms,["pressure"]);
+  assert.deepEqual(search.analyze("what does the sample mean measure?").terms,["sample","mean","measure"]);
 });

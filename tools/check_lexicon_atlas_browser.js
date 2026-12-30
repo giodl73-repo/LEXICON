@@ -9,7 +9,7 @@ const fs = require("node:fs");
 const { root, read, sha } = require("./lexicon_atlas");
 const ledger = JSON.parse(read("guides/atlas/ledger.json"));
 const receipts = ledger.guides.flatMap(g => g.cases);
-const site = path.join(root, "target/proof-set-sim-79");
+const site = path.resolve(process.argv[2] || path.join(root, "target/proof-set-sim-79"));
 const atlas = pathToFileURL(path.join(site, "atlas.html")).href;
 
 async function verify() {
