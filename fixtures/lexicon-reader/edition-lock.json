@@ -1,0 +1,49 @@
+{
+  "protocol": "Original and second samples are now development tasks. The third queue opens only after this lock. The third result stands without further tuning.",
+  "combined": {
+    "edition": "sim-81",
+    "commit": "5dd32e1014b131d9d70d3e499731a1543a0d4c8e",
+    "identity": "aaaeea4dcd1e5f33aba45b0f0dfed533b3d9d1d507e7681bf2e42cb16f9dbfa0",
+    "records": 1431,
+    "groups": 1331,
+    "files": {
+      "manifest.json": "a0de9e3a4a54f6e89e35ca5a1534c8300ac72df2c4615a9b81c5189eaeb60932",
+      "assets/site-data.js": "aaa9aa3eed0c3b31e06474070a3937a28e935efb196e73e5d99ea4d6dac28156",
+      "assets/search.js": "65eb1f7e552a50eee29492371f8e301d255ad7e212dbe5fdc5cc685dd57d9a6c",
+      "assets/site.css": "72d500324b645981dcbca3033189a0eec4f3e9bd10824aa0e4ed8fdb2fab9263",
+      "search-index.json": "6a96dbf8bdf1059a9f69f87ec7dfb196d8fff09a608d11318131d8d49e2745ed",
+      "index.html": "019f3ab9be4c0637d98e5d8e7ac3c9983aa976fd10eaacd3f84076591e57a2e7",
+      "readings.html": "9306b63811124241fc40701e38d382e5a661fcd9cdca854340543efe9789d6da"
+    }
+  },
+  "methods": [
+    "base",
+    "previous",
+    "ranking",
+    "readings",
+    "combined",
+    "bm25"
+  ],
+  "budget": {
+    "group_first": 20,
+    "read_first": 5,
+    "queries": 2
+  },
+  "plan_sha256": "01c5a92eaaf4d946935f967d2608a243f5e527e82c9b7742c18e6334e6548760",
+  "pools_sha256": "1d6ef8e119fdf809cff606219a6b2cf3a70cf38f8af347630ca2a1b2a5013007",
+  "queue_sha256": "f9f1a03148347a8905a938235dd877cb1fa6865063e52e8162e84d6c26fc07ff",
+  "previous_lock_sha256": "9a286779935b91d4a115022a9e7aefc9254eee4c1a6a1f1eb095985c14c991e1",
+  "first_fresh_review_sha256": "723ade1532c852c4daa4617a9260ad4f2cc16e2d6847826788347423384b4ce1",
+  "known_review_sha256": "a7b600dd9fdc6b0671292bb2353f16c992bd7d086ca18822577f1860c8f3d198",
+  "run_sha256": "cf4504cf019b86d8ba9df5ae9cecea7b51e070a64c8333d42099dc6bf0103393",
+  "known_results": {
+    "catalog.json": "734a02f422f74612b612e63ee57eecb9393efea9d09dccb657e6d72dbc9111e3",
+    "original-routes.json": "63d2b7c1f8a2e6346ab99277e1ba97b37faaf4deb97fc7a5af81923d0c7b2cf8",
+    "original-browser.json": "b7de1ceece99871699e87722a0b3d515472c6cff068e19a0a4597a9b0ce55d55",
+    "fresh-routes.json": "78603ecda1beae0deef92c3be9853bd7d57309353518f011c37cdb5d1ebc8f30",
+    "fresh-browser.json": "c4841563641c9022d6ec7d5abdc8c685661df73de7a945c5586ed43e56df1874",
+    "source-checks.json": "e25862c531cf89b433fdb184d48e8828081b23cc06fed606bab4cda138a4b77c",
+    "delivery-ui.json": "f1d82ef10e8249582471c90691b29908a46f6f59f9cdd0a64e7625ee19aead19",
+    "delivery-atlas.txt": "33257990d2c0177b8d208f0e7a8ee2f71d41dc0824a9dbefffc6aa4c7e14027d"
+  }
+}
