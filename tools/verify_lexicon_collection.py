@@ -99,6 +99,21 @@ def verify_links(files):
     print("Verified", local, "local links across", len(pages), "HTML files", flush=True)
 
 
+def verify_notes(files):
+    count = 0
+    for name in files:
+        if not name.endswith(".md"):
+            continue
+        for raw in re.findall(r"\[[^\[\]\n]*\]\(([^)\n]+)\)", read(ROOT / name)):
+            link = urlsplit(raw)
+            if link.scheme or link.netloc or not link.path:
+                continue
+            other = posixpath.normpath(posixpath.join(posixpath.dirname(name), unquote(link.path)))
+            check(other in files, name + " missing Markdown target " + raw)
+            count += 1
+    print("Verified", count, "Markdown file references", flush=True)
+
+
 def native(exe, *args):
     result = subprocess.run([exe, *args], cwd=DATA, capture_output=True, encoding="utf-8")
     check(result.returncode == 0, str(args[0]) + " " + result.stderr[:400])
@@ -208,6 +223,7 @@ def main():
     exe = args.lexicon.resolve(strict=True) if args.lexicon else None
     files = verify_files()
     verify_links(files)
+    verify_notes(files)
     for wave, count in [(5, 2000), (4, 1500), (3, 1000), (2, 550), (1, 200)]:
         check_edition(wave, count, exe)
     if args.study:

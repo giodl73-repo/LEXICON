@@ -55,8 +55,8 @@ From the extracted folder with Python 3.11 or later, run
 
     python -B tools/verify_lexicon_collection.py
 
-This reads the checksums, local HTML links, book receipts and five
-generations of query files. It also compares earlier cases after changing
+This reads the checksums, local HTML links, Markdown file references,
+book receipts and five generations of query files. It also compares earlier cases after changing
 only the reference line back to its original value. A checksum list tests
 consistency with the delivered copy. Keep the external ZIP checksum for
 a separate transfer check.

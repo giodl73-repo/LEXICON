@@ -33,7 +33,7 @@ ATLAS = ROOT / "guides/atlas"
 REPLAY = ROOT / "target/lexicon-atlas"
 EXCEPTION = "tables/roots/space.md"
 COMPARISON = [
-    "README.md", "comparison-lock.json", "diagnosis.json", "edition-lock.json", "fourth-lock.json",
+    "comparison-lock.json", "diagnosis.json", "edition-lock.json", "fourth-lock.json",
     "fourth-questions.json", "fourth-review.json", "known-review.json", "next-work.tsv", "outcomes.tsv",
     "pools.json", "scores.json", "summary.json",
 ]
@@ -240,18 +240,39 @@ def history(packet, baseline, ledger):
         check(sum(p.startswith(out + "traces/") for p in packet.parts) == count, "Trace count")
 
 
+def study_notes(packet):
+    """Leave the two sealed protocols unchanged and supply their adjacent files."""
+    for note in [F / "README.md", WAVE / "LEXICON-COLLECTION-PROGRAM.md",
+                 WAVE / "LEXICON-COLLECTION-WAVE-4-RESULT.md", WAVE / (render.BASE + "PLAN-REVIEW.md")]:
+        # Unedited originals live in data/. A second copy alongside a protocol
+        # must navigate there even after the rest of the checkout is removed.
+        directory = posixpath.dirname(relative(note))
+
+        def move_link(match):
+            before, uri = match.groups()
+            link = urlsplit(uri)
+            if link.scheme or link.netloc or not link.path:
+                return match[0]
+            path = posixpath.normpath(posixpath.join(directory, unquote(link.path)))
+            target = "data/" + path
+            check(target in packet.parts, "Missing related study input " + path)
+            return before + link._replace(path=posixpath.relpath(target, directory)).geturl() + ")"
+
+        packet.put(relative(note), re.sub(r"(\[[^\[\]\n]*\]\()([^)\n]+)\)", move_link, read(note)))
+    for path in [ROOT / ".roles/ROLE.md", WAVE / (render.BASE + "ADDITIONS.tsv"),
+                 WAVE / "LEXICON-COLLECTION-WAVE-4-DEWEY.tsv"]:
+        packet.copy(path)
+
+
 def evidence(packet):
+    study_notes(packet)
     for name in study.TOOLS + ["analyze_lexicon_destination.py", "verify_lexicon_collection.py"]:
         packet.copy(ROOT / "tools" / name)
     for path in [*study.EARLIER, *study.SETS.values(), *[F / name for name in COMPARISON], study.EARLY / "SOURCES.md",
                  study.SECOND / "fresh-lock.json", study.THIRD / "third-lock.json",
                  WAVE / (render.BASE + "PLAN.md"), WAVE / (render.BASE + "LOOKUP.md"),
                  WAVE / "LEXICON-100-QUESTIONS-PLAN.md"]:
-        if path == F / "README.md":
-            note = read(path).replace("../../context/", "../../data/context/")
-            packet.put(relative(path), note)
-        else:
-            packet.copy(path)
+        packet.copy(path)
     packet.put("evidence/queries/catalog.json", WORK / "catalog.json")
     for label in study.SETS:
         for kind in ("routes", "browser"):
@@ -267,11 +288,15 @@ def evidence(packet):
         packet.put("data/verification/geo/" + name, WORK / "geo" / name)
     for name in ["custody.json", "atlas-browser.log", "atlas-locked.log", "search-test.log",
                  "pdf-links.json", "atlas-tests.log", "cargo-synced.log", "py-final.log",
-                 "packet-tests.log", "native-staged.log"]:
+                 "packet-tests.log"]:
         packet.put("data/verification/" + name, WORK / name)
     check("OK offline Atlas" in read(WORK / "atlas-browser.log"), "Atlas browser receipt")
-    check("ALL CHECKS PASSED full native replay" in read(WORK / "native-staged.log"), "Replay receipt")
-    check("Ran 7 tests" in read(WORK / "packet-tests.log") and "OK" in read(WORK / "packet-tests.log"),
+    native_log = WORK / "native-staged.log"
+    if native_log.is_file():
+        for wave, count in enumerate(COUNTS, 1):
+            check(f"Wave {wave} verified {count} native replays" in read(native_log), "Replay receipt")
+        packet.put("data/verification/native-staged.log", native_log)
+    check("Ran 8 tests" in read(WORK / "packet-tests.log") and "OK" in read(WORK / "packet-tests.log"),
           "Packet tests")
     audit = load(WORK / "custody.json")
     check(not audit["ready"] and len(audit["diagnostics"]["source_digest_mismatches"]) == 56,

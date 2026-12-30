@@ -113,7 +113,7 @@ restoring only the original source line, and compares the full guide
 records with each historical ledger. The browser check downloaded all
 2,000 current queries and exercised four screen widths. The Atlas suite
 passed 14 tests, the Reader and search suites 22 and the study suites
-23. Seven additional [packet tests](../../../tests/test_lexicon_collection_packet.py)
+23. Eight additional [packet tests](../../../tests/test_lexicon_collection_packet.py)
 cover the inventory, links, file protection and scoring boundaries.
 The 21 recorded regression commands include the earlier wave
 checks and all 18 ordinary-language tasks.

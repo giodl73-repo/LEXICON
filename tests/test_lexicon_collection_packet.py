@@ -80,6 +80,14 @@ class OfflineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "missing file"):
             verify.verify_links([first])
 
+    def test_markdown_relative_to_its_own_directory(self):
+        src = self.put("notes/wave.md", "[Source](../reads/first%20page.md#section) [Web](https://example.org)")
+        dest = self.put("reads/first page.md", "# Section")
+        with redirect_stdout(StringIO()):
+            verify.verify_notes([src, dest])
+        with self.assertRaisesRegex(ValueError, "missing Markdown target"):
+            verify.verify_notes([src])
+
     def test_pdf_page_bounds(self):
         book = self.put("book.pdf", "placeholder")
         self.put("book.pdf.manifest.json", '{"pdf":{"pages":2}}')
