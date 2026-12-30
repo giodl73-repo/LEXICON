@@ -5,9 +5,9 @@ Status: internal implementation complete; external reader round pending
 ## Collection program
 
 The later [collection program](LEXICON-COLLECTION-PROGRAM.md) has its own wave
-numbers. Collection Wave 4 is delivered at internal candidate maturity with
-800 canonical entries, 185 recipes and 750 worked cases in `sim-79`. The companion now has
-308 applied readings in the internal `sim-81` revision. The earlier
+numbers. Collection Wave 5 reaches 1,000 canonical entries, 250 recipes
+and 1,000 cases with 400 applied readings in the internal `sim-82`
+edition. The earlier
 six funded roadmap waves and their external reader boundary remain intact.
 
 - [Atlas design and review](LEXICON-ATLAS-PLAN.md)
@@ -28,7 +28,7 @@ six funded roadmap waves and their external reader boundary remain intact.
 - [Wave 4 admission register](LEXICON-COLLECTION-WAVE-4-REGISTER.md), [sense uses](LEXICON-COLLECTION-WAVE-4-SENSES.tsv) and [sources](LEXICON-COLLECTION-WAVE-4-SOURCES.tsv)
 - [Wave 4 result and Dewey audit](LEXICON-COLLECTION-WAVE-4-RESULT.md)
 - [Wave 4 execution review](LEXICON-COLLECTION-WAVE-4-ROLES-REVIEW.md)
-- [All 750 worked cases](../../../guides/atlas/INDEX.md)
+- [All 1,000 worked cases](../../../guides/atlas/INDEX.md)
 - [100 real questions and roles review](LEXICON-100-QUESTIONS-PLAN.md),
   [archived search incident](LEXICON-100-QUESTIONS-INCIDENT.md) and
   [conditional results and roles review](LEXICON-100-QUESTIONS-RESULT.md)
@@ -36,7 +36,11 @@ six funded roadmap waves and their external reader boundary remain intact.
 
 - [Reader repair plan](LEXICON-READER-REPAIR-PLAN.md) and [follow-up plan](LEXICON-READER-FOLLOW-UP-PLAN.md)
 - [Reader result and role review](LEXICON-READER-REPAIR-RESULT.md) and [replay](../../../fixtures/lexicon-reader/README.md)
-- [Final 100 questions and coverage gaps](../../../fixtures/lexicon-reader/next-work.tsv)
+- [Third set of 100 questions and earlier gaps](../../../fixtures/lexicon-reader/next-work.tsv)
+- [Wave 5 plan](LEXICON-COLLECTION-WAVE-5-PLAN.md) and [commissioning review](LEXICON-COLLECTION-WAVE-5-PLAN-REVIEW.md)
+- [Wave 5 admission register](LEXICON-COLLECTION-WAVE-5-REGISTER.md), [sense uses](LEXICON-COLLECTION-WAVE-5-SENSES.tsv) and [sources](LEXICON-COLLECTION-WAVE-5-SOURCES.tsv)
+- [Wave 5 result and Dewey audit](LEXICON-COLLECTION-WAVE-5-RESULT.md) and [execution review](LEXICON-COLLECTION-WAVE-5-ROLES-REVIEW.md)
+- [Lookup protocol](LEXICON-COLLECTION-WAVE-5-LOOKUP.md), [400-question replay](../../../fixtures/lexicon-destination/README.md) and [fourth set follow-up](../../../fixtures/lexicon-destination/next-work.tsv)
 
 ## Owner decision
 

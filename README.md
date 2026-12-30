@@ -4,7 +4,7 @@
 
 [Read Lexicon](https://giodl73-repo.github.io/LEXICON/) ·
 [Browse the catalog](tables/LEXICON-CATALOG.md) ·
-[Explore 750 Atlas cases](guides/atlas/INDEX.md) ·
+[Explore 1,000 Atlas cases](guides/atlas/INDEX.md) ·
 [Read the vision](VISION.md) ·
 [Contribute](CONTRIBUTING.md)
 
@@ -88,39 +88,35 @@ The full contract is recorded in
 
 ## Current state
 
-[Collection Wave 4](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-RESULT.md)
-is complete for internal use. The candidate edition `sim-79` brings together
-**800 canonical entries, 185 reusable recipes and 750 worked cases**. The
-reference has 4,181 senses, 4,754 factors, 100 specialized views and 11
-reviewed cross-entry relations. Each case compares two readings before and
-after one change. All observations are synthetic.
+[Collection Wave 5](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+reaches **1,000 canonical entries, 250 reusable recipes and 1,000 worked
+cases** in the internal candidate `sim-82`. The reference distinguishes
+5,181 senses, 5,754 factors and 100 specialized views. The Reader offers
+400 short explanations. Each Atlas case compares two readings before
+and after one change to synthetic evidence.
 
-- [Inspect 100 real reader questions](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-100-QUESTIONS-RESULT.md).
-  The four archived Windows builds had a broken home search. With the
-  control restored, Wave 4 provided 11 direct answers and 9 partial ones
-  in the first five results. These are simulated sessions. See the
-  [protocol and replay files](fixtures/lexicon-questions-100/README.md).
-- [Follow the 175 new entries](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-REGISTER.md)
-  from lookup questions to the cases that use them.
-- [Inspect the sense coverage matrix](guides/atlas/coverage.tsv) or the
-  [provisional Dewey crosswalk](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-DEWEY.tsv).
-- [Reproduce the Atlas](specs/LEXICON-ATLAS.md) and open
-  `target/proof-set-sim-79/atlas.html` for interactive comparisons.
-  Choose **New in Wave 4** for 250 cases or **Wave 4 transfers** to
-  see how 75 of them apply the same checks to earlier concepts.
-- [Did the raised edge print the black river?](guides/atlas/read-the-matrix.md#inked-ridge)
-  Take the same checks to [a seal in wax](guides/atlas/read-the-matrix.md#wax-letter)
-  and [a stenciled tile](guides/atlas/read-the-matrix.md#repeat-tile).
-- Open **Coverage** or the [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-SENSES.tsv).
-  All 800 concepts have a direct test, including 82 previously used for
-  context alone. Expand a sense count to find the checks that use it.
-  The alphabetical index in the reference PDF gives a page in each book
-  for every concept. The Table lists all its uses in the Reader.
+- [Can a desk be booked twice?](guides/atlas/test-both-directions.md#desk-roster)
+  Start with the [concept](tables/entries/exactly-one-constraint.md),
+  try the roster and apply the same tests to [a visitor register](guides/atlas/test-both-directions.md#visitor-register).
+- [Explore the 200 additions](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-REGISTER.md)
+  by question, owner and case. The [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-SENSES.tsv)
+  shows which 1,916 of the 5,181 senses now supply a direct test. Every
+  Table supplies at least one. The [provisional Dewey map](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-DEWEY.tsv)
+  covers 68 divisions across all ten classes.
+- [Build the Atlas](specs/LEXICON-ATLAS.md) and open
+  `target/proof-set-sim-82/atlas.html`. Choose **New in Wave 5** for
+  250 cases or **Wave 5 transfers** for 50 cases that test earlier concepts.
+  The alphabetical index in the reference PDF points into both books.
+- [Compare 400 real questions](fixtures/lexicon-destination/README.md).
+  In simulated lookups the 300 development titles now have a direct answer
+  first. On 100 fresh titles, five groups gave 3 direct answers, 20 partials
+  and 77 misses, compared with 2, 18 and 80 in the preceding edition.
+  No readers participated. The [follow-up list](fixtures/lexicon-destination/next-work.tsv)
+  records a next step for every new question.
 
-The website is a separate published edition. The candidate has no new
-external reader observations. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
-remain open, including the same 56 historical review mismatches among the
-current 911 declarations. All 175 new admission hashes match.
+The website remains a separate published edition. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
+remain open, including 56 inherited review mismatches among 1,111
+declarations and three failing Rust tests. All 200 new admission hashes match.
 
 The [discovery corpus](signals/discover/candidates/README.md) preserves 37
 source drafts and 205 proposed senses admitted in August 2026. These are
@@ -210,6 +206,11 @@ node tools\check_lexicon_collection_wave_3.js
 .\tools\render_proof_set.ps1 -Edition sim-79
 node tools\check_lexicon_roadmap_ordinary_language.js sim-79
 node tools\check_lexicon_collection_wave_4.js
+.\tools\render_proof_set.ps1 -Edition sim-82
+node tools\check_lexicon_roadmap_ordinary_language.js sim-82
+node tools\check_lexicon_collection_wave_5.js
+node --test tests\lexicon_reader.test.js tests\lexicon_search_shell.test.js
+python -B -m unittest discover -s tests -p "test_lexicon*.py"
 node tools\check_lexicon_atlas_browser.js
 ```
 
@@ -218,8 +219,8 @@ the browser. It checks the PDF metadata, embedded fonts, searchable text,
 source binding, page layout and index against the clean proof.
 
 ```powershell
-.\tools\render_book_proof_pdf.ps1 -Edition sim-79 -RequireCleanSource
-.\tools\check_book_proof_pdf.ps1 -Edition sim-79 -RequireCleanSource
+.\tools\render_book_proof_pdf.ps1 -Edition sim-82 -RequireCleanSource
+.\tools\check_book_proof_pdf.ps1 -Edition sim-82 -RequireCleanSource
 node tools\render_lexicon_atlas_reader.js --require-clean-source
 python tools\check_lexicon_atlas_books.py
 ```

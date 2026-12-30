@@ -1,6 +1,6 @@
 # Lexicon Atlas
 
-**Internal candidate contract · Collection Wave 4**
+**Internal candidate contract · Collection Wave 5**
 
 The public repository is `LEXICON`. The active product is Lexicon. A local
 checkout can still be `repos/knowledge-systems/factorium`. The historical
@@ -15,25 +15,25 @@ different consequences in each setting. The [road trace](../guides/atlas/fixture
 shows exactly which group is missing. In the [revision](../guides/atlas/fixtures/road-safety-revised.lexicon-query)
 the scope of the claim changes. Nobody collected more traffic data.
 
-In the rendered `sim-79` companion, `atlas.html#road-safety` opens that case
+In the rendered `sim-82` companion, `atlas.html#road-safety` opens that case
 directly. Compare readings, switch one input, inspect the unchanged checks,
 and follow a sense to the owning Table. Download either query for replay.
 The [coverage matrix](../guides/atlas/coverage.tsv) indexes the reverse trip.
 A cell names the case and check or a contextual use. A dash means no use.
 
-Select **New in Wave 4** for the 250 new cases. Open
-`atlas.html?scope=4#inked-ridge` to [try a printmaking question](../guides/atlas/read-the-matrix.md).
-A shared workshop number connects the sheet to a set of tools.
-What connects a particular mark on the sheet to a ridge on that block?
-Use the links beside the recipe to carry the checks to a stamp and a
-stencil. Of the 60 new recipes, 15 offer two such transfers and 45
-offer one. Each transfer binds two earlier concepts to the checks and
-cites a sense from the new guide as context.
+Select **New in Wave 5** for the 250 additions. Open
+`atlas.html?scope=5#desk-roster` to [try the roster rule](../guides/atlas/test-both-directions.md#desk-roster).
+Which of three pairs could still sign up together? Take the same checks
+to the [visitor register](../guides/atlas/test-both-directions.md#visitor-register).
+Fifty of the 65 new recipes include a transfer of this kind. Each binds
+two earlier Tables to the checks and cites a new Table as context.
+The other 15 demonstrate reuse among the new Tables.
 
-The Atlas accepts `?scope=transfer` for all 125 transfers, `?scope=transfer-4`
-for the 75 new ones and `?scope=transfer-3` for the 50 earlier ones.
-Combine a collection or topic with the result filter. For instance,
-`atlas.html?scope=4&result=incomplete-incomplete` finds 32 cases in
+The Atlas accepts `?scope=transfer` for all 175 transfers,
+`?scope=transfer-5` for the 50 new ones, `?scope=transfer-4` for 75
+and `?scope=transfer-3` for 50. Combine a collection or topic with
+the result filter. For instance,
+`atlas.html?scope=5&result=incomplete-incomplete` finds 21 cases in
 which the change still leaves a failed or unresolved check.
 
 In `coverage.html`, select a class or division and filter by collection,
@@ -46,8 +46,10 @@ count to find the wording in the Table. Selecting the name of a sense
 opens its highlighted row. **Check** and **Note** take you to a case.
 Every Table row with a use also links back to the cases that use it.
 `coverage.html?set=promoted#concepts` opens the 82 directly.
+`coverage.html?set=reused#concepts` identifies the 85 earlier Tables
+used in the Wave 5 transfers.
 
-The [sense register](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-SENSES.tsv)
+The [sense register](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-SENSES.tsv)
 lists exact case IDs in two columns per sense. The headline role is
 `tested` when at least one check binds that sense, even when the check
 fails or evidence is missing. A sense confined to explanations receives
@@ -80,7 +82,7 @@ and digests. It is generated alongside the reading copies.
 
 [collection.json](../guides/atlas/collection.json) uses `lexicon.atlas-collection.v1`.
 Its sections order the guide IDs. Each ID names one adjacent JSON file.
-The Wave 4 build expects exactly 185 guides and 750 cases. Unlisted guide files,
+The Wave 5 build expects exactly 250 guides and 1,000 cases. Unlisted guide files,
 repeated questions and exact repeats of the observation text fail the build.
 Editorial review also checks for disguised repetitions.
 
@@ -167,11 +169,12 @@ PowerShell 7 and Pandoc. For the offline browser check, install the locked
 dependencies in `browser/inspector` and its Playwright Chromium. DEWEY is a
 separate project. Adjust the executable path to its local checkout. Keep
 Git history for `e7a8b4d63681a88bc2624251b8eaf4664b1faed6` (Wave 1),
-`2f09491ea9254ce6c4e5026c0371beca79450975` (Wave 2) and
-`aea7f7fd8e8af52bbe62ce0c4e5deffd2c11e3e7` (Wave 3). The historical
-`sim-76`, `sim-77` and `sim-78` builds and checks each use a temporary detached
+`2f09491ea9254ce6c4e5026c0371beca79450975` (Wave 2),
+`aea7f7fd8e8af52bbe62ce0c4e5deffd2c11e3e7` (Wave 3) and
+`87f8e5f084dfb51260e368470a590176a59411a8` (Wave 4).
+The historical builds and checks for `sim-76` through `sim-79` use a detached
 checkout of the matching commit under `target/`. They leave the active
-checkout in place. The Wave 4 check reconstructs each earlier query with
+checkout in place. The Wave 5 check reconstructs each earlier query with
 its original reference digest and verifies it against its archived ledger.
 
 ```powershell
@@ -188,11 +191,13 @@ node tools/check_lexicon_collection_wave_2.js --dewey ../dewey-lexicon-audit/tar
 node tools/check_lexicon_collection_wave_3.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
 ./tools/render_proof_set.ps1 -Edition sim-79
 node tools/check_lexicon_collection_wave_4.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
+./tools/render_proof_set.ps1 -Edition sim-82
+node tools/check_lexicon_collection_wave_5.js --dewey ../dewey-lexicon-audit/target/debug/dewey.exe
 node tools/check_lexicon_atlas_browser.js
 node tools/render_lexicon_atlas_reader.js --require-clean-source
 ```
 
-The final command requires a clean checkout. It renders a 951-page Reader
+The final command requires a clean checkout. It renders a 1,273-page Reader
 supplement with linked contents, one sheet per recipe and one sheet per
 worked case. It verifies source pins and case order before printing, checks
 each page's bounds and local destinations, then writes the PDF with its
@@ -203,14 +208,54 @@ are listed separately from context pages. The main reference proof uses the sepa
 With both proofs rendered, run `python tools/check_lexicon_atlas_books.py`
 with Poppler on PATH. The current book renderer uses Python 3.9 or newer
 and two print passes. The first locates each Table heading. The second
-fills in the 32-page alphabetical index and checks the final page numbers.
-The cross-book check verifies all 800 title links, their return routes and
+fills in the 40-page alphabetical index and checks the final page numbers.
+The cross-book check verifies all 1,000 title links, their return routes and
 Reader page numbers against the actual sheets and original case bindings.
 
 The Atlas build always writes replay material under `target/lexicon-atlas/`
 and calls `composition-query-check` on each trace. Set `LEXICON_BINARY` for
 a different build of the native checker. Without `--check` the builders also
 refresh their tracked projections. Eight representative native queries are
-retained in `guides/atlas/fixtures/`. The site lives at `target/proof-set-sim-79/`.
+retained in `guides/atlas/fixtures/`. The site lives at `target/proof-set-sim-82/`.
 Review custody and reader validation have their own gates. See the
-[collection result](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-RESULT.md).
+[collection result](../context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md).
+
+## Verify or rebuild the offline delivery
+
+The offline folder includes a [verifier](../tools/verify_lexicon_collection.py).
+From its root the following command checks the SHA-256 inventory, local
+HTML links, book manifests, current sources and all five sets of query
+files. It executes 5,250 queries if given a trusted Lexicon binary. The
+study option runs the five lookup comparisons and checks the evidence.
+Use Python 3.11 or newer and Node 24 for this step.
+
+```powershell
+python -B tools/verify_lexicon_collection.py --study --lexicon "C:\path\to\lexicon.exe"
+```
+
+The [packet builder](../tools/package_lexicon_collection.py) assembles
+an existing clean pair of proof sites and their receipts. Rebuilding
+the current checkout produces a different source revision. To recover
+the recorded comparison, retain the exact sealed site trees from
+`5dd32e1` and `933e074`, including both current PDF manifests. See the
+[lookup notes](../fixtures/lexicon-destination/README.md) for the path
+map. Reproduction of the historical results uses the delivered inputs,
+even if the local browser has since changed.
+
+For packaging, keep the new query files and replay receipt under
+`target/lexicon-atlas`, and the prior four ledgers, receipts, references
+and traces in the Wave 4 distribution. The package command reads
+the local verification logs, map samples, Dewey reports and lookup
+files under `target/wave5`. It checks the original ledgers, relations
+and references against Git and refuses to overwrite an existing delivery.
+Supply a fresh parent directory. From the authoring checkout run
+
+```powershell
+python -B tools/package_lexicon_collection.py target/wave5/delivery --baseline ../Lexicon-Wave-4/data
+node tools/check_lexicon_collection_packet.js target/wave5/delivery/Lexicon-Wave-5
+```
+
+A replay in the extracted copy needs no local data from prior editions.
+The original public question queues remain private. The product,
+search code and both PDF manifests remain bound to their clean proof
+commit when a later editorial report or offline viewer is added.

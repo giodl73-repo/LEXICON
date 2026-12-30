@@ -5,12 +5,13 @@ Status: active
 Current milestones: **R4 - Volume prototype evidence** and
 **R5 - First substantial volume**
 
-[Collection Wave 4](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-RESULT.md)
-delivers 800 entries, 185 recipes and 750 cases for internal use in `sim-79`.
-The next [collection milestone](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
-is 1,000 entries, 250 recipes and 1,000 cases. The remaining 200 entries
-should address gaps across all ten classes. External reader evidence,
-review custody and the historical compatibility gate remain open.
+[Collection Wave 5](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+reaches the [collection target](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
+of 1,000 concepts, 250 recipes and 1,000 cases for internal use in `sim-82`.
+The 400 readings and [paired lookup study](fixtures/lexicon-destination/README.md)
+expose gaps on unfamiliar questions. Use the [follow-up list](fixtures/lexicon-destination/next-work.tsv)
+to distinguish retrieval problems from missing explanations. External
+reader evidence, review custody and historical compatibility remain open.
 
 Factor Forge intake and the earlier internal Proof Set simulation
 are both at evidence-gated fixed points. External Sieve and invited preview
