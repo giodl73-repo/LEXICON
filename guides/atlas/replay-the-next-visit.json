@@ -1,0 +1,229 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "replay-the-next-visit",
+    "title": "Could this really be the next item?",
+    "reader": "A reader checking a proposed order against a partial trace.",
+    "method": "Reconstruct the eligible items after the last event. Apply the ordering rule to that set. Use any tie rule explicitly and leave genuinely interchangeable choices open.",
+    "limit": "An eligible item can be too early. Evidence about the next step alone cannot establish the entire history.",
+    "checks": [
+      {
+        "id": "ready",
+        "operation": "includes",
+        "observed": "Eligible items",
+        "criterion": "Proposed next item",
+        "senses": [
+          "sense:stack-queue-order/pending-elements",
+          "sense:tree-visit-order/subtree-completion",
+          "sense:breadth-first-distance/breadth-frontier",
+          "sense:coordinated-work/workflow"
+        ]
+      },
+      {
+        "id": "priority",
+        "operation": "same",
+        "observed": "Priority of the proposed item",
+        "criterion": "Priority due next",
+        "senses": [
+          "sense:stack-queue-order/stack-top",
+          "sense:tree-visit-order/child-order",
+          "sense:breadth-first-distance/edge-distance",
+          "sense:bottleneck-queue/queue-discipline"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "undo-stack",
+      "question": "Is the move next under the requested removal rule?",
+      "observations": "Draw and move are pending. Tint came later but has already been undone. The log numbers draw first and move second. The operator requests undo.",
+      "proposal": "The requested rule puts move next.",
+      "rival": "A different change has priority.",
+      "inputs": {
+        "ready": {
+          "sense": "sense:stack-queue-order/pending-elements",
+          "observed": [
+            "draw",
+            "move"
+          ],
+          "criterion": "move",
+          "reason": "Only edits still in the stack can be undone."
+        },
+        "priority": {
+          "sense": "sense:stack-queue-order/stack-top",
+          "observed": "second",
+          "criterion": "second",
+          "reason": "The second arrival is now the most recent remaining edit."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:bottleneck-queue/queue-discipline",
+          "reason": "The removal discipline determines how to read an arrival log."
+        }
+      ],
+      "judgment": "Move is on top after tint leaves.",
+      "revision": {
+        "check": "priority",
+        "field": "criterion",
+        "value": "first",
+        "evidence": "The operator instead requests the first pending edit from a replay queue arranged in arrival order.",
+        "judgment": "Draw now comes first. The set of pending edits is unchanged."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "folder-total",
+      "question": "Can the survey folder be totaled next?",
+      "observations": "The root has ordered children survey and notes. Both child subtrees are complete but neither child total has been printed. The printer takes completed siblings in listed order.",
+      "proposal": "Survey may print next.",
+      "rival": "Another total must precede survey.",
+      "inputs": {
+        "ready": {
+          "sense": "sense:tree-visit-order/subtree-completion",
+          "observed": [
+            "survey",
+            "notes"
+          ],
+          "criterion": "survey",
+          "reason": "Every descendant of survey has already supplied its value."
+        },
+        "priority": {
+          "sense": "sense:tree-visit-order/child-order",
+          "observed": "first",
+          "criterion": "first",
+          "reason": "The order places survey before notes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:decomposition-modes-combination-contracts/ordered-path",
+          "reason": "The walk and the printing step can follow different ordered paths."
+        }
+      ],
+      "judgment": "Survey is complete and first among the two ready totals.",
+      "revision": {
+        "check": "priority",
+        "field": "observed",
+        "value": "second",
+        "evidence": "A recovered manifest places notes before survey.",
+        "judgment": "Notes has printing priority despite both totals being available."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "layer-frontier",
+      "question": "May the terminal be expanded next?",
+      "observations": "The terminal waits at layer two. The interchange at layer one may already have been expanded. All other layer-one vertices are finished and the terminal heads layer two.",
+      "proposal": "The terminal can go next.",
+      "rival": "An earlier layer still takes precedence.",
+      "inputs": {
+        "ready": {
+          "sense": "sense:breadth-first-distance/breadth-frontier",
+          "observed": [
+            "terminal"
+          ],
+          "criterion": "terminal",
+          "reason": "The terminal is in the frontier."
+        },
+        "priority": {
+          "sense": "sense:breadth-first-distance/edge-distance",
+          "observed": "two",
+          "criterion": null,
+          "reason": "The first unfinished layer depends on the interchange log."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/relational-rank",
+          "reason": "Layer rank compares numbers of links from the same origin."
+        }
+      ],
+      "judgment": "The terminal is waiting. Whether it is due remains open.",
+      "revision": {
+        "check": "priority",
+        "field": "criterion",
+        "value": "one",
+        "evidence": "A receipt shows the interchange is still waiting at layer one.",
+        "judgment": "Expand the interchange first to preserve breadth-first order."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "dispatch-order",
+      "question": "Can the repair crew start ticket Pine next?",
+      "observations": "Pine and Elm have both passed the intake step. The crew handles released tickets in order. Pine is second.",
+      "proposal": "The crew can start Pine now.",
+      "rival": "Another released job comes first.",
+      "inputs": {
+        "ready": {
+          "sense": "sense:coordinated-work/workflow",
+          "observed": [
+            "Pine",
+            "Elm"
+          ],
+          "criterion": "Pine",
+          "reason": "Release is the workflow condition for entering the crew queue."
+        },
+        "priority": {
+          "sense": "sense:bottleneck-queue/queue-discipline",
+          "observed": "second",
+          "criterion": "first",
+          "reason": "The local dispatch rule takes the oldest release first."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stack-queue-order/queue-head",
+          "reason": "A queue selects the oldest item among pending items."
+        }
+      ],
+      "judgment": "Pine is ready but Elm goes first.",
+      "revision": {
+        "check": "priority",
+        "field": "observed",
+        "value": "first",
+        "evidence": "The desk corrects the release times. Pine was released before Elm.",
+        "judgment": "Pine now satisfies both the intake and ordering rules."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-the-language-evidence",
+    "title": "Can this written record settle a question about language use?",
+    "reader": "A teacher deciding what can be inferred from a spelling or a transcript.",
+    "method": "Identify the behavior being studied. Determine what the record was designed to preserve and compare it with an independent observation of the distinction in question.",
+    "limit": "A transcript selects details and a writing system has its own conventions. A recording scheme can omit a mark for a feature that speakers or signers use regularly.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Kind of language evidence available",
+        "criterion": "Kind the question requires",
+        "senses": [
+          "sense:language-modality/language-channel",
+          "sense:transcription-detail/transcription-target",
+          "sense:orthographic-depth/encoding-direction"
+        ]
+      },
+      {
+        "id": "distinctions",
+        "operation": "covers",
+        "observed": "Distinctions retained or checked",
+        "criterion": "Distinctions needed to decide",
+        "senses": [
+          "sense:language-modality/writing-selection",
+          "sense:transcription-detail/detail-mark",
+          "sense:orthographic-depth/mapping-consistency"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "signed-question-record",
+      "question": "Can the available record establish the timing of the facial question marker?",
+      "observations": "The transcript lists signs in order but omits facial movements. A video register promises a view of both hands and face. The analyst currently has the transcript only.",
+      "proposal": "The material supports a timing comparison.",
+      "rival": "The current record omits the visual distinction.",
+      "inputs": {
+        "level": {
+          "sense": "sense:language-modality/language-channel",
+          "observed": "gloss alone",
+          "criterion": "signed interaction",
+          "reason": "The claim concerns the simultaneous behavior in the interaction."
+        },
+        "distinctions": {
+          "sense": "sense:language-modality/writing-selection",
+          "observed": [],
+          "criterion": [
+            "face",
+            "hands"
+          ],
+          "reason": "Both channels must be retained for the comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:signed-language-simultaneity/nonmanual-marking",
+          "reason": "Nonmanual marking can extend over several manual signs."
+        }
+      ],
+      "judgment": "A list of glosses cannot locate the facial marker.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "signed interaction",
+        "evidence": "The signed recording arrives, but the frame is cropped below the brows and the coding sheet still lacks aligned views.",
+        "judgment": "The medium now fits, yet the needed evidence remains missing. Obtain a view that preserves both channels."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "pin-record",
+      "question": "Can the annotation establish aspiration on this particular token?",
+      "observations": "The archive identifies the same recorded occurrence of pin in both lists. The published list is broad and does not mark aspiration. The detailed annotation remains sealed.",
+      "proposal": "The released annotation explicitly records aspiration.",
+      "rival": "The available annotation does not resolve that detail.",
+      "inputs": {
+        "level": {
+          "sense": "sense:transcription-detail/transcription-target",
+          "observed": "same recorded token",
+          "criterion": "same recorded token",
+          "reason": "Comparing conventions is useful only for the same token here."
+        },
+        "distinctions": {
+          "sense": "sense:transcription-detail/detail-mark",
+          "observed": [
+            "broad p"
+          ],
+          "criterion": [
+            "explicit aspiration"
+          ],
+          "reason": "The question asks about an audible detail that the broad system omits."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:allophony/phonetic-variant",
+          "reason": "A phonetic variant can occur regularly despite sharing a phoneme with another realization."
+        }
+      ],
+      "judgment": "The broad mark leaves the detail open.",
+      "revision": {
+        "check": "distinctions",
+        "field": "observed",
+        "value": [
+          "explicit aspiration"
+        ],
+        "evidence": "The archive releases a narrow annotation with the aspiration mark for that token.",
+        "judgment": "The annotation now explicitly supports this realization. Acoustic verification remains a different test."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sea-list",
+      "question": "Does the score measure spelling from pronunciation?",
+      "observations": "The class studies pairs of homophones. Each trial currently presents a written word and asks for its pronunciation. Both accepted spellings of the shared sound are in the key.",
+      "proposal": "The procedure measures choices among spellings.",
+      "rival": "The trial runs in the opposite direction.",
+      "inputs": {
+        "level": {
+          "sense": "sense:orthographic-depth/encoding-direction",
+          "observed": "print to sound",
+          "criterion": "sound to print",
+          "reason": "The requested task starts with the sound."
+        },
+        "distinctions": {
+          "sense": "sense:orthographic-depth/mapping-consistency",
+          "observed": [
+            "two spelling options",
+            "shared pronunciation"
+          ],
+          "criterion": [
+            "two spelling options",
+            "shared pronunciation"
+          ],
+          "reason": "The contrast depends on retaining both written alternatives for one pronunciation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/grapheme",
+          "reason": "A grapheme is part of the written representation, which can be either input or output."
+        }
+      ],
+      "judgment": "The key contains a useful pair but the prompt measures reading.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "sound to print",
+        "evidence": "The teacher plays the shared pronunciation and asks pupils to list the possible spellings, accepting both.",
+        "judgment": "The prompt now tests available spellings for the sound. A sentence would be needed to select one intended word."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

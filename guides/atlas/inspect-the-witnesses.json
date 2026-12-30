@@ -1,0 +1,302 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "inspect-the-witnesses",
+    "title": "Who has to satisfy this sentence?",
+    "reader": "An analyst checking the meaning of a quantified requirement against a small roster.",
+    "method": "List the objects over which the claim ranges. Construct or inspect the witnesses that the chosen reading demands. Try an empty roster, a repeated name or two different witnesses when those would separate readings.",
+    "limit": "A finite roster can decide a claim about that complete roster. Generalization beyond it requires further grounds. State whether distinct names actually identify distinct objects.",
+    "checks": [
+      {
+        "id": "domain",
+        "operation": "same",
+        "observed": "Domain inspected",
+        "criterion": "Domain named by the claim",
+        "senses": [
+          "sense:quantifier-order/choice-ranges",
+          "sense:empty-restriction/universe-of-discourse",
+          "sense:existential-elimination/witness-range",
+          "sense:unique-existence/candidate-domain",
+          "sense:sampling-generalization/target-population"
+        ]
+      },
+      {
+        "id": "witnesses",
+        "operation": "covers",
+        "observed": "Verified witness conditions",
+        "criterion": "Conditions required by the reading",
+        "senses": [
+          "sense:quantifier-order/common-witness",
+          "sense:empty-restriction/existential-import",
+          "sense:existential-elimination/named-identification",
+          "sense:unique-existence/uniqueness-argument",
+          "sense:counterexamples-defeaters/counterinstance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "shared-guide",
+      "question": "Can one guide take both tours?",
+      "observations": "The only tours are morning and evening. Lin is the sole morning guide. Two other people cover the evening list.",
+      "proposal": "One guide can cover every listed tour.",
+      "rival": "The tours have no common guide.",
+      "inputs": {
+        "domain": {
+          "sense": "sense:quantifier-order/choice-ranges",
+          "observed": "both tours",
+          "criterion": "both tours",
+          "reason": "The claim covers every tour on this roster."
+        },
+        "witnesses": {
+          "sense": "sense:quantifier-order/common-witness",
+          "observed": [
+            "morning"
+          ],
+          "criterion": [
+            "morning",
+            "evening"
+          ],
+          "reason": "The sole morning candidate must cover the evening as well."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "reason": "Set membership in both availability lists would identify a common guide."
+        }
+      ],
+      "judgment": "The morning candidate lacks the second assignment.",
+      "revision": {
+        "check": "witnesses",
+        "field": "observed",
+        "value": [
+          "morning",
+          "evening"
+        ],
+        "evidence": "That guide adds the evening tour to the availability list.",
+        "judgment": "The same person now witnesses both assignments."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "late-returns",
+      "question": "Does the compliance report establish that someone incurred a fine?",
+      "observations": "The register covers all May returns. It shows no overdue return without a fine and no overdue return at all.",
+      "proposal": "The register supplies a fined overdue return.",
+      "rival": "The compliance statement has no instance this month.",
+      "inputs": {
+        "domain": {
+          "sense": "sense:empty-restriction/universe-of-discourse",
+          "observed": "May returns",
+          "criterion": "May returns",
+          "reason": "The rule and the existence claim refer to the same month."
+        },
+        "witnesses": {
+          "sense": "sense:empty-restriction/existential-import",
+          "observed": [
+            "no exceptions"
+          ],
+          "criterion": [
+            "no exceptions",
+            "overdue example"
+          ],
+          "reason": "A universal needs the first fact alone. The further existence claim also needs an actual overdue return."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterexamples-defeaters/universal-generalization",
+          "reason": "A universal generalization may hold even when its restriction selects nobody."
+        }
+      ],
+      "judgment": "Every overdue return meets the rule in the empty case. No fine follows.",
+      "revision": {
+        "check": "witnesses",
+        "field": "observed",
+        "value": [
+          "no exceptions",
+          "overdue example"
+        ],
+        "evidence": "A late May slip is recovered showing an overdue return with a recorded fine.",
+        "judgment": "The report now has an instance as well as no exceptions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "petition-witness",
+      "question": "Does the anonymous receipt establish that Lin signed?",
+      "observations": "The committee has two members, Lin and Pat. A valid receipt says a committee member signed. It has no name or personal mark.",
+      "proposal": "Lin can be identified as a signer.",
+      "rival": "Only an unnamed member is established.",
+      "inputs": {
+        "domain": {
+          "sense": "sense:existential-elimination/witness-range",
+          "observed": "committee",
+          "criterion": "committee",
+          "reason": "The receipt limits its witness to the two members."
+        },
+        "witnesses": {
+          "sense": "sense:existential-elimination/named-identification",
+          "observed": [
+            "member signed"
+          ],
+          "criterion": [
+            "member signed",
+            "Lin identified"
+          ],
+          "reason": "The existential premise alone cannot distinguish Lin from Pat."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantifier-scope/existential-force",
+          "reason": "An existential quantifier requires a qualifying instance without saying which member it is."
+        }
+      ],
+      "judgment": "The receipt establishes a signer but leaves both names possible.",
+      "revision": {
+        "check": "witnesses",
+        "field": "observed",
+        "value": [
+          "member signed",
+          "Lin identified"
+        ],
+        "evidence": "A signed register connects this receipt number to Lin’s confirmed signature.",
+        "judgment": "The register supplies the missing identification."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "unique-winner",
+      "question": "Was there exactly one winner in the complete register?",
+      "observations": "The register lists Dawn and Reed. Both entries qualify. The archivist can link Dawn and Reed to one individual using the society identity file.",
+      "proposal": "There is exactly one qualifying person.",
+      "rival": "The names represent two winners.",
+      "inputs": {
+        "domain": {
+          "sense": "sense:unique-existence/candidate-domain",
+          "observed": "registered people",
+          "criterion": "registered people",
+          "reason": "Different spellings can refer to one person."
+        },
+        "witnesses": {
+          "sense": "sense:unique-existence/uniqueness-argument",
+          "observed": [
+            "witness",
+            "same person"
+          ],
+          "criterion": [
+            "witness",
+            "same person"
+          ],
+          "reason": "The entries provide existence. Identity supplies the at-most-one argument in this complete register."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/alias",
+          "reason": "An alias can create two entries for the same person."
+        }
+      ],
+      "judgment": "Two names identify one winner.",
+      "revision": {
+        "check": "witnesses",
+        "field": "observed",
+        "value": [
+          "witness",
+          "distinct people"
+        ],
+        "evidence": "A correction distinguishes two society members with separate award records.",
+        "judgment": "The complete register now provides a counterexample to uniqueness."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "survey-claim",
+      "question": "Can this survey disprove the claim about all first-year students?",
+      "observations": "The survey finds a respondent without library access. The target is every first-year student. The sample contains staff as well, and this respondent is a staff member outside that class.",
+      "proposal": "The respondent defeats the claim.",
+      "rival": "The observation lies outside the claimed population.",
+      "inputs": {
+        "domain": {
+          "sense": "sense:sampling-generalization/target-population",
+          "observed": "staff only",
+          "criterion": "first-year students",
+          "reason": "A counterexample must belong to the quantified population."
+        },
+        "witnesses": {
+          "sense": "sense:counterexamples-defeaters/counterinstance",
+          "observed": [
+            "lacks access"
+          ],
+          "criterion": [
+            "lacks access"
+          ],
+          "reason": "The documented absence is the required failure of the property."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:existential-elimination/witness-range",
+          "reason": "The witness to a denied universal must come from the specified domain."
+        }
+      ],
+      "judgment": "This access gap matters, but the staff example cannot disprove the first-year claim.",
+      "revision": {
+        "check": "domain",
+        "field": "observed",
+        "value": "first-year students",
+        "evidence": "A separate survey response documents the same lack of access for an enrolled first-year student.",
+        "judgment": "That student suffices to disprove the universal without a representative sample."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

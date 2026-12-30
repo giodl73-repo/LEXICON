@@ -1,0 +1,230 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "place-a-written-mark",
+    "title": "Which convention accounts for the mark on this page?",
+    "reader": "An editor distinguishing what belongs to a passage from what belongs to its presentation.",
+    "method": "Find the unit that contains the mark, then name the authority for the intended rendering. Apply that convention to the entire unit. In a historical description, preserve what the witness actually shows.",
+    "limit": "Style and transcription policies govern particular texts. A local practice can be coherent even where a different editor would make another choice.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit marked in the example",
+        "criterion": "Unit the proposed treatment assumes",
+        "senses": [
+          "sense:parenthetical-stop/independent-aside",
+          "sense:hyphenated-title/case-scheme",
+          "sense:alphabet-recitation/recited-series",
+          "sense:critical-edition/editorial-normalization"
+        ]
+      },
+      {
+        "id": "warrant",
+        "operation": "includes",
+        "observed": "Rules or observations documented here",
+        "criterion": "Rule or observation needed for this treatment",
+        "senses": [
+          "sense:parenthetical-stop/terminal-stop",
+          "sense:hyphenated-title/hyphen-parts",
+          "sense:alphabet-recitation/teaching-witness",
+          "sense:historical-letterform/transcription-policy"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "closing-gate",
+      "question": "Should the last full stop fall inside the parenthesis?",
+      "observations": "The guide follows the MLA advice for separate sentences and embedded asides. A period has already closed the main sentence. A complete sentence then appears in parentheses.",
+      "proposal": "Put the last period inside.",
+      "rival": "Use the main sentence’s period after the closing parenthesis.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:parenthetical-stop/independent-aside",
+          "observed": "separate sentence",
+          "criterion": "separate sentence",
+          "reason": "The preceding period and full new statement give the aside its own boundary."
+        },
+        "warrant": {
+          "sense": "sense:parenthetical-stop/terminal-stop",
+          "observed": [
+            "separate aside",
+            "embedded aside"
+          ],
+          "criterion": "separate aside",
+          "reason": "The guide explicitly covers independent parenthetical sentences."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/sentence",
+          "reason": "A sentence boundary can matter more than the number of clauses."
+        }
+      ],
+      "judgment": "The period closes the independent sentence inside its parentheses.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "tail of main sentence",
+        "evidence": "The author replaces the second sentence with a short time phrase and attaches it before the main stop.",
+        "judgment": "The time phrase is now inside the host sentence. Put its stop after the closing parenthesis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "soil-heading",
+      "question": "Does the heading require a capital T in Long-Term?",
+      "observations": "The project uses APA title case for its display headings and sentence case for its reference titles. The expression begins the heading and joins two major elements.",
+      "proposal": "The second element takes a capital in this location.",
+      "rival": "It takes a lowercase initial in this location.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:hyphenated-title/case-scheme",
+          "observed": "APA title case",
+          "criterion": "APA title case",
+          "reason": "The display instruction selects the convention."
+        },
+        "warrant": {
+          "sense": "sense:hyphenated-title/hyphen-parts",
+          "observed": [
+            "two major elements",
+            "initial position"
+          ],
+          "criterion": "two major elements",
+          "reason": "The chosen expression qualifies for the rule about both parts."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:serial-title-change/title-rule",
+          "reason": "The same work can have a title governed by a different rule when displayed elsewhere."
+        }
+      ],
+      "judgment": "Use Long-Term in this heading.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "sentence case",
+        "evidence": "The entry is moved to the reference list, which the project sets in sentence case.",
+        "judgment": "Use Long-term at the beginning of this entry. The name of the work has not changed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "recitation-witness",
+      "question": "Does this archive show that a particular class recited the sign?",
+      "observations": "A local primer includes the sign. A teacher’s dated notebook describes the items the class recited after the last letters. Both sources are from the same school and term.",
+      "proposal": "The record documents the class reciting the sign.",
+      "rival": "The archive documents its printed position alone.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:alphabet-recitation/recited-series",
+          "observed": "spoken list",
+          "criterion": "spoken list",
+          "reason": "The teacher reports the class’s recitation including the sign."
+        },
+        "warrant": {
+          "sense": "sense:alphabet-recitation/teaching-witness",
+          "observed": [
+            "dated class account",
+            "local book"
+          ],
+          "criterion": "dated class account",
+          "reason": "The account is tied to the pupils and period in the question."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-letterform/comparison-alphabet",
+          "reason": "A comparison alphabet can identify a character without establishing what pupils called it."
+        }
+      ],
+      "judgment": "The archive supports this local instance of recitation.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "printed inventory",
+        "evidence": "A full reading shows the teacher was recording the order on the page, including the sign, without describing what pupils said.",
+        "judgment": "Limit the conclusion to the printed list. Seek a record of recitation before extending it to speech."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "preserved-capitals",
+      "question": "May the reading edition regularize capitals in the heading?",
+      "observations": "The edition’s brief explicitly permits regularized capitalization in headings and reserves exact letter case for the diplomatic transcript. The author’s spellings otherwise remain.",
+      "proposal": "The reading heading may use regular capitals.",
+      "rival": "The heading must reproduce the manuscript case.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:critical-edition/editorial-normalization",
+          "observed": "reading edition",
+          "criterion": "reading edition",
+          "reason": "The permission applies to the reader-facing text."
+        },
+        "warrant": {
+          "sense": "sense:historical-letterform/transcription-policy",
+          "observed": [
+            "capitalization policy",
+            "spelling policy"
+          ],
+          "criterion": "capitalization policy",
+          "reason": "A specific rule addresses the feature in question."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hyphenated-title/heading-rendering",
+          "reason": "Capitalization can reflect the use to which the heading is being put."
+        }
+      ],
+      "judgment": "Apply the declared regularization to the reading text and keep the transcript available.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "diplomatic transcript",
+        "evidence": "The compositor identifies the page as part of the diplomatic transcript under the same two-part policy.",
+        "judgment": "Preserve the manuscript case on this page."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

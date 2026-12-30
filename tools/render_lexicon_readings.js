@@ -15,8 +15,8 @@ const esc = x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt
 const dir = path.join(root,volume);
 // sim-80 keeps its original order, sources, CSS and search API. Only the
 // inventory and assets differ. The Markdown is shared across editions.
-const edition = require.main===module && process.argv[4] || "sim-81";
-assert(["sim-80","sim-81"].includes(edition),"Unknown Reader edition");
+const edition = require.main===module && process.argv[4] || "sim-82";
+assert(["sim-80","sim-81","sim-82"].includes(edition),"Unknown Reader edition");
 const legacy = edition==="sim-80";
 const inventory = legacy ? path.posix.dirname(volume)+"/editions/sim-80/sections.json" : volume+"/sections.json";
 const shelves = JSON.parse(read(path.join(root,inventory)));

@@ -1,0 +1,240 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reconcile-the-rows",
+    "title": "Why did the number of records change?",
+    "reader": "A data editor comparing a small test file with its import.",
+    "method": "Work through the row boundaries, keys and matches on a diagnostic subset. Check the number emitted and follow the identity of each expected item through the transformation.",
+    "limit": "Equal counts can hide a lost item and a duplicate. A valid result on the subset settles only those rows.",
+    "checks": [
+      {
+        "id": "total",
+        "operation": "same",
+        "observed": "Count of result rows in words",
+        "criterion": "Expected count in words",
+        "senses": [
+          "sense:delimited-records/record-break",
+          "sense:relational-key/key-multiplicity",
+          "sense:join-multiplicity/join-fanout",
+          "sense:observation-grain/aggregation-grain"
+        ]
+      },
+      {
+        "id": "retained",
+        "operation": "covers",
+        "observed": "Records or links found",
+        "criterion": "Required records or links",
+        "senses": [
+          "sense:delimited-records/quoted-field",
+          "sense:relational-key/foreign-key-match",
+          "sense:join-multiplicity/outer-preservation",
+          "sense:metadata-crosswalk/source-property"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "address-lines",
+      "question": "Did the importer keep both address records intact?",
+      "observations": "A file contains one multiline address for Rae and one ordinary address for Jay. The import reports three rows. A content check finds both complete addresses plus an extra continuation row.",
+      "proposal": "The import preserves the two records exactly.",
+      "rival": "It introduces an extra record.",
+      "inputs": {
+        "total": {
+          "sense": "sense:delimited-records/record-break",
+          "observed": "three",
+          "criterion": "two",
+          "reason": "The protected newline stays inside Rae’s record."
+        },
+        "retained": {
+          "sense": "sense:delimited-records/quoted-field",
+          "observed": [
+            "Rae intact",
+            "Jay intact"
+          ],
+          "criterion": [
+            "Rae intact",
+            "Jay intact"
+          ],
+          "reason": "A correct count alone could conceal a split address."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:observation-grain/row-grain",
+          "reason": "The intended grain is one stored address per customer in this file."
+        }
+      ],
+      "judgment": "Both addresses survived, but a continuation was also counted separately.",
+      "revision": {
+        "check": "total",
+        "field": "observed",
+        "value": "two",
+        "evidence": "A corrected parser emits the continuation only inside Rae’s address.",
+        "judgment": "Two intact records now account for the file."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shared-buyer",
+      "question": "Did the migration keep the two permitted orders for buyer 42?",
+      "observations": "The destination permits multiple orders per buyer. It has two distinct order rows. Both cite buyer 42. A report of the parent table has yet to arrive.",
+      "proposal": "Both orders have valid parent links.",
+      "rival": "A required buyer record is missing.",
+      "inputs": {
+        "total": {
+          "sense": "sense:relational-key/key-multiplicity",
+          "observed": "two",
+          "criterion": "two",
+          "reason": "Two child rows for one parent are permitted here."
+        },
+        "retained": {
+          "sense": "sense:relational-key/foreign-key-match",
+          "observed": null,
+          "criterion": [
+            "buyer 42"
+          ],
+          "reason": "Both references depend on a matching parent row."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/identifier",
+          "reason": "An identifier has meaning within the target table’s namespace."
+        }
+      ],
+      "judgment": "The two rows could be legitimate. Parent existence remains open.",
+      "revision": {
+        "check": "retained",
+        "field": "observed",
+        "value": [],
+        "evidence": "The verified parent table contains no row for buyer 42.",
+        "judgment": "Both links fail for the same missing parent. Collapsing orders would not fix it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "customer-export",
+      "question": "Can a two-row order export account for both customers?",
+      "observations": "The contract calls for one summary row per customer including those with no orders. Both exported rows name Ada. Ben has no orders.",
+      "proposal": "The export preserves the customer summaries.",
+      "rival": "A customer disappeared while another was duplicated.",
+      "inputs": {
+        "total": {
+          "sense": "sense:join-multiplicity/join-fanout",
+          "observed": "two",
+          "criterion": "two",
+          "reason": "Both the contract and the report specify two rows."
+        },
+        "retained": {
+          "sense": "sense:join-multiplicity/outer-preservation",
+          "observed": [
+            "Ada"
+          ],
+          "criterion": [
+            "Ada",
+            "Ben"
+          ],
+          "reason": "The unmatched customer needs an explicit zero-order row."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:record-linkage-quality/link-target",
+          "reason": "The linkage target is a customer even though orders supply individual matches."
+        }
+      ],
+      "judgment": "Two rows mask a missing customer.",
+      "revision": {
+        "check": "retained",
+        "field": "observed",
+        "value": [
+          "Ada",
+          "Ben"
+        ],
+        "evidence": "The exporter aggregates orders per customer and starts from the customer list. The two rows now name Ada and Ben.",
+        "judgment": "Each expected customer appears exactly once."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "catalog-transfer",
+      "question": "Did the catalog transfer preserve both map sheets?",
+      "observations": "A two-sheet survey became one grouped row. That row carries the sheet identifiers west and east. The receiving catalog expects a row per sheet.",
+      "proposal": "The result meets the sheet-level contract.",
+      "rival": "It preserved identifiers at the wrong grain.",
+      "inputs": {
+        "total": {
+          "sense": "sense:observation-grain/aggregation-grain",
+          "observed": "one",
+          "criterion": "two",
+          "reason": "The aggregation collapses two required records."
+        },
+        "retained": {
+          "sense": "sense:metadata-crosswalk/source-property",
+          "observed": [
+            "west",
+            "east"
+          ],
+          "criterion": [
+            "west",
+            "east"
+          ],
+          "reason": "Both source identifiers must reach the catalog."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:delimited-records/record-break",
+          "reason": "A record boundary must survive when the receiving software addresses each sheet separately."
+        }
+      ],
+      "judgment": "Both identifiers remain visible but a single row cannot address the sheets separately.",
+      "revision": {
+        "check": "total",
+        "field": "observed",
+        "value": "two",
+        "evidence": "The receiving file now contains a separate row for each of the two original identifiers.",
+        "judgment": "The row count and sheet inventory reconcile."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

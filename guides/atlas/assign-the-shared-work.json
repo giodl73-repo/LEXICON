@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "assign-the-shared-work",
+    "title": "Who does the work, pays for it or receives the benefit?",
+    "reader": "A cooperative checking a plan for a shared facility.",
+    "method": "Name the specific job or benefit and identify the rule assigning responsibility, cost or the condition for going ahead. Compare that rule with the actual commitments in the plan.",
+    "limit": "A record can comply with a local convention without proving that the arrangement is fair or stable. Keep contributions, entitlements and use distinct.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Rule applied in the plan",
+        "criterion": "Rule the comparison requires",
+        "senses": [
+          "sense:responsibility-matrix/consultation-party",
+          "sense:overhead-driver/allocation-driver",
+          "sense:provision-threshold/assurance-rule",
+          "sense:organization-role-authority/delegation"
+        ]
+      },
+      {
+        "id": "commitments",
+        "operation": "covers",
+        "observed": "Commitments or measurements supplied",
+        "criterion": "Items needed to apply the rule",
+        "senses": [
+          "sense:responsibility-matrix/responsible-actor",
+          "sense:overhead-driver/driver-volume",
+          "sense:provision-threshold/provision-point",
+          "sense:job-analysis/task-inventory"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sign-review",
+      "question": "Does the task row provide for the required accessibility consultation?",
+      "observations": "The installation row names the facilities crew and one accountable manager. The guide requires accessibility reviewers to comment before the sign order. The row schedules a notice only after installation.",
+      "proposal": "The row satisfies the consultation procedure.",
+      "rival": "The plan merely informs the reviewers.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:responsibility-matrix/consultation-party",
+          "observed": "after-the-fact notice",
+          "criterion": "preorder consultation",
+          "reason": "Consultation requires an opportunity to affect the specification."
+        },
+        "commitments": {
+          "sense": "sense:responsibility-matrix/responsible-actor",
+          "observed": [
+            "crew assigned",
+            "manager named"
+          ],
+          "criterion": [
+            "crew assigned",
+            "manager named"
+          ],
+          "reason": "Execution and accountability are already allocated."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/authority",
+          "reason": "Formal authority to order the sign remains with the manager."
+        }
+      ],
+      "judgment": "A clear owner does not supply the missing review step.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "preorder consultation",
+        "evidence": "The manager schedules the draft review with time to change the order.",
+        "judgment": "The row now gives reviewers input while preserving the stated execution roles."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "setup-pool",
+      "question": "Can this allocation support a setup-based product cost?",
+      "observations": "The plan specifies a setup pool of 1,200 and records twelve setups, five for product J. The accountant allocates the pool by pieces produced.",
+      "proposal": "The assignment follows the specified activity method.",
+      "rival": "The calculation uses a different driver.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:overhead-driver/allocation-driver",
+          "observed": "pieces",
+          "criterion": "setups",
+          "reason": "The selected driver is the number of setups, independent of the number of pieces per setup."
+        },
+        "commitments": {
+          "sense": "sense:overhead-driver/driver-volume",
+          "observed": [
+            "pool recorded",
+            "total setups",
+            "product setups"
+          ],
+          "criterion": [
+            "pool recorded",
+            "total setups",
+            "product setups"
+          ],
+          "reason": "The available activity data support a rate and the product’s share."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/explicit-cost",
+          "reason": "An explicit expenditure can remain unchanged under alternative allocations."
+        }
+      ],
+      "judgment": "The activity data exist but did not determine the charge.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "setups",
+        "evidence": "The accountant allocates by the twelve setups and assigns five hundred to product J.",
+        "judgment": "The rate of one hundred per setup now implements the chosen rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "clock-pledge",
+      "question": "Does this clock campaign meet its all-or-nothing rule?",
+      "observations": "The plan charges valid pledges only if they reach 1,000 by Friday. Valid pledges of 950 and 50 arrive in time. One payment-screen message says all pledges will be charged even on failure.",
+      "proposal": "The recorded commitments and payment terms implement the campaign rule.",
+      "rival": "The screen conflicts with the assurance offered.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:provision-threshold/assurance-rule",
+          "observed": "charge regardless",
+          "criterion": "charge only on success",
+          "reason": "The treatment below the threshold is part of the agreement even when the present total qualifies."
+        },
+        "commitments": {
+          "sense": "sense:provision-threshold/provision-point",
+          "observed": [
+            "first 950",
+            "last 50",
+            "by Friday"
+          ],
+          "criterion": [
+            "first 950",
+            "last 50",
+            "by Friday"
+          ],
+          "reason": "The stated funds together meet the provision point on time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:public-good/free-rider-problem",
+          "reason": "People can still read the clock without pledging after it is built."
+        }
+      ],
+      "judgment": "The total qualifies, but the announced failure terms conflict with the plan.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "charge only on success",
+        "evidence": "The corrected payment terms release the pledges without charge on a failed campaign.",
+        "judgment": "The terms now match the rule and the commitments clear the threshold."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shift-coverage",
+      "question": "Does the roster identify who actually covers the evening tasks?",
+      "observations": "The club permits delegation of closing work. The supervisor names a delegate in writing. The roster includes locking the doors but omits the separate ledger check.",
+      "proposal": "The written plan covers all required evening tasks.",
+      "rival": "One task remains without an assigned performer.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:organization-role-authority/delegation",
+          "observed": "written delegation",
+          "criterion": "written delegation",
+          "reason": "The supervisor uses the club’s stated delegation channel."
+        },
+        "commitments": {
+          "sense": "sense:job-analysis/task-inventory",
+          "observed": [
+            "doors"
+          ],
+          "criterion": [
+            "doors",
+            "ledger"
+          ],
+          "reason": "The task inventory includes both jobs and each needs a performer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:responsibility-matrix/responsible-actor",
+          "reason": "Being answerable for the shift does not identify who executes every step."
+        }
+      ],
+      "judgment": "A delegate exists but the roster leaves the ledger unchecked.",
+      "revision": {
+        "check": "commitments",
+        "field": "observed",
+        "value": [
+          "doors",
+          "ledger"
+        ],
+        "evidence": "The corrected roster assigns both tasks to the named delegate.",
+        "judgment": "The local coverage test now passes. The supervisor’s continuing accountability is a separate matter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

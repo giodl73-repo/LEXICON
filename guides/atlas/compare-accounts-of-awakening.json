@@ -1,0 +1,193 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-accounts-of-awakening",
+    "title": "How far can a claim about awakening travel between accounts?",
+    "reader": "A student comparing a path, an experience or a lineage in Buddhist texts.",
+    "method": "Name the source and identify the kind of claim it makes. Check what the comparison would require of each side. Distinguish an analogy, a teaching within one account and an independently documented history.",
+    "limit": "The exercise compares descriptions. It cannot adjudicate a practitioner’s attainment, rank communities or certify an uninterrupted historical lineage.",
+    "checks": [
+      {
+        "id": "claim",
+        "operation": "same",
+        "observed": "Level of the proposed description",
+        "criterion": "Level the record can address",
+        "senses": [
+          "sense:householder-path/attainment-stage",
+          "sense:awakening-comparison/equivalence-demand",
+          "sense:previous-buddhas/lineage-continuity"
+        ]
+      },
+      {
+        "id": "markers",
+        "operation": "covers",
+        "observed": "Relevant features documented",
+        "criterion": "Features needed for this comparison",
+        "senses": [
+          "sense:householder-path/training-commitment",
+          "sense:awakening-comparison/practice-continuation",
+          "sense:previous-buddhas/earlier-assembly"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lay-entry",
+      "question": "Can the study note use this passage to illustrate lay stream entry?",
+      "observations": "The passage describes a householder, names training rules and confidence, and identifies the attainment as stream entry. The note limits its claim to that stage.",
+      "proposal": "The note stays within the passage.",
+      "rival": "The note extends the passage to completion of the path.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:householder-path/attainment-stage",
+          "observed": "stream entry",
+          "criterion": "stream entry",
+          "reason": "The text and the note specify the same stage."
+        },
+        "markers": {
+          "sense": "sense:householder-path/training-commitment",
+          "observed": [
+            "householder",
+            "training",
+            "confidence"
+          ],
+          "criterion": [
+            "householder",
+            "training",
+            "confidence"
+          ],
+          "reason": "The features connect the practice to a lay setting."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:vocation-rule-of-life/rule-of-life",
+          "reason": "A rule of life can be relevant to training without proving attainment by itself."
+        }
+      ],
+      "judgment": "Keep the example at the stage the discourse names.",
+      "revision": {
+        "check": "claim",
+        "field": "observed",
+        "value": "final liberation with unchanged attachments",
+        "evidence": "The heading is changed to promise completed liberation while keeping every attachment intact.",
+        "judgment": "The passage gives no basis for that promise. Restore the more limited heading."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "zen-comparison",
+      "question": "Can this chart support its proposed comparison?",
+      "observations": "The chart describes a significant realization and continuing practice on both sides. It gives the Pali criteria on one side and a Zen account of seeing one’s nature on the other.",
+      "proposal": "The chart states a defensible analogy.",
+      "rival": "The chart claims an equivalence it has not established.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:awakening-comparison/equivalence-demand",
+          "observed": "analogy",
+          "criterion": "analogy",
+          "reason": "The heading limits the relation to a shared function."
+        },
+        "markers": {
+          "sense": "sense:awakening-comparison/practice-continuation",
+          "observed": [
+            "realization on both sides",
+            "further practice on both sides"
+          ],
+          "criterion": [
+            "realization on both sides",
+            "further practice on both sides"
+          ],
+          "reason": "The two common features are documented separately."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-borrowing/participant-classification",
+          "reason": "The terms communities use to classify a practice can differ from an outside comparison."
+        }
+      ],
+      "judgment": "The chart works as a limited comparison.",
+      "revision": {
+        "check": "claim",
+        "field": "observed",
+        "value": "identical stage under both systems",
+        "evidence": "A new caption asserts that the terms certify the very same stage in both systems.",
+        "judgment": "The stronger claim lacks a correspondence between the two sets of criteria."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "earlier-assembly",
+      "question": "Does the source support the label about an earlier community?",
+      "observations": "A display paraphrases the discourse on Vipassī’s teaching and assembly. Its heading identifies this as a story in DN 14. The file includes no independent chain of transmission.",
+      "proposal": "The label describes an assembly within the narrative.",
+      "rival": "The label asserts a continuous institution down to today.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:previous-buddhas/lineage-continuity",
+          "observed": "narrative report",
+          "criterion": "narrative report",
+          "reason": "The heading limits the claim to the discourse."
+        },
+        "markers": {
+          "sense": "sense:previous-buddhas/earlier-assembly",
+          "observed": [
+            "named teacher",
+            "disciples",
+            "teaching"
+          ],
+          "criterion": [
+            "named teacher",
+            "disciples",
+            "teaching"
+          ],
+          "reason": "The passage supplies a teacher and a community receiving instruction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:scripture-canon/scriptural-standing",
+          "reason": "A text’s standing within a tradition helps explain why it is consulted."
+        }
+      ],
+      "judgment": "The account supports the display as worded.",
+      "revision": {
+        "check": "claim",
+        "field": "observed",
+        "value": "uninterrupted institutional history",
+        "evidence": "A new caption calls the gathering the first documented link in an unbroken modern organization.",
+        "judgment": "The additional historical claim exceeds the narrative record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

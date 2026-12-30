@@ -1,7 +1,7 @@
 lexicon-composition-query-v2
 query program-effectiveness-revised
 problem Does an 80% completion rate among volunteers show that the workshop improved outcomes for everyone eligible?
-source bd98f335191b622417b11e0f5cd6f414d8fdb6d66dda92a53bf6833893ca85e5 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
+source 81bae437f233dcf36c6d03f19d62f82619e5ce83fc7d479c57e92f4a37cf3334 | c4fdc129701bf4bee822754672d6dd11361c9507beb42f7942346bee4b92d27a
 context who-is-counted | engine=h-446da2361a58e26994a7e6ba32b5131533ff6c5772f40990bc482e4449cb3c4b,evaluator=h-0ae256a4d6d394911456f261f9e0eaee1678ba792bcdd98c27352ff5d8c40f12,evidence=h-31eabc374456b879668d4d07cb4ca0fb982bf6b2766e931ed3e7352ffdd5c0eb,method=declared-inference-rule,recipe=h-a80509f195011b1e4d5af6bce6e0dc903fff5ce85384d637f8390df498d343be,source=synthetic
 policy direction=forward,follow=evaluative-required,stop=stable-identity
 budget depth=1,edges=1,nodes=8,work=28

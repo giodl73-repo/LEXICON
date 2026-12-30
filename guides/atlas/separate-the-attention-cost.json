@@ -1,0 +1,241 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "separate-the-attention-cost",
+    "title": "What made performance drop on these trials?",
+    "reader": "An instructor diagnosing a pattern of missed targets or slow responses.",
+    "method": "Choose the comparison trials before interpreting the difference. Check the timing, expectation or task transition that distinguishes the accounts and verify comparable opportunities to respond.",
+    "limit": "A performance contrast is evidence for a pattern. Several underlying mechanisms can generate the same difference.",
+    "checks": [
+      {
+        "id": "comparison",
+        "operation": "same",
+        "observed": "Trials being compared",
+        "criterion": "Contrast the interpretation needs",
+        "senses": [
+          "sense:inattentional-blindness/expectation-reset",
+          "sense:attentional-blink/target-lag",
+          "sense:task-switch-cost/local-switch-cost",
+          "sense:instructional-time/instructional-interruption"
+        ]
+      },
+      {
+        "id": "controls",
+        "operation": "covers",
+        "observed": "Features checked",
+        "criterion": "Conditions needed to interpret the contrast",
+        "senses": [
+          "sense:inattentional-blindness/visibility-control",
+          "sense:attentional-blink/first-target-report",
+          "sense:task-switch-cost/preparation-interval",
+          "sense:experimental-comparison/experimental-manipulation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "flag-watch",
+      "question": "Do the missing umbrella reports come from an unannounced trial?",
+      "observations": "The counters were asked only about flags before their first run. A separate group looking for umbrellas saw the umbrella in the same display. The counters missed it.",
+      "proposal": "The contrast supports an unexpected-object miss.",
+      "rival": "The counters were already expecting the extra object.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:inattentional-blindness/expectation-reset",
+          "observed": "first unannounced run",
+          "criterion": "first unannounced run",
+          "reason": "Prior warning changes the task even on an otherwise identical display."
+        },
+        "controls": {
+          "sense": "sense:inattentional-blindness/visibility-control",
+          "observed": [
+            "visible when sought",
+            "flag task"
+          ],
+          "criterion": [
+            "visible when sought",
+            "flag task"
+          ],
+          "reason": "Both detectability and an occupying task matter for the interpretation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:change-blindness/scene-alteration",
+          "reason": "The display needs no comparison between a before and after image."
+        }
+      ],
+      "judgment": "The unannounced miss with a visibility control fits the proposed pattern.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "warned replay",
+        "evidence": "The session index shows these particular reports actually came from the replay after the umbrella question.",
+        "judgment": "These misses need another explanation. Surprise no longer distinguishes the trials."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "second-letter",
+      "question": "Can the lower second-letter score be read as a lag effect?",
+      "observations": "The same letters are balanced across short and long lags at one presentation rate. The short-lag score is lower. The export does not say how incorrect first reports were handled.",
+      "proposal": "The specified conditional comparison is available.",
+      "rival": "The export mixes trials outside the intended comparison.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:attentional-blink/target-lag",
+          "observed": "short versus long",
+          "criterion": "short versus long",
+          "reason": "The comparison changes separation within a rapid stream."
+        },
+        "controls": {
+          "sense": "sense:attentional-blink/first-target-report",
+          "observed": null,
+          "criterion": [
+            "correct first only",
+            "matched letters"
+          ],
+          "reason": "The proposed score is defined only after a correct first report with matched items."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "The duration between onsets depends on both the number of items and the rate."
+        }
+      ],
+      "judgment": "The lag contrast is visible but its conditioning is unknown.",
+      "revision": {
+        "check": "controls",
+        "field": "observed",
+        "value": [
+          "correct first only",
+          "matched letters"
+        ],
+        "evidence": "The analyst verifies the filter and item balance in both scoring files.",
+        "judgment": "The lower short-lag score supports a timing pattern in the selected trials."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sorting-switch",
+      "question": "Does the 140-millisecond contrast estimate a local switch cost?",
+      "observations": "A report compares switches in a mixed run with repeats in a pure run. Cue time and accuracy match. Repeats in the mixed run are recorded separately.",
+      "proposal": "The chosen comparison isolates local switching.",
+      "rival": "It also changes the kind of block.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:task-switch-cost/local-switch-cost",
+          "observed": "switch to pure",
+          "criterion": "switch to mixed repeat",
+          "reason": "The local contrast holds the mixed environment fixed."
+        },
+        "controls": {
+          "sense": "sense:task-switch-cost/preparation-interval",
+          "observed": [
+            "cue time",
+            "accuracy"
+          ],
+          "criterion": [
+            "cue time",
+            "accuracy"
+          ],
+          "reason": "Preparation and errors could otherwise distort the latency comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:divided-attention/single-task-baseline",
+          "reason": "A single-task baseline can answer a different question about the mixed setting."
+        }
+      ],
+      "judgment": "The reported gap includes a block difference.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "switch to mixed repeat",
+        "evidence": "The analyst compares switches with repetitions from the mixed run itself. The gap becomes 90 milliseconds.",
+        "judgment": "The revised contrast estimates the local cost under those conditions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lecture-interruptions",
+      "question": "Does the lesson comparison isolate the effect of a bell?",
+      "observations": "Two groups hear the same recording at the same volume. Only one recording includes a bell. Both groups are supposed to count unfamiliar words. The instructions have yet to be checked.",
+      "proposal": "The bell is the only planned difference in the listening task.",
+      "rival": "The groups were also given different listening tasks.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:instructional-time/instructional-interruption",
+          "observed": "bell versus quiet",
+          "criterion": "bell versus quiet",
+          "reason": "The comparison needs the interruption to vary."
+        },
+        "controls": {
+          "sense": "sense:experimental-comparison/experimental-manipulation",
+          "observed": null,
+          "criterion": [
+            "same instructions",
+            "same volume"
+          ],
+          "reason": "A different listening target would add a second manipulation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:inattentional-blindness/focal-demand",
+          "reason": "The focal task determines which sounds are relevant to the listener."
+        }
+      ],
+      "judgment": "The recordings match apart from the bell. The task instruction is unresolved.",
+      "revision": {
+        "check": "controls",
+        "field": "observed",
+        "value": [
+          "same volume"
+        ],
+        "evidence": "One group was told to count names and the other to count unfamiliar words.",
+        "judgment": "The bell is confounded with the assigned listening task."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-a-language-change",
+    "title": "How far back does this form or construction go?",
+    "reader": "A reader weighing a proposed account of how a usage came about.",
+    "method": "Describe exactly what would count as the usage. Align the sample with the language community and period in the claim. Separate a plausible mechanism from a dated observation and test which of the two the claim requires.",
+    "limit": "An early example gives an upper bound on the date of first use. A plausible pattern or even a shift in measured frequency cannot identify an inventor.",
+    "checks": [
+      {
+        "id": "comparison",
+        "operation": "same",
+        "observed": "Unit in the evidence",
+        "criterion": "Unit of the claim",
+        "senses": [
+          "sense:french-subject-expression/finite-clause-sample",
+          "sense:expressive-clipping/retained-fragment",
+          "sense:saying-attestation/verbatim-criterion",
+          "sense:historical-corroboration/source-dependency"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Evidence in the record",
+        "criterion": "Support needed at this level of precision",
+        "senses": [
+          "sense:french-subject-expression/subject-realization",
+          "sense:expressive-clipping/analogous-shortening",
+          "sense:saying-attestation/dated-instance",
+          "sense:historical-source-role/contemporary-record"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "french-clause-sample",
+      "question": "Can the survey compare the rates of subject expression in these centuries?",
+      "observations": "A student has two samples of finite main clauses from comparable narrative texts. The older sample counts only subjects before the verb. The newer one records both positions.",
+      "proposal": "The samples permit a comparison of overt subjects.",
+      "rival": "The older coding conflates some inversion with omission.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:french-subject-expression/finite-clause-sample",
+          "observed": "finite main clauses",
+          "criterion": "finite main clauses",
+          "reason": "Both samples use the same clause boundary."
+        },
+        "record": {
+          "sense": "sense:french-subject-expression/subject-realization",
+          "observed": [
+            "preverbal only"
+          ],
+          "criterion": [
+            "preverbal",
+            "postverbal"
+          ],
+          "reason": "Counting any expressed subject requires a search on both sides of the verb."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:argument-structure/implicit-argument",
+          "reason": "An understood participant can be present in the interpretation without a separate overt expression."
+        }
+      ],
+      "judgment": "Recode the earlier sample before comparing rates.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "preverbal",
+          "postverbal"
+        ],
+        "evidence": "The student reads the earlier clauses through their ends and codes subjects in either position.",
+        "judgment": "A rate comparison is now meaningful within these two samples."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "linux-short-name",
+      "question": "Can the glossary illustrate a shortening with a conventional ending?",
+      "observations": "The glossary pairs distribution and distro in an operating system article. It marks the retained fragment and gives ammo as a parallel shortened form.",
+      "proposal": "The example illustrates clipping with an added ending.",
+      "rival": "The displayed example stops at the unaltered initial letters.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:expressive-clipping/retained-fragment",
+          "observed": "fragment plus o",
+          "criterion": "fragment plus o",
+          "reason": "The final vowel is extra relative to the chosen fragment distr."
+        },
+        "record": {
+          "sense": "sense:expressive-clipping/analogous-shortening",
+          "observed": [
+            "full form",
+            "parallel shortening"
+          ],
+          "criterion": [
+            "full form",
+            "parallel shortening"
+          ],
+          "reason": "The full form and comparison motivate the descriptive analysis."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:morpheme-inflection-derivation-compounding-word-formation/word-formation-process",
+          "reason": "A formation process can combine more than one change to an expression."
+        }
+      ],
+      "judgment": "The glossary can use this as an example of the shape without claiming a particular origin.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "unchanged initial letters",
+        "evidence": "A copy editor changes the example on the card to dist, preserving the source term and comparison note.",
+        "judgment": "The replacement shows simple truncation and no longer illustrates the added vowel."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "morale-caption",
+      "question": "Does the early cartoon document the wording about beatings?",
+      "observations": "The exhibit lists a dated 1961 cartoon and a later published item with a verified date. Its label asks only for a witness to the beatings wording, ignoring punctuation.",
+      "proposal": "The selected witness has the requested words.",
+      "rival": "It documents the related joke about loss of liberty.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:saying-attestation/verbatim-criterion",
+          "observed": "liberty variant",
+          "criterion": "beatings variant",
+          "reason": "The cartoon names a different penalty."
+        },
+        "record": {
+          "sense": "sense:saying-attestation/dated-instance",
+          "observed": [
+            "date",
+            "publication"
+          ],
+          "criterion": [
+            "date",
+            "publication"
+          ],
+          "reason": "Both candidates have dated publication records."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:reported-speech/quotation-verification",
+          "reason": "Checking a quotation includes comparing the wording against the actual text."
+        }
+      ],
+      "judgment": "Cite the cartoon as a relative of the saying.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "beatings variant",
+        "evidence": "The selected line is changed to the 1989 item in the same chronology, with its date and source already verified.",
+        "judgment": "This item supports the wording by that date. It cannot identify the first speaker."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "independent-citations",
+      "question": "Do these references independently attest the phrase at the meeting?",
+      "observations": "Two reports describe the same meeting. Both are dated to that week and give the words in full. A production note says one paper reprinted the other’s dispatch.",
+      "proposal": "The two contemporary accounts are independent.",
+      "rival": "The second repeats the first.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:historical-corroboration/source-dependency",
+          "observed": "shared dispatch",
+          "criterion": "separate reporting",
+          "reason": "A reprint gives only one reporting chain."
+        },
+        "record": {
+          "sense": "sense:historical-source-role/contemporary-record",
+          "observed": [
+            "dated reports",
+            "words in full"
+          ],
+          "criterion": [
+            "dated reports",
+            "words in full"
+          ],
+          "reason": "Both items preserve the relevant words and dates."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:saying-attestation/attribution-chain",
+          "reason": "A quotation can travel through several publications from one report of an event."
+        }
+      ],
+      "judgment": "The dispatch supplies one line of testimony.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "separate reporting",
+        "evidence": "The production note was for a neighboring story. The reporters’ separate notebooks document their own attendance and transcriptions.",
+        "judgment": "Treat the two as separate witnesses, while allowing the possibility of a shared mishearing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

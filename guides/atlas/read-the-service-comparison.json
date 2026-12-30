@@ -1,0 +1,262 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-service-comparison",
+    "title": "Did the service change or did the measurement change?",
+    "reader": "A quality team reviewing a comparison of care services without making a clinical recommendation.",
+    "method": "Fix the service comparison and the observation period. Check how records entered each group, how time was preserved and what changed in the collection procedure. Look for a break that could create an apparent difference.",
+    "limit": "Passing these checks supports a descriptive comparison. It cannot by itself attribute an improvement to a program or predict an individual outcome.",
+    "checks": [
+      {
+        "id": "design",
+        "operation": "covers",
+        "observed": "Features of the comparison documented",
+        "criterion": "Features required by the design",
+        "senses": [
+          "sense:provider-attribution/attribution-window",
+          "sense:service-run-chart/shift-rule",
+          "sense:survey-mode-effect/question-equivalence",
+          "sense:care-handoff/handoff-communication"
+        ]
+      },
+      {
+        "id": "breaks",
+        "operation": "disjoint",
+        "observed": "Changes across the two records",
+        "criterion": "Changes that defeat direct comparison",
+        "senses": [
+          "sense:provider-attribution/attribution-weight",
+          "sense:service-run-chart/recording-break",
+          "sense:survey-mode-effect/administration-mode",
+          "sense:frame-coverage/frame-omission"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "clinic-window",
+      "question": "Can these two clinic counts be compared under the same assignment rule?",
+      "observations": "Both reports use contacts during the same year and the same service list. The first assigns people by visit count and the second by allowed charges.",
+      "proposal": "The assignment basis matches.",
+      "rival": "The reports use different ranking measures.",
+      "inputs": {
+        "design": {
+          "sense": "sense:provider-attribution/attribution-window",
+          "observed": [
+            "same year",
+            "same services"
+          ],
+          "criterion": [
+            "same year",
+            "same services"
+          ],
+          "reason": "The time window and contact eligibility have been reconciled."
+        },
+        "breaks": {
+          "sense": "sense:provider-attribution/attribution-weight",
+          "observed": [
+            "weight change"
+          ],
+          "criterion": [
+            "weight change"
+          ],
+          "reason": "A visit leader need not lead by charges."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quality-measure-denominator/measure-denominator",
+          "reason": "Provider assignment can alter the denominator even when the underlying encounters are identical."
+        }
+      ],
+      "judgment": "The ranking rule changes between the reports.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [],
+        "evidence": "The analysts rerun both counts by visit plurality with the same tie procedure.",
+        "judgment": "The assignment basis now matches. The counts still describe a convention for reporting."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "callback-weeks",
+      "question": "Does the six-week run use a comparable callback clock?",
+      "observations": "All six weekly values are below the fixed median. The team’s rule requires six successive weeks. From week three the timer starts when a file is opened instead of when the request arrives.",
+      "proposal": "The run meets the local rule on a stable measure.",
+      "rival": "The new start event breaks the comparison.",
+      "inputs": {
+        "design": {
+          "sense": "sense:service-run-chart/shift-rule",
+          "observed": [
+            "six below",
+            "ordered weeks",
+            "fixed median"
+          ],
+          "criterion": [
+            "six below",
+            "ordered weeks",
+            "fixed median"
+          ],
+          "reason": "The sequence has the stated shape for a shift under this rule."
+        },
+        "breaks": {
+          "sense": "sense:service-run-chart/recording-break",
+          "observed": [
+            "new clock origin"
+          ],
+          "criterion": [
+            "new clock origin"
+          ],
+          "reason": "A shorter measured delay can result from omitting the wait before the file was opened."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:care-waiting-time/wait-origin",
+          "reason": "The event that starts a wait matters independently of the reporting period."
+        }
+      ],
+      "judgment": "The display has the right shape but the measured interval changed.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [],
+        "evidence": "All six weeks are recomputed from request arrival and remain below the fixed line.",
+        "judgment": "The stable series meets the stated shift rule. Investigate causes separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "phone-score",
+      "question": "Do the two years use a matched survey procedure?",
+      "observations": "The questionnaire, scoring rule and reporting period match. The first year used mail. The second used telephone interviews without a mode comparison.",
+      "proposal": "The selected percentages support a like-mode comparison.",
+      "rival": "The administration changed without a bridge.",
+      "inputs": {
+        "design": {
+          "sense": "sense:survey-mode-effect/question-equivalence",
+          "observed": [
+            "same questions",
+            "same scoring",
+            "same period"
+          ],
+          "criterion": [
+            "same questions",
+            "same scoring",
+            "same period"
+          ],
+          "reason": "The response categories and aggregation are directly comparable."
+        },
+        "breaks": {
+          "sense": "sense:survey-mode-effect/administration-mode",
+          "observed": [
+            "mail to phone"
+          ],
+          "criterion": [
+            "mail to phone"
+          ],
+          "reason": "The test requires like-mode percentages. An adjusted cross-mode comparison would be a separate analysis."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:patient-experience-report/top-category-rule",
+          "reason": "A fixed top-category rule does not hold the response channel fixed."
+        }
+      ],
+      "judgment": "The score formula is stable but the collection mode changed.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [],
+        "evidence": "The analysts identify an independently retained mail-only comparison group for the second year using the original protocol.",
+        "judgment": "The mail comparison now meets the channel requirement. Inspect respondent differences before drawing a substantive conclusion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "referral-audit",
+      "question": "Do the two referral feedback reports use the same contact frame?",
+      "observations": "Both offices ask the same handoff questions after the same eligible referrals. One office follows up only referrals that were accepted, and the other contacts every eligible sender.",
+      "proposal": "The records meet the common sampling rule.",
+      "rival": "The feedback pool changed with referral outcome.",
+      "inputs": {
+        "design": {
+          "sense": "sense:care-handoff/handoff-communication",
+          "observed": [
+            "same handoff questions",
+            "same eligible referrals"
+          ],
+          "criterion": [
+            "same handoff questions",
+            "same eligible referrals"
+          ],
+          "reason": "The question concerns communication for the same transfer population."
+        },
+        "breaks": {
+          "sense": "sense:frame-coverage/frame-omission",
+          "observed": [
+            "accepted only"
+          ],
+          "criterion": [
+            "accepted only"
+          ],
+          "reason": "Omitting senders with rejected referrals changes the coverage of the contact frame."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:survey-mode-effect/mode-contrast",
+          "reason": "A stable question cannot isolate a communication difference when who gets asked also changes."
+        }
+      ],
+      "judgment": "The selection procedure differs even with the same questionnaire.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [],
+        "evidence": "Both reports are rebuilt from a complete contact log covering every eligible sender, using the same follow-up rule.",
+        "judgment": "The contact rule now matches. Unequal response rates could still affect the answers."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

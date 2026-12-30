@@ -1,7 +1,7 @@
 {
   "schema": "lexicon.atlas-collection.v1",
   "name": "Lexicon Atlas",
-  "wave": 4,
+  "wave": 5,
   "sections": [
     {
       "title": "Evidence and records",
@@ -341,6 +341,136 @@
         "specify-the-artistic-claim",
         "compare-like-readings",
         "check-the-display-record"
+      ]
+    },
+    {
+      "title": "Algorithms and representations",
+      "guides": [
+        "test-both-directions",
+        "audit-the-cost-unit",
+        "locate-the-machine-step",
+        "read-a-memory-shortcut",
+        "replay-the-next-visit"
+      ]
+    },
+    {
+      "title": "Files and retrieval",
+      "guides": [
+        "name-the-text-unit",
+        "reconcile-the-rows",
+        "try-the-map-exception",
+        "explain-the-missing-hit",
+        "demonstrate-recovery"
+      ]
+    },
+    {
+      "title": "Scholarly claims",
+      "guides": [
+        "trace-the-editorial-decision",
+        "choose-the-publication-record",
+        "audit-the-literature-search",
+        "try-the-deciding-row",
+        "inspect-the-witnesses"
+      ]
+    },
+    {
+      "title": "Knowledge and agency",
+      "guides": [
+        "try-to-defeat-the-warrant",
+        "keep-the-possibilities-straight",
+        "locate-control-over-action",
+        "isolate-the-moral-difference",
+        "locate-the-argument-gap"
+      ]
+    },
+    {
+      "title": "Cognition and perception",
+      "guides": [
+        "match-evidence-to-a-mental-model",
+        "check-the-reading-tradeoff",
+        "separate-the-attention-cost",
+        "identify-the-learning-history",
+        "isolate-the-perceptual-cue"
+      ]
+    },
+    {
+      "title": "Evidence under uncertainty",
+      "guides": [
+        "restore-the-comparison",
+        "rebuild-the-spread",
+        "challenge-a-live-alert",
+        "decode-a-test-report",
+        "check-the-probability-model"
+      ]
+    },
+    {
+      "title": "Patterns and physical systems",
+      "guides": [
+        "try-the-function-at-the-boundary",
+        "count-the-distinct-outcomes",
+        "account-for-a-collision",
+        "trace-the-energy-budget",
+        "ask-what-adds"
+      ]
+    },
+    {
+      "title": "Light, land and atmosphere",
+      "guides": [
+        "change-the-optical-geometry",
+        "choose-the-transport-model",
+        "choose-the-fluid-balance",
+        "bound-the-earth-inference",
+        "set-the-measurement-zero"
+      ]
+    },
+    {
+      "title": "Engineered services",
+      "guides": [
+        "trace-the-signal-chain",
+        "identify-the-vehicle-mode",
+        "compare-thermal-performance",
+        "prove-the-drawing-output",
+        "qualify-the-material-sample"
+      ]
+    },
+    {
+      "title": "Work at the point of use",
+      "guides": [
+        "trace-the-camera-setting",
+        "read-the-storage-history",
+        "recover-the-kitchen-instruction",
+        "read-the-frozen-food-record",
+        "interpret-the-quality-gate"
+      ]
+    },
+    {
+      "title": "Practice and participation",
+      "guides": [
+        "walk-the-field-comparison",
+        "reconcile-the-stockroom",
+        "read-the-service-comparison",
+        "assign-the-shared-work",
+        "test-the-grammatical-frame"
+      ]
+    },
+    {
+      "title": "Languages and living traditions",
+      "guides": [
+        "choose-the-language-evidence",
+        "trace-a-language-change",
+        "place-a-written-mark",
+        "locate-a-religious-reading",
+        "compare-accounts-of-awakening"
+      ]
+    },
+    {
+      "title": "Institutions, music and reading",
+      "guides": [
+        "check-the-economic-response",
+        "trace-an-institutional-decision",
+        "separate-the-musical-cues",
+        "revise-a-scene-by-its-effect",
+        "read-a-second-record"
       ]
     }
   ]

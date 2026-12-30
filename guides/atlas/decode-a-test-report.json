@@ -1,0 +1,218 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "decode-a-test-report",
+    "title": "What mistake is this test designed to control?",
+    "reader": "A researcher reading an error label or statistical claim before acting on it.",
+    "method": "Write down which proposition or family is being tested and under what condition the probability is defined. Check the decision or adjustment against that target.",
+    "limit": "The evidence rarely reveals whether an individual rejection is mistaken. A reported procedure can control a rate across repetitions without identifying any particular error.",
+    "checks": [
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Condition or comparison set used",
+        "criterion": "Condition required by the interpretation",
+        "senses": [
+          "sense:test-error-direction/null-state",
+          "sense:p-value-interpretation/null-reference-model",
+          "sense:multiple-testing/test-family",
+          "sense:classification-threshold/positive-class-convention"
+        ]
+      },
+      {
+        "id": "action",
+        "operation": "same",
+        "observed": "Reported action or rule",
+        "criterion": "Action required for the stated label",
+        "senses": [
+          "sense:test-error-direction/rejection-decision",
+          "sense:p-value-interpretation/extremeness-rule",
+          "sense:multiple-testing/adjustment-choice",
+          "sense:signal-detection/observer-false-alarm"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "simulation-alarm",
+      "question": "Is the simulated alarm a Type I error?",
+      "observations": "The simulation enforces no effect. The null states no effect. The recorded test rejects that null.",
+      "proposal": "This run illustrates a Type I error.",
+      "rival": "This run is a correct non-rejection.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:test-error-direction/null-state",
+          "observed": "true null",
+          "criterion": "true null",
+          "reason": "The simulation fixes the truth of the null independently of the sample."
+        },
+        "action": {
+          "sense": "sense:test-error-direction/rejection-decision",
+          "observed": "reject",
+          "criterion": "reject",
+          "reason": "False rejection is the action that defines Type I here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:classification-threshold/positive-class-convention",
+          "reason": "An alarm is defined as rejecting the no-effect null."
+        }
+      ],
+      "judgment": "The test invented evidence of an effect in a no-effect run.",
+      "revision": {
+        "check": "action",
+        "field": "observed",
+        "value": "fail to reject",
+        "evidence": "The corrected threshold puts the same statistic outside the rejection region.",
+        "judgment": "The null is still true. This action is now a correct non-rejection."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "upper-tail",
+      "question": "Does the caption correctly describe the 0.03 calculation?",
+      "observations": "The statistic was compared with 1,000 equally likely null outcomes. Thirty reach or exceed the observed value. The caption calls 0.03 a probability of the null given the sample.",
+      "proposal": "The caption correctly names the calculation.",
+      "rival": "The caption reverses the conditioning.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:p-value-interpretation/null-reference-model",
+          "observed": "given sample",
+          "criterion": "given null model",
+          "reason": "The reference outcomes were generated with the null in force."
+        },
+        "action": {
+          "sense": "sense:p-value-interpretation/extremeness-rule",
+          "observed": "upper tail including ties",
+          "criterion": "upper tail including ties",
+          "reason": "The table counts results at least as large as the observed one."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "reason": "A conditional probability fixes a particular source of information."
+        }
+      ],
+      "judgment": "The tail count is clear. The caption assigns it to the wrong conditional probability.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "given null model",
+        "evidence": "The caption now says the upper tail has probability 0.03 under the stated null model.",
+        "judgment": "The label matches the calculation, leaving the probability of the null itself unspecified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "twenty-plots",
+      "question": "Did the report apply the promised Bonferroni rule to the full family?",
+      "observations": "The plan covers twenty comparisons at family level 0.05. The analyst gives 0.0025 as the per-test cutoff. The analysis log hides which comparisons entered the family.",
+      "proposal": "The report implements the full plan.",
+      "rival": "It narrows the family after seeing results.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:multiple-testing/test-family",
+          "observed": null,
+          "criterion": "twenty planned",
+          "reason": "The family definition must cover every comparison in the plan."
+        },
+        "action": {
+          "sense": "sense:multiple-testing/adjustment-choice",
+          "observed": "cutoff 0.0025",
+          "criterion": "cutoff 0.0025",
+          "reason": "This cutoff divides the family budget by twenty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/mathematical-set",
+          "reason": "The membership of the set matters independently of the printed number."
+        }
+      ],
+      "judgment": "The arithmetic checks out. Membership remains unverified.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "twenty planned",
+        "evidence": "The complete audit trail includes every planned comparison under the same rule.",
+        "judgment": "The report now documents the promised correction for all twenty tests."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "binary-label",
+      "question": "Is this recorded button press a false alarm?",
+      "observations": "A listener pressed the signal button on a trial coded silent. The detection sheet defines the button as a positive response.",
+      "proposal": "The press is a false alarm.",
+      "rival": "The press is a hit.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:classification-threshold/positive-class-convention",
+          "observed": "signal absent",
+          "criterion": "signal absent",
+          "reason": "The signal convention must be reconciled with the actual trial."
+        },
+        "action": {
+          "sense": "sense:signal-detection/observer-false-alarm",
+          "observed": "signal reported",
+          "criterion": "signal reported",
+          "reason": "A false alarm requires a positive report in the absence of a signal."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:test-error-direction/type-one-error",
+          "reason": "A testing analogy works when a button press corresponds to rejecting a no-signal claim."
+        }
+      ],
+      "judgment": "The report and silent trial together meet the false-alarm definition.",
+      "revision": {
+        "check": "reference",
+        "field": "observed",
+        "value": "signal present",
+        "evidence": "The playback register corrects the trial code and confirms that a tone played.",
+        "judgment": "The same press now counts as a hit."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

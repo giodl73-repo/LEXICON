@@ -24,10 +24,17 @@ const editions = new Map([
     ledgerDigest: "bc3c84f31f0886d90673bcceba9b92efcb64b643831eea90e17bee573924bc88",
     wave: 3, traces: 1000,
   }],
+  [79, {
+    previous: "87f8e5f084dfb51260e368470a590176a59411a8",
+    ledgerDigest: "b98651c3cfd6f0c7eb6c6e3c27073ea09b8567988545a30b85ce33156b7dc79e",
+    wave: 4, traces: 1500,
+  }],
 ]);
 function editionFor(number) {
-  assert(editions.has(number), "expected edition 76, 77 or 78");
-  return editions.get(number);
+  // The two Reader projections share the Wave 4 corpus and receipts.
+  const source = [80, 81].includes(number) ? 79 : number;
+  assert(editions.has(source), "expected a historical edition from 76 through 81");
+  return editions.get(source);
 }
 const git = (...args) => execFileSync("git", args, {
   cwd: root, encoding: "utf8", windowsHide: true, maxBuffer: 16 * 1024 * 1024,
@@ -40,7 +47,7 @@ function compare(edition = 76, restore) {
   const first = JSON.parse(source);
   const second = JSON.parse(read("guides/atlas/ledger.json"));
   assert.equal(first.wave, wave);
-  assert.equal(second.wave, 4);
+  assert.equal(second.wave, 5);
   const { reference: before, ...priorPins } = first.pins;
   const { reference: after, ...pins } = second.pins;
   assert.notEqual(before, after);
@@ -77,6 +84,7 @@ function historical(action, args = [], edition = 76) {
   const name = "sim-" + edition;
   args = [...args];
   assert(["render", "check"].includes(action));
+  assert(action === "render" || edition <= 79, "use the dedicated checks for Reader experiments");
   const target = path.join(root, "target");
   fs.mkdirSync(target, { recursive: true });
   const tree = fs.mkdtempSync(path.join(target, name + "-"));

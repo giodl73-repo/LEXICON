@@ -53,6 +53,16 @@ test("exact title outranks word count, exact headings have a destination",()=>{
   assert.equal(search.excerpt(hits[0].r,spec).sample,q);
   assert.equal(search.searchRecords([...shelf,fixture(q)],q)[0].title,q);
 });
+test("a whole phrase in the body beats scattered mentions and respects token boundaries",()=>{
+  const body=fixture("Shelter","", {text:"Question. Which trees line the path? Start here."});
+  const prefix=fixture("A park","",{text:"Which trees line the pathway?"});
+  const scattered=fixture("Trees along the path","A line of trees. The path turns right.");
+  const q="Which trees line the path?";
+  const records=[prefix,scattered,body];
+  assert.deepEqual(search.searchRecords(records,q),[body,scattered,prefix]);
+  assert.equal(search.searchRecords(records,"trees path")[0],scattered);
+  assert.equal(search.searchRecords([...records,fixture(q)],q)[0].title,q);
+});
 test("record facets, default grouping and flat ordering stay separate",()=>{
   const view=fixture("Boat deck","Craft.",{recordClass:"specialized-view",familyKind:"canonical",
     familyKey:"Boats",familyTitle:"Boats",familyHref:"entries/Boats.html"});

@@ -1,0 +1,247 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "keep-the-possibilities-straight",
+    "title": "What is allowed to vary in this argument?",
+    "reader": "A discussion leader testing a claim of impossibility.",
+    "method": "Name the perspective or standard of possibility. List the commitments that must stay fixed. Test whether the proposed example belongs to that perspective without contradicting those commitments.",
+    "limit": "Ruling out a single combination leaves other accounts open. Specify the scope of any claim about necessity.",
+    "checks": [
+      {
+        "id": "standpoint",
+        "operation": "same",
+        "observed": "Standpoint used in the example",
+        "criterion": "Standpoint under discussion",
+        "senses": [
+          "sense:modal-basis/modal-standard",
+          "sense:belief-substitution/report-reading",
+          "sense:foreknowledge-power/power-range",
+          "sense:counterfactual-dependence/counterfactual-consequent"
+        ]
+      },
+      {
+        "id": "conflict",
+        "operation": "disjoint",
+        "observed": "Changes made by the example",
+        "criterion": "Commitments that must stay fixed",
+        "senses": [
+          "sense:modal-basis/fixed-background",
+          "sense:belief-substitution/identification-bridge",
+          "sense:foreknowledge-power/past-fixity",
+          "sense:thought-experiment-idealization/permitted-variation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "platform-clock",
+      "question": "Is an early departure compatible with the passenger’s information?",
+      "observations": "The passenger has only yesterday’s timetable. The proposed early train would depart today under a changed schedule. Today’s time is unknown to the passenger.",
+      "proposal": "An early departure is open on the passenger’s evidence.",
+      "rival": "The passenger’s evidence already rules it out.",
+      "inputs": {
+        "standpoint": {
+          "sense": "sense:modal-basis/modal-standard",
+          "observed": "passenger information",
+          "criterion": "passenger information",
+          "reason": "The question concerns what the passenger can exclude."
+        },
+        "conflict": {
+          "sense": "sense:modal-basis/fixed-background",
+          "observed": [
+            "today’s schedule"
+          ],
+          "criterion": [
+            "yesterday’s timetable"
+          ],
+          "reason": "A different departure today leaves the known old timetable intact."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:scenario-assumption-condition-case/assumption",
+          "reason": "The available information supplies the assumptions for this possibility claim."
+        }
+      ],
+      "judgment": "The passenger cannot rule out a change today.",
+      "revision": {
+        "check": "conflict",
+        "field": "criterion",
+        "value": [
+          "yesterday’s timetable",
+          "today’s schedule"
+        ],
+        "evidence": "A verified notice reaches the passenger guaranteeing the old schedule still applies and excluding a departure before it.",
+        "judgment": "The same early-departure scenario now contradicts information the passenger has."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "judge-alias",
+      "question": "May the report attribute the name North to Jo’s own description of the judge?",
+      "observations": "Jo calls the judge fair. The editor knows the judge signs poems as North. Jo’s notebook describes the judge without recognizing that name. The report promises Jo’s perspective.",
+      "proposal": "The substitution preserves what Jo knowingly described.",
+      "rival": "The substitution imports the editor’s identification.",
+      "inputs": {
+        "standpoint": {
+          "sense": "sense:belief-substitution/report-reading",
+          "observed": "Jo’s own description",
+          "criterion": "Jo’s own description",
+          "reason": "The requirement concerns how Jo represents the judge."
+        },
+        "conflict": {
+          "sense": "sense:belief-substitution/identification-bridge",
+          "observed": [
+            "unrecognized alias"
+          ],
+          "criterion": [
+            "unrecognized alias"
+          ],
+          "reason": "A substitute name must be one Jo recognizes as this person under the stipulated reporting policy."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/alias",
+          "reason": "An alias can be valid in a catalog without being known to Jo."
+        }
+      ],
+      "judgment": "Introducing North as Jo’s own identification would exceed the notebook.",
+      "revision": {
+        "check": "conflict",
+        "field": "observed",
+        "value": [
+          "recognized alias"
+        ],
+        "evidence": "A further page shows Jo explicitly identifying the judge as North and calling the judge fair under that name.",
+        "judgment": "Both the identification and the assessment are now grounded in Jo’s own account."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "silent-bell",
+      "question": "Is silence a coherent alternative under this story’s account of power?",
+      "observations": "The story allows any consistent course of events that keeps the seer infallible and Monday’s exact knowledge fixed. The alternative changes the bell and changes the known proposition to silence.",
+      "proposal": "This alternative is allowed under the stated account.",
+      "rival": "The alternative changes a fact the account fixes.",
+      "inputs": {
+        "standpoint": {
+          "sense": "sense:foreknowledge-power/power-range",
+          "observed": "consistent histories",
+          "criterion": "consistent histories",
+          "reason": "The story treats a candidate history as the object of the ability claim."
+        },
+        "conflict": {
+          "sense": "sense:foreknowledge-power/past-fixity",
+          "observed": [
+            "bell outcome",
+            "Monday content"
+          ],
+          "criterion": [
+            "infallibility",
+            "Monday content"
+          ],
+          "reason": "Changing what was known avoids error but violates the stipulated fixed past."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:consistency-contradiction-satisfiability-completeness/formal-consistency",
+          "reason": "Consistency alone does not determine which earlier facts the story requires."
+        }
+      ],
+      "judgment": "The alternative protects truth at the expense of a fixed past proposition.",
+      "revision": {
+        "check": "conflict",
+        "field": "criterion",
+        "value": [
+          "infallibility"
+        ],
+        "evidence": "The author revises the story to require only infallibility across alternative histories. What was known may track the act.",
+        "judgment": "Silence with prior knowledge of silence is coherent on that account. This leaves the stronger account disputed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "machine-counterfactual",
+      "question": "Does a smaller motor supply an allowable counterexample?",
+      "observations": "A thought experiment asks whether the same machine could finish earlier by changing only the schedule. An example predicts earlier completion after replacing the motor and changing the schedule.",
+      "proposal": "The example isolates the effect of rescheduling.",
+      "rival": "It changes an excluded part of the setup.",
+      "inputs": {
+        "standpoint": {
+          "sense": "sense:counterfactual-dependence/counterfactual-consequent",
+          "observed": "earlier finish",
+          "criterion": "earlier finish",
+          "reason": "The predicted consequence is the one the experiment asks about."
+        },
+        "conflict": {
+          "sense": "sense:thought-experiment-idealization/permitted-variation",
+          "observed": [
+            "motor",
+            "schedule"
+          ],
+          "criterion": [
+            "motor",
+            "workload"
+          ],
+          "reason": "The motor and workload are fixed in the stated variation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:modal-basis/fixed-background",
+          "reason": "The relevant alternatives preserve the background specified in the question."
+        }
+      ],
+      "judgment": "The earlier finish cannot be credited to the schedule alone.",
+      "revision": {
+        "check": "conflict",
+        "field": "observed",
+        "value": [
+          "schedule"
+        ],
+        "evidence": "A second run changes only the schedule and retains the original motor, workload and earlier finish.",
+        "judgment": "That run supplies the required comparison for this setup."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

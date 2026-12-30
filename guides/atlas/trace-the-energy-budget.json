@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-the-energy-budget",
+    "title": "Which energy transfer may legitimately be counted here?",
+    "reader": "A reader checking a claim about energy saved, released or required.",
+    "method": "Define the system and the operation being priced. Trace the pathway from the source to the claimed destination and check the conditions that make the transfer count toward the proposed budget.",
+    "limit": "An energy balance can establish an upper or lower bound without predicting the actual rate, efficiency or number of operations. Mark any unmeasured pathways.",
+    "checks": [
+      {
+        "id": "path",
+        "operation": "same",
+        "observed": "Transfer actually counted",
+        "criterion": "Transfer named by the claim",
+        "senses": [
+          "sense:controlled-descent/dissipative-destination",
+          "sense:heating-substitution/heating-displacement",
+          "sense:landauer-erasure/logical-erasure",
+          "sense:stock-flow-balance/flow"
+        ]
+      },
+      {
+        "id": "assumptions",
+        "operation": "covers",
+        "observed": "Conditions established",
+        "criterion": "Conditions required for this accounting",
+        "senses": [
+          "sense:controlled-descent/speed-endpoints",
+          "sense:heating-substitution/heating-coincidence",
+          "sense:landauer-erasure/operation-account",
+          "sense:system-composition-dependency/boundary"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "descending-cart",
+      "question": "Can the full drop in potential energy be assigned to the brake assembly?",
+      "observations": "A descending cart begins and ends at rest. The model makes the brake the only dissipative element. It has no generator or other storage path.",
+      "proposal": "The brake receives the mechanical energy released by the drop.",
+      "rival": "Some of the released energy remains in the moving cart.",
+      "inputs": {
+        "path": {
+          "sense": "sense:controlled-descent/dissipative-destination",
+          "observed": "brake dissipation",
+          "criterion": "brake dissipation",
+          "reason": "The energy goes to the brake in this model."
+        },
+        "assumptions": {
+          "sense": "sense:controlled-descent/speed-endpoints",
+          "observed": [
+            "rest to rest",
+            "no other path"
+          ],
+          "criterion": [
+            "rest to rest",
+            "no other path"
+          ],
+          "reason": "The full release is available only with equal endpoint kinetic energies and no competing transfer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:work-energy-power/potential-energy",
+          "reason": "The height change sets the gravitational budget for the cart and Earth."
+        }
+      ],
+      "judgment": "Within this model the entire mechanical decrease reaches the brake.",
+      "revision": {
+        "check": "assumptions",
+        "field": "observed",
+        "value": [
+          "faster finish",
+          "no other path"
+        ],
+        "evidence": "The cart now passes the lower marker faster than it passed the upper one.",
+        "judgment": "Part of the release remains as kinetic energy. The brake receives less than the full drop."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "lamp-credit",
+      "question": "Can a lighting calculation credit the old lamp for displacing heating?",
+      "observations": "The room thermostat calls for heat. All lamp heat stays inside and the heater trims output by the same amount. The two lamps give equivalent illumination.",
+      "proposal": "The old lamp displaced useful heating in the test period.",
+      "rival": "There was no heating load to displace.",
+      "inputs": {
+        "path": {
+          "sense": "sense:heating-substitution/heating-displacement",
+          "observed": "space heating",
+          "criterion": "space heating",
+          "reason": "The credited transfer must replace heat supplied by the room system."
+        },
+        "assumptions": {
+          "sense": "sense:heating-substitution/heating-coincidence",
+          "observed": [
+            "active demand",
+            "indoor gain",
+            "control response"
+          ],
+          "criterion": [
+            "active demand",
+            "indoor gain",
+            "control response"
+          ],
+          "reason": "All three conditions tie an indoor gain to actual displacement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:energy-service/delivered-energy",
+          "reason": "The comparison holds the lighting service fixed while assessing the second service."
+        }
+      ],
+      "judgment": "A heating credit is justified for the stated period. Its purchase cost depends on the heater.",
+      "revision": {
+        "check": "assumptions",
+        "field": "observed",
+        "value": [
+          "indoor gain"
+        ],
+        "evidence": "The trial moves to a warm afternoon when the heater stays off throughout.",
+        "judgment": "The gain remains indoors but displaces no heating. Remove that credit."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reset-counter",
+      "question": "Does the one-bit floor bound the device’s claimed step count?",
+      "observations": "A toy machine operates against a fixed bath. Each counted step is described as an irreversible reset of an independent unbiased bit with symmetric states. The budget limits dissipated heat.",
+      "proposal": "The erasure floor supplies an upper bound on these steps.",
+      "rival": "The counted action has no demonstrated one-bit loss.",
+      "inputs": {
+        "path": {
+          "sense": "sense:landauer-erasure/logical-erasure",
+          "observed": "one bit reset",
+          "criterion": "one bit reset",
+          "reason": "The bound is being charged to the logical loss at each step."
+        },
+        "assumptions": {
+          "sense": "sense:landauer-erasure/operation-account",
+          "observed": [
+            "independent unbiased bit",
+            "fixed bath",
+            "symmetric states"
+          ],
+          "criterion": [
+            "independent unbiased bit",
+            "fixed bath",
+            "symmetric states"
+          ],
+          "reason": "Those conditions select the simple form of the floor."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:physical-constant/defining-constant",
+          "reason": "Boltzmann’s constant converts the temperature scale into the energy scale for this estimate."
+        }
+      ],
+      "judgment": "The stated budget divided by the minimum heat per reset bounds this particular count.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": "reversible swap",
+        "evidence": "A corrected instruction description shows a reversible exchange of two bits at each counted step.",
+        "judgment": "The asserted one-bit loss is gone. This floor alone does not bound the swap count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "storage-credit",
+      "question": "Does the reported storage output enter the building’s electricity budget?",
+      "observations": "A shared battery sends power to a neighboring workshop. The accounting boundary is the library meter. The report credits the library for the entire discharge.",
+      "proposal": "The discharge counts as supply to the library.",
+      "rival": "The report credits the wrong building.",
+      "inputs": {
+        "path": {
+          "sense": "sense:stock-flow-balance/flow",
+          "observed": "workshop supply",
+          "criterion": "library supply",
+          "reason": "The flow destination determines which load received energy."
+        },
+        "assumptions": {
+          "sense": "sense:system-composition-dependency/boundary",
+          "observed": [
+            "boundary specified",
+            "metered output"
+          ],
+          "criterion": [
+            "boundary specified",
+            "metered output"
+          ],
+          "reason": "The comparison needs an explicit boundary and an observed transfer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:heating-substitution/indoor-heat-gain",
+          "reason": "Like lamp heat, an energy flow counts for the intended space only if it reaches it."
+        }
+      ],
+      "judgment": "The library meter excludes the workshop flow.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": "library supply",
+        "evidence": "For a separate metered interval the switch directs the entire recorded discharge inside the library boundary.",
+        "judgment": "The library can count that interval’s discharge. Charging energy is a separate entry."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

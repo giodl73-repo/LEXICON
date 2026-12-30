@@ -1,0 +1,218 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "ask-what-adds",
+    "title": "Should the two contributions reinforce, cancel or stay separate?",
+    "reader": "A reader checking a claim about overlapping signals or alternatives.",
+    "method": "Name the quantity that combines before the final measurement. Check the relation between the contributions at the actual observation point and over the measured interval. Compare the predicted pattern with the observed one.",
+    "limit": "A low reading at one location need not mean that all the energy disappeared. Phase, coherence and the information carried by the experiment matter.",
+    "checks": [
+      {
+        "id": "combine",
+        "operation": "same",
+        "observed": "Quantity combined in the account",
+        "criterion": "Quantity the model combines",
+        "senses": [
+          "sense:wave-superposition/signed-superposition",
+          "sense:acoustic-beats/pressure-sum",
+          "sense:quantum-alternatives/coherent-sum",
+          "sense:motion-measure/velocity"
+        ]
+      },
+      {
+        "id": "pattern",
+        "operation": "same",
+        "observed": "Pattern on the diagnostic observation",
+        "criterion": "Pattern required under the stated conditions",
+        "senses": [
+          "sense:wave-superposition/standing-node",
+          "sense:acoustic-beats/beat-rate",
+          "sense:quantum-alternatives/interference-term",
+          "sense:periodic-wave-quantity/cycle-phase"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "string-mark",
+      "question": "Is this mark a displacement node in the standing pattern?",
+      "observations": "A camera measures signed transverse displacement of a mark. Two contributions cancel in the first frame. The remaining frames of the cycle show the mark moving up and down.",
+      "proposal": "The mark stays at a displacement node.",
+      "rival": "The first frame captures a zero crossing.",
+      "inputs": {
+        "combine": {
+          "sense": "sense:wave-superposition/signed-superposition",
+          "observed": "signed displacement",
+          "criterion": "signed displacement",
+          "reason": "Both waves act along the measured transverse direction."
+        },
+        "pattern": {
+          "sense": "sense:wave-superposition/standing-node",
+          "observed": "moves during cycle",
+          "criterion": "zero throughout",
+          "reason": "A node must stay at zero throughout the cycle."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/cycle-phase",
+          "reason": "Different phases of a cycle can give the same instantaneous displacement."
+        }
+      ],
+      "judgment": "The mark moves and therefore cannot be a fixed node.",
+      "revision": {
+        "check": "pattern",
+        "field": "observed",
+        "value": "zero throughout",
+        "evidence": "The camera operator corrects a tracking error. The marked point stays at zero through repeated cycles while adjacent points move.",
+        "judgment": "The persistent zero with neighboring motion supports a node."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tuning-pulses",
+      "question": "Does the observed fluctuation fit beating between these two tones?",
+      "observations": "Two steady tones of comparable level arrive at 440 and 443 hertz. A microphone at the listener records roughly three envelope maxima per second.",
+      "proposal": "The observed rate fits the two-tone account.",
+      "rival": "That account predicts a different rate.",
+      "inputs": {
+        "combine": {
+          "sense": "sense:acoustic-beats/pressure-sum",
+          "observed": "sound pressures",
+          "criterion": "sound pressures",
+          "reason": "The pressure waves combine before the amplitude envelope is measured."
+        },
+        "pattern": {
+          "sense": "sense:acoustic-beats/beat-rate",
+          "observed": "three per second",
+          "criterion": "three per second",
+          "reason": "The absolute difference of 443 and 440 is three hertz."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/listening-position",
+          "reason": "The comparison uses the signal available at the listener’s position."
+        }
+      ],
+      "judgment": "The observed modulation fits the predicted difference.",
+      "revision": {
+        "check": "pattern",
+        "field": "observed",
+        "value": "five per second",
+        "evidence": "A longer calibrated recording resolves five maxima per second with the same two measured tone frequencies.",
+        "judgment": "The two stated frequencies alone do not explain this rate. Check for other modulation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "dark-detector",
+      "question": "Does this worksheet calculate the dark result by coherent addition?",
+      "observations": "The two indistinguishable contributions have equal magnitude and opposite phase. No path record survives. The worksheet reports summing amplitudes and its caption predicts zero probability at this detector.",
+      "proposal": "The prediction follows from coherent addition.",
+      "rival": "The calculation instead uses the incoherent sum.",
+      "inputs": {
+        "combine": {
+          "sense": "sense:quantum-alternatives/coherent-sum",
+          "observed": "amplitudes",
+          "criterion": "amplitudes",
+          "reason": "With the stipulated coherence the contributions must be added before squaring."
+        },
+        "pattern": {
+          "sense": "sense:quantum-alternatives/interference-term",
+          "observed": "zero in caption",
+          "criterion": "zero in caption",
+          "reason": "The claimed interference term must cancel both positive single-route probabilities to produce the zero in the caption."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/event-probability",
+          "reason": "The final probability refers to one specified detector outcome."
+        }
+      ],
+      "judgment": "The predicted dark result fits the coherent experiment.",
+      "revision": {
+        "check": "combine",
+        "field": "observed",
+        "value": "separate probabilities",
+        "evidence": "A worksheet audit shows the author actually summed two nonzero single-route probabilities, leaving the zero in the caption.",
+        "judgment": "That worksheet cannot yield the caption. Restore the coherent amplitude calculation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "paired-motion",
+      "question": "Do the two velocity sensors describe canceling motions of the platform parts?",
+      "observations": "A model adds the signed velocities of two equal masses at corresponding phases. Its output is the numerator of their mean velocity. The parts oscillate at one frequency with equal peak speeds, measured along the same positive axis. The phase relation is unrecorded.",
+      "proposal": "The two contributions cancel throughout.",
+      "rival": "They rise and fall in step instead.",
+      "inputs": {
+        "combine": {
+          "sense": "sense:motion-measure/velocity",
+          "observed": "signed velocities",
+          "criterion": "signed velocities",
+          "reason": "Mass equality allows a common factor to be taken outside the momentum sum."
+        },
+        "pattern": {
+          "sense": "sense:periodic-wave-quantity/cycle-phase",
+          "observed": null,
+          "criterion": "opposite throughout",
+          "reason": "Sinusoidal velocities of equal amplitude cancel only with the appropriate phase relation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:wave-superposition/signed-superposition",
+          "reason": "Signed contributions must be compared at common times."
+        }
+      ],
+      "judgment": "Equal peak speeds alone leave the relation open.",
+      "revision": {
+        "check": "pattern",
+        "field": "observed",
+        "value": "opposite throughout",
+        "evidence": "Synchronized traces show a half-cycle offset and opposite velocities at every instant in the run.",
+        "judgment": "The signed velocities cancel and the mean stays zero even as the parts oscillate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-learning-history",
+    "title": "Why did the response weaken?",
+    "reader": "A psychology student interpreting a change in behavior across trials.",
+    "method": "Reconstruct which events were repeated and what each one predicted. Compare the later response under a diagnostic change or a matched control, keeping the recorded learning history distinct from the response itself.",
+    "limit": "A low response can arise from fatigue, changed context or prior learning. A single decline cannot identify the entire mechanism.",
+    "checks": [
+      {
+        "id": "history",
+        "operation": "covers",
+        "observed": "Training events recorded",
+        "criterion": "History the explanation requires",
+        "senses": [
+          "sense:habituation/repeated-stimulus",
+          "sense:extinction-renewal/extinction-history",
+          "sense:cue-blocking/prior-predictor"
+        ]
+      },
+      {
+        "id": "probe",
+        "operation": "same",
+        "observed": "Pattern on the comparison trial",
+        "criterion": "Pattern that supports the explanation",
+        "senses": [
+          "sense:habituation/dishabituation-test",
+          "sense:extinction-renewal/renewal-probe",
+          "sense:cue-blocking/blocking-comparison"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "chime-return",
+      "question": "Did the drum restore orienting to the chime?",
+      "observations": "Turning declined across repeated chimes. The listener turned to a drum and then received another chime after the same short interval. The final response line is missing.",
+      "proposal": "Turning to the original chime returned after the drum.",
+      "rival": "The listener turned only to the drum.",
+      "inputs": {
+        "history": {
+          "sense": "sense:habituation/repeated-stimulus",
+          "observed": [
+            "repeated chimes",
+            "drum",
+            "chime again"
+          ],
+          "criterion": [
+            "repeated chimes",
+            "drum",
+            "chime again"
+          ],
+          "reason": "Testing the original stimulus again is essential here."
+        },
+        "probe": {
+          "sense": "sense:habituation/dishabituation-test",
+          "observed": null,
+          "criterion": "turn to final chime",
+          "reason": "The response to the intervening drum alone cannot demonstrate return."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:distributed-practice/practice-lag",
+          "reason": "Keep the presentation interval visible because a longer rest could also matter."
+        }
+      ],
+      "judgment": "The sequence allows the test but the last observation is missing.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "turn to final chime",
+        "evidence": "The restored line records a turn to the last chime.",
+        "judgment": "The pattern fits dishabituation. A matched no-drum trial would strengthen the inference."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blue-icon",
+      "question": "Does the test show renewal of the point expectation?",
+      "observations": "A blue icon predicted points in A. In B it stopped predicting points and responding declined. Later tests in both rooms use the same delay and no new rewards. Expectations remain low in both rooms.",
+      "proposal": "The response returns outside the extinction room.",
+      "rival": "Both rooms show the reduced response.",
+      "inputs": {
+        "history": {
+          "sense": "sense:extinction-renewal/extinction-history",
+          "observed": [
+            "cue with points",
+            "cue without points"
+          ],
+          "criterion": [
+            "cue with points",
+            "cue without points"
+          ],
+          "reason": "The sequence establishes acquisition and subsequent omission."
+        },
+        "probe": {
+          "sense": "sense:extinction-renewal/renewal-probe",
+          "observed": "low in both",
+          "criterion": "higher in A",
+          "reason": "A context difference is the diagnostic comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:classical-conditioning/cue-contingency",
+          "reason": "The cue’s prior relation to points distinguishes this history from mere repetition."
+        }
+      ],
+      "judgment": "The record shows reduced responding in both rooms.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "higher in A",
+        "evidence": "A corrected report separates the rooms and reveals higher expectation in A than B at the matched delay.",
+        "judgment": "The contrast fits renewal. It leaves the precise learning mechanism open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "star-and-bell",
+      "question": "Does this comparison support blocking of the bell?",
+      "observations": "A star predicts a prize in one group and carries no advance information in another. Both then receive equal star and bell trials with prizes. The final comparison finds a smaller response to the bell alone in the first group.",
+      "proposal": "The response contrast supports blocking.",
+      "rival": "The added cue shows equal learning across the histories.",
+      "inputs": {
+        "history": {
+          "sense": "sense:cue-blocking/prior-predictor",
+          "observed": [
+            "predictive star",
+            "uninformative control",
+            "equal compound"
+          ],
+          "criterion": [
+            "predictive star",
+            "uninformative control",
+            "equal compound"
+          ],
+          "reason": "The difference before joint training supplies the intended contrast."
+        },
+        "probe": {
+          "sense": "sense:cue-blocking/blocking-comparison",
+          "observed": "weaker after prediction",
+          "criterion": "weaker after prediction",
+          "reason": "The bell alone must elicit less following the established predictor."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:empirical-underdetermination/shared-empirical-fit",
+          "reason": "Prediction-error and attention accounts can share the same observed pattern."
+        }
+      ],
+      "judgment": "The isolated test supports blocking while leaving the explanation open.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "equal responses",
+        "evidence": "A replicated comparison with the same histories shows equal bell responses.",
+        "judgment": "The replication lacks the contrast. The original observation remains a separate result."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

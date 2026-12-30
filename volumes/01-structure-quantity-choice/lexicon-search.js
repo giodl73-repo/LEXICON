@@ -85,7 +85,7 @@
         if (!postings.has(key)) postings.set(key,[]);
         postings.get(key).push(item);
       }
-      return {r, title, concepts:analyze(r.title).terms.join(" "),
+      return {r, title, body:" "+body.join(" ")+" ", concepts:analyze(r.title).terms.join(" "),
               sections:(r.headings || []).map(t=>analyze(t).terms.join(" ")),
               topic:analyze(summary.slice(0,7).join(" ")).terms.join(" "), lead:summary.join(" "), length};
     });
@@ -137,6 +137,8 @@
     const hits = [...candidates.values()];
     const pairs=spec.terms.slice(1).map((word,i)=>
       " "+spec.original.get(spec.terms[i])+" "+spec.original.get(word)+" ");
+    const phrase = " " + spec.phrase + " ";
+    const longPhrase = spec.terms.length >= 2 && spec.phrase.split(" ").length >= 4;
     for (const h of hits) {
       const doc = docs[h.i];
       const coverage = h.matched.length / spec.terms.length;
@@ -148,7 +150,9 @@
         else if ((" "+doc.lead+" ").includes(pair)) h.score+=3;
       }
       // Reward nearby terms in their original order, never an arbitrary substring of a token.
-      const phrase = " " + spec.phrase + " ";
+      // A reader may paste a whole question from the running text.
+      // Count the actual sequence, including small words and word boundaries.
+      if (longPhrase && coverage===1 && doc.body.includes(phrase)) h.score+=40;
       const ordered=spec.terms.join(" ");
       const starts=(" "+doc.concepts+" ").startsWith(" "+ordered+" ");
       const together=starts || (" "+doc.concepts+" ").includes(" "+ordered+" ");

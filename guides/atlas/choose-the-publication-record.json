@@ -1,0 +1,171 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-the-publication-record",
+    "title": "Which record should a reader rely on for this claim?",
+    "reader": "A bibliographer sorting out a paper with several dates, versions and notices.",
+    "method": "Choose the event that answers the question, then verify that its record applies to the requested article, passage or version. Carry uncertainty forward if either link is missing.",
+    "limit": "A date or version label does not certify a scientific conclusion. Inspect the claim itself against any linked corrections.",
+    "checks": [
+      {
+        "id": "event",
+        "operation": "same",
+        "observed": "Documented event or state",
+        "criterion": "Event or state requested",
+        "senses": [
+          "sense:article-version/version-of-record",
+          "sense:publication-notice/notice-kind",
+          "sense:publication-date/online-publication"
+        ]
+      },
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Object linked to the record",
+        "criterion": "Object under discussion",
+        "senses": [
+          "sense:article-version/article-version-link",
+          "sense:publication-notice/affected-passage",
+          "sense:publication-date/review-date-rule"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "deposited-table",
+      "question": "Can the archive label this scan as the version of record?",
+      "observations": "The repository identifies the article through a publisher link. The deposit note calls the scan an accepted manuscript.",
+      "proposal": "The deposit is the formally published version.",
+      "rival": "The deposit represents an earlier stage.",
+      "inputs": {
+        "event": {
+          "sense": "sense:article-version/version-of-record",
+          "observed": "accepted manuscript",
+          "criterion": "version of record",
+          "reason": "The venue distinguishes acceptance from its published record."
+        },
+        "object": {
+          "sense": "sense:article-version/article-version-link",
+          "observed": "article seven",
+          "criterion": "article seven",
+          "reason": "The publisher link identifies the right article independently of its version."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:data-version-citation/release-designation",
+          "reason": "A release designation names which issue of an object the reader can recover."
+        }
+      ],
+      "judgment": "The link establishes the article, while the label identifies an earlier text.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "version of record",
+        "evidence": "The librarian replaces the deposit with the publisher-designated published copy of the same article.",
+        "judgment": "The replacement supports the requested version label."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "numbered-fix",
+      "question": "Does this notice replace the reported value in table four?",
+      "observations": "The notice gives a corrected value for item four. The page identifying the item as a table or figure is missing.",
+      "proposal": "The new value applies to table four.",
+      "rival": "The correction belongs elsewhere.",
+      "inputs": {
+        "event": {
+          "sense": "sense:publication-notice/notice-kind",
+          "observed": "correction",
+          "criterion": "correction",
+          "reason": "The notice gives a replacement value for the identified error."
+        },
+        "object": {
+          "sense": "sense:publication-notice/affected-passage",
+          "observed": null,
+          "criterion": "table four",
+          "reason": "The number alone could identify more than one object."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/provenance",
+          "reason": "Provenance includes the link from a correction back to its target."
+        }
+      ],
+      "judgment": "The action is clear and the target is open.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "figure four",
+        "evidence": "The publisher supplies the complete notice naming the fourth figure.",
+        "judgment": "Leave the table unchanged on this evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "year-end-review",
+      "question": "Does the December date establish online publication before year end?",
+      "observations": "A reviewer needs the first online date of the formal article. The registry records a December deposit for that article. No online publication field is visible.",
+      "proposal": "The supplied December date establishes eligibility.",
+      "rival": "This date identifies another event.",
+      "inputs": {
+        "event": {
+          "sense": "sense:publication-date/online-publication",
+          "observed": "metadata deposit",
+          "criterion": "online publication",
+          "reason": "The field records when the registry received the metadata."
+        },
+        "object": {
+          "sense": "sense:publication-date/review-date-rule",
+          "observed": "formal article",
+          "criterion": "formal article",
+          "reason": "The review date rule applies to the formal article, so the date must belong to that version."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:timestamp-semantics/ingest-timestamp",
+          "reason": "An ingest time says when the recipient processed information."
+        }
+      ],
+      "judgment": "The deposit alone cannot establish the release date.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "online publication",
+        "evidence": "The journal supplies a December first-online timestamp for the same formal article.",
+        "judgment": "The date now satisfies the review’s chosen event and cutoff."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

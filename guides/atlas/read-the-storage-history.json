@@ -1,0 +1,259 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-storage-history",
+    "title": "What did storage change about the product?",
+    "reader": "A stock manager checking a claim about the condition of an item after storage.",
+    "method": "Separate the present reading from the history that could have produced it. Identify the comparison state and verify that the records cover the period, exposure and product required by the proposed explanation.",
+    "limit": "An observed decline can have several contributors. The procedure identifies evidence relevant to a particular account and leaves unsupported causal shares open.",
+    "checks": [
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Reference used in the comparison",
+        "criterion": "Reference required by this claim",
+        "senses": [
+          "sense:battery-charge-health/capacity-baseline",
+          "sense:battery-aging-history/aging-control",
+          "sense:produce-chilling-injury/commodity-stage",
+          "sense:preservation-surrogate/preservation-master"
+        ]
+      },
+      {
+        "id": "history",
+        "operation": "covers",
+        "observed": "Storage or test evidence retained",
+        "criterion": "Conditions needed to support the interpretation",
+        "senses": [
+          "sense:battery-charge-health/battery-test-basis",
+          "sense:battery-aging-history/elapsed-storage",
+          "sense:produce-chilling-injury/chilling-exposure",
+          "sense:archival-provenance/chain-of-custody"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "full-pack",
+      "question": "Can the report support eighty percent capacity retention?",
+      "observations": "A pack delivered 50 ampere-hours when new and now delivers 40 on a full test. The report says the current test used the same temperature, rate and endpoints.",
+      "proposal": "The two results support the capacity-retention calculation.",
+      "rival": "The comparison changes a test condition.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:battery-charge-health/capacity-baseline",
+          "observed": "new full capacity",
+          "criterion": "new full capacity",
+          "reason": "Retention compares a current full test with the original one."
+        },
+        "history": {
+          "sense": "sense:battery-charge-health/battery-test-basis",
+          "observed": [
+            "temperature",
+            "rate",
+            "endpoints"
+          ],
+          "criterion": [
+            "temperature",
+            "rate",
+            "endpoints"
+          ],
+          "reason": "The intended calculation needs a common test basis."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:storage-discharge-duration/initial-charge-state",
+          "reason": "The initial charge state for a run alone cannot establish retained capacity."
+        }
+      ],
+      "judgment": "Forty divided by fifty gives 80 percent under the matched protocol.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "temperature",
+          "endpoints"
+        ],
+        "evidence": "The lab finds the present discharge test used a different rate.",
+        "judgment": "The raw quotient is unchanged, but the data no longer establish retention on the original test basis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "idle-pack",
+      "question": "Can this stored pack act as a calendar comparison for the used pack?",
+      "observations": "Two packs from one batch are the same age. One is stored without cycling. Its average temperature differs from the cycled pack’s comparison condition. The study requires a matched thermal history.",
+      "proposal": "The pair meets the study’s calendar-control rule.",
+      "rival": "Temperature is another difference between them.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:battery-aging-history/aging-control",
+          "observed": "same batch",
+          "criterion": "same batch",
+          "reason": "The unused unit belongs to the cohort under comparison."
+        },
+        "history": {
+          "sense": "sense:battery-aging-history/elapsed-storage",
+          "observed": [
+            "same age",
+            "idle"
+          ],
+          "criterion": [
+            "same age",
+            "idle",
+            "matched temperature"
+          ],
+          "reason": "Equal age and no cycling leave the specified temperature condition to be checked."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:asset-life-cycle-plan/analysis-horizon",
+          "reason": "The comparison horizon covers the same elapsed interval for both units."
+        }
+      ],
+      "judgment": "The stored pack fails the matching rule.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "same age",
+          "idle",
+          "matched temperature"
+        ],
+        "evidence": "A second stored unit from the batch has the same age and the specified matched temperature history.",
+        "judgment": "That unit meets the stated rule. Charge history can still limit a stronger attribution."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tomato-history",
+      "question": "Does this comparison support investigating chilling as a cause of uneven ripening?",
+      "observations": "Two tomato lots at the same maturity are inspected at the same time after warming. Uneven color appears in only one lot. Its storage logger file is unreadable.",
+      "proposal": "The lots show a relevant chilling contrast.",
+      "rival": "A different storage explanation is needed.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:produce-chilling-injury/commodity-stage",
+          "observed": "same crop and maturity",
+          "criterion": "same crop and maturity",
+          "reason": "Ripening stage affects how a lot responds to cold."
+        },
+        "history": {
+          "sense": "sense:produce-chilling-injury/chilling-exposure",
+          "observed": null,
+          "criterion": [
+            "longer chilling",
+            "above freezing",
+            "matched follow-up"
+          ],
+          "reason": "The proposed contrast needs a recorded period of greater chilling without freezing."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:postharvest-loss/quality-loss",
+          "reason": "The observed issue concerns market quality. The mass may be unchanged."
+        }
+      ],
+      "judgment": "Matching the fruit is useful, but the exposure remains unknown.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "longer chilling",
+          "above freezing",
+          "matched follow-up"
+        ],
+        "evidence": "A backup record shows only the uneven lot had prolonged above-freezing exposure in the crop’s chilling range.",
+        "judgment": "Chilling merits investigation under this comparison. Other handling differences remain possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "archive-copy",
+      "question": "Can the archive compare the returned master with its original condition?",
+      "observations": "The catalog identifies the returned object as the preservation master. The archive has a current inspection and the intake record. A transfer between depots is undocumented.",
+      "proposal": "The file meets the archive’s comparison rule.",
+      "rival": "A custody gap prevents applying that rule.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:preservation-surrogate/preservation-master",
+          "observed": "preservation master",
+          "criterion": "preservation master",
+          "reason": "An access copy would be the wrong reference object."
+        },
+        "history": {
+          "sense": "sense:archival-provenance/chain-of-custody",
+          "observed": [
+            "intake",
+            "current check"
+          ],
+          "criterion": [
+            "intake",
+            "current check",
+            "continuous custody"
+          ],
+          "reason": "The archive requires evidence linking the original and current object throughout storage."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:battery-charge-health/capacity-baseline",
+          "reason": "Like a capacity comparison, the question depends on which baseline is legitimate."
+        }
+      ],
+      "judgment": "The inspections exist but the transfer history remains incomplete.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "intake",
+          "current check",
+          "continuous custody"
+        ],
+        "evidence": "The depot log supplies the missing signed handover and reconciles both identifiers.",
+        "judgment": "The record now meets the stated rule for comparing the two inspections."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

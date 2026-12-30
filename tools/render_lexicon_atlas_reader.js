@@ -13,7 +13,7 @@ const { esc, title, label, disposition } = require("./render_lexicon_atlas");
 
 const { atlasUsage, readerOrder } = require("./lexicon_atlas_usage");
 
-const site = "target/proof-set-sim-79/";
+const site = "target/proof-set-sim-82/";
 const css = "volumes/01-structure-quantity-choice/proof-set-atlas-reader.css";
 const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true }).trim();
 const pad = n => String(n).padStart(2, "0");
@@ -58,20 +58,20 @@ function layout(proof, ledger) {
 <footer><span>${jump(currentIndex, "Contents")}&emsp;${foot}</span><b>${pages.length + 1}</b></footer></article>`);
   }
   const visits = [
-    ["inked-ridge", "The black river", "Did a raised edge leave this mark?"],
+    ["desk-roster", "The double booking", "Can two people take a shift meant for one?"],
     ["folded-line", "The unfinished phrase", "Where did the poet end the line?"],
     ["larger-island", "A map of two islands", "Can we compare areas by counting squares?"],
-    ["auntie-at-the-door", "A greeting at the door", "Does calling someone Auntie make her a relative?"],
+    ["return-log", "A day at sea", "Can the clock be right on the wrong day?"],
   ];
-  add("start", "cover", "Collection 04", `
+  add("start", "cover", "Collection 05", `
 <div class="stripe"></div><p class="kicker">A collection of worked questions</p>
 <h1>Lexicon Atlas</h1>
-<p class="lead">185 recipes for comparing explanations<br>750 cases that turn on a single change</p>
+<p class="lead">250 recipes for comparing explanations<br>1,000 cases that turn on a single change</p>
 <div class="intro">Take a side. Check what it would require.<br>Change one fact and see what still holds.</div>
 <h3>Four places to start</h3>
 ${visits.map(([id, name, q]) => jump(id, `<b>${name}</b><span>${q}</span>`)).join("")}
 <p class="notice">Internal candidate · All cases are synthetic.<br>
-${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 185 recipes")} &ensp; / &ensp; ${jump("contents-10", "New in Wave 4")}</p>`,
+${jump("notes", "Edition and method")} &ensp; / &ensp; ${jump("contents", "All 250 recipes")} &ensp; / &ensp; ${jump("contents-15", "New in Wave 5")}</p>`,
   "Gio Della-Libera &ensp; · &ensp; 2026");
   const contents = ranges.map(([start, end, name], i) => {
     const groups = sections.slice(start, end);
@@ -152,25 +152,25 @@ ${groups.map(g => `<h3>${esc(g.name)}</h3>` +
 <p>The trace is complete if the listed checks pass. A mismatch or unknown leaves it incomplete. The check results and the editorial reading answer different questions. Consider ${jump("rule-fairness", "the timed application")}. A full roster documents equal minutes but cannot choose the fairest rule.</p>
 <p>The companion’s <b>atlas.html</b> contains each query. Search for a case by its title or ID, follow the sense links to the reference and download the original and revised traces. Both travel with the case under one ID.</p>
 <h3>Edition record</h3>
-<p>Collection Wave 4 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
+<p>Collection Wave 5 &ensp; · &ensp; ${proof.edition} &ensp; · &ensp; internal candidate<br>
 All ${nc} cases are synthetic. Across ${nr} recipes, each of the ${catalog.entries.size} Tables supplies a tested input. Some senses remain unused. These checks do not establish reader outcomes.</p>
 <p class="pin">Source &ensp; ${esc(proof.source_commit)}${proof.workspace_dirty_at_render ? " (working copy)" : ""}<br>Ledger &ensp; ${proof.site_checks.atlas_ledger_sha256}</p>
 <p class="legal">Lexicon by Gio Della-Libera &ensp; · &ensp; © 2026 Gio Della-Libera<br>Content licensed under CC BY-NC 4.0 &ensp; · &ensp; Software licensed under MIT<br>github.com/giodl73-repo/LEXICON</p>`, "Internal proof");
   assert.equal(nr, ledger.counts.recipes);
   assert.equal(nc, ledger.counts.cases);
   assert.equal(pages.length, 2 + contents.length + nr + nc);
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 04</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Lexicon Reader · Atlas · Collection 05</title><style>${read(css)}</style></head><body>${pages.join("\n")}</body></html>`;
 }
 
 async function run() {
   const proof = JSON.parse(read(site + "manifest.json"));
   const ledger = read("guides/atlas/ledger.json");
   const clean = process.argv.includes("--require-clean-source");
-  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-79 from the current commit");
+  assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "render sim-82 from the current commit");
   const dirty = () => !!git("status", "--porcelain");
-  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-79 from the current checkout");
+  assert.equal(dirty(), proof.workspace_dirty_at_render, "render sim-82 from the current checkout");
   if (clean) assert(!proof.workspace_dirty_at_render, "a clean checkout is required");
-  assert.equal(proof.edition, "sim-79");
+  assert.equal(proof.edition, "sim-82");
   assert.equal(proof.site_checks.atlas_ledger_sha256, sha(ledger));
   const html = layout(proof, JSON.parse(ledger));
   const browser = await chromium.launch({ headless: true });
@@ -205,16 +205,16 @@ async function run() {
       }
       return { pages: pages.length, cases: all(".case").length, recipes: all(".method").length, links: links.length, dense };
     });
-    assert.equal(stats.pages, 951);
-    assert.equal(stats.cases, 750);
-    assert.equal(stats.recipes, 185);
+    assert.equal(stats.pages, 1273);
+    assert.equal(stats.cases, 1000);
+    assert.equal(stats.recipes, 250);
     const data = await page.pdf({ printBackground: true, preferCSSPageSize: true, tagged: true, outline: true });
     const pdf = data.toString("latin1");
     assert.equal((pdf.match(/\/Type\s*\/Page\b/g) || []).length, stats.pages, "unexpected pagination");
     assert(!pdf.includes("file:///"), "absolute link in PDF");
     assert.equal(git("rev-parse", "HEAD"), proof.source_commit, "source changed while rendering");
     if (clean) assert(!dirty(), "source changed while rendering");
-    const artifact = "Lexicon-Reader-Atlas-sim-79.pdf";
+    const artifact = "Lexicon-Reader-Atlas-sim-82.pdf";
     fs.writeFileSync(path.join(root, site, artifact), data);
     const receipt = {
       artifact, edition: proof.edition, status: "internal candidate", synthetic: true,

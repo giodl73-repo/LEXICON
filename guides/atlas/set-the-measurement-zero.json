@@ -1,0 +1,172 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "set-the-measurement-zero",
+    "title": "Does this instrument measure the distance the drawing needs?",
+    "reader": "A technician comparing a water-level readout with an independent staff reading.",
+    "method": "Define the endpoints of the reported distance and trace the conversion from the sensor to those endpoints. Compare the result with an independent reference in the same units, using the stated tolerance.",
+    "limit": "A single matching point cannot establish full-range accuracy. Verify other levels and operating conditions before generalizing.",
+    "checks": [
+      {
+        "id": "datum",
+        "operation": "same",
+        "observed": "Reference of reported distance",
+        "criterion": "Reference of comparison",
+        "senses": [
+          "sense:level-transducer-datum/installation-zero",
+          "sense:echo-ranging/transducer-origin",
+          "sense:instrument-resolution/display-datum"
+        ]
+      },
+      {
+        "id": "error",
+        "operation": "at-most",
+        "observed": "Absolute difference from independent reading",
+        "criterion": "Allowed discrepancy for this test",
+        "unit": "millimeters",
+        "senses": [
+          "sense:level-transducer-datum/staff-comparison",
+          "sense:echo-ranging/range-correction",
+          "sense:instrument-resolution/reference-deviation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "level-offset",
+      "question": "Does the floor-referenced level agree with the staff?",
+      "observations": "Both readings refer to the floor. At one instant the corrected sensor gives 800 millimeters and the staff 806. This trial allows five millimeters of discrepancy.",
+      "proposal": "The pair meets the trial agreement limit.",
+      "rival": "The readings differ more than allowed.",
+      "inputs": {
+        "datum": {
+          "sense": "sense:level-transducer-datum/installation-zero",
+          "observed": "floor",
+          "criterion": "floor",
+          "reason": "The bracket correction has already put both heights on the staff datum."
+        },
+        "error": {
+          "sense": "sense:level-transducer-datum/staff-comparison",
+          "observed": 6,
+          "criterion": 5,
+          "reason": "The absolute difference is six millimeters."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:survey-closure/survey-baseline",
+          "reason": "A stable survey reference connects the installation to later checks."
+        }
+      ],
+      "judgment": "The common zero is correct but the discrepancy exceeds the allowance by a millimeter.",
+      "revision": {
+        "check": "error",
+        "field": "observed",
+        "value": 4,
+        "evidence": "A synchronized second reading gives 800 and 804 millimeters.",
+        "judgment": "That point meets the tolerance. The first discrepancy remains part of the record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "channel-echo",
+      "question": "Can this range check be accepted as a comparison of total depth?",
+      "observations": "A probe sits 200 millimeters under the waterline. Its 3,000-millimeter range becomes a corrected surface depth of 3,200. A staff shows 3,210. The comparison sheet labels the corrected column as range below probe.",
+      "proposal": "The comparison sheet is consistent with the surface-depth check.",
+      "rival": "The column still declares a different datum.",
+      "inputs": {
+        "datum": {
+          "sense": "sense:echo-ranging/transducer-origin",
+          "observed": "probe",
+          "criterion": "surface",
+          "reason": "A corrected total depth must be labeled from the surface."
+        },
+        "error": {
+          "sense": "sense:echo-ranging/range-correction",
+          "observed": 10,
+          "criterion": 15,
+          "reason": "The corrected number is ten millimeters from the staff, within the trial allowance."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/propagation-path",
+          "reason": "A round trip starts and ends at the probe even when the report uses the surface."
+        }
+      ],
+      "judgment": "The numbers agree within tolerance but the published datum is misleading.",
+      "revision": {
+        "check": "datum",
+        "field": "observed",
+        "value": "surface",
+        "evidence": "The technician verifies the offset calculation and relabels the corrected column surface depth.",
+        "judgment": "The corrected report now matches the intended distance and the tolerance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "extra-digit",
+      "question": "Does the new display satisfy the accuracy trial?",
+      "observations": "A display now shows tenths of a millimeter. With the correct mechanical zero, it reports 507.0 for a 500.0-millimeter standard. The trial permits three millimeters.",
+      "proposal": "The gauge agrees with the reference within the allowed error.",
+      "rival": "Display detail masks an excessive discrepancy.",
+      "inputs": {
+        "datum": {
+          "sense": "sense:instrument-resolution/display-datum",
+          "observed": "mechanical zero",
+          "criterion": "mechanical zero",
+          "reason": "Both standard and display use the same origin."
+        },
+        "error": {
+          "sense": "sense:instrument-resolution/reference-deviation",
+          "observed": 7,
+          "criterion": 3,
+          "reason": "The seven-millimeter deviation exceeds three even with a finer display."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/instrument-resolution",
+          "reason": "Instrument resolution concerns the smallest distinguishable increment."
+        }
+      ],
+      "judgment": "The extra digit leaves the observed discrepancy too large.",
+      "revision": {
+        "check": "error",
+        "field": "observed",
+        "value": 2,
+        "evidence": "After offset calibration the same standard gives 502.0 millimeters.",
+        "judgment": "This point passes the comparison. Check other levels before accepting the range."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

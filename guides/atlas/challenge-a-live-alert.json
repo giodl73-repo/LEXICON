@@ -1,0 +1,192 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "challenge-a-live-alert",
+    "title": "Would the monitor have raised this alert at the time?",
+    "reader": "A maintainer auditing a historical replay of a live sensor stream.",
+    "method": "Stop the record immediately before the reading. Check which values were available for the reference and whether the declared scoring rule can be reproduced. Log the alert before changing any baseline that is meant to exclude the new point.",
+    "limit": "An alarm calls for investigation. A seasonal spike, a process change and a recording error require different responses. Set thresholds using the cost of missed and false alerts in the intended task.",
+    "checks": [
+      {
+        "id": "cutoff",
+        "operation": "before",
+        "observed": "Last observation used for the prior state",
+        "criterion": "Time step being scored",
+        "unit": "time steps",
+        "senses": [
+          "sense:online-anomaly-score/forecast-origin",
+          "sense:standardized-residual/score-reference",
+          "sense:exponential-monitor/prior-monitor-state"
+        ]
+      },
+      {
+        "id": "rule",
+        "operation": "covers",
+        "observed": "Calculation evidence present",
+        "criterion": "Calculation needed for this monitor",
+        "senses": [
+          "sense:online-anomaly-score/alert-band",
+          "sense:standardized-residual/score-scale",
+          "sense:exponential-monitor/monitor-limits"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "noon-spike",
+      "question": "Could the noon warning have been produced online?",
+      "observations": "The warning for step 12 compares a reading of 103 with an upper limit of 95 and logs a breach. The reference fit includes observations through step 13.",
+      "proposal": "The historical run is an admissible live replay.",
+      "rival": "The reference contains information from the future.",
+      "inputs": {
+        "cutoff": {
+          "sense": "sense:online-anomaly-score/forecast-origin",
+          "observed": 13,
+          "criterion": 12,
+          "reason": "A forecast for step 12 must use observations ending before that step."
+        },
+        "rule": {
+          "sense": "sense:online-anomaly-score/alert-band",
+          "observed": [
+            "time-specific limit",
+            "breach recorded"
+          ],
+          "criterion": [
+            "time-specific limit",
+            "breach recorded"
+          ],
+          "reason": "A threshold tied to the target hour and a recorded comparison define the warning."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/backtest",
+          "reason": "A backtest can look convincing even when its training window reaches ahead."
+        }
+      ],
+      "judgment": "The calculation sees the future and cannot establish a live warning.",
+      "revision": {
+        "check": "cutoff",
+        "field": "observed",
+        "value": 11,
+        "evidence": "A replay freezes the model at step 11 and independently reproduces the same limit and breach.",
+        "judgment": "The warning is now reproducible from earlier observations."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "zero-scale",
+      "question": "Can the monitor issue a standardized score at step nine?",
+      "observations": "The reference ends at step eight. All reference values are ten. The new value is fifteen. The rule divides its departure by the earlier standard deviation.",
+      "proposal": "The rule yields a defined standardized departure.",
+      "rival": "The denominator prevents a valid score.",
+      "inputs": {
+        "cutoff": {
+          "sense": "sense:standardized-residual/score-reference",
+          "observed": 8,
+          "criterion": 9,
+          "reason": "The candidate has been kept out of the reference set."
+        },
+        "rule": {
+          "sense": "sense:standardized-residual/score-scale",
+          "observed": [
+            "center measured"
+          ],
+          "criterion": [
+            "center measured",
+            "positive scale"
+          ],
+          "reason": "A constant reference has zero standard deviation, making the stated division undefined."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/standard-deviation",
+          "reason": "Standard deviation measures spread in the readings’ original unit."
+        }
+      ],
+      "judgment": "The gap is five units but no finite z score follows from this rule.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "center measured",
+          "positive scale"
+        ],
+        "evidence": "Corrected earlier data give the same mean and a positive reference deviation of two units.",
+        "judgment": "The score is now positive 2.5. The alarm rule remains a separate decision."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "drift-history",
+      "question": "Can the recorded drift warning be replayed?",
+      "observations": "The prior weighted state is labeled step 25 for a reading at step 26. The weight is recorded. A chart note fails to identify which kind of limits were used.",
+      "proposal": "The warning meets the stated weighted-monitor procedure.",
+      "rival": "The warning applies limits for the raw series.",
+      "inputs": {
+        "cutoff": {
+          "sense": "sense:exponential-monitor/prior-monitor-state",
+          "observed": 25,
+          "criterion": 26,
+          "reason": "The previous state must precede the update even though the chart then tests the updated value."
+        },
+        "rule": {
+          "sense": "sense:exponential-monitor/monitor-limits",
+          "observed": null,
+          "criterion": [
+            "known weight",
+            "weighted limits"
+          ],
+          "reason": "The monitoring limits must be specified for the smoothed statistic."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:check-standard/control-history",
+          "reason": "A control history should preserve which procedure generated each departure."
+        }
+      ],
+      "judgment": "The state order is credible. The limits are unverified.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "known weight",
+          "raw limits"
+        ],
+        "evidence": "The chart configuration identifies the limits as those for unweighted observations.",
+        "judgment": "This is a different monitoring rule. Recompute the warning with the intended limits."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

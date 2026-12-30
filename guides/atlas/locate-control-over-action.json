@@ -1,0 +1,240 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-control-over-action",
+    "title": "What kind of control did the person have?",
+    "reader": "A reader weighing a claim about freedom, pressure or a broken resolution.",
+    "method": "Name the decision and the moment at which control is alleged. Establish whose judgment or intervention mattered and inspect the evidence for the particular account of control at issue.",
+    "limit": "The comparisons test a stated interpretation of agency. No single profile settles every theory of responsibility or freedom.",
+    "checks": [
+      {
+        "id": "locus",
+        "operation": "same",
+        "observed": "Source of the decisive change",
+        "criterion": "Source required by the account",
+        "senses": [
+          "sense:compatibilist-agency/agential-source",
+          "sense:coercive-proposal/proposal-maker",
+          "sense:weakness-of-will/intentional-departure",
+          "sense:motive-desire-intention-rationale/motive"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Evidence about the choice",
+        "criterion": "Conditions required for this interpretation",
+        "senses": [
+          "sense:compatibilist-agency/reasons-response",
+          "sense:coercive-proposal/coercion-baseline",
+          "sense:weakness-of-will/current-best-judgment",
+          "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-obligation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "hall-program",
+      "question": "Does the program change meet this reasons-based account of freedom?",
+      "observations": "In a deterministic story the pianist deliberately simplifies a piece for the hall. She owns the decision and would keep the original if the hall changed. The account requires her own responsive deliberation.",
+      "proposal": "The change meets the stated account.",
+      "rival": "The change bypasses her control.",
+      "inputs": {
+        "locus": {
+          "sense": "sense:compatibilist-agency/agential-source",
+          "observed": "pianist",
+          "criterion": "pianist",
+          "reason": "The program is attributed to her own selection."
+        },
+        "support": {
+          "sense": "sense:compatibilist-agency/reasons-response",
+          "observed": [
+            "responds to hall",
+            "deliberation"
+          ],
+          "criterion": [
+            "responds to hall",
+            "deliberation"
+          ],
+          "reason": "The process would respond to a reason the account treats as relevant."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motive-desire-intention-rationale/intention-prospective",
+          "reason": "A prospective intention concerns the program she plans to perform."
+        }
+      ],
+      "judgment": "The deliberation fits the proposed compatibilist account.",
+      "revision": {
+        "check": "locus",
+        "field": "observed",
+        "value": "manager override",
+        "evidence": "A revised history shows that the manager alone made the change after receiving her deliberated recommendation to keep the piece.",
+        "judgment": "The pianist still reasons about the hall, but her process no longer controls the program."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "rehearsal-threat",
+      "question": "Did the club use a threat under the entitlement test?",
+      "observations": "The director controls rehearsal hours. A member helps after being told that refusal costs an hour. The agreement granting the disputed hour has gone missing.",
+      "proposal": "Refusal would take away an hour already due.",
+      "rival": "The club merely offered an extra hour for helping.",
+      "inputs": {
+        "locus": {
+          "sense": "sense:coercive-proposal/proposal-maker",
+          "observed": "director",
+          "criterion": "director",
+          "reason": "The proposer has control over the disputed allocation."
+        },
+        "support": {
+          "sense": "sense:coercive-proposal/coercion-baseline",
+          "observed": null,
+          "criterion": [
+            "hour already due"
+          ],
+          "reason": "The stated test compares the refusal outcome with the member’s entitlement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:consent-assent-refusal-withdrawal-revocation/refusal",
+          "reason": "The cost of refusing turns on what the member could keep without agreeing."
+        }
+      ],
+      "judgment": "We know who applied pressure. The status of the hour is unsettled.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "hour already due"
+        ],
+        "evidence": "A recovered agreement confirms the unconditional allocation before the request.",
+        "judgment": "Under this baseline the director threatened a loss below the entitlement."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "last-scene",
+      "question": "Was staying for the final scene contrary to Mira’s own judgment?",
+      "observations": "Mira decided yesterday to leave at six. At six she deliberately stayed, telling a friend she still thought leaving best.",
+      "proposal": "Mira intentionally acted against her current judgment.",
+      "rival": "Her decision reflected a revised judgment.",
+      "inputs": {
+        "locus": {
+          "sense": "sense:weakness-of-will/intentional-departure",
+          "observed": "Mira",
+          "criterion": "Mira",
+          "reason": "The departure was under her control."
+        },
+        "support": {
+          "sense": "sense:weakness-of-will/current-best-judgment",
+          "observed": [
+            "leave best at six"
+          ],
+          "criterion": [
+            "leave best at six"
+          ],
+          "reason": "The comparison needs the judgment held while acting."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:rationalization-self-explanation/avowed-reason",
+          "reason": "The report records what she avowed then, subject to ordinary testimony limits."
+        }
+      ],
+      "judgment": "The contemporaneous statement supports the akrasia reading.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "stay best at six"
+        ],
+        "evidence": "A recording corrects the report. She says the later train now makes staying the better choice.",
+        "judgment": "Her earlier plan changed, but the action agrees with the judgment she expressed at six."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "office-obligation",
+      "question": "Was the clerk’s after-hours visit motivated by a duty?",
+      "observations": "A clerk says a duty to return the ledger brought him back. The written rota assigns no such duty to his shift. The account requires both a duty and motivation by it.",
+      "proposal": "The visit was motivated by an actual office obligation.",
+      "rival": "The clerk acted on a mistaken sense of duty.",
+      "inputs": {
+        "locus": {
+          "sense": "sense:motive-desire-intention-rationale/motive",
+          "observed": "felt duty",
+          "criterion": "felt duty",
+          "reason": "The clerk reports an obligation as his reason for returning."
+        },
+        "support": {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-obligation",
+          "observed": [
+            "posted request"
+          ],
+          "criterion": [
+            "binding duty"
+          ],
+          "reason": "The office code distinguishes a binding assignment from a request for volunteers."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:coercive-proposal/coercion-baseline",
+          "reason": "An obligation can supply the baseline for what was already due."
+        }
+      ],
+      "judgment": "The motive is recorded, yet the posted request alone supplies no obligation under this code.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "binding duty"
+        ],
+        "evidence": "A standing ledger rule binding all closing clerks is recovered, independently of the rota.",
+        "judgment": "The action now has both the reported motive and an applicable duty."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

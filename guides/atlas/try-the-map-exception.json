@@ -1,0 +1,171 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "try-the-map-exception",
+    "title": "Did the map operation preserve the relation that matters?",
+    "reader": "A GIS analyst checking a conversion or a spatial query.",
+    "method": "Select a feature whose shape alone could mislead. State the relation the receiving layer must encode, then inspect a shared edge, touching point or crossing that separates the alternatives.",
+    "limit": "Geometric coincidence can support several real-world readings. A planar result supplies no bridge inventory or policy about ownership.",
+    "checks": [
+      {
+        "id": "relation",
+        "operation": "same",
+        "observed": "Relation represented",
+        "criterion": "Relation requested",
+        "senses": [
+          "sense:shared-arc-topology/arc-reference",
+          "sense:point-polygon-test/containment-predicate",
+          "sense:planar-noding/interior-crossing"
+        ]
+      },
+      {
+        "id": "probe",
+        "operation": "same",
+        "observed": "Result on the exceptional feature",
+        "criterion": "Required result on that feature",
+        "senses": [
+          "sense:shared-arc-topology/arc-direction",
+          "sense:point-polygon-test/boundary-result",
+          "sense:planar-noding/split-endpoint"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "river-arc",
+      "question": "Will one edit update the river in both district rings?",
+      "observations": "Both rings cite arc zero in the topology file. The second ring should traverse it backward but currently cites it forward.",
+      "proposal": "One stored edge serves both rings with the required orientation.",
+      "rival": "The rings share an edge but the second path is misdirected.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:shared-arc-topology/arc-reference",
+          "observed": "shared arc",
+          "criterion": "shared arc",
+          "reason": "Both districts refer to the same stored coordinate sequence."
+        },
+        "probe": {
+          "sense": "sense:shared-arc-topology/arc-direction",
+          "observed": "forward",
+          "criterion": "reverse",
+          "reason": "The second ring enters at the opposite end of the river."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:map-generalization/line-simplification",
+          "reason": "A display at small scale can conceal a break at a ring junction."
+        }
+      ],
+      "judgment": "One edit reaches both districts, yet the second ring follows the wrong direction.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "reverse",
+        "evidence": "The second ring now cites minus one and decodes from the opposite endpoint.",
+        "judgment": "The common edit and the required traversal both hold."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "park-fence",
+      "question": "Does the park selection include pins on the fence?",
+      "observations": "The tool uses point intersections with the park polygon. An interior pin appears. A fence pin placed on the exact outer ring disappears when the results are exported.",
+      "proposal": "The delivered list follows the inclusive selection.",
+      "rival": "The delivery drops a required boundary pin.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:point-polygon-test/containment-predicate",
+          "observed": "inclusive",
+          "criterion": "inclusive",
+          "reason": "The selected relation includes both the interior and the ring."
+        },
+        "probe": {
+          "sense": "sense:point-polygon-test/boundary-result",
+          "observed": "absent",
+          "criterion": "present",
+          "reason": "The edge pin reveals whether later handling preserved the predicate."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-operating-context/containment",
+          "reason": "Containment in ordinary language may include the fence."
+        }
+      ],
+      "judgment": "The query fits, but the exported list fails the fence test.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "present",
+        "evidence": "The export no longer removes pins with a zero distance to the boundary.",
+        "judgment": "The list now passes the diagnostic point as well as the interior check."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "plot-crossing",
+      "question": "Is this X ready for a planar face builder?",
+      "observations": "The source group contains two crossing diagonals. One diagonal is split at the center. The other still passes through as a single segment.",
+      "proposal": "The intersection is fully represented for the planar operation.",
+      "rival": "One line still contains an unsplit crossing.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:planar-noding/interior-crossing",
+          "observed": "interior crossing",
+          "criterion": "interior crossing",
+          "reason": "The two original lines intersect away from their ends in the shared plane."
+        },
+        "probe": {
+          "sense": "sense:planar-noding/split-endpoint",
+          "observed": "one split",
+          "criterion": "both split",
+          "reason": "The face builder needs common endpoints on all incident arms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:network-junction/crossing-level",
+          "reason": "A decision about traffic levels would require more than this geometric test."
+        }
+      ],
+      "judgment": "The single split still leaves a segment crossing a node internally.",
+      "revision": {
+        "check": "probe",
+        "field": "observed",
+        "value": "both split",
+        "evidence": "The combined operation now produces four incident arms ending at one coordinate.",
+        "judgment": "The X meets the local noding condition. Other intersections need their own check."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

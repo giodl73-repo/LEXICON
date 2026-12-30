@@ -1,0 +1,242 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "demonstrate-recovery",
+    "title": "Can we actually get this collection back?",
+    "reader": "A custodian evaluating a preservation promise before trusting the only working copy to it.",
+    "method": "Pick a loss scenario and a named version. Check which independent evidence remains after that loss, then inspect a trial recovery of the intended object against a stated acceptance rule.",
+    "limit": "Recovery of one item cannot prove every item usable. A matching file can still need software, fonts or descriptive context.",
+    "checks": [
+      {
+        "id": "survives",
+        "operation": "covers",
+        "observed": "Resources available after the loss",
+        "criterion": "Required recovery resources",
+        "senses": [
+          "sense:independent-storage-copy/independent-copy",
+          "sense:file-fixity/fixity-baseline",
+          "sense:restore-objectives/recoverable-point",
+          "sense:operational-handoff/handoff-content"
+        ]
+      },
+      {
+        "id": "trial",
+        "operation": "same",
+        "observed": "Result of the relevant trial",
+        "criterion": "Required result",
+        "senses": [
+          "sense:independent-storage-copy/retrieval-trial",
+          "sense:file-fixity/fixity-comparison",
+          "sense:restore-objectives/restored-service",
+          "sense:preservation-surrogate/access-derivative"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lost-bag",
+      "question": "Could the family recover the original and its edit after losing the camera bag?",
+      "observations": "The bag holds a laptop and a drive. A remote copy contains the raw photo and its edit file. A relative restored the raw file alone during the trial.",
+      "proposal": "The remote copy has demonstrated a complete recovery.",
+      "rival": "The trial has yet to demonstrate the edited photograph.",
+      "inputs": {
+        "survives": {
+          "sense": "sense:independent-storage-copy/independent-copy",
+          "observed": [
+            "raw",
+            "edit file"
+          ],
+          "criterion": [
+            "raw",
+            "edit file"
+          ],
+          "reason": "Both objects survive the stated loss."
+        },
+        "trial": {
+          "sense": "sense:independent-storage-copy/retrieval-trial",
+          "observed": "raw alone",
+          "criterion": "edited image",
+          "reason": "The requested result needs the editing instructions applied to the original."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:preservation-surrogate/preservation-master",
+          "reason": "The master is the high-resolution source, distinct from a preview."
+        }
+      ],
+      "judgment": "Both files are present but the reconstruction remains untested.",
+      "revision": {
+        "check": "trial",
+        "field": "observed",
+        "value": "edited image",
+        "evidence": "The relative restores both files and reproduces the approved edited image on a second machine.",
+        "judgment": "That image passes the recovery trial. Other formats still need sampling."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "map-replica",
+      "question": "Can the second map file replace a damaged master byte for byte?",
+      "observations": "The intake register survives separately with the map identifier and method. The second replica has been measured but the result page is absent.",
+      "proposal": "The replica passes the intake comparison.",
+      "rival": "The replica fails the comparison and needs investigation.",
+      "inputs": {
+        "survives": {
+          "sense": "sense:file-fixity/fixity-baseline",
+          "observed": [
+            "identifier",
+            "method",
+            "intake value"
+          ],
+          "criterion": [
+            "identifier",
+            "method",
+            "intake value"
+          ],
+          "reason": "The comparison must refer to this map under the same procedure."
+        },
+        "trial": {
+          "sense": "sense:file-fixity/fixity-comparison",
+          "observed": null,
+          "criterion": "match",
+          "reason": "Opening normally would not answer the question about bytes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-provenance/chain-of-custody",
+          "reason": "Chain of custody connects the intake record to the named object."
+        }
+      ],
+      "judgment": "The reference exists. The actual comparison remains unknown.",
+      "revision": {
+        "check": "trial",
+        "field": "observed",
+        "value": "match",
+        "evidence": "The custodian retrieves the report showing the second file matches the recorded value.",
+        "judgment": "Use this replica as a recovery candidate for the recorded bytes."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "library-restart",
+      "question": "Did the library meet both objectives in the practice outage?",
+      "observations": "The drill requires all records through eleven and a working search by twelve thirty. The restored snapshot includes the eleven o’clock records. Staff can log in at twelve twenty but cannot submit a search by the deadline.",
+      "proposal": "The drill meets the two objectives.",
+      "rival": "The service misses the resumption objective.",
+      "inputs": {
+        "survives": {
+          "sense": "sense:restore-objectives/recoverable-point",
+          "observed": [
+            "through eleven"
+          ],
+          "criterion": [
+            "through eleven"
+          ],
+          "reason": "The recovered state reaches the required cutoff."
+        },
+        "trial": {
+          "sense": "sense:restore-objectives/restored-service",
+          "observed": "login only",
+          "criterion": "working search",
+          "reason": "The agreed task requires submitting and receiving a result."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dependability-reliability-availability-resilience/recovery",
+          "reason": "Recovery concerns restoration of the required capability."
+        }
+      ],
+      "judgment": "The records survived but login did not restore the service in time.",
+      "revision": {
+        "check": "trial",
+        "field": "observed",
+        "value": "working search",
+        "evidence": "A repeat trial returns a valid catalog result at twelve twenty-five from the same snapshot.",
+        "judgment": "Both the data cutoff and resumption target hold in this drill."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "field-handover",
+      "question": "Can the field team use the handover kit without the office server?",
+      "observations": "The kit contains a route list and a viewing copy of the map. The map opens offline, but the labels appear only as gray boxes. The crew must read the crossing names.",
+      "proposal": "The kit supports the offline task.",
+      "rival": "The viewing copy fails a required part of the task.",
+      "inputs": {
+        "survives": {
+          "sense": "sense:operational-handoff/handoff-content",
+          "observed": [
+            "route list",
+            "map"
+          ],
+          "criterion": [
+            "route list",
+            "map"
+          ],
+          "reason": "Both handover items have to travel with the crew."
+        },
+        "trial": {
+          "sense": "sense:preservation-surrogate/access-derivative",
+          "observed": "unreadable names",
+          "criterion": "readable names",
+          "reason": "The access derivative must carry legible labels on the field device."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:independent-storage-copy/retrieval-trial",
+          "reason": "A practical retrieval trial tests the consequence of losing the usual source."
+        }
+      ],
+      "judgment": "Opening the map alone leaves the crossings unidentified.",
+      "revision": {
+        "check": "trial",
+        "field": "observed",
+        "value": "readable names",
+        "evidence": "An export with the lettering included is read successfully on the same disconnected device.",
+        "judgment": "The team can identify the named crossings from the kit."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

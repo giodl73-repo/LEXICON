@@ -1,0 +1,244 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "explain-the-missing-hit",
+    "title": "Why did a record with the right words disappear?",
+    "reader": "A librarian tracing a search from printed words to a returned item.",
+    "method": "Take one known record. Inspect its indexed representation, then replay the query constraints against that representation. Find the first missing term, incompatible transformation or positional restriction.",
+    "limit": "A matching record can rank below the visible results. These tests concern eligibility for the candidate list, before ranking.",
+    "checks": [
+      {
+        "id": "terms",
+        "operation": "covers",
+        "observed": "Evidence stored or emitted",
+        "criterion": "Evidence needed by the query",
+        "senses": [
+          "sense:inverted-index/posting-list",
+          "sense:search-tokenization/query-token",
+          "sense:positional-search/position-list",
+          "sense:search-relevance/information-need"
+        ]
+      },
+      {
+        "id": "combine",
+        "operation": "same",
+        "observed": "Combination applied",
+        "criterion": "Requested combination",
+        "senses": [
+          "sense:inverted-index/posting-intersection",
+          "sense:search-tokenization/variant-operator",
+          "sense:positional-search/phrase-offset",
+          "sense:retrieval-effectiveness/judged-relevance-set"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "roof-catalog",
+      "question": "Should the roof-and-moss query admit record five?",
+      "observations": "A known description mentions both terms. The index records five under roof alone. The query intersects the two posting lists.",
+      "proposal": "Five is eligible for this query.",
+      "rival": "An absent posting blocks five.",
+      "inputs": {
+        "terms": {
+          "sense": "sense:inverted-index/posting-list",
+          "observed": [
+            "roof"
+          ],
+          "criterion": [
+            "roof",
+            "moss"
+          ],
+          "reason": "The same indexed record must appear on both lists."
+        },
+        "combine": {
+          "sense": "sense:inverted-index/posting-intersection",
+          "observed": "intersection",
+          "criterion": "intersection",
+          "reason": "The question explicitly requires both terms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:indexing-retrieval-unit/indexing-unit",
+          "reason": "The catalog indexes descriptions separately from their captions."
+        }
+      ],
+      "judgment": "The printed word cannot substitute for a posting.",
+      "revision": {
+        "check": "terms",
+        "field": "observed",
+        "value": [
+          "roof",
+          "moss"
+        ],
+        "evidence": "A refresh adds five to the moss list for descriptions.",
+        "judgment": "Five joins the candidate set. Its visible rank is a separate matter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ice-cap-query",
+      "question": "Does the search request match the two stored pieces of ice-cap?",
+      "observations": "The index stores ice and cap. The query analyzer also emits those terms. The service accepts a record containing either one, although the task requires both.",
+      "proposal": "The search enforces the complete two-part request.",
+      "rival": "It also admits one-part matches.",
+      "inputs": {
+        "terms": {
+          "sense": "sense:search-tokenization/query-token",
+          "observed": [
+            "ice",
+            "cap"
+          ],
+          "criterion": [
+            "ice",
+            "cap"
+          ],
+          "reason": "Both required tokens are available to the query."
+        },
+        "combine": {
+          "sense": "sense:search-tokenization/variant-operator",
+          "observed": "either",
+          "criterion": "both",
+          "reason": "The retrieval condition must preserve the conjunction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:search-relevance/search-expression",
+          "reason": "The visible expression gives no guarantee about the internal operator."
+        }
+      ],
+      "judgment": "A record about a bottle cap could pass.",
+      "revision": {
+        "check": "combine",
+        "field": "observed",
+        "value": "both",
+        "evidence": "The request builder now makes each part mandatory.",
+        "judgment": "Both pieces are required. Their adjacency still needs a phrase rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "garden-phrase",
+      "question": "Can a search for cold frame admit this card as an exact phrase hit?",
+      "observations": "The card index stores both position lists. Cold appears at 4 and 23. The first frame is at 8. A truncated log hides any later positions.",
+      "proposal": "An adjacent ordered pair exists.",
+      "rival": "The terms occur only at a distance.",
+      "inputs": {
+        "terms": {
+          "sense": "sense:positional-search/position-list",
+          "observed": [
+            "cold positions",
+            "frame positions"
+          ],
+          "criterion": [
+            "cold positions",
+            "frame positions"
+          ],
+          "reason": "The card has a positional record for each term."
+        },
+        "combine": {
+          "sense": "sense:positional-search/phrase-offset",
+          "observed": null,
+          "criterion": "next token",
+          "reason": "At least one frame must immediately follow a cold."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:indexing-retrieval-unit/retrieval-unit",
+          "reason": "The candidate unit is one card even when a term occurs twice."
+        }
+      ],
+      "judgment": "The early pair fails. The later occurrence still needs checking.",
+      "revision": {
+        "check": "combine",
+        "field": "observed",
+        "value": "next token",
+        "evidence": "The full list shows frame at 24.",
+        "judgment": "The second occurrence completes the phrase on this card."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "museum-search",
+      "question": "Does the gallery search implement the curator’s inclusion rule?",
+      "observations": "The curator requests works in ink or charcoal. Both materials are searchable. The agreed relevant set includes works in a single medium. The interface requires both boxes to match.",
+      "proposal": "The filter expresses the curator’s request.",
+      "rival": "It silently restricts the list to mixed media.",
+      "inputs": {
+        "terms": {
+          "sense": "sense:search-relevance/information-need",
+          "observed": [
+            "ink",
+            "charcoal"
+          ],
+          "criterion": [
+            "ink",
+            "charcoal"
+          ],
+          "reason": "The information need covers both materials."
+        },
+        "combine": {
+          "sense": "sense:retrieval-effectiveness/judged-relevance-set",
+          "observed": "both",
+          "criterion": "either",
+          "reason": "A single-medium work belongs to the judged set."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:search-tokenization/variant-operator",
+          "reason": "Alternative terms can widen a search only if the operator allows either."
+        }
+      ],
+      "judgment": "Both terms are present, but the filter loses works made with just one.",
+      "revision": {
+        "check": "combine",
+        "field": "observed",
+        "value": "either",
+        "evidence": "The query now accepts either box with mixed works still allowed.",
+        "judgment": "The candidate rule agrees with the inclusion examples."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

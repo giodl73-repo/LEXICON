@@ -1,0 +1,273 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-both-directions",
+    "title": "Does the test pick out exactly the right instances?",
+    "reader": "A designer replacing a difficult decision with a simpler test.",
+    "method": "Name a genuine yes and a genuine no. Inspect the argument that every yes can pass, then the argument that no excluded case can sneak through. Record the two pieces of evidence independently.",
+    "limit": "A counterexample can defeat a universal claim. A few examples can establish equivalence only for a fully enumerated domain. Check cost separately.",
+    "checks": [
+      {
+        "id": "admit",
+        "operation": "covers",
+        "observed": "Support for admitting valid instances",
+        "criterion": "Required inclusion argument",
+        "senses": [
+          "sense:exactly-one-constraint/singleton-witness",
+          "sense:decision-verifier/verifier-completeness",
+          "sense:mapping-reduction/forward-preservation",
+          "sense:data-validation-rule/admissible-value"
+        ]
+      },
+      {
+        "id": "exclude",
+        "operation": "covers",
+        "observed": "Support for excluding invalid instances",
+        "criterion": "Required exclusion argument",
+        "senses": [
+          "sense:exactly-one-constraint/pair-exclusion-clause",
+          "sense:decision-verifier/verifier-soundness",
+          "sense:mapping-reduction/backward-preservation",
+          "sense:requirement-specification-verification-validation/requirement"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "desk-roster",
+      "question": "Does this three-person roster accept precisely the single shifts?",
+      "observations": "The form requires at least one of Jo, Ty and Lee. It blocks Jo with Ty and Jo with Lee. Each person can sign alone.",
+      "proposal": "The form implements exactly one.",
+      "rival": "At least one double shift can pass.",
+      "inputs": {
+        "admit": {
+          "sense": "sense:exactly-one-constraint/singleton-witness",
+          "observed": [
+            "Jo",
+            "Ty",
+            "Lee"
+          ],
+          "criterion": [
+            "Jo",
+            "Ty",
+            "Lee"
+          ],
+          "reason": "The three singleton assignments all satisfy the clauses."
+        },
+        "exclude": {
+          "sense": "sense:exactly-one-constraint/pair-exclusion-clause",
+          "observed": [
+            "Jo Ty",
+            "Jo Lee"
+          ],
+          "criterion": [
+            "Jo Ty",
+            "Jo Lee",
+            "Ty Lee"
+          ],
+          "reason": "Every multiple booking contains a pair. All pairs must be blocked."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "reason": "Cardinality counts simultaneous choices independently of name order."
+        }
+      ],
+      "judgment": "Ty and Lee can claim the same desk.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "Jo Ty",
+          "Jo Lee",
+          "Ty Lee"
+        ],
+        "evidence": "The revised form rejects simultaneous Ty and Lee selections too.",
+        "judgment": "All pairs are covered and every sole choice still works."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "color-certificate",
+      "question": "Can this checker certify a proper three-coloring?",
+      "observations": "Every properly colored graph has a list with one of three labels per vertex. The checker validates the list and compares every adjacent pair.",
+      "proposal": "The checker recognizes just the colorable graphs given suitable lists.",
+      "rival": "It could accept a graph that needs more colors.",
+      "inputs": {
+        "admit": {
+          "sense": "sense:decision-verifier/verifier-completeness",
+          "observed": [
+            "one label per vertex",
+            "three labels"
+          ],
+          "criterion": [
+            "one label per vertex",
+            "three labels"
+          ],
+          "reason": "A genuine coloring itself supplies a bounded list."
+        },
+        "exclude": {
+          "sense": "sense:decision-verifier/verifier-soundness",
+          "observed": [
+            "palette",
+            "all edges"
+          ],
+          "criterion": [
+            "palette",
+            "all edges"
+          ],
+          "reason": "A passing list restricted to three colors with distinct ends at every edge is a proper coloring."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:validity-soundness-proof-demonstration-refutation/soundness",
+          "reason": "Soundness concerns what acceptance guarantees even for a badly chosen list."
+        }
+      ],
+      "judgment": "The witness is sufficient to certify a yes answer.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "palette"
+        ],
+        "evidence": "An optimization skips edge comparisons. Four mutually adjacent vertices now pass with one repeated label.",
+        "judgment": "That graph needs four colors. Checking the palette alone accepts a false yes."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "translate-sizes",
+      "question": "Can the zero detector identify boxes of width twelve?",
+      "observations": "Widths are whole millimeters. A converter is meant to send each width to its absolute distance from twelve. Its behavior above twelve has been verified. The record for smaller widths is missing.",
+      "proposal": "A zero in the converted list is equivalent to a twelve in the input.",
+      "rival": "A smaller box might also produce zero.",
+      "inputs": {
+        "admit": {
+          "sense": "sense:mapping-reduction/forward-preservation",
+          "observed": [
+            "twelve maps to zero"
+          ],
+          "criterion": [
+            "twelve maps to zero"
+          ],
+          "reason": "This gives a target yes for every source list containing twelve."
+        },
+        "exclude": {
+          "sense": "sense:mapping-reduction/backward-preservation",
+          "observed": null,
+          "criterion": [
+            "positive below",
+            "positive above"
+          ],
+          "reason": "Both sides must avoid zero away from the target width."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:necessary-sufficient-condition/biconditional-test",
+          "reason": "The client needs an implication in each direction to reuse a yes or no answer unchanged."
+        }
+      ],
+      "judgment": "The test for undersized boxes remains open.",
+      "revision": {
+        "check": "exclude",
+        "field": "observed",
+        "value": [
+          "positive below",
+          "positive above"
+        ],
+        "evidence": "The signed arithmetic specification and implementation show positive distances below twelve too.",
+        "judgment": "Only a twelve can reach zero. The detector now answers the client’s question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "visitor-register",
+      "question": "Does the kiosk admit all and only current volunteers?",
+      "observations": "The entire volunteer roll has two names, Lin and Bo. Both appear in the allowed list. A separate age rule from an earlier pilot still excludes Bo. There are no other restrictions or allowed names.",
+      "proposal": "The kiosk implements the current volunteer rule.",
+      "rival": "A volunteer can still be turned away.",
+      "inputs": {
+        "admit": {
+          "sense": "sense:data-validation-rule/admissible-value",
+          "observed": [
+            "Lin"
+          ],
+          "criterion": [
+            "Lin",
+            "Bo"
+          ],
+          "reason": "Effective admission includes every filter applied after the lookup."
+        },
+        "exclude": {
+          "sense": "sense:requirement-specification-verification-validation/requirement",
+          "observed": [
+            "roll only"
+          ],
+          "criterion": [
+            "roll only"
+          ],
+          "reason": "The requirement bars anyone outside the current roll. The closed name list enforces it here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:exactly-one-constraint/some-choice-clause",
+          "reason": "A nonempty set of successful entries says little about the missing member."
+        }
+      ],
+      "judgment": "Bo is eligible and still cannot enter.",
+      "revision": {
+        "check": "admit",
+        "field": "observed",
+        "value": [
+          "Lin",
+          "Bo"
+        ],
+        "evidence": "The pilot filter is retired and both volunteers pass the kiosk.",
+        "judgment": "The effective list matches the entire current roll in both directions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

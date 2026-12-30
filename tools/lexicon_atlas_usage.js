@@ -12,7 +12,7 @@ function atlasUsage(catalog, guides) {
   const senses = new Map();
   const admissions = new Map();
   const waveOf = new Map();
-  for (const wave of [1, 2, 3, 4]) {
+  for (const wave of [1, 2, 3, 4, 5]) {
     const manifest = JSON.parse(read(`reference/lexicon-collection-wave-${wave}-admissions-v1.json`));
     for (const { id } of manifest.entries) {
       assert(!admissions.has(id) && catalog.entries.has(id), id);
@@ -76,6 +76,13 @@ function readerOrder(guides) {
     [25, 27, "Books and historical evidence"],
     [27, 29, "Maps and living traditions"],
     [29, 31, "Language and comparison"],
+    [31, 33, "Algorithms, files and retrieval"],
+    [33, 35, "Claims, knowledge and agency"],
+    [35, 37, "Perception and uncertainty"],
+    [37, 39, "Physical systems and observation"],
+    [39, 41, "Engineering and work"],
+    [41, 43, "Participation and traditions"],
+    [43, 44, "Institutions, music and reading"],
   ];
   let page = 1 + ranges.length;
   const casePages = new Map();

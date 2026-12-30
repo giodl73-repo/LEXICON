@@ -1,4 +1,4 @@
-"""Check the two local sim-79 PDFs against each other and the guide records.
+"""Check the two local sim-82 PDFs against each other and the guide records.
 
 Requires Poppler's pdftotext on PATH. Uses the actual Reader sheets in the
 PDF, independently of the JavaScript page-numbering routine.
@@ -15,7 +15,7 @@ import subprocess
 import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
-SITE = ROOT / "target/proof-set-sim-79"
+SITE = ROOT / "target/proof-set-sim-82"
 ATLAS = ROOT / "guides/atlas"
 
 
@@ -53,7 +53,7 @@ def index_rows(book, source):
     headings = dict(re.findall(r'<article class="dictionary-book__print-table-item"[^>]+'
                                r'data-print-table-title="([^"]+)">\s*<div [^>]+><h2 id="([^"]+)">', source))
     headings = {html.unescape(title): dest for title, dest in headings.items()}
-    check(len(rows) == len(headings) == len({row[2] for row in rows}) == (625 if SITE.name.endswith("sim-78") else 800), "index size")
+    check(len(rows) == len(headings) == len({row[2] for row in rows}) == {"proof-set-sim-78": 625, "proof-set-sim-79": 800, "proof-set-sim-82": 1000}[SITE.name], "index size")
     result = {}
     last = 0
     for dest, title, owner, printed, example in rows:
@@ -119,9 +119,9 @@ def check_books():
     ledger = ATLAS / "ledger.json"
     check(proof["site_checks"]["atlas_ledger_sha256"] == sha256(ledger.read_bytes()).hexdigest(), "ledger")
     counts = json.loads(read(ledger))["counts"]
-    book = sheets("Lexicon-book-proof-sim-79.pdf", proof)
+    book = sheets("Lexicon-book-proof-sim-82.pdf", proof)
     rows = check_index(book)
-    reader = sheets("Lexicon-Reader-Atlas-sim-79.pdf", proof)
+    reader = sheets("Lexicon-Reader-Atlas-sim-82.pdf", proof)
     # Find the first recipe by title and method, then verify every page in sequence.
     order = [gid for s in json.loads(read(ATLAS / "collection.json"))["sections"] for gid in s["guides"]]
     cases = {}
@@ -186,21 +186,21 @@ def check_books():
                 total += len(numbers)
         check(card.startswith(norm(expected)), f"wrong Reader route for {owner} ({cid})")
         check(not re.match(r"^(?:,?\d|Test\d|Context\d)", card[len(norm(expected)):]), "extra page for " + owner)
-    check(not uses and total == 1658, "Reader references")
+    check(not uses and total == 2208, "Reader references")
     print(f"OK {len(book)} reference pages, {len(rows)} index rows, {len(callouts)} Tables, {total} page references, "
           f"{len(reader)} Reader pages, {len(order)} recipes and {len(cases)} cases")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--edition", choices=("sim-78", "sim-79"), default="sim-79")
+    parser.add_argument("--edition", choices=("sim-78", "sim-79", "sim-82"), default="sim-82")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--number-index", type=Path, nargs=2, metavar=("PDF", "HTML"))
     action.add_argument("--check-index", type=Path, metavar="PDF")
     args = parser.parse_args()
     SITE = ROOT / "target" / ("proof-set-" + args.edition)
-    if args.edition == "sim-78" and not (args.number_index or args.check_index):
-        parser.error("Check a complete sim-78 pair in the Wave 3 checkout with its own ledger.")
+    if args.edition != "sim-82" and not (args.number_index or args.check_index):
+        parser.error("Check each earlier pair from the matching historical commit with its own ledger.")
     if args.number_index:
         number_index(*args.number_index)
     elif args.check_index:

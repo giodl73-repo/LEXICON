@@ -1,0 +1,255 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "interpret-the-quality-gate",
+    "title": "Which quality decision does the factory record support?",
+    "reader": "A production reviewer deciding how much a passing result says about a process or lot.",
+    "method": "Identify whether the evidence concerns process variation, units at a particular pass or a sample from a shipment. Match the required rule to that population and check what it leaves unobserved.",
+    "limit": "A sampled pass leaves some chance of accepting a poor lot. Process indices and yield fractions also answer different questions about future production.",
+    "checks": [
+      {
+        "id": "population",
+        "operation": "same",
+        "observed": "Production population or stage measured",
+        "criterion": "Population named by the decision",
+        "senses": [
+          "sense:process-capability/process-baseline",
+          "sense:first-pass-yield/stage-intake",
+          "sense:acceptance-sampling/inspection-lot",
+          "sense:lead-time-buffer/lead-time-demand"
+        ]
+      },
+      {
+        "id": "rule",
+        "operation": "covers",
+        "observed": "Calculation and controls recorded",
+        "criterion": "Required parts of the stated rule",
+        "senses": [
+          "sense:process-capability/capability-centering",
+          "sense:first-pass-yield/clean-pass",
+          "sense:acceptance-sampling/acceptance-number",
+          "sense:operational-resource-capacity-demand/reservation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "offset-run",
+      "question": "Does the report evaluate centering for this stable run?",
+      "observations": "The sheet uses a stable run and both customer limits. It reports specification width divided by six standard deviations and calls that the centered capability check.",
+      "proposal": "The sheet supplies the requested Cpk calculation.",
+      "rival": "It reports only the potential width ratio.",
+      "inputs": {
+        "population": {
+          "sense": "sense:process-capability/process-baseline",
+          "observed": "stable production run",
+          "criterion": "stable production run",
+          "reason": "A current stable run is the agreed comparison base."
+        },
+        "rule": {
+          "sense": "sense:process-capability/capability-centering",
+          "observed": [
+            "spread",
+            "limits"
+          ],
+          "criterion": [
+            "spread",
+            "limits",
+            "nearer mean gap"
+          ],
+          "reason": "Cpk also requires the smaller distance from the process mean to a limit."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dimensional-tolerance/tolerance-width",
+          "reason": "The total tolerance width does not locate the process mean inside it."
+        }
+      ],
+      "judgment": "The calculation supplies Cp but misses the centering term.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "spread",
+          "limits",
+          "nearer mean gap"
+        ],
+        "evidence": "The analyst adds the smaller mean-to-limit gap divided by three standard deviations.",
+        "judgment": "The report now includes Cpk and exposes the difference from the width ratio."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "label-pass",
+      "question": "Does the packing score report first-pass yield?",
+      "observations": "The line enters 100 individually marked boxes. Ten need replacement labels. The dashboard counts all 100 as successes after repair while using the original entrants as its denominator.",
+      "proposal": "The ratio reports first-pass yield.",
+      "rival": "The numerator includes later recoveries.",
+      "inputs": {
+        "population": {
+          "sense": "sense:first-pass-yield/stage-intake",
+          "observed": "first entries",
+          "criterion": "first entries",
+          "reason": "Each original box should enter the denominator once."
+        },
+        "rule": {
+          "sense": "sense:first-pass-yield/clean-pass",
+          "observed": [
+            "identified units",
+            "final successes"
+          ],
+          "criterion": [
+            "identified units",
+            "immediate successes"
+          ],
+          "reason": "A first-pass score excludes every item that needed a second attempt."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:process-conformance/process-instance",
+          "reason": "Linking visits to one process instance stops a repair from looking like a new unit."
+        }
+      ],
+      "judgment": "The denominator is right but the numerator is final yield.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "identified units",
+          "immediate successes"
+        ],
+        "evidence": "The report now counts only the 90 boxes that passed without relabeling.",
+        "judgment": "Ninety divided by 100 gives the first-pass result."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sample-fifty",
+      "question": "Does the record authorize acceptance under the stated sample plan?",
+      "observations": "The lot is identified. One nonconforming unit was reported against a maximum of one. The plan requires a random sample of fifty. The selection sheet is missing.",
+      "proposal": "The record meets the sample plan.",
+      "rival": "The selection departed from the plan.",
+      "inputs": {
+        "population": {
+          "sense": "sense:acceptance-sampling/inspection-lot",
+          "observed": "identified lot",
+          "criterion": "identified lot",
+          "reason": "The decision applies to this specific shipment."
+        },
+        "rule": {
+          "sense": "sense:acceptance-sampling/acceptance-number",
+          "observed": null,
+          "criterion": [
+            "random fifty",
+            "at most one"
+          ],
+          "reason": "The acceptance number cannot stand alone without the required sample design."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:produce-lot-grade/inspection-sample",
+          "reason": "The grade report describes inspected pieces, leaving their selection to be verified separately."
+        }
+      ],
+      "judgment": "The observed count is low enough. Selection remains unresolved.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "random fifty",
+          "at most one"
+        ],
+        "evidence": "The selection sheet documents fifty random units from this lot and confirms the single failure.",
+        "judgment": "The lot passes the stated sampling rule with residual uncertainty about uninspected units."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "order-release",
+      "question": "Can the store promise coverage for all reserved demand before replenishment?",
+      "observations": "The ledger covers the same interval as the next delivery. It lists current requests and the units already reserved against them. The comparison ignores existing reservations when calculating available stock for new orders.",
+      "proposal": "The report establishes that every additional request can be covered.",
+      "rival": "It counts reserved units as available twice.",
+      "inputs": {
+        "population": {
+          "sense": "sense:lead-time-buffer/lead-time-demand",
+          "observed": "replenishment interval",
+          "criterion": "replenishment interval",
+          "reason": "The demand and stock commitments must refer to the same lead-time window."
+        },
+        "rule": {
+          "sense": "sense:operational-resource-capacity-demand/reservation",
+          "observed": [
+            "on hand",
+            "new requests"
+          ],
+          "criterion": [
+            "on hand",
+            "new requests",
+            "reserved stock deducted"
+          ],
+          "reason": "A reserved unit cannot also cover a new request without release or replacement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:first-pass-yield/stage-intake",
+          "reason": "Counting an item once at entry prevents a repeat appearance from inflating supply."
+        }
+      ],
+      "judgment": "The calculation overstates free stock because earlier commitments are missing.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": [
+          "on hand",
+          "new requests",
+          "reserved stock deducted"
+        ],
+        "evidence": "The revised comparison deducts reservations first and still shows enough free units for all new requests.",
+        "judgment": "Coverage is supported for these recorded requests and this lead-time assumption."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -158,7 +158,9 @@ ${index < all.length ? `<a href="#${all[index].item.id}">${title(all[index].item
 <input id="at-query" type="search" autocomplete="off" placeholder="Search the Atlas">
 <select id="at-scope" aria-label="Filter cases by wave or subject">
 <option value="">All collections · ${all.length}</option>
-<option value="4">New in Wave 4 · ${waveCount(4)}</option>
+<option value="5">New in Wave 5 · ${waveCount(5)}</option>
+<option value="transfer-5">Wave 5 transfers · ${transferCount(5)}</option>
+<option value="4">Wave 4 · ${waveCount(4)}</option>
 <option value="transfer-4">Wave 4 transfers · ${transferCount(4)}</option>
 <option value="transfer">All transfers · ${usage.transfers.size}</option>
 <option value="transfer-3">Wave 3 transfers · ${transferCount(3)}</option>

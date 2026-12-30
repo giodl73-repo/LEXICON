@@ -44,7 +44,7 @@ function renderGuide({ recipe, results }, catalog, usage) {
     "Each question below is a synthetic example. A failed check rules out that binding. An unknown input leaves a check open. The two readings are editorial judgments. A complete trace only means the listed checks passed.", "",
   ];
   // Preserve the earlier editions' reading copies byte for byte.
-  if (usage.waveOf.get(recipe.id) === 4) {
+  if (usage.waveOf.get(recipe.id) >= 4 && results.some(r => usage.transfers.has(r.item.id))) {
     const transfers = results.filter(r => usage.transfers.has(r.item.id));
     lines.push("**Try the same checks in another setting**", "",
       ...transfers.map(({ item }) => "- [" + item.question + "](#" + item.id + ")"), "");
@@ -83,11 +83,12 @@ function renderGuide({ recipe, results }, catalog, usage) {
 function renderIndex(collection, guides) {
   const lines = [
     "# Lexicon Atlas", "",
-    "Use 185 recipes to compare two readings of a question. In each of the 750 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
+    "Use 250 recipes to compare two readings of a question. In each of the 1,000 worked cases, change one input and see which checks move. All observations are synthetic. The underlying [Factor Tables](../../tables/LEXICON-CATALOG.md) own the definitions.", "",
     "Start with [road safety](who-is-counted.md#road-safety), transfer the checks to [program effectiveness](who-is-counted.md#program-effectiveness), then find their limit in [rule fairness](who-is-counted.md#rule-fairness).", "",
     "For Wave 2, compare [a waiting-time claim](align-the-care-clock.md#earlier-offer), [shared electricity reserves](stress-a-shared-power-budget.md#library-and-studio) and [what an exhibition catalog proves](follow-a-museum-object.md#second-stop). Follow a case back to the exact senses used in its checks.", "",
     "For Wave 3, try [a missing reservation](confirm-service-continuity.md#lost-seat), [the order of two events](confirm-service-continuity.md#closed-too-soon) and [a reply without a booking](confirm-service-continuity.md#booking-reply). The last case in each new guide transfers the question to earlier Tables. A comparison tests an input. A context note explains a connection without deciding the result.", "",
     "For Wave 4, ask [which part of a block printed the river](read-the-matrix.md#inked-ridge). Try the same checks on [a stamp in wax](read-the-matrix.md#wax-letter) or [a stencil on tiles](read-the-matrix.md#repeat-tile). The 60 new guides include 75 transfers. Every concept now has a direct test in at least one case.", "",
+    "For Wave 5, [find the double booking](test-both-directions.md#desk-roster), [check a certificate](test-both-directions.md#color-certificate) and [reopen the visitor register](test-both-directions.md#visitor-register). In each case, ask who could be wrongly admitted or excluded. The 65 new recipes include 50 transfers.", "",
     "A selected reading has support for the stated purpose. A retained option stays plausible. A rejected reading fails on the stated evidence, an unresolved one needs information, and a reading outside a changed question is marked not applicable.", "",
   ];
   let n = 0;
@@ -128,10 +129,10 @@ function loadCollection(catalog) {
       guides.set(id, { recipe, results, file });
     }
   }
-  assert.equal(collection.wave, 4);
-  assert.equal(collection.sections.length, 31);
-  assert.equal(guides.size, 185);
-  assert.equal(cases.size, 750);
+  assert.equal(collection.wave, 5);
+  assert.equal(collection.sections.length, 44);
+  assert.equal(guides.size, 250);
+  assert.equal(cases.size, 1000);
   const actual = fs.readdirSync(path.join(root, folder)).filter(file =>
     file.endsWith(".json") && !["collection.json", "ledger.json"].includes(file)).sort();
   assert.deepEqual(actual, [...guides.keys()].map(id => id + ".json").sort(), "unregistered guide file");
@@ -193,9 +194,9 @@ function build(check) {
     ledger.guides.push(receipt);
   }
   assert.equal(sha(fs.readFileSync(binary)), nativeSha, "native binary changed during replay");
-  const added = [1, 2, 3, 4].flatMap(wave =>
+  const added = [1, 2, 3, 4, 5].flatMap(wave =>
     load("reference/lexicon-collection-wave-" + wave + "-admissions-v1.json").entries);
-  assert.equal(added.length, 667);
+  assert.equal(added.length, 867);
   for (const [id, owner] of usage.owners) assert(owner.tested, "no comparison for " + id);
   for (const record of added) assert(entries.has(record.id), "new entry without any case " + record.id);
   counts.entriesUsed = entries.size;

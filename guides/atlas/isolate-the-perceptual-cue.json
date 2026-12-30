@@ -1,0 +1,254 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "isolate-the-perceptual-cue",
+    "title": "Which feature of the display could explain the percept?",
+    "reader": "An observer comparing two displays that seem to show different objects.",
+    "method": "Identify the cue that changed. List the features that had to stay fixed and compare the perceptual report under that controlled alteration. Treat the report separately from the physical measurement.",
+    "limit": "One isolated cue need not dominate a natural scene. A controlled difference supports a local attribution under the tested conditions.",
+    "checks": [
+      {
+        "id": "held",
+        "operation": "covers",
+        "observed": "Features held constant",
+        "criterion": "Controls needed",
+        "senses": [
+          "sense:auditory-streaming/tone-sequence",
+          "sense:color-constancy/surface-sample",
+          "sense:depth-cues/viewpoint-geometry",
+          "sense:perception-sensation-appearance-illusion-hallucination/stimulus"
+        ]
+      },
+      {
+        "id": "cue",
+        "operation": "same",
+        "observed": "Feature changed",
+        "criterion": "Cue under test",
+        "senses": [
+          "sense:auditory-streaming/presentation-pace",
+          "sense:color-constancy/scene-illuminant",
+          "sense:depth-cues/motion-parallax",
+          "sense:selective-attention/orienting-cue"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "alternating-tones",
+      "question": "Can the comparison isolate the effect of tempo on hearing two lines?",
+      "observations": "The second sequence plays faster. More listeners hear two lines. Both use the same keyboard sound and exposure duration, but the pitch gap is wider in the faster sequence.",
+      "proposal": "The comparison isolates the change of pace.",
+      "rival": "The pitch difference offers a competing cue.",
+      "inputs": {
+        "held": {
+          "sense": "sense:auditory-streaming/tone-sequence",
+          "observed": [
+            "timbre",
+            "duration"
+          ],
+          "criterion": [
+            "timbre",
+            "duration",
+            "pitch gap"
+          ],
+          "reason": "The alternating pattern must keep its tone separation while pace varies."
+        },
+        "cue": {
+          "sense": "sense:auditory-streaming/presentation-pace",
+          "observed": "faster pace",
+          "criterion": "faster pace",
+          "reason": "The proposed explanation concerns the shorter interval between tones."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/frequency",
+          "reason": "Frequency separates the pitch groups independently of the onset schedule."
+        }
+      ],
+      "judgment": "Both cues changed. The extra reports could reflect either one.",
+      "revision": {
+        "check": "held",
+        "field": "observed",
+        "value": [
+          "timbre",
+          "duration",
+          "pitch gap"
+        ],
+        "evidence": "A repeat keeps the same two pitches, timbre and duration. More listeners again report two lines at the faster pace.",
+        "judgment": "The repeat supports a contribution from pace for this pattern."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fabric-card",
+      "question": "Does the demonstration test constancy across lighting?",
+      "observations": "A viewer matches the screen image of a fabric to the same reference chip in two presentations. The fabric and instructions stay fixed. A screen profile changed between presentations but the lamps delivered identical light to the scene.",
+      "proposal": "The display isolates a change of scene illumination.",
+      "rival": "The comparison changed a different part of the viewing system.",
+      "inputs": {
+        "held": {
+          "sense": "sense:color-constancy/surface-sample",
+          "observed": [
+            "same fabric",
+            "same instructions"
+          ],
+          "criterion": [
+            "same fabric",
+            "same instructions"
+          ],
+          "reason": "The surface and requested match must be comparable."
+        },
+        "cue": {
+          "sense": "sense:color-constancy/scene-illuminant",
+          "observed": "display profile",
+          "criterion": "scene illumination",
+          "reason": "The target manipulation is the light on the fabric."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:correlated-color-temperature/light-chromaticity",
+          "reason": "Light chromaticity describes the lighting stimulus separately from the reported surface match."
+        }
+      ],
+      "judgment": "The current demonstration changes display processing alone.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": "scene illumination",
+        "evidence": "A repeat keeps the profile fixed and changes the lamp spectrum over the same fabric. The viewer again chooses the same chip.",
+        "judgment": "This repeat supplies evidence of a stable surface choice across the tested lights."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "moving-window",
+      "question": "Does the demonstration isolate motion parallax from binocular vision?",
+      "observations": "The viewer uses one eye throughout and sees the same two posts. In the second trial the viewer moves sideways. The near post shifts against the other and depth-order judgments improve.",
+      "proposal": "The contrast favors a motion cue with monocular viewing.",
+      "rival": "The contrast also introduced binocular information.",
+      "inputs": {
+        "held": {
+          "sense": "sense:depth-cues/viewpoint-geometry",
+          "observed": [
+            "one eye",
+            "same posts"
+          ],
+          "criterion": [
+            "one eye",
+            "same posts"
+          ],
+          "reason": "Both conditions must exclude a second simultaneous viewpoint from the other eye."
+        },
+        "cue": {
+          "sense": "sense:depth-cues/motion-parallax",
+          "observed": "sideways motion",
+          "criterion": "sideways motion",
+          "reason": "The comparison introduces relative displacement over time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "reason": "The observer’s changing reference frame matters to the relative shift."
+        }
+      ],
+      "judgment": "The motion contrast is available with one eye alone.",
+      "revision": {
+        "check": "held",
+        "field": "observed",
+        "value": [
+          "same posts"
+        ],
+        "evidence": "A review of the video shows that the viewer opened the other eye on the moving trial.",
+        "judgment": "Disparity became available as well. The observed gain no longer isolates motion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "photograph-comparison",
+      "question": "Could the changed cue explain why the viewers found the hidden gate?",
+      "observations": "The second group sees the same photograph at the same size for the same duration. An arrow appears before the image pointing toward the gate. More viewers find it.",
+      "proposal": "This contrast isolates the added directional cue.",
+      "rival": "The display itself also changed.",
+      "inputs": {
+        "held": {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/stimulus",
+          "observed": [
+            "same image",
+            "same duration",
+            "same size"
+          ],
+          "criterion": [
+            "same image",
+            "same duration",
+            "same size"
+          ],
+          "reason": "The physical stimulus and exposure must remain comparable."
+        },
+        "cue": {
+          "sense": "sense:selective-attention/orienting-cue",
+          "observed": "advance arrow",
+          "criterion": "advance arrow",
+          "reason": "The proposed cue directs attention before the search."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:depth-cues/pictorial-depth",
+          "reason": "A still image already contains perspective cues that could change with a new crop."
+        }
+      ],
+      "judgment": "The comparison supports an effect of the advance arrow for these matched displays.",
+      "revision": {
+        "check": "held",
+        "field": "observed",
+        "value": [
+          "same duration",
+          "same size"
+        ],
+        "evidence": "The editor discovers that the second photograph was cropped closer to the gate before being resized.",
+        "judgment": "The crop supplies a rival change to the scene. Repeat with identical images."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

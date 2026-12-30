@@ -1,0 +1,253 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "restore-the-comparison",
+    "title": "Which comparison would make this judgment fair?",
+    "reader": "A reviewer checking a confident retrospective assessment or estimate.",
+    "method": "Put back the benchmark a vivid story can obscure. Establish which information belongs on each side and look for the particular discrepancy claimed. Name any change that prevents a fair comparison.",
+    "limit": "A comparison can reveal a signature of bias in a judgment. Evidence about the individual’s mental process needs a stronger design.",
+    "checks": [
+      {
+        "id": "benchmark",
+        "operation": "covers",
+        "observed": "Comparison facts supplied",
+        "criterion": "Facts needed for a fair comparison",
+        "senses": [
+          "sense:outcome-bias/decision-file",
+          "sense:conjunction-fallacy/inclusive-event",
+          "sense:planning-fallacy/reference-class-duration",
+          "sense:evaluation-measure-scale-criterion/baseline"
+        ]
+      },
+      {
+        "id": "pattern",
+        "operation": "same",
+        "observed": "Observed direction of the judgment",
+        "criterion": "Direction predicted by this account",
+        "senses": [
+          "sense:outcome-bias/decision-rating",
+          "sense:conjunction-fallacy/subset-violation",
+          "sense:planning-fallacy/optimistic-gap",
+          "sense:hindsight-bias/reconstructed-forecast"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "exhibit-review",
+      "question": "Do the ratings fit a pattern of outcome bias?",
+      "observations": "Two panels receive identical planning files with the same location options. Only the second hears that rain ruined attendance. It rates the choice lower.",
+      "proposal": "The contrast fits a response to the bad ending.",
+      "rival": "The panels also received different evidence about what the planner knew.",
+      "inputs": {
+        "benchmark": {
+          "sense": "sense:outcome-bias/decision-file",
+          "observed": [
+            "same file",
+            "same options"
+          ],
+          "criterion": [
+            "same file",
+            "same options"
+          ],
+          "reason": "A fair comparison holds available information and actions fixed."
+        },
+        "pattern": {
+          "sense": "sense:outcome-bias/decision-rating",
+          "observed": "lower after bad ending",
+          "criterion": "lower after bad ending",
+          "reason": "The disputed judgment concerns quality of the choice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hindsight-bias/foresight-record",
+          "reason": "A contemporaneous record can establish what was known before the event."
+        }
+      ],
+      "judgment": "The rating change fits an outcome effect under this comparison.",
+      "revision": {
+        "check": "benchmark",
+        "field": "observed",
+        "value": [
+          "same options"
+        ],
+        "evidence": "The second packet also contains a severe forecast shown to the planner before the decision.",
+        "judgment": "The forecast gives the panel a substantive new reason to question the decision. The outcome effect is no longer isolated."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "musician-count",
+      "question": "Does this pair of estimates violate the subset rule?",
+      "observations": "A poll asks about the same hundred residents. The phrase musicians includes those who teach. The estimates are 18 musicians and 23 musicians who teach.",
+      "proposal": "The estimates reverse a required probability ordering.",
+      "rival": "The estimates respect the subset bound.",
+      "inputs": {
+        "benchmark": {
+          "sense": "sense:conjunction-fallacy/inclusive-event",
+          "observed": [
+            "same residents",
+            "inclusive musicians"
+          ],
+          "criterion": [
+            "same residents",
+            "inclusive musicians"
+          ],
+          "reason": "Every teaching musician belongs to the first count."
+        },
+        "pattern": {
+          "sense": "sense:conjunction-fallacy/subset-violation",
+          "observed": "joint higher",
+          "criterion": "joint higher",
+          "reason": "The estimated joint count exceeds the whole category by five."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/event-probability",
+          "reason": "Both counts represent event frequencies on a common base."
+        }
+      ],
+      "judgment": "Twenty-three cannot be contained in eighteen.",
+      "revision": {
+        "check": "pattern",
+        "field": "observed",
+        "value": "joint lower",
+        "evidence": "The respondent corrects the second estimate to thirteen, keeping the first at eighteen.",
+        "judgment": "The subset violation disappears. The counts can still be empirically inaccurate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "proof-schedule",
+      "question": "Does this series support a planning-fallacy interpretation?",
+      "observations": "Six similar proofs took longer than the next six estimates allow. The next six also overran those estimates. The time records include approvals on both sides. An editor remembers the estimates as honest forecasts.",
+      "proposal": "The pattern fits repeated optimistic forecasting.",
+      "rival": "The dates were targets whose purpose was to motivate the team.",
+      "inputs": {
+        "benchmark": {
+          "sense": "sense:planning-fallacy/reference-class-duration",
+          "observed": [
+            "comparable jobs",
+            "same clock",
+            "forecasts"
+          ],
+          "criterion": [
+            "comparable jobs",
+            "same clock",
+            "forecasts"
+          ],
+          "reason": "Forecasts and actual durations need a matched reference class and time convention."
+        },
+        "pattern": {
+          "sense": "sense:planning-fallacy/optimistic-gap",
+          "observed": "forecast shorter",
+          "criterion": "forecast shorter",
+          "reason": "Underestimation must consistently point in the same direction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/forecast",
+          "reason": "A forecast expresses an expectation about what will occur."
+        }
+      ],
+      "judgment": "On the editor’s account the repeated gap fits optimistic forecasting.",
+      "revision": {
+        "check": "benchmark",
+        "field": "observed",
+        "value": [
+          "comparable jobs",
+          "same clock",
+          "targets"
+        ],
+        "evidence": "A planning note describes these dates as stretch targets and gives separate realistic estimates.",
+        "judgment": "The short dates alone cannot establish a forecasting bias. Compare the forecasts with actual durations."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "program-score",
+      "question": "Does the retrospective evaluation show a shift in remembered expectations?",
+      "observations": "A program file records an advance estimate. After a disappointing result, the director recalls having predicted a lower outcome. The recalled value is closer to what happened than the written one.",
+      "proposal": "The recalled forecast shifted toward the outcome.",
+      "rival": "The two accounts describe different targets.",
+      "inputs": {
+        "benchmark": {
+          "sense": "sense:evaluation-measure-scale-criterion/baseline",
+          "observed": [
+            "advance estimate",
+            "same target"
+          ],
+          "criterion": [
+            "advance estimate",
+            "same target"
+          ],
+          "reason": "A fixed baseline is necessary before comparing remembered expectations."
+        },
+        "pattern": {
+          "sense": "sense:hindsight-bias/reconstructed-forecast",
+          "observed": "toward outcome",
+          "criterion": "toward outcome",
+          "reason": "The recalled prediction is closer to the known result."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:outcome-bias/decision-file",
+          "reason": "The decision file can preserve a forecast made before the ending was available."
+        }
+      ],
+      "judgment": "The reconstruction is consistent with a hindsight shift.",
+      "revision": {
+        "check": "benchmark",
+        "field": "observed",
+        "value": [
+          "advance estimate",
+          "different target"
+        ],
+        "evidence": "The director’s original notes reveal that the recalled number pertains to evening sessions and the filed number to all sessions.",
+        "judgment": "The values no longer share a target. The gap cannot diagnose a shift in recall."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

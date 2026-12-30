@@ -132,7 +132,7 @@ test("each revised case changes exactly one operand without changing its graph",
       total++;
     }
   }
-  assert.equal(total, 750);
+  assert.equal(total, 1000);
 });
 
 test("transfers bind earlier senses and keep explanatory context outside the comparisons", () => {
@@ -140,11 +140,11 @@ test("transfers bind earlier senses and keep explanatory context outside the com
   const usage = atlasUsage(catalog, guides);
   const { casePages } = readerOrder(guides);
   const booking = usage.owners.get("service-recovery");
-  assert.equal(usage.transfers.size, 125);
+  assert.equal(usage.transfers.size, 175);
   assert(usage.transfers.has("booking-reply"));
   assert(!usage.transfers.has("lost-seat"));
-  assert.equal(casePages.get("lost-seat"), 637);
-  assert.equal(casePages.get("booking-reply"), 640);
+  assert.equal(casePages.get("lost-seat"), 644);
+  assert.equal(casePages.get("booking-reply"), 647);
   assert.equal(booking.links.get("lost-seat").tests.length, 2);
   assert.deepEqual(booking.links.get("booking-reply").tests, []);
   assert.deepEqual(booking.links.get("booking-reply").context, ["sense:service-recovery/individual-redress"]);
@@ -160,7 +160,7 @@ test("transfers bind earlier senses and keep explanatory context outside the com
 test("each Table now supplies a test, including the ones previously used only for context", () => {
   const { guides } = loadCollection(catalog);
   const { owners, transfers, cases } = atlasUsage(catalog, guides);
-  assert.equal(owners.size, 800);
+  assert.equal(owners.size, 1000);
   assert([...owners.values()].every(o => o.tested && o.firstTest >= o.firstUse));
   assert.equal([...owners.values()].filter(o => o.wave < 3 && o.firstUse === 3).length, 56);
   const promoted = [...owners.values()].filter(o => o.wave < 4 && o.firstTest === 4);
@@ -171,8 +171,8 @@ test("each Table now supplies a test, including the ones previously used only fo
   }
   assert.equal([...transfers].filter(id => cases.get(id).wave === 4).length, 75);
   const { casePages } = readerOrder(guides);
-  assert.equal(casePages.get("inked-ridge"), 642);
-  assert.equal(casePages.get("service-flag"), 950);
+  assert.equal(casePages.get("inked-ridge"), 649);
+  assert.equal(casePages.get("service-flag"), 957);
   const matrix = guides.get("read-the-matrix").results;
   assert.deepEqual(matrix.filter(r => transfers.has(r.item.id)).map(r => r.item.id), ["wax-letter", "repeat-tile"]);
   const chalk = matrix.find(r => r.item.id === "chalk-margin");
@@ -184,6 +184,67 @@ test("each Table now supplies a test, including the ones previously used only fo
   assert.equal(target(tolerance.revision).observed, 3);
   assert.equal(target(tolerance.base).outcome, "pass");
   assert.equal(target(tolerance.revision).outcome, "fail");
+});
+
+test("Wave 5 reuses two older Tables in each transfer and keeps evidence types stable", () => {
+  const { guides } = loadCollection(catalog);
+  const usage = atlasUsage(catalog, guides);
+  const wave = [...usage.cases].filter(([, c]) => c.wave === 5);
+  assert.equal(wave.length, 250);
+  assert.equal(wave.filter(([, c]) => c.transfer).length, 50);
+  assert.equal(usage.use("sense:exactly-one-constraint/pair-exclusion-clause"), "tested");
+  const { casePages } = readerOrder(guides);
+  assert.equal(casePages.get("desk-roster"), 959);
+  assert.equal(casePages.get("editorial-witness"), 1272);
+  for (const [id, { results }] of guides) {
+    if (usage.waveOf.get(id) !== 5) continue;
+    for (const { item, base, revision } of results) {
+      assert.equal(item.context.length, 1);
+      assert.equal(base.checks.length, 2);
+      const owners = base.checks.map(c => catalog.senses.get(c.sense).owner.id);
+      const context = catalog.senses.get(item.context[0].sense).owner.id;
+      const transfer = usage.transfers.has(item.id);
+      assert.equal(new Set(owners).size, transfer ? 2 : 1, item.id);
+      assert.equal(usage.owners.get(context).wave === 5, transfer, item.id);
+      for (const key of owners) assert.equal(usage.owners.get(key).wave < 5, transfer, item.id);
+      for (const [i, check] of base.checks.entries()) {
+        const updated = revision.checks[i];
+        assert.equal(updated.outcome !== check.outcome, check.id === item.revision.check, item.id);
+        assert.equal(updated.sense, check.sense);
+      }
+    }
+  }
+});
+
+test("new evidence changes the number of assignments, never the rule for distinctness", () => {
+  const counts = run(guide("count-the-distinct-outcomes"));
+  const expected = new Map([
+    ["desk-assignments", [4 * 3, 5 * 4, 13]],
+    ["trio-cards", [5 * 4 * 3 / 6, 4 * 3 * 2 / 6, 10]],
+    ["festival-badges", [20 + 15 - 6, 20 + 15 - 4, 30]],
+  ]);
+  assert.equal(counts.length, expected.size);
+  for (const { item, base, revision } of counts) {
+    const [first, next, minimum] = expected.get(item.id);
+    assert.equal(item.revision.check, "supply");
+    assert.equal(item.revision.field, "observed");
+    assert.deepEqual(base.checks[0], revision.checks[0]);
+    for (const [which, trace, available] of [["initial", base, first], ["revised", revision, next]]) {
+      assert.equal(trace.checks[1].observed, available);
+      assert.equal(trace.checks[1].criterion, minimum);
+      assert.equal(trace.state, available >= minimum ? "complete" : "incomplete");
+      assert.equal(item.readings[which].proposal, available >= minimum ? "selected" : "rejected");
+    }
+  }
+});
+
+test("a changed check can still leave a different prerequisite unsatisfied", () => {
+  const signed = run(guide("choose-the-language-evidence"))[0];
+  assert.equal(signed.item.id, "signed-question-record");
+  assert.deepEqual(signed.base.checks.map(c => c.outcome), ["fail", "fail"]);
+  assert.deepEqual(signed.revision.checks.map(c => c.outcome), ["pass", "fail"]);
+  assert.equal(signed.revision.state, "incomplete");
+  assert.equal(signed.item.readings.revised.proposal, "rejected");
 });
 
 test("a context label cannot substitute for evidence in a transfer", () => {

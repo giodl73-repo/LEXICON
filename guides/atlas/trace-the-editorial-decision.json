@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-the-editorial-decision",
+    "title": "What did the journal actually decide?",
+    "reader": "An author reconciling reports, notices and a submission history.",
+    "method": "Identify the act the claim concerns. Match the issuer or comparison unit, then look for the documentary conditions that give the act that meaning. Read every notice against the version it names.",
+    "limit": "A decision record shows what the venue did. It cannot alone settle the merit of the research or the intent of a reviewer.",
+    "checks": [
+      {
+        "id": "authority",
+        "operation": "same",
+        "observed": "Source or unit documented",
+        "criterion": "Source or unit needed",
+        "senses": [
+          "sense:referee-recommendation/editorial-disposition",
+          "sense:review-variability/repeat-submission-unit",
+          "sense:conflicting-editorial-notices/notice-issuer",
+          "sense:school-materials-review/review-recommendation"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Details established",
+        "criterion": "Details needed for this reading",
+        "senses": [
+          "sense:referee-recommendation/revision-condition",
+          "sense:review-variability/panel-independence",
+          "sense:conflicting-editorial-notices/superseding-notice",
+          "sense:policy-rule-constraint-decision-exception/rule"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-green-reports",
+      "question": "Does the note saying accept close this round?",
+      "observations": "At this journal the handling editor issues decisions. A note on version two says accept with no further changes. It is signed by the second referee.",
+      "proposal": "The note records final acceptance by the venue.",
+      "rival": "The note is advice about the submission.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:referee-recommendation/editorial-disposition",
+          "observed": "referee",
+          "criterion": "handling editor",
+          "reason": "This venue reserves the disposition to the editor."
+        },
+        "record": {
+          "sense": "sense:referee-recommendation/revision-condition",
+          "observed": [
+            "version two",
+            "no conditions"
+          ],
+          "criterion": [
+            "version two",
+            "no conditions"
+          ],
+          "reason": "An unqualified acceptance must refer to this version with no required changes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:reserved-decisions/recommendation-stage",
+          "reason": "A recommendation can precede a distinct approval step."
+        }
+      ],
+      "judgment": "The wording is favorable, but a referee cannot close this round.",
+      "revision": {
+        "check": "authority",
+        "field": "observed",
+        "value": "handling editor",
+        "evidence": "The signed decision letter from the handling editor gives the same unconditional wording for version two.",
+        "judgment": "The venue has now accepted this version."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "panel-replay",
+      "question": "Do these two reports measure independent review of the same paper?",
+      "observations": "Two panels read the same manuscript file under the same rubric. The chair cannot yet tell whether the second saw the first panel’s scores.",
+      "proposal": "The pair can illustrate independent review variation.",
+      "rival": "The second review depended on the earlier decision.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:review-variability/repeat-submission-unit",
+          "observed": "same manuscript",
+          "criterion": "same manuscript",
+          "reason": "A revised paper would change the object of comparison."
+        },
+        "record": {
+          "sense": "sense:review-variability/panel-independence",
+          "observed": null,
+          "criterion": [
+            "separate panels",
+            "hidden scores"
+          ],
+          "reason": "Separate membership is insufficient if a prior score anchors the second panel."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interrater-agreement/paired-ratings",
+          "reason": "Paired ratings compare outcomes for the same item."
+        }
+      ],
+      "judgment": "The object matches. Information sharing remains unresolved.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "separate panels"
+        ],
+        "evidence": "Minutes show the second panel discussed the first panel’s score before voting.",
+        "judgment": "Treat the pair as deliberation in stages, with possible dependence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "portal-reversal",
+      "question": "Has the editor confirmed that the later rejection governs?",
+      "observations": "The two messages name revision three. The office confirms that the later notice came from its own system. Staff have yet to identify which message was sent in error.",
+      "proposal": "The later rejection supersedes the acceptance.",
+      "rival": "The office has yet to resolve the conflict.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:conflicting-editorial-notices/notice-issuer",
+          "observed": "editorial office",
+          "criterion": "editorial office",
+          "reason": "Only that office is authorized to settle this record."
+        },
+        "record": {
+          "sense": "sense:conflicting-editorial-notices/superseding-notice",
+          "observed": [
+            "revision three"
+          ],
+          "criterion": [
+            "revision three",
+            "explicit correction"
+          ],
+          "reason": "The same identifier ties the records together but leaves their precedence undecided."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/version-citation",
+          "reason": "The reference to a particular revision prevents confusion with the original submission."
+        }
+      ],
+      "judgment": "The office has confirmed origin alone. Ask for a written determination.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "revision three",
+          "explicit correction"
+        ],
+        "evidence": "A signed clarification identifies the acceptance as the mistaken notice and confirms the rejection.",
+        "judgment": "Use the corrected status and consult the appeal procedure if the grounds appear mistaken."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "textbook-ballot",
+      "question": "Did the school board remove the book?",
+      "observations": "A review committee voted for removal under a local policy requiring a recorded board decision. The packet contains a signed vote and an effective date, both from the committee.",
+      "proposal": "The required decision has been made.",
+      "rival": "The packet shows a recommendation only.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:school-materials-review/review-recommendation",
+          "observed": "committee",
+          "criterion": "board",
+          "reason": "The materials review step produces advice for the board."
+        },
+        "record": {
+          "sense": "sense:policy-rule-constraint-decision-exception/rule",
+          "observed": [
+            "recorded vote",
+            "effective date"
+          ],
+          "criterion": [
+            "recorded vote",
+            "effective date"
+          ],
+          "reason": "The local rule calls for a recorded vote with a date of effect."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:referee-recommendation/editorial-disposition",
+          "reason": "Editorial and school review both separate reports from the authority to dispose of a matter."
+        }
+      ],
+      "judgment": "The committee record alone cannot establish removal.",
+      "revision": {
+        "check": "authority",
+        "field": "observed",
+        "value": "board",
+        "evidence": "The clerk supplies the board’s own recorded vote for removal with that effective date.",
+        "judgment": "The required authority and the record now agree."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -12,7 +12,8 @@
   const rows = [...field("rows").children].map(li => ({
     li, code: li.dataset.division, recent: li.dataset.new === "true",
     tested: li.dataset.tested === "true", recovered: li.dataset.recovered === "true",
-    promoted: li.dataset.new === "false" && li.dataset.firstTest === "4",
+    promoted: li.dataset.wave < 4 && li.dataset.firstTest === "4",
+    reused: !!li.querySelector('.cv-uses[data-reused="true"]'),
     context: !!li.querySelector('[data-role="context"]'),
     unused: !!li.querySelector('[data-role="unused"]'), links: [...li.querySelectorAll(".cv-uses a")],
     names: [...li.querySelectorAll("[data-role]")].map(span =>
@@ -30,6 +31,7 @@
         && (!division.value || division.value === row.code)
         && (scope.value !== "new" || row.recent)
         && (scope.value !== "earlier" || !row.recent)
+        && (scope.value !== "reused" || row.reused)
         && (scope.value !== "promoted" || row.promoted)
         && (scope.value !== "recovered" || row.recovered)
         && (use.value !== "tested" || row.tested)

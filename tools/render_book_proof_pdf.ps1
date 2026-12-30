@@ -98,7 +98,7 @@ function Invoke-LexiconBookPrint {
 }
 
 try {
-    if ($Edition -in @("sim-78", "sim-79")) {
+    if ($Edition -in @("sim-78", "sim-79", "sim-82")) {
         # The first pass measures pagination. Keep the intermediate copy
         # and its print assets in the temporary workspace, outside the site.
         $firstPdf = Join-Path $profile "pagination.pdf"

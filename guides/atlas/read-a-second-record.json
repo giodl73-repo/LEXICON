@@ -1,0 +1,315 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-second-record",
+    "title": "Which second record would change the way we read this account?",
+    "reader": "A reader weighing a literary interpretation, a date or a claim about an editor’s intervention.",
+    "method": "State what is being inferred. Compare the witness with another scene, layer of the narrative, time convention or document. Test that both pieces bear on the same question and keep the resulting claim at that level.",
+    "limit": "A persuasive reading need not identify the author’s private intentions. A report of a requested change need not show what finally reached print. Record the gap that remains.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Kind of conclusion being proposed",
+        "criterion": "Kind the witness can support here",
+        "senses": [
+          "sense:representative-character/social-analogy",
+          "sense:fictional-abridgment/external-edition",
+          "sense:calendar-reconciliation/dated-crosscheck",
+          "sense:publishing-censorship/stated-objection",
+          "sense:implied-author/authorial-persona"
+        ]
+      },
+      {
+        "id": "pair",
+        "operation": "covers",
+        "observed": "Details available for comparison",
+        "criterion": "Details the inference requires",
+        "senses": [
+          "sense:representative-character/exceptional-action",
+          "sense:fictional-abridgment/editor-persona",
+          "sense:calendar-reconciliation/display-resolution",
+          "sense:publishing-censorship/documented-variant",
+          "sense:historical-source-role/contemporary-record"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "late-warning",
+      "question": "Does the note make a case for informed passivity?",
+      "observations": "The note presents a possible social reading, cites Benjamin’s literacy and detachment, and contrasts his urgent intervention when Boxer leaves.",
+      "proposal": "The comparison supports a reading about delayed intervention.",
+      "rival": "The note lacks the episode that would show a break from the pattern.",
+      "inputs": {
+        "level": {
+          "sense": "sense:representative-character/social-analogy",
+          "observed": "interpretive analogy",
+          "criterion": "interpretive analogy",
+          "reason": "The writer offers one way to read the action."
+        },
+        "pair": {
+          "sense": "sense:representative-character/exceptional-action",
+          "observed": [
+            "literacy",
+            "usual detachment",
+            "late warning"
+          ],
+          "criterion": [
+            "literacy",
+            "usual detachment",
+            "late warning"
+          ],
+          "reason": "Capacity, baseline and exception all matter to this interpretation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:characterization/indirect-characterization",
+          "reason": "A character can be revealed through an action the reader must interpret."
+        }
+      ],
+      "judgment": "The argument can account for both skepticism and a change under pressure.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "literacy",
+          "usual detachment"
+        ],
+        "evidence": "A shortened note drops the warning and retains only the introductory description.",
+        "judgment": "The shortened note supports habitual detachment but no longer demonstrates the late break from it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "missing-original",
+      "question": "Do these materials establish a separately published original?",
+      "observations": "In a fictional catalog exercise, an edition includes an editor’s first-person claim to have cut several scenes. The only apparent catalog entry turns out to have been copied from that same fictional preface.",
+      "proposal": "The record independently documents an earlier edition.",
+      "rival": "The catalog merely repeats the editor’s claim.",
+      "inputs": {
+        "level": {
+          "sense": "sense:fictional-abridgment/external-edition",
+          "observed": "publication history",
+          "criterion": "publication history",
+          "reason": "The inquiry concerns the publication history of the claimed original."
+        },
+        "pair": {
+          "sense": "sense:fictional-abridgment/editor-persona",
+          "observed": [
+            "editor claim"
+          ],
+          "criterion": [
+            "editor claim",
+            "independent imprint"
+          ],
+          "reason": "A repeated claim from the same persona is no independent imprint."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:found-manuscript/external-attestation",
+          "reason": "A purported discovery needs evidence beyond the story that narrates it."
+        }
+      ],
+      "judgment": "Record the earlier edition as unverified.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "editor claim",
+          "independent imprint"
+        ],
+        "evidence": "A librarian verifies an earlier imprint of the longer work held in an independent collection.",
+        "judgment": "The separate edition in the exercise is now documented. The literary effect of the framing still needs interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "return-log",
+      "question": "Can the return log establish the calendar date?",
+      "observations": "An eastbound journal gives an uncorrected day count. The harbor record shows the same hour and place as the journal but the date column has been torn away.",
+      "proposal": "An independent record settles the harbor date.",
+      "rival": "The surviving record gives only a repeating time of day.",
+      "inputs": {
+        "level": {
+          "sense": "sense:calendar-reconciliation/dated-crosscheck",
+          "observed": "harbor date",
+          "criterion": "harbor date",
+          "reason": "The question concerns the local date on return."
+        },
+        "pair": {
+          "sense": "sense:calendar-reconciliation/display-resolution",
+          "observed": [
+            "hour",
+            "place"
+          ],
+          "criterion": [
+            "hour",
+            "place",
+            "date"
+          ],
+          "reason": "The same hour can occur on successive days at this location."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:timestamp-semantics/local-clock-label",
+          "reason": "A local clock label needs enough surrounding information to identify an event."
+        }
+      ],
+      "judgment": "The dial and the fragment cannot resolve the calendar discrepancy.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "hour",
+          "place",
+          "date"
+        ],
+        "evidence": "A duplicate register supplies the dated arrival entry for the same vessel, hour and place.",
+        "judgment": "Use that independent date to reconcile the travel count. Keep the original entry alongside it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "slang-objection",
+      "question": "Does the archive show that an objection reached the printed wording in this fictional edition?",
+      "observations": "The file contains a dated objection to a slang term and an acceptance note tying the change to the objection. The earlier manuscript has the term and the published text has the agreed replacement.",
+      "proposal": "The file supports this particular change in print.",
+      "rival": "It documents pressure and agreement without showing the final result.",
+      "inputs": {
+        "level": {
+          "sense": "sense:publishing-censorship/stated-objection",
+          "observed": "specified slang objection",
+          "criterion": "specified slang objection",
+          "reason": "The claim concerns the exact expression named in the file."
+        },
+        "pair": {
+          "sense": "sense:publishing-censorship/documented-variant",
+          "observed": [
+            "earlier wording",
+            "printed replacement",
+            "acceptance note"
+          ],
+          "criterion": [
+            "earlier wording",
+            "printed replacement",
+            "acceptance note"
+          ],
+          "reason": "The comparison links a proposed change with its execution."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/textual-revision",
+          "reason": "A revision needs an identifiable pair of versions."
+        }
+      ],
+      "judgment": "The matching variants and acceptance support this limited attribution.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "earlier wording",
+          "acceptance note"
+        ],
+        "evidence": "The supposed published copy proves to be an intermediate proof. No printed copy is available.",
+        "judgment": "Report the objection and the agreement. Verify publication before claiming that the replacement survived."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "editorial-witness",
+      "question": "Does the file independently support the preface’s story of a print dispute?",
+      "observations": "A fictional editor narrates a print dispute. A dated letter from the actual publisher separately records the same dispute and printing.",
+      "proposal": "Independent contemporary testimony supports the disputed event.",
+      "rival": "The supposed confirmation comes from the fictional frame alone.",
+      "inputs": {
+        "level": {
+          "sense": "sense:implied-author/authorial-persona",
+          "observed": "claim about the printing",
+          "criterion": "claim about the printing",
+          "reason": "The narrow question is whether the print dispute occurred."
+        },
+        "pair": {
+          "sense": "sense:historical-source-role/contemporary-record",
+          "observed": [
+            "publisher letter",
+            "dated identification"
+          ],
+          "criterion": [
+            "publisher letter",
+            "dated identification"
+          ],
+          "reason": "A dated record independent of the invented speaker is needed here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:fictional-abridgment/editor-persona",
+          "reason": "An editorial voice can be a character even when it shares an author’s name."
+        }
+      ],
+      "judgment": "Cite the publisher’s letter for the event and the preface for its narrative treatment.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "dated identification",
+          "fictional letter"
+        ],
+        "evidence": "The letter is discovered to be another passage inside the same invented preface, complete with a fictional date.",
+        "judgment": "The apparent second witness belongs to the frame. The historical claim needs outside evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}
