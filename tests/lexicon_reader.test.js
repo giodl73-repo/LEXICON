@@ -120,7 +120,30 @@ test("Reader inventory and references can be rebuilt without the frozen question
     return {title,path:key,recordClass:"canonical-entry",familyKey:key,href:"entries/"+file+".html"};
   });
   const {all,manifest}=build.collect(catalog);
-  assert.equal(all.length,308);
+  assert.equal(all.length,400);
+  // Each sim-81 shelf is an unchanged prefix. The digest covers shelf metadata
+  // and the ordered 308 paths independently of the assessment fixtures.
+  const inventory=JSON.parse(fs.readFileSync(path.join(root,volume,"reader/sections.json"),"utf8"));
+  const priorSizes=[17,17,17,14,15,14,17,16,16,16,15,16,15,15,15,14,14,15,15,15];
+  const previousEdition=inventory.map((s,i)=>{
+    assert.equal(s.readings.length,20,s.id);
+    return {...s,readings:s.readings.slice(0,priorSizes[i])};
+  });
+  const earlierIds=new Set(previousEdition.flatMap(s=>s.readings));
+  assert.equal(earlierIds.size,308);
+  assert.equal(require("node:crypto").createHash("sha256")
+    .update(JSON.stringify(previousEdition,null,2)+"\n").digest("hex"),
+    "b8d55fbe7c1a22a9f39ac5666075f75262d091b596e27c38ef027883928715cf");
+  const ledger=JSON.parse(fs.readFileSync(path.join(root,"guides/atlas/ledger.json"),"utf8"));
+  const references=new Map(ledger.guides.flatMap(g=>g.cases.map(c=>[c.id,new Set(c.senses)])));
+  for(const n of all.filter(n=>!earlierIds.has(n.id))){
+    assert.ok(n.examples.length && n.sources.length>=2,n.id);
+    for(const example of n.examples){
+      const senses=references.get(example.href.split("#")[1]);
+      assert.ok(n.tables.some(t=>senses.has("sense:"+path.basename(t.key,".md")+"/"+t.sense)),
+        n.id+" should teach a sense actually used by "+example.href);
+    }
+  }
   const previous=JSON.parse(fs.readFileSync(path.join(root,volume,"editions/sim-80/sections.json"),"utf8"));
   assert.equal(previous.flatMap(s=>s.readings).length,180);
   for (const s of previous) {

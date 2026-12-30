@@ -20,7 +20,10 @@
       "two-guarantees",
       "deciding-instances",
       "loop-proof",
-      "shortest-route"
+      "shortest-route",
+      "three-switches",
+      "stored-samples",
+      "remembering-tickets"
     ]
   },
   {
@@ -44,7 +47,10 @@
       "spoken-and-shared",
       "publishing-algorithms",
       "results-discussion",
-      "advisor-mentor"
+      "advisor-mentor",
+      "common-scale",
+      "old-exams",
+      "quiet-results"
     ]
   },
   {
@@ -68,7 +74,10 @@
       "conceptions-of-god",
       "observer-selection",
       "atheism-and-argument",
-      "tautology-and-definition"
+      "tautology-and-definition",
+      "power-and-a-prediction",
+      "one-way-ticket",
+      "testing-the-test"
     ]
   },
   {
@@ -89,7 +98,13 @@
       "seeing-again",
       "returning-to-a-task",
       "mathematics-and-wellbeing",
-      "study-schedule"
+      "study-schedule",
+      "two-learning-systems",
+      "two-counts",
+      "need-for-sleep",
+      "guessing-in-fog",
+      "reading-with-a-voice",
+      "testing-a-metaphor"
     ]
   },
   {
@@ -111,7 +126,12 @@
       "years-before-the-flood",
       "atonement",
       "baptism-and-profession",
-      "justification"
+      "justification",
+      "boundaries-of-membership",
+      "language-of-sonship",
+      "a-cup-in-winter",
+      "the-second-herd",
+      "the-wood-gatherer"
     ]
   },
   {
@@ -132,7 +152,13 @@
       "rahula-and-the-bond",
       "source-languages",
       "just-sitting",
-      "sangha"
+      "sangha",
+      "a-meal-and-a-market",
+      "two-milestones",
+      "lay-progress",
+      "before-gotama",
+      "wanting-to-sit",
+      "the-place-of-a-rule"
     ]
   },
   {
@@ -156,7 +182,10 @@
       "retirement-and-population",
       "economics-in-2021",
       "real-exchange-rates",
-      "price-and-revenue"
+      "price-and-revenue",
+      "a-public-clock",
+      "an-economics-first-book",
+      "public-and-private-budgets"
     ]
   },
   {
@@ -179,7 +208,11 @@
       "privacy-and-public-opinion",
       "containment-and-interests",
       "constitutions-and-conventions",
-      "poll-and-vote"
+      "poll-and-vote",
+      "a-bill-on-the-desk",
+      "a-border-in-a-supply-chain",
+      "a-team-and-a-government",
+      "a-release-as-leverage"
     ]
   },
   {
@@ -202,7 +235,11 @@
       "number-after-zero",
       "adjective-endings",
       "dates-on-the-page",
-      "joining-clauses"
+      "joining-clauses",
+      "capitals-in-a-heading",
+      "nested-stops",
+      "two-choices",
+      "a-short-name"
     ]
   },
   {
@@ -225,7 +262,11 @@
       "h-in-english",
       "scripts-and-sound",
       "description-and-advice",
-      "case-in-context"
+      "case-in-context",
+      "a-base-and-its-frame",
+      "at-the-phrase-edge",
+      "a-language-without-print",
+      "a-first-concordance"
     ]
   },
   {
@@ -247,7 +288,12 @@
       "sparse-coefficients",
       "effects-without-correlation",
       "test-errors",
-      "repeated-means"
+      "repeated-means",
+      "spreading-out",
+      "a-moving-baseline",
+      "an-alarm-card",
+      "recovering-two-shapes",
+      "a-category-and-a-number"
     ]
   },
   {
@@ -270,7 +316,11 @@
       "qcd-scale",
       "wet-surfaces",
       "colored-flames",
-      "blue-sky"
+      "blue-sky",
+      "two-paths",
+      "counting-and-erasure",
+      "negative-work",
+      "a-lamp-in-winter"
     ]
   },
   {
@@ -292,7 +342,12 @@
       "turning-a-turbine",
       "reynolds-length",
       "fuel-on-descent",
-      "controller-terms"
+      "controller-terms",
+      "reading-a-byte",
+      "a-falling-speck",
+      "water-below-a-mark",
+      "one-plot-policy",
+      "a-spray-can"
     ]
   },
   {
@@ -314,7 +369,12 @@
       "cream-soups",
       "scallion-cut",
       "resting-flavor",
-      "garlic-cuts"
+      "garlic-cuts",
+      "the-mint-in-the-recipe",
+      "after-the-soap",
+      "first-in-the-pan",
+      "the-date-on-the-bag",
+      "a-thin-edge"
     ]
   },
   {
@@ -336,7 +396,12 @@
       "bow-length",
       "seated-flute",
       "triplets",
-      "key-labels"
+      "key-labels",
+      "follow-a-part",
+      "a-quiet-attack",
+      "three-endings",
+      "the-black-keys",
+      "a-look-across-the-band"
     ]
   },
   {
@@ -357,7 +422,13 @@
       "kicker",
       "panorama-tools",
       "zoom-and-focus",
-      "zoom-aperture"
+      "zoom-aperture",
+      "a-photo-archive",
+      "rotating-a-filter",
+      "neutral-under-which-light",
+      "the-frame-count",
+      "testing-a-camera-review",
+      "a-brighter-preview"
     ]
   },
   {
@@ -378,7 +449,13 @@
       "third-person-thought",
       "ebook-copies",
       "writing-games",
-      "suspense-and-irony"
+      "suspense-and-irony",
+      "conflicting-decisions",
+      "practicing-style",
+      "after-the-last-page",
+      "the-prized-idea",
+      "a-tense-detour",
+      "two-bad-drafts"
     ]
   },
   {
@@ -400,7 +477,12 @@
       "starry-pole",
       "zweig-imprint",
       "eighty-days",
-      "reply-poem"
+      "reply-poem",
+      "the-missing-date",
+      "prose-under-pressure",
+      "the-late-warning",
+      "an-invented-editor",
+      "a-stain-in-a-novel"
     ]
   },
   {
@@ -422,7 +504,12 @@
       "cliodynamics",
       "outlet-history",
       "soyuz-eleven",
-      "cuneiform"
+      "cuneiform",
+      "looking-for-an-ideal",
+      "the-president-and-the-creed",
+      "a-cold-rivalry",
+      "after-the-last-letter",
+      "equipment-and-assignment"
     ]
   },
   {
@@ -444,7 +531,12 @@
       "mac-command-line",
       "island-centroids",
       "no-intersection",
-      "nearby-features"
+      "nearby-features",
+      "two-districts",
+      "first-spatial-project",
+      "a-crossing-without-a-node",
+      "carrying-the-fields",
+      "sampling-districts"
     ]
   }
 ]
