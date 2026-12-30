@@ -1,0 +1,6677 @@
+{
+  "sites": {
+    "before": {
+      "edition": "sim-79",
+      "commit": "93b1ce506b64182ddf6216427e732344fc97e9ce",
+      "identity": "3b6cebe27e7aaf371b1caabe70f4bd46ba1873143f4e59141d9dbfbd20d04121",
+      "records": 1123,
+      "groups": 1023,
+      "files": {
+        "manifest.json": "6b82af0e756235dea687864a25a1b176cf5237c7cda24d7d4f47a44ebc7374ce",
+        "assets/site-data.js": "296f17fff4da5f51a34ee189ae33c6e08d46c18afc07c962acaa38031fa865f5",
+        "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+        "assets/site.css": "d3d71f71f25b0ff401c2c92f16dfff9e5f9c103c8a11fde493c6d41b6e510297",
+        "search-index.json": "fe2d73769e5774739564d367ae26371c5d0629eaac96e98fa54173ad9ee6079a",
+        "index.html": "d52d55fbf8b5d0b371973598b326ad54a230ad0b8102f941f3ad4f01d8cb6d28"
+      }
+    },
+    "site": {
+      "edition": "sim-80",
+      "commit": "cd882b3ebb39452b173ba406365b0b6e105a8a50",
+      "identity": "523c895e1920d40789c4f381e60af285f7a755323083c0362bfdf7d7d71f6df0",
+      "records": 1303,
+      "groups": 1203,
+      "files": {
+        "manifest.json": "cbb19e4300527c1ed95e65c71e9e61e6555305734c759aaf1093279352cfb94d",
+        "assets/site-data.js": "a6514bc11f29204a3623059b26d1a3fa4c38fb9f1ec9fd18dd4a4855b1857b4e",
+        "assets/search.js": "cd4018f7c1e1f0fb5932f77c23c1eee4b17b6d1077c3f4a90abe8c5d60df2e66",
+        "assets/site.css": "37e1a7c1148b66952c2464eac8acfe4120f82492682b36fe732f2f9c2e6e187b",
+        "search-index.json": "6630ec4eb90378c267bcf029e53d77b7ff1cc51a35b9ef0b37a40aa977bab015",
+        "index.html": "ecc6638ba9f9c9856a5d448fae1ae026b27669f770485c43c9a2ff07e44cdb83"
+      }
+    },
+    "lexicon": {
+      "edition": "sim-81",
+      "commit": "5dd32e1014b131d9d70d3e499731a1543a0d4c8e",
+      "identity": "aaaeea4dcd1e5f33aba45b0f0dfed533b3d9d1d507e7681bf2e42cb16f9dbfa0",
+      "records": 1431,
+      "groups": 1331,
+      "files": {
+        "manifest.json": "a0de9e3a4a54f6e89e35ca5a1534c8300ac72df2c4615a9b81c5189eaeb60932",
+        "assets/site-data.js": "aaa9aa3eed0c3b31e06474070a3937a28e935efb196e73e5d99ea4d6dac28156",
+        "assets/search.js": "65eb1f7e552a50eee29492371f8e301d255ad7e212dbe5fdc5cc685dd57d9a6c",
+        "assets/site.css": "72d500324b645981dcbca3033189a0eec4f3e9bd10824aa0e4ed8fdb2fab9263",
+        "search-index.json": "6a96dbf8bdf1059a9f69f87ec7dfb196d8fff09a608d11318131d8d49e2745ed",
+        "index.html": "019f3ab9be4c0637d98e5d8e7ac3c9983aa976fd10eaacd3f84076591e57a2e7",
+        "readings.html": "9306b63811124241fc40701e38d382e5a661fcd9cdca854340543efe9789d6da"
+      }
+    }
+  },
+  "sources": {
+    "occurrences": 632,
+    "unique": 584,
+    "statuses": {
+      "0": 61,
+      "200": 457,
+      "202": 1,
+      "203": 6,
+      "403": 56,
+      "429": 3
+    }
+  },
+  "stages": {
+    "sim-80": {
+      "methods": {
+        "previous": [
+          "before",
+          "before"
+        ],
+        "ranking": [
+          "site",
+          "before"
+        ],
+        "readings": [
+          "before",
+          "site"
+        ],
+        "combined": [
+          "site",
+          "site"
+        ],
+        "bm25": [
+          "bm25",
+          "site"
+        ]
+      },
+      "cohorts": {
+        "original": {
+          "totals": {
+            "previous": {
+              "first": {
+                "direct": 6,
+                "partial": 5,
+                "miss": 89
+              },
+              "title": {
+                "direct": 11,
+                "partial": 9,
+                "miss": 80
+              },
+              "retry": {
+                "direct": 12,
+                "partial": 13,
+                "miss": 75
+              },
+              "both": {
+                "direct": 12,
+                "partial": 13,
+                "miss": 75
+              }
+            },
+            "ranking": {
+              "first": {
+                "direct": 10,
+                "partial": 8,
+                "miss": 82
+              },
+              "title": {
+                "direct": 12,
+                "partial": 17,
+                "miss": 71
+              },
+              "retry": {
+                "direct": 12,
+                "partial": 18,
+                "miss": 70
+              },
+              "both": {
+                "direct": 12,
+                "partial": 18,
+                "miss": 70
+              }
+            },
+            "readings": {
+              "first": {
+                "direct": 86,
+                "partial": 2,
+                "miss": 12
+              },
+              "title": {
+                "direct": 95,
+                "partial": 0,
+                "miss": 5
+              },
+              "retry": {
+                "direct": 98,
+                "partial": 0,
+                "miss": 2
+              },
+              "both": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              }
+            },
+            "combined": {
+              "first": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "bm25": {
+              "first": {
+                "direct": 95,
+                "partial": 0,
+                "miss": 5
+              },
+              "title": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "retry": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "vs_previous": {
+            "ranking": {
+              "first": {
+                "wins": 5,
+                "losses": 1,
+                "ties": 94,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 6,
+                    "direct": 4
+                  },
+                  "partial": {
+                    "miss": 2,
+                    "partial": 2,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 5
+                  }
+                }
+              },
+              "title": {
+                "wins": 2,
+                "losses": 1,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 71,
+                    "partial": 7,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 9,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 10
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 70,
+                    "partial": 4,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 13,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 11
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 70,
+                    "partial": 4,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 13,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 11
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 80,
+                "losses": 0,
+                "ties": 20,
+                "transitions": {
+                  "miss": {
+                    "miss": 12,
+                    "partial": 0,
+                    "direct": 77
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 2,
+                    "direct": 3
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "title": {
+                "wins": 84,
+                "losses": 0,
+                "ties": 16,
+                "transitions": {
+                  "miss": {
+                    "miss": 5,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 9
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 11
+                  }
+                }
+              },
+              "retry": {
+                "wins": 86,
+                "losses": 0,
+                "ties": 14,
+                "transitions": {
+                  "miss": {
+                    "miss": 2,
+                    "partial": 0,
+                    "direct": 73
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 87,
+                "losses": 0,
+                "ties": 13,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 74
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              }
+            },
+            "combined": {
+              "first": {
+                "wins": 93,
+                "losses": 0,
+                "ties": 7,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 88
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "title": {
+                "wins": 89,
+                "losses": 0,
+                "ties": 11,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 80
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 9
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 11
+                  }
+                }
+              },
+              "retry": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 90,
+                "losses": 1,
+                "ties": 9,
+                "transitions": {
+                  "miss": {
+                    "miss": 4,
+                    "partial": 0,
+                    "direct": 85
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 5
+                  }
+                }
+              },
+              "title": {
+                "wins": 89,
+                "losses": 1,
+                "ties": 10,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 80
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 9
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 10
+                  }
+                }
+              },
+              "retry": {
+                "wins": 87,
+                "losses": 0,
+                "ties": 13,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 74
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              }
+            }
+          },
+          "combined_vs": {
+            "ranking": {
+              "first": {
+                "wins": 89,
+                "losses": 0,
+                "ties": 11,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 81
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 8
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 10
+                  }
+                }
+              },
+              "title": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 71
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 17
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "retry": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 70
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 18
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 70
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 18
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 13,
+                "losses": 0,
+                "ties": 87,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 11
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 86
+                  }
+                }
+              },
+              "title": {
+                "wins": 5,
+                "losses": 0,
+                "ties": 95,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 95
+                  }
+                }
+              },
+              "retry": {
+                "wins": 2,
+                "losses": 0,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 98
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 5,
+                "losses": 1,
+                "ties": 94,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 94
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            }
+          },
+          "wider": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "diagnosis": {
+            "retain": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ],
+            "improve retrieval": [],
+            "complete explanation": [],
+            "investigate coverage": []
+          },
+          "by_task": {
+            "Application": {
+              "n": 20,
+              "previous": {
+                "direct": 2,
+                "partial": 0,
+                "miss": 18
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Distinction": {
+              "n": 40,
+              "previous": {
+                "direct": 7,
+                "partial": 6,
+                "miss": 27
+              },
+              "combined": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Meaning": {
+              "n": 20,
+              "previous": {
+                "direct": 2,
+                "partial": 2,
+                "miss": 16
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Open": {
+              "n": 20,
+              "previous": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 19
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "by_area": {
+            "Computing and research": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mind and argument": {
+              "n": 10,
+              "previous": {
+                "direct": 3,
+                "partial": 1,
+                "miss": 6
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Religion": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Society": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Language": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mathematics and science": {
+              "n": 10,
+              "previous": {
+                "direct": 3,
+                "partial": 1,
+                "miss": 6
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Technology and practice": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Arts": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Literature": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "History and place": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "pool": 1587,
+          "credits": 192,
+          "exposure": "development"
+        },
+        "fresh": {
+          "totals": {
+            "previous": {
+              "first": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 99
+              },
+              "title": {
+                "direct": 2,
+                "partial": 3,
+                "miss": 95
+              },
+              "retry": {
+                "direct": 2,
+                "partial": 5,
+                "miss": 93
+              },
+              "both": {
+                "direct": 2,
+                "partial": 5,
+                "miss": 93
+              }
+            },
+            "ranking": {
+              "first": {
+                "direct": 1,
+                "partial": 5,
+                "miss": 94
+              },
+              "title": {
+                "direct": 2,
+                "partial": 7,
+                "miss": 91
+              },
+              "retry": {
+                "direct": 2,
+                "partial": 7,
+                "miss": 91
+              },
+              "both": {
+                "direct": 2,
+                "partial": 7,
+                "miss": 91
+              }
+            },
+            "readings": {
+              "first": {
+                "direct": 1,
+                "partial": 4,
+                "miss": 95
+              },
+              "title": {
+                "direct": 3,
+                "partial": 6,
+                "miss": 91
+              },
+              "retry": {
+                "direct": 4,
+                "partial": 11,
+                "miss": 85
+              },
+              "both": {
+                "direct": 4,
+                "partial": 11,
+                "miss": 85
+              }
+            },
+            "combined": {
+              "first": {
+                "direct": 1,
+                "partial": 12,
+                "miss": 87
+              },
+              "title": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "retry": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "both": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              }
+            },
+            "bm25": {
+              "first": {
+                "direct": 2,
+                "partial": 7,
+                "miss": 91
+              },
+              "title": {
+                "direct": 2,
+                "partial": 16,
+                "miss": 82
+              },
+              "retry": {
+                "direct": 2,
+                "partial": 17,
+                "miss": 81
+              },
+              "both": {
+                "direct": 2,
+                "partial": 18,
+                "miss": 80
+              }
+            }
+          },
+          "vs_previous": {
+            "ranking": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 94,
+                    "partial": 4,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 91,
+                    "partial": 4,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 91,
+                    "partial": 2,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 91,
+                    "partial": 2,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 95,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 91,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 2,
+                "losses": 0,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 84,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 2,
+                "losses": 0,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 84,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "combined": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 11,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 11,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 9,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 9,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 2,
+                "losses": 0,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 90,
+                    "partial": 7,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 82,
+                    "partial": 12,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 1
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 80,
+                    "partial": 12,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 4,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 1
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 13,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 4,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 1
+                  }
+                }
+              }
+            }
+          },
+          "combined_vs": {
+            "ranking": {
+              "first": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 86,
+                    "partial": 7,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 4,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 7,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 7,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 7,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 4,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 82,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 10,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 82,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 10,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 3
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 86,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 80,
+                    "partial": 2,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 3,
+                    "partial": 12,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 80,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 3,
+                    "partial": 13,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 4,
+                    "partial": 13,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            }
+          },
+          "wider": {
+            "direct": 4,
+            "partial": 19,
+            "miss": 77
+          },
+          "diagnosis": {
+            "retain": [
+              5,
+              83,
+              93
+            ],
+            "improve retrieval": [
+              52
+            ],
+            "complete explanation": [
+              1,
+              13,
+              31,
+              32,
+              42,
+              47,
+              48,
+              55,
+              57,
+              62,
+              72,
+              76,
+              77,
+              81,
+              82,
+              86,
+              92,
+              97,
+              100
+            ],
+            "investigate coverage": [
+              2,
+              3,
+              4,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              43,
+              44,
+              45,
+              46,
+              49,
+              50,
+              51,
+              53,
+              54,
+              56,
+              58,
+              59,
+              60,
+              61,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              73,
+              74,
+              75,
+              78,
+              79,
+              80,
+              84,
+              85,
+              87,
+              88,
+              89,
+              90,
+              91,
+              94,
+              95,
+              96,
+              98,
+              99
+            ]
+          },
+          "by_task": {
+            "Application": {
+              "n": 20,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              },
+              "both": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              }
+            },
+            "Distinction": {
+              "n": 40,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 38
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 12,
+                "miss": 28
+              },
+              "both": {
+                "direct": 0,
+                "partial": 12,
+                "miss": 28
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 15,
+                "miss": 24
+              }
+            },
+            "Meaning": {
+              "n": 20,
+              "previous": {
+                "direct": 2,
+                "partial": 1,
+                "miss": 17
+              },
+              "combined": {
+                "direct": 2,
+                "partial": 1,
+                "miss": 17
+              },
+              "both": {
+                "direct": 2,
+                "partial": 1,
+                "miss": 17
+              },
+              "wider": {
+                "direct": 2,
+                "partial": 2,
+                "miss": 16
+              }
+            },
+            "Open": {
+              "n": 20,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 18
+              },
+              "both": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 18
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 17
+              }
+            }
+          },
+          "by_area": {
+            "Computing and research": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "both": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              }
+            },
+            "Mind and argument": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "both": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              }
+            },
+            "Religion": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "both": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              }
+            },
+            "Society": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "both": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              }
+            },
+            "Language": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "both": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              }
+            },
+            "Mathematics and science": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "both": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              }
+            },
+            "Technology and practice": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "both": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              }
+            },
+            "Arts": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "both": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              }
+            },
+            "Literature": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "both": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 3,
+                "miss": 6
+              }
+            },
+            "History and place": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "both": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 3,
+                "miss": 6
+              }
+            }
+          },
+          "pool": 1589,
+          "credits": 41,
+          "exposure": "unseen"
+        }
+      }
+    },
+    "sim-81": {
+      "methods": {
+        "base": [
+          "before",
+          "before"
+        ],
+        "previous": [
+          "site",
+          "site"
+        ],
+        "ranking": [
+          "lexicon",
+          "site"
+        ],
+        "readings": [
+          "site",
+          "lexicon"
+        ],
+        "combined": [
+          "lexicon",
+          "lexicon"
+        ],
+        "bm25": [
+          "bm25",
+          "lexicon"
+        ]
+      },
+      "cohorts": {
+        "original": {
+          "totals": {
+            "base": {
+              "first": {
+                "direct": 6,
+                "partial": 5,
+                "miss": 89
+              },
+              "title": {
+                "direct": 11,
+                "partial": 9,
+                "miss": 80
+              },
+              "retry": {
+                "direct": 12,
+                "partial": 13,
+                "miss": 75
+              },
+              "both": {
+                "direct": 12,
+                "partial": 13,
+                "miss": 75
+              }
+            },
+            "previous": {
+              "first": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "ranking": {
+              "first": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "readings": {
+              "first": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "combined": {
+              "first": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "bm25": {
+              "first": {
+                "direct": 95,
+                "partial": 0,
+                "miss": 5
+              },
+              "title": {
+                "direct": 99,
+                "partial": 0,
+                "miss": 1
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "vs_previous": {
+            "base": {
+              "first": {
+                "wins": 0,
+                "losses": 93,
+                "ties": 7,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 88,
+                    "partial": 5,
+                    "direct": 6
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 89,
+                "ties": 11,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 80,
+                    "partial": 9,
+                    "direct": 11
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 88,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 75,
+                    "partial": 13,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 88,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 75,
+                    "partial": 13,
+                    "direct": 12
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "combined": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 1,
+                "losses": 5,
+                "ties": 94,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 5,
+                    "partial": 0,
+                    "direct": 94
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            }
+          },
+          "combined_vs": {
+            "base": {
+              "first": {
+                "wins": 94,
+                "losses": 0,
+                "ties": 6,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 89
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "title": {
+                "wins": 89,
+                "losses": 0,
+                "ties": 11,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 80
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 9
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 11
+                  }
+                }
+              },
+              "retry": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              },
+              "both": {
+                "wins": 88,
+                "losses": 0,
+                "ties": 12,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 75
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 13
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 5,
+                "losses": 0,
+                "ties": 95,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 95
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            }
+          },
+          "wider": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "diagnosis": {
+            "retain": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ],
+            "improve retrieval": [],
+            "complete explanation": [],
+            "investigate coverage": []
+          },
+          "by_task": {
+            "Application": {
+              "n": 20,
+              "previous": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Distinction": {
+              "n": 40,
+              "previous": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Meaning": {
+              "n": 20,
+              "previous": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Open": {
+              "n": 20,
+              "previous": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "by_area": {
+            "Computing and research": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mind and argument": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Religion": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Society": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Language": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mathematics and science": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Technology and practice": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Arts": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Literature": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "History and place": {
+              "n": 10,
+              "previous": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "pool": 1453,
+          "credits": 204,
+          "exposure": "development"
+        },
+        "fresh": {
+          "totals": {
+            "base": {
+              "first": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 99
+              },
+              "title": {
+                "direct": 2,
+                "partial": 3,
+                "miss": 95
+              },
+              "retry": {
+                "direct": 2,
+                "partial": 5,
+                "miss": 93
+              },
+              "both": {
+                "direct": 2,
+                "partial": 5,
+                "miss": 93
+              }
+            },
+            "previous": {
+              "first": {
+                "direct": 1,
+                "partial": 12,
+                "miss": 87
+              },
+              "title": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "retry": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "both": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              }
+            },
+            "ranking": {
+              "first": {
+                "direct": 1,
+                "partial": 12,
+                "miss": 87
+              },
+              "title": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "retry": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              },
+              "both": {
+                "direct": 3,
+                "partial": 14,
+                "miss": 83
+              }
+            },
+            "readings": {
+              "first": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "combined": {
+              "first": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "bm25": {
+              "first": {
+                "direct": 99,
+                "partial": 1,
+                "miss": 0
+              },
+              "title": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "retry": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 100,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "vs_previous": {
+            "base": {
+              "first": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 11,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 11,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 9,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 1,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 9,
+                    "partial": 5,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 12,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 14,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 14,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 14,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 99,
+                "losses": 0,
+                "ties": 1,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 87
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              }
+            },
+            "combined": {
+              "first": {
+                "wins": 99,
+                "losses": 0,
+                "ties": 1,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 87
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 98,
+                "losses": 0,
+                "ties": 2,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 86
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              }
+            }
+          },
+          "combined_vs": {
+            "base": {
+              "first": {
+                "wins": 100,
+                "losses": 0,
+                "ties": 0,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 98,
+                "losses": 0,
+                "ties": 2,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 95
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "retry": {
+                "wins": 98,
+                "losses": 0,
+                "ties": 2,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 93
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "both": {
+                "wins": 98,
+                "losses": 0,
+                "ties": 2,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 93
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 99,
+                "losses": 0,
+                "ties": 1,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 87
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 12
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  }
+                }
+              },
+              "title": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "retry": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "both": {
+                "wins": 97,
+                "losses": 0,
+                "ties": 3,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 83
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 14
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 99
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 100
+                  }
+                }
+              }
+            }
+          },
+          "wider": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "diagnosis": {
+            "retain": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23,
+              24,
+              25,
+              26,
+              27,
+              28,
+              29,
+              30,
+              31,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50,
+              51,
+              52,
+              53,
+              54,
+              55,
+              56,
+              57,
+              58,
+              59,
+              60,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              68,
+              69,
+              70,
+              71,
+              72,
+              73,
+              74,
+              75,
+              76,
+              77,
+              78,
+              79,
+              80,
+              81,
+              82,
+              83,
+              84,
+              85,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              97,
+              98,
+              99,
+              100
+            ],
+            "improve retrieval": [],
+            "complete explanation": [],
+            "investigate coverage": []
+          },
+          "by_task": {
+            "Application": {
+              "n": 20,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 20
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Distinction": {
+              "n": 40,
+              "previous": {
+                "direct": 0,
+                "partial": 12,
+                "miss": 28
+              },
+              "combined": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 40,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Meaning": {
+              "n": 20,
+              "previous": {
+                "direct": 2,
+                "partial": 1,
+                "miss": 17
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Open": {
+              "n": 20,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 18
+              },
+              "combined": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 20,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "by_area": {
+            "Computing and research": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mind and argument": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Religion": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Society": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Language": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Mathematics and science": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Technology and practice": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Arts": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "Literature": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            },
+            "History and place": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "both": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              },
+              "wider": {
+                "direct": 10,
+                "partial": 0,
+                "miss": 0
+              }
+            }
+          },
+          "pool": 1473,
+          "credits": 150,
+          "exposure": "development"
+        },
+        "third": {
+          "totals": {
+            "base": {
+              "first": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 98
+              },
+              "title": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 97
+              },
+              "retry": {
+                "direct": 0,
+                "partial": 5,
+                "miss": 95
+              },
+              "both": {
+                "direct": 0,
+                "partial": 5,
+                "miss": 95
+              }
+            },
+            "previous": {
+              "first": {
+                "direct": 4,
+                "partial": 7,
+                "miss": 89
+              },
+              "title": {
+                "direct": 6,
+                "partial": 7,
+                "miss": 87
+              },
+              "retry": {
+                "direct": 7,
+                "partial": 8,
+                "miss": 85
+              },
+              "both": {
+                "direct": 7,
+                "partial": 8,
+                "miss": 85
+              }
+            },
+            "ranking": {
+              "first": {
+                "direct": 4,
+                "partial": 7,
+                "miss": 89
+              },
+              "title": {
+                "direct": 6,
+                "partial": 7,
+                "miss": 87
+              },
+              "retry": {
+                "direct": 7,
+                "partial": 8,
+                "miss": 85
+              },
+              "both": {
+                "direct": 7,
+                "partial": 8,
+                "miss": 85
+              }
+            },
+            "readings": {
+              "first": {
+                "direct": 5,
+                "partial": 10,
+                "miss": 85
+              },
+              "title": {
+                "direct": 7,
+                "partial": 14,
+                "miss": 79
+              },
+              "retry": {
+                "direct": 7,
+                "partial": 16,
+                "miss": 77
+              },
+              "both": {
+                "direct": 7,
+                "partial": 16,
+                "miss": 77
+              }
+            },
+            "combined": {
+              "first": {
+                "direct": 5,
+                "partial": 10,
+                "miss": 85
+              },
+              "title": {
+                "direct": 7,
+                "partial": 14,
+                "miss": 79
+              },
+              "retry": {
+                "direct": 7,
+                "partial": 16,
+                "miss": 77
+              },
+              "both": {
+                "direct": 7,
+                "partial": 16,
+                "miss": 77
+              }
+            },
+            "bm25": {
+              "first": {
+                "direct": 4,
+                "partial": 10,
+                "miss": 86
+              },
+              "title": {
+                "direct": 6,
+                "partial": 13,
+                "miss": 81
+              },
+              "retry": {
+                "direct": 8,
+                "partial": 14,
+                "miss": 78
+              },
+              "both": {
+                "direct": 8,
+                "partial": 16,
+                "miss": 76
+              }
+            }
+          },
+          "vs_previous": {
+            "base": {
+              "first": {
+                "wins": 0,
+                "losses": 4,
+                "ties": 96,
+                "transitions": {
+                  "miss": {
+                    "miss": 89,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 6,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 3,
+                    "partial": 1,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 6,
+                "ties": 94,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 6,
+                    "partial": 1,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 4,
+                    "partial": 2,
+                    "direct": 0
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 7,
+                "ties": 93,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 5,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 5,
+                    "partial": 2,
+                    "direct": 0
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 7,
+                "ties": 93,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 5,
+                    "partial": 3,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 5,
+                    "partial": 2,
+                    "direct": 0
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 89,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 4
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 87,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 7
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 7
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 4
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 78,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              }
+            },
+            "combined": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 4
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 78,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 2,
+                "losses": 2,
+                "ties": 96,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 4,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 2,
+                    "partial": 0,
+                    "direct": 2
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 7,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 5
+                  }
+                }
+              },
+              "retry": {
+                "wins": 2,
+                "losses": 1,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 77,
+                    "partial": 6,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "both": {
+                "wins": 2,
+                "losses": 1,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 75,
+                    "partial": 8,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              }
+            }
+          },
+          "combined_vs": {
+            "base": {
+              "first": {
+                "wins": 5,
+                "losses": 0,
+                "ties": 95,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 9,
+                    "direct": 4
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 1
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "title": {
+                "wins": 7,
+                "losses": 0,
+                "ties": 93,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 13,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 1,
+                    "direct": 2
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "retry": {
+                "wins": 7,
+                "losses": 0,
+                "ties": 93,
+                "transitions": {
+                  "miss": {
+                    "miss": 77,
+                    "partial": 13,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 2
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              },
+              "both": {
+                "wins": 7,
+                "losses": 0,
+                "ties": 93,
+                "transitions": {
+                  "miss": {
+                    "miss": 77,
+                    "partial": 13,
+                    "direct": 5
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 3,
+                    "direct": 2
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 0
+                  }
+                }
+              }
+            },
+            "ranking": {
+              "first": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 7,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 4
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 78,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 6,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 1,
+                "ties": 98,
+                "transitions": {
+                  "miss": {
+                    "miss": 76,
+                    "partial": 8,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 8,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              }
+            },
+            "readings": {
+              "first": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 85,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 10,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 5
+                  }
+                }
+              },
+              "title": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 79,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 14,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 7
+                  }
+                }
+              },
+              "retry": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 77,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 16,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 7
+                  }
+                }
+              },
+              "both": {
+                "wins": 0,
+                "losses": 0,
+                "ties": 100,
+                "transitions": {
+                  "miss": {
+                    "miss": 77,
+                    "partial": 0,
+                    "direct": 0
+                  },
+                  "partial": {
+                    "miss": 0,
+                    "partial": 16,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 7
+                  }
+                }
+              }
+            },
+            "bm25": {
+              "first": {
+                "wins": 2,
+                "losses": 1,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 83,
+                    "partial": 1,
+                    "direct": 2
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 9,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 1,
+                    "partial": 0,
+                    "direct": 3
+                  }
+                }
+              },
+              "title": {
+                "wins": 1,
+                "losses": 0,
+                "ties": 99,
+                "transitions": {
+                  "miss": {
+                    "miss": 78,
+                    "partial": 2,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 12,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 0,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "retry": {
+                "wins": 1,
+                "losses": 2,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 74,
+                    "partial": 3,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 1,
+                    "partial": 13,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 2,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              },
+              "both": {
+                "wins": 1,
+                "losses": 2,
+                "ties": 97,
+                "transitions": {
+                  "miss": {
+                    "miss": 73,
+                    "partial": 2,
+                    "direct": 1
+                  },
+                  "partial": {
+                    "miss": 2,
+                    "partial": 14,
+                    "direct": 0
+                  },
+                  "direct": {
+                    "miss": 2,
+                    "partial": 0,
+                    "direct": 6
+                  }
+                }
+              }
+            }
+          },
+          "wider": {
+            "direct": 10,
+            "partial": 22,
+            "miss": 68
+          },
+          "diagnosis": {
+            "retain": [
+              8,
+              14,
+              22,
+              51,
+              53,
+              78,
+              84
+            ],
+            "improve retrieval": [
+              32,
+              48,
+              82
+            ],
+            "complete explanation": [
+              2,
+              3,
+              7,
+              9,
+              13,
+              25,
+              28,
+              29,
+              30,
+              35,
+              47,
+              52,
+              56,
+              58,
+              60,
+              68,
+              71,
+              75,
+              85,
+              97,
+              99,
+              100
+            ],
+            "investigate coverage": [
+              1,
+              4,
+              5,
+              6,
+              10,
+              11,
+              12,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              23,
+              24,
+              26,
+              27,
+              31,
+              33,
+              34,
+              36,
+              37,
+              38,
+              39,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              49,
+              50,
+              54,
+              55,
+              57,
+              59,
+              61,
+              62,
+              63,
+              64,
+              65,
+              66,
+              67,
+              69,
+              70,
+              72,
+              73,
+              74,
+              76,
+              77,
+              79,
+              80,
+              81,
+              83,
+              86,
+              87,
+              88,
+              89,
+              90,
+              91,
+              92,
+              93,
+              94,
+              95,
+              96,
+              98
+            ]
+          },
+          "by_task": {
+            "Application": {
+              "n": 24,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 22
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 4,
+                "miss": 19
+              },
+              "both": {
+                "direct": 1,
+                "partial": 6,
+                "miss": 17
+              },
+              "wider": {
+                "direct": 2,
+                "partial": 8,
+                "miss": 14
+              }
+            },
+            "Distinction": {
+              "n": 8,
+              "previous": {
+                "direct": 0,
+                "partial": 2,
+                "miss": 6
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 4,
+                "miss": 4
+              },
+              "both": {
+                "direct": 0,
+                "partial": 4,
+                "miss": 4
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 5,
+                "miss": 3
+              }
+            },
+            "Meaning": {
+              "n": 8,
+              "previous": {
+                "direct": 2,
+                "partial": 0,
+                "miss": 6
+              },
+              "combined": {
+                "direct": 2,
+                "partial": 0,
+                "miss": 6
+              },
+              "both": {
+                "direct": 2,
+                "partial": 0,
+                "miss": 6
+              },
+              "wider": {
+                "direct": 3,
+                "partial": 0,
+                "miss": 5
+              }
+            },
+            "Open": {
+              "n": 60,
+              "previous": {
+                "direct": 4,
+                "partial": 3,
+                "miss": 53
+              },
+              "combined": {
+                "direct": 4,
+                "partial": 6,
+                "miss": 50
+              },
+              "both": {
+                "direct": 4,
+                "partial": 6,
+                "miss": 50
+              },
+              "wider": {
+                "direct": 5,
+                "partial": 9,
+                "miss": 46
+              }
+            }
+          },
+          "by_area": {
+            "Computing and research": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "both": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 4,
+                "miss": 5
+              }
+            },
+            "Mind and argument": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "both": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              }
+            },
+            "Religion": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 3,
+                "miss": 6
+              },
+              "both": {
+                "direct": 1,
+                "partial": 3,
+                "miss": 6
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 4,
+                "miss": 5
+              }
+            },
+            "Society": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "both": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              }
+            },
+            "Language": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "both": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              }
+            },
+            "Mathematics and science": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "combined": {
+                "direct": 2,
+                "partial": 2,
+                "miss": 6
+              },
+              "both": {
+                "direct": 2,
+                "partial": 2,
+                "miss": 6
+              },
+              "wider": {
+                "direct": 2,
+                "partial": 4,
+                "miss": 4
+              }
+            },
+            "Technology and practice": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 0,
+                "miss": 10
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "both": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              }
+            },
+            "Arts": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "both": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 1,
+                "partial": 2,
+                "miss": 7
+              }
+            },
+            "Literature": {
+              "n": 10,
+              "previous": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "combined": {
+                "direct": 1,
+                "partial": 0,
+                "miss": 9
+              },
+              "both": {
+                "direct": 1,
+                "partial": 1,
+                "miss": 8
+              },
+              "wider": {
+                "direct": 2,
+                "partial": 1,
+                "miss": 7
+              }
+            },
+            "History and place": {
+              "n": 10,
+              "previous": {
+                "direct": 0,
+                "partial": 1,
+                "miss": 9
+              },
+              "combined": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "both": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              },
+              "wider": {
+                "direct": 0,
+                "partial": 3,
+                "miss": 7
+              }
+            }
+          },
+          "pool": 1634,
+          "credits": 52,
+          "exposure": "unseen"
+        }
+      }
+    }
+  }
+}
