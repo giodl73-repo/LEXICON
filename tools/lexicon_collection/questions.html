@@ -1,0 +1,54 @@
+<section class="question-intro">
+<p class="eyebrow">Reader study · 400 public titles</p>
+<h1>What could a reader find?</h1>
+<p class="lead">Compare the same question in two editions. Open the pages, read the evidence and decide whether you agree with the judgment.</p>
+<p>These are simulated searches using public Stack Exchange titles. The authors did not participate. The first three sets informed this edition. The fourth was held back until the books and search were frozen.</p>
+<div class="jump"><a href="REPORT.html">Findings and limits</a><a href="PROTOCOL.html">How we scored</a><a href="CREDITS.html">All credits</a><a href="fixtures/lexicon-destination/outcomes.tsv">400 outcomes ↓</a><a href="fixtures/lexicon-destination/next-work.tsv">100 next steps ↓</a></div>
+</section>
+<noscript>Turn on JavaScript for the comparison or use the tables above.</noscript>
+<section id="controls" hidden>
+<div class="settings">
+<label>Question set<select id="sample">
+<option value="fourth">4 · Held out</option>
+<option value="third">3 · Development</option>
+<option value="fresh">2 · Development</option>
+<option value="original">1 · Development</option>
+</select></label>
+<label>Reading budget<select id="budget">
+<option value="title">Title · first five groups</option>
+<option value="first">Title · first group only</option>
+<option value="retry">Short retry · first five</option>
+<option value="both">Best of both · five each</option>
+</select></label>
+<label>Compare the previous edition with<select id="method">
+<option value="combined">Wave 5 · sim-82</option>
+<option value="ranking">New ranking on earlier pages</option>
+<option value="material">Earlier ranking on new pages</option>
+<option value="bm25">BM25 on new pages</option>
+</select></label>
+</div>
+<div class="metainfo"><strong id="purpose"></strong><span id="rule"></span></div>
+<div id="overall" class="charts"></div>
+<div class="key"><span class="direct">Direct</span><span class="partial">Partial</span><span class="miss">Miss</span><span>Totals cover all 100 titles. Filters only change the question list.</span></div>
+<div class="fields" id="filters">
+<label>Find a question<input type="search" id="find" placeholder="Topic or number"></label>
+<label>Community<select id="community"><option value="all">All communities</option></select></label>
+<label>Result<select id="grade"><option value="all">All grades</option><option value="direct">Direct</option><option value="partial">Partial</option><option value="miss">Miss</option></select></label>
+<label>Change<select id="change"><option value="all">Any change or tie</option><option value="up">Improved</option><option value="down">Worse</option><option value="same">Unchanged</option></select></label>
+<label id="workFilter">Next step<select id="work"><option value="all">All next steps</option></select></label>
+<button id="reset" type="button">Clear filters</button>
+</div>
+<div class="compare" id="comparison">
+<section class="queue"><div class="mini"><h2>Questions</h2><output id="found" role="status"></output></div>
+<div id="questions" tabindex="0" aria-label="Matching questions"></div>
+</section>
+<section class="detail" id="detail" tabindex="-1" aria-label="Selected question">
+<div class="mini"><span class="tag" id="counter"></span><div class="steps">
+<button id="back" type="button" aria-label="Previous matching question">←</button>
+<button id="next" type="button" aria-label="Next matching question">→</button></div></div>
+<div id="answer"></div>
+</section>
+</div>
+</section>
+<script src="edition/results.js"></script>
+<script src="edition/questions.js"></script>

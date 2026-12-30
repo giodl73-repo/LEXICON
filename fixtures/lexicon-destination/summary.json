@@ -1,0 +1,861 @@
+{
+  "methods": [
+    "previous",
+    "ranking",
+    "material",
+    "combined",
+    "bm25"
+  ],
+  "development": [
+    "original",
+    "fresh",
+    "third"
+  ],
+  "held_out": "fourth",
+  "samples": {
+    "original": {
+      "n": 100,
+      "pooled_pairs": 924,
+      "totals": {
+        "previous": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "ranking": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "material": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "combined": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "bm25": {
+          "first": {
+            "direct": 94,
+            "partial": 0,
+            "miss": 6
+          },
+          "title": {
+            "direct": 99,
+            "partial": 0,
+            "miss": 1
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        }
+      },
+      "changes": {
+        "first": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "title": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "retry": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "both": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        }
+      }
+    },
+    "fresh": {
+      "n": 100,
+      "pooled_pairs": 918,
+      "totals": {
+        "previous": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "ranking": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "material": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "combined": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "bm25": {
+          "first": {
+            "direct": 99,
+            "partial": 0,
+            "miss": 1
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        }
+      },
+      "changes": {
+        "first": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "title": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "retry": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        },
+        "both": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 100
+            }
+          }
+        }
+      }
+    },
+    "third": {
+      "n": 100,
+      "pooled_pairs": 1117,
+      "totals": {
+        "previous": {
+          "first": {
+            "direct": 5,
+            "partial": 10,
+            "miss": 85
+          },
+          "title": {
+            "direct": 7,
+            "partial": 14,
+            "miss": 79
+          },
+          "retry": {
+            "direct": 7,
+            "partial": 16,
+            "miss": 77
+          },
+          "both": {
+            "direct": 7,
+            "partial": 16,
+            "miss": 77
+          }
+        },
+        "ranking": {
+          "first": {
+            "direct": 5,
+            "partial": 10,
+            "miss": 85
+          },
+          "title": {
+            "direct": 7,
+            "partial": 14,
+            "miss": 79
+          },
+          "retry": {
+            "direct": 7,
+            "partial": 16,
+            "miss": 77
+          },
+          "both": {
+            "direct": 7,
+            "partial": 16,
+            "miss": 77
+          }
+        },
+        "material": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "combined": {
+          "first": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "title": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "retry": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          },
+          "both": {
+            "direct": 100,
+            "partial": 0,
+            "miss": 0
+          }
+        },
+        "bm25": {
+          "first": {
+            "direct": 96,
+            "partial": 0,
+            "miss": 4
+          },
+          "title": {
+            "direct": 98,
+            "partial": 0,
+            "miss": 2
+          },
+          "retry": {
+            "direct": 99,
+            "partial": 0,
+            "miss": 1
+          },
+          "both": {
+            "direct": 99,
+            "partial": 0,
+            "miss": 1
+          }
+        }
+      },
+      "changes": {
+        "first": {
+          "wins": 95,
+          "losses": 0,
+          "ties": 5,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 85
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 10
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 5
+            }
+          }
+        },
+        "title": {
+          "wins": 93,
+          "losses": 0,
+          "ties": 7,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 79
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 14
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 7
+            }
+          }
+        },
+        "retry": {
+          "wins": 93,
+          "losses": 0,
+          "ties": 7,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 77
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 16
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 7
+            }
+          }
+        },
+        "both": {
+          "wins": 93,
+          "losses": 0,
+          "ties": 7,
+          "transitions": {
+            "miss": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 77
+            },
+            "partial": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 16
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 7
+            }
+          }
+        }
+      }
+    },
+    "fourth": {
+      "n": 100,
+      "pooled_pairs": 1150,
+      "totals": {
+        "previous": {
+          "first": {
+            "direct": 1,
+            "partial": 13,
+            "miss": 86
+          },
+          "title": {
+            "direct": 2,
+            "partial": 18,
+            "miss": 80
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 18,
+            "miss": 79
+          },
+          "both": {
+            "direct": 3,
+            "partial": 18,
+            "miss": 79
+          }
+        },
+        "ranking": {
+          "first": {
+            "direct": 1,
+            "partial": 13,
+            "miss": 86
+          },
+          "title": {
+            "direct": 2,
+            "partial": 18,
+            "miss": 80
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 18,
+            "miss": 79
+          },
+          "both": {
+            "direct": 3,
+            "partial": 18,
+            "miss": 79
+          }
+        },
+        "material": {
+          "first": {
+            "direct": 2,
+            "partial": 15,
+            "miss": 83
+          },
+          "title": {
+            "direct": 3,
+            "partial": 20,
+            "miss": 77
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 19,
+            "miss": 78
+          },
+          "both": {
+            "direct": 4,
+            "partial": 19,
+            "miss": 77
+          }
+        },
+        "combined": {
+          "first": {
+            "direct": 2,
+            "partial": 15,
+            "miss": 83
+          },
+          "title": {
+            "direct": 3,
+            "partial": 20,
+            "miss": 77
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 19,
+            "miss": 78
+          },
+          "both": {
+            "direct": 4,
+            "partial": 19,
+            "miss": 77
+          }
+        },
+        "bm25": {
+          "first": {
+            "direct": 1,
+            "partial": 10,
+            "miss": 89
+          },
+          "title": {
+            "direct": 2,
+            "partial": 18,
+            "miss": 80
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 19,
+            "miss": 78
+          },
+          "both": {
+            "direct": 3,
+            "partial": 20,
+            "miss": 77
+          }
+        }
+      },
+      "changes": {
+        "first": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 99,
+          "transitions": {
+            "miss": {
+              "miss": 81,
+              "partial": 4,
+              "direct": 1
+            },
+            "partial": {
+              "miss": 2,
+              "partial": 11,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 1
+            }
+          }
+        },
+        "title": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 99,
+          "transitions": {
+            "miss": {
+              "miss": 76,
+              "partial": 3,
+              "direct": 1
+            },
+            "partial": {
+              "miss": 1,
+              "partial": 17,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 2
+            }
+          }
+        },
+        "retry": {
+          "wins": 0,
+          "losses": 0,
+          "ties": 100,
+          "transitions": {
+            "miss": {
+              "miss": 76,
+              "partial": 3,
+              "direct": 0
+            },
+            "partial": {
+              "miss": 2,
+              "partial": 16,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 3
+            }
+          }
+        },
+        "both": {
+          "wins": 1,
+          "losses": 0,
+          "ties": 99,
+          "transitions": {
+            "miss": {
+              "miss": 75,
+              "partial": 3,
+              "direct": 1
+            },
+            "partial": {
+              "miss": 2,
+              "partial": 16,
+              "direct": 0
+            },
+            "direct": {
+              "miss": 0,
+              "partial": 0,
+              "direct": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "communities": 20,
+  "distinct_accounts": 400,
+  "kinds": {
+    "Application": 35,
+    "Distinction": 14,
+    "Open": 42,
+    "Meaning": 9
+  },
+  "post_score_diagnosis": {
+    "destinations": 1687,
+    "candidates": 208,
+    "leads": 12,
+    "actions": {
+      "review": 3,
+      "route": 2,
+      "extend": 26,
+      "document": 41,
+      "commission": 28
+    }
+  }
+}

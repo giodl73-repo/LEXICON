@@ -1,0 +1,9 @@
+# Offline navigation note for the legacy Space link
+
+The original [Geometric reference structure](../entries/geometric-reference-structure.md)
+lists this path among its cross-references. The source checkout does not
+contain a Space root at this path. This note is included only in the portable
+edition. It has no canonical or review status.
+
+For nearby entries, see [Geometric measure](../entries/geometric-measure.md),
+[Measure](measure.md) and [Transformation](transformation.md).
