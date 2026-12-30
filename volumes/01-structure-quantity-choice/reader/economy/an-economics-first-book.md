@@ -6,7 +6,7 @@ Thomas Sowell’s Basic Economics can suit a layperson who wants to reason throu
 
 Imagine a poor harvest followed by a higher price. Before reading further, ask whether buyers suddenly wanted more or whether less was available at each price. A verbal account can separate those stories. Draw both with the OpenStax chapter on shifts of supply and demand and compare what happens to quantities.
 
-## Try a cost curve too
+## A convex cost function in microeconomics
 
 One question in microeconomics is why cost functions are often assumed to be convex. Hold a workshop fixed and hire additional labor at a constant rate. Crowding can reduce the extra output from each hour, so another unit takes more paid time. Rising marginal cost gives a convex cost curve over that range. A larger workshop could change the pattern. Check whether the resources, prices and time horizon in a story justify that assumption.
 
