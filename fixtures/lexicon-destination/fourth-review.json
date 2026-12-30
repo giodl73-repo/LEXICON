@@ -1,0 +1,856 @@
+{
+  "fourth_lock_sha256": "dda268ea8db7d1e5284476e64954051a59984f3b75f1f62859f114a46559f382",
+  "method": "Internal AI editorial review against the registered requirements. Pages pooled by path with ranks, methods and attempts hidden. Screened page titles and text for relevant concepts and instructions. Inspected plausible passages in their page context. No Stack Exchange answers used.",
+  "scope": "One page must supply the requested explanation or procedure. A related idea alone earns no credit. A useful part can be partial. An example can answer a request for a reusable device even with different names or circumstances. No positive implies factual endorsement.",
+  "borderlines": "31 requires the signed rate, 59 requires transmission and 79 requires an estimate. For 54 the data checks are rules of thumb. For 57 the SI base role supplies the dimensional convention. For 81 a repeated contrast with harm is the narrative device. For 82 a low-commitment scene is a writing start. These readings invite a second judgment.",
+  "assessments": [
+    {
+      "n": 1,
+      "screened": 6,
+      "assessment": "Two pages solve variants of a shortest-path problem on a snapshot. Neither describes an update, invalidation or recomputation when the graph changes.",
+      "passages": [
+        {
+          "path": "tables/entries/breadth-first-distance.md",
+          "grade": "partial",
+          "anchor": "In an unweighted graph the first discovery of a vertex gives a path with the fewest edges from the start.",
+          "reason": "Provides a specific shortest-path procedure for an unweighted snapshot. It omits what to do when a link changes."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/shortest-route.md",
+          "grade": "partial",
+          "anchor": "With fixed nonnegative costs, Dijkstra’s algorithm can settle vertices in order of shortest distance.",
+          "reason": "Gives a computation for fixed costs and flags a time-dependent wait, without handling a changed edge in a dynamic graph."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "screened": 9,
+      "assessment": "The bounds example shows how the two labels can overlap. It never varies a second input dimension.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/growth-bounds.md",
+          "grade": "partial",
+          "anchor": "Saying O(n²) is also true. It loses the fact that the growth is linear.",
+          "reason": "Explains why a quadratic upper bound need not exclude linear growth. It leaves the relationship of m and n unspecified."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "screened": 11,
+      "assessment": "A finite automaton recognizes a parity language, but the page neither counts the accepted words of a given length nor estimates the growth of that count.",
+      "passages": []
+    },
+    {
+      "n": 4,
+      "screened": 13,
+      "assessment": "Two pages show the numerical capacity of bits. Neither explains the engineering decision to use two distinguishable physical states.",
+      "passages": [
+        {
+          "path": "tables/entries/encoded-input-length.md",
+          "grade": "partial",
+          "anchor": "An unsigned integer written in b binary digits can approach two to the power b.",
+          "reason": "Connects binary digits with number representation. It supplies no reason for choosing binary in hardware."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/counting-and-erasure.md",
+          "grade": "partial",
+          "anchor": "An unsigned b-bit register beginning at zero has largest ordinary value (2^b) − 1, one less than the number of states.",
+          "reason": "Relates states to a register’s range, leaving the choice of a two-state element unexplained."
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "screened": 13,
+      "assessment": "The pages address recurrence of signals, practice or interpretation of other kinds of string. They supply no index constraints or subsequence search.",
+      "passages": []
+    },
+    {
+      "n": 6,
+      "screened": 6,
+      "assessment": "Asset accounting and general efficiency give no concrete benefit or cost of using the specified scholarly network.",
+      "passages": []
+    },
+    {
+      "n": 7,
+      "screened": 13,
+      "assessment": "The score terminology and exam-permission examples omit the steps for documenting or contesting an error by a grader.",
+      "passages": []
+    },
+    {
+      "n": 8,
+      "screened": 16,
+      "assessment": "Advice about a degree or the reach of an inference does not address disclosing pay to an audience of students.",
+      "passages": []
+    },
+    {
+      "n": 9,
+      "screened": 14,
+      "assessment": "The exam example identifies the weakness of a suspiciously good mark and gives a procedure for examining evidence. It stops short of criteria for revising the mark.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/old-exams.md",
+          "grade": "partial",
+          "anchor": "A good grade alone cannot establish access, use or a violation. Preparation and prior knowledge can produce the same result.",
+          "reason": "Challenges suspicion as evidence and calls for an opportunity to explain. It does not specify grounds for a change of grade."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "screened": 17,
+      "assessment": "The journal pages distinguish a recommendation from a decision. None discusses recording review service on a CV.",
+      "passages": []
+    },
+    {
+      "n": 11,
+      "screened": 13,
+      "assessment": "The texts supply criteria that could be applied to the program. Neither assesses whether a chess program meets them or whether compatibility alone settles that question.",
+      "passages": [
+        {
+          "path": "tables/entries/compatibilist-agency.md",
+          "grade": "partial",
+          "anchor": "A compatibilist can locate freedom in an action flowing from the agent’s own reasons-responsive process without compulsion.",
+          "reason": "Supplies ownership and sensitivity to reasons as conditions. The example concerns a person and never applies them to software."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/free-will.md",
+          "grade": "partial",
+          "anchor": "Compatibilists can ground freedom in the way an action issues from the agent’s own capacities, values and responsiveness to reasons, even in a determined world.",
+          "reason": "Gives a standard of control compatible with determinism but leaves its application to a chess program open."
+        }
+      ]
+    },
+    {
+      "n": 12,
+      "screened": 8,
+      "assessment": "Reports of a visual change, literary consciousness and the list of aggregates give no comparison among these three mental capacities.",
+      "passages": []
+    },
+    {
+      "n": 13,
+      "screened": 11,
+      "assessment": "The pages distinguish kinds of truth and give a tautology a truth-table test. No passage relates truth to derivability in a proof system.",
+      "passages": []
+    },
+    {
+      "n": 14,
+      "screened": 8,
+      "assessment": "A problem-solving impasse and levels of explanation do not present the alternatives for grounding justification or any proposed escape.",
+      "passages": []
+    },
+    {
+      "n": 15,
+      "screened": 6,
+      "assessment": "Discussing or criticizing a particular philosophical argument supplies no named case of opposition to philosophy itself.",
+      "passages": []
+    },
+    {
+      "n": 16,
+      "screened": 12,
+      "assessment": "A note gives criteria concerning gaming impairment. The returned pages do not explain the difference in spending between players.",
+      "passages": []
+    },
+    {
+      "n": 17,
+      "screened": 9,
+      "assessment": "Selection, fitness and exaptation are defined. No account proposes how or under what conditions a self-destructive behavior might arise.",
+      "passages": []
+    },
+    {
+      "n": 18,
+      "screened": 12,
+      "assessment": "The retrieved uses of spectrum, trait and disorder do not address the developmental and inheritance question about autism.",
+      "passages": []
+    },
+    {
+      "n": 19,
+      "screened": 14,
+      "assessment": "A rapid stream and a learned response to a cue are different experiments. No passage compares the two threshold estimation methods.",
+      "passages": []
+    },
+    {
+      "n": 20,
+      "screened": 16,
+      "assessment": "The pages about social groups and sampling omit evidence on loneliness and risk of addiction.",
+      "passages": []
+    },
+    {
+      "n": 21,
+      "screened": 9,
+      "assessment": "The prominent sense of bar concerns scale or measurement. Even the page about atonement gives no evidence about origins of Luther’s hymn tunes.",
+      "passages": []
+    },
+    {
+      "n": 22,
+      "screened": 7,
+      "assessment": "The discussion of a quantifier in Exodus addresses livestock. None of the pages attests an expectation about the messiah.",
+      "passages": []
+    },
+    {
+      "n": 23,
+      "screened": 12,
+      "assessment": "General criteria for knowledge and descriptions of religious belief omit the requested practice for confirming the Book of Mormon.",
+      "passages": []
+    },
+    {
+      "n": 24,
+      "screened": 9,
+      "assessment": "An Orthodox statement warns against turning a membership criterion into a salvation test. The status and meaning of universal salvation remain unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 25,
+      "screened": 17,
+      "assessment": "The discussions of atonement and ritual purity leave the meaning of the quoted command and its apparent impossibility unresolved.",
+      "passages": []
+    },
+    {
+      "n": 26,
+      "screened": 16,
+      "assessment": "A text about previous Buddhas and several literary examples identify no introductory work by the requested author.",
+      "passages": []
+    },
+    {
+      "n": 27,
+      "screened": 16,
+      "assessment": "The early-teaching and lineage pages do not discuss chakras or their attestation in the relevant texts.",
+      "passages": []
+    },
+    {
+      "n": 28,
+      "screened": 7,
+      "assessment": "Two readings describe observing the breath. The early account comes closest, but the link between the method and instruction by the Buddha is missing from the page.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/attention-in-practice.md",
+          "grade": "partial",
+          "anchor": "With breathing as the frame, recognizing that attention has drifted and remembering what to observe illustrates mindfulness.",
+          "reason": "Provides a procedure and an early Buddhist setting. The named discourse is discussed without explicitly attributing the exercise to the Buddha."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/calm-and-insight.md",
+          "grade": "partial",
+          "anchor": "In mindfulness of breathing, or anapanasati, one aspect of practice steadies attention on the breath. Another notices change, the arising of an urge to interfere and the passing of a sensation.",
+          "reason": "Identifies the technique and the moves in it. A Theravada interpretation alone does not establish the requested attribution."
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "screened": 9,
+      "assessment": "The general accounts of influence and the Buddhist readings do not connect the two traditions by evidence of Greek contact or transmission.",
+      "passages": []
+    },
+    {
+      "n": 30,
+      "screened": 16,
+      "assessment": "The early Buddhist comparison and general historical concepts provide no account of the geographical shift in the question.",
+      "passages": []
+    },
+    {
+      "n": 31,
+      "screened": 8,
+      "assessment": "The price index example reaches zero and the closing distinction names a decline. The page never identifies this as a negative rate, the precise issue in the question.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/prices-and-money.md",
+          "grade": "partial",
+          "anchor": "An index that is still rising means the basket costs more. Slower inflation is disinflation. A decline in the general price level would be deflation.",
+          "reason": "Accurately separates slowing price growth from a fall in prices. Connecting the latter to a signed inflation rate requires a step beyond the example."
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "screened": 7,
+      "assessment": "The production and finance entry establishes meanings of capital. No tax model or optimality argument for zero is offered.",
+      "passages": []
+    },
+    {
+      "n": 33,
+      "screened": 18,
+      "assessment": "Economic uses of cost and purchasing power and unrelated event terminology leave the shoe example and proposed feedback unexplained.",
+      "passages": []
+    },
+    {
+      "n": 34,
+      "screened": 8,
+      "assessment": "Revelation occurs in religious or narrative contexts. There is no setting in which truthful reporting fails to reproduce a mechanism’s outcome.",
+      "passages": []
+    },
+    {
+      "n": 35,
+      "screened": 11,
+      "assessment": "The treatments of regulatory capture and commercial banking give no regulatory framework tied to the requested historical interval.",
+      "passages": []
+    },
+    {
+      "n": 36,
+      "screened": 8,
+      "assessment": "The election examples change survey weights and turnout bases. They provide no evidence connecting postal voters to Biden support.",
+      "passages": []
+    },
+    {
+      "n": 37,
+      "screened": 8,
+      "assessment": "The index examples concern other measures. Neither the democracy classification nor a US score appears in the screened material.",
+      "passages": []
+    },
+    {
+      "n": 38,
+      "screened": 15,
+      "assessment": "Representation and correspondence each occur. No passage follows incoming constituent mail through a congressional office.",
+      "passages": []
+    },
+    {
+      "n": 39,
+      "screened": 9,
+      "assessment": "The turnout discussion covers how to count participation. It leaves the consequences of requiring it open.",
+      "passages": []
+    },
+    {
+      "n": 40,
+      "screened": 17,
+      "assessment": "Broad treatments of law, membership and custom offer no policy criterion that would distinguish the garments.",
+      "passages": []
+    },
+    {
+      "n": 41,
+      "screened": 17,
+      "assessment": "The argument exercises concern supporting a claim. No example supplies a natural verb for handling an onus.",
+      "passages": []
+    },
+    {
+      "n": 42,
+      "screened": 12,
+      "assessment": "Corpus interpretation is relevant as a method, but the example of a man gathering sticks does not establish a general human sense in historical usage.",
+      "passages": []
+    },
+    {
+      "n": 43,
+      "screened": 9,
+      "assessment": "Instances of the preposition in running text cannot establish how the two forms compare in meaning or distribution.",
+      "passages": []
+    },
+    {
+      "n": 44,
+      "screened": 14,
+      "assessment": "The sampling discussion incidentally includes the sequence after a modal. No text explains the requested auxiliary construction and when to use it.",
+      "passages": []
+    },
+    {
+      "n": 45,
+      "screened": 14,
+      "assessment": "The retrieved material on written differences and letters does not compare the tone or meaning of the two service expressions.",
+      "passages": []
+    },
+    {
+      "n": 46,
+      "screened": 14,
+      "assessment": "A language can use a signed modality, but the pages do not analyze any vowel inventory for the two phonemes in the question.",
+      "passages": []
+    },
+    {
+      "n": 47,
+      "screened": 9,
+      "assessment": "The Spanish example shows variable adjective endings. Having one form for both genders does not establish that feminine is the unmarked gender.",
+      "passages": []
+    },
+    {
+      "n": 48,
+      "screened": 6,
+      "assessment": "Synchronic examples of Spanish agreement supply no evidence for the stability or reassignment of grammatical gender over time.",
+      "passages": []
+    },
+    {
+      "n": 49,
+      "screened": 16,
+      "assessment": "A morphological root and a chord root are explained, but the proposed historical source of the Greek word is unevaluated.",
+      "passages": []
+    },
+    {
+      "n": 50,
+      "screened": 15,
+      "assessment": "Several readings address punctuation in English. The Chinese stops, their origins and the proposed resemblance receive no comparison.",
+      "passages": []
+    },
+    {
+      "n": 51,
+      "screened": 9,
+      "assessment": "Distributions, asymptotic bounds and learning strategies do not identify open research questions in statistics or their obstacles.",
+      "passages": []
+    },
+    {
+      "n": 52,
+      "screened": 8,
+      "assessment": "A cloud of points gives a clear geometry for one half of the comparison. No page gives a corresponding construction for canonical correlation.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/principal-components.md",
+          "grade": "partial",
+          "anchor": "Imagine a long narrow cloud of points giving width and height in centimeters. The first principal direction runs along the largest spread.",
+          "reason": "Gives a visual example of the PCA objective, with no second set of variables or canonical correlation objective."
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "screened": 19,
+      "assessment": "The PCA reading justifies compression in terms of variance. The separate assumptions of exploratory factor analysis and the substitution test are missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/principal-components.md",
+          "grade": "partial",
+          "anchor": "Retaining it discards the thin direction. That direction might still distinguish two groups. Preserving variance and predicting a label are different goals.",
+          "reason": "Shows a specific reason to choose or question PCA, without comparing it with an exploratory factor model."
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "screened": 7,
+      "assessment": "The statistical reuse page gives two actionable checks on a data source and shows how neglecting them can reverse an interpretation. This meets a broad request for practical heuristics.",
+      "passages": [
+        {
+          "path": "tables/entries/administrative-data-purpose.md",
+          "grade": "direct",
+          "anchor": "A library begins accepting online requests. Applications rise while deliveries remain unchanged. Check the new route into the file before interpreting the rise as increased service provision.",
+          "reason": "Tells a practitioner to distinguish stages, check coverage and look for intake changes before reading a trend. A library’s new channel illustrates the risk."
+        },
+        {
+          "path": "tables/entries/data-validation-rule.md",
+          "grade": "partial",
+          "anchor": "Pair each reported pass with an example of an error the rule would miss.",
+          "reason": "Gives a useful data-checking heuristic with a concrete failure of a date check. It stops at validating records without applying the advice to a statistical comparison."
+        },
+        {
+          "path": "tables/entries/surface-roughness.md",
+          "grade": "partial",
+          "anchor": "Check the statistic before treating two numbers in the same unit as equivalent.",
+          "reason": "Shows how a common average can conceal variation in a specified measurement problem. Its advice is restricted to comparing surface profiles."
+        }
+      ]
+    },
+    {
+      "n": 55,
+      "screened": 15,
+      "assessment": "The plotting reading explains how to place observations. No page encodes the fitted cluster assignments or shows a k-means display.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/graphs-charts-plots.md",
+          "grade": "partial",
+          "anchor": "A scatterplot of depth against temperature places a point for each pair.",
+          "reason": "Gives a specific way to draw observations in two dimensions but no encoding of cluster membership or centers."
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "screened": 20,
+      "assessment": "The mechanics and quantum pages never distinguish the Higgs field from a boson or explain its relation to the origin of mass.",
+      "passages": []
+    },
+    {
+      "n": 57,
+      "screened": 8,
+      "assessment": "The quantity table separates dimension-one counts from a chosen SI base quantity, names its unit and gives the conversion using the Avogadro constant.",
+      "passages": [
+        {
+          "path": "tables/entries/amount-concentration-composition.md",
+          "grade": "direct",
+          "anchor": "Count vs. amount of substance both concern specified entities integer number in 1 vs. base quantity in mol",
+          "reason": "The entry identifies the SI base-quantity convention and explicitly divides an entity count by the Avogadro constant. This accounts for the two quantity roles despite exact conversion."
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "screened": 9,
+      "assessment": "A citation to Feynman concerns probability amplitudes. No part of the specified derivation is interpreted.",
+      "passages": []
+    },
+    {
+      "n": 59,
+      "screened": 9,
+      "assessment": "The account of wet cloth identifies the change in scattering but follows light returned to the viewer. It leaves the visibility of objects behind the fabric open.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/wet-surfaces.md",
+          "grade": "partial",
+          "anchor": "In a dry fabric, air and fibers have different refractive indices. Light is scattered at many boundaries. Water in the gaps can reduce that contrast and allow light to penetrate farther.",
+          "reason": "Gives the requested interface mechanism. Greater penetration into absorbing cloth alone does not settle how much image-forming light emerges on the other side."
+        }
+      ]
+    },
+    {
+      "n": 60,
+      "screened": 10,
+      "assessment": "A free-fall example uses an elementary gravitational field. The connection between curvature, gravitation and its source is absent.",
+      "passages": []
+    },
+    {
+      "n": 61,
+      "screened": 7,
+      "assessment": "Conduction and warming a spoon leave the water supply and heat-disposal budget of a cooling appliance unexamined.",
+      "passages": []
+    },
+    {
+      "n": 62,
+      "screened": 11,
+      "assessment": "Camera gain and signal detection do not explain directional redistribution of a radio signal by metal.",
+      "passages": []
+    },
+    {
+      "n": 63,
+      "screened": 17,
+      "assessment": "The torque entry explicitly handles a nonzero force through the pivot. The reaction calculation for a beam is missing.",
+      "passages": [
+        {
+          "path": "tables/entries/work-energy-power.md",
+          "grade": "partial",
+          "anchor": "A force whose line of action passes through the selected pivot has zero torque about that pivot even when the force is nonzero.",
+          "reason": "Settles the moment about the hinge, leaving how to count that force in the beam’s force balance and reactions open."
+        }
+      ]
+    },
+    {
+      "n": 64,
+      "screened": 16,
+      "assessment": "The material examples contrast deformation and failure under load. None compares the load paths created by the two bar arrangements.",
+      "passages": []
+    },
+    {
+      "n": 65,
+      "screened": 11,
+      "assessment": "One driving example uses a gear, but no passage shows an arrangement of gears or how it multiplies a ratio.",
+      "passages": []
+    },
+    {
+      "n": 66,
+      "screened": 5,
+      "assessment": "Fish in a folktale and cheese in a book title do not establish the culinary convention or an exception to it.",
+      "passages": []
+    },
+    {
+      "n": 67,
+      "screened": 9,
+      "assessment": "One reading considers other salty ingredients, another fat substitution. Neither gives a calculation for salt supplied by butter.",
+      "passages": []
+    },
+    {
+      "n": 68,
+      "screened": 8,
+      "assessment": "The culinary examples concern other foods and processes. None addresses a milk soak for liver.",
+      "passages": []
+    },
+    {
+      "n": 69,
+      "screened": 11,
+      "assessment": "The references to fruit, juice and baking acids leave a measured comparison between the two citrus fruits missing.",
+      "passages": []
+    },
+    {
+      "n": 70,
+      "screened": 13,
+      "assessment": "The cutting-board guidance concerns onion vapor and tears. Keeping cut pieces on the board is a different task.",
+      "passages": []
+    },
+    {
+      "n": 71,
+      "screened": 7,
+      "assessment": "Note names and octave equivalence identify related pitches. No passage locates notes on a guitar or gives a fretboard exercise.",
+      "passages": []
+    },
+    {
+      "n": 72,
+      "screened": 12,
+      "assessment": "A chance to learn or an agreement to sing does not give a novice an exercise or a way of monitoring singing.",
+      "passages": []
+    },
+    {
+      "n": 73,
+      "screened": 11,
+      "assessment": "One reading locates an accidental in a passage while the signature stays fixed. It does not name the signature signs collectively.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/minor-and-major.md",
+          "grade": "partial",
+          "anchor": "In tonal minor music a raised seventh can appear as an accidental while the prevailing signature stays the same.",
+          "reason": "Shows a local alteration in contrast to the signature, leaving the requested collective term unsettled."
+        }
+      ]
+    },
+    {
+      "n": 74,
+      "screened": 9,
+      "assessment": "The mode reading illustrates how to get a Dorian center on D. The corresponding derivation and spellings for C are absent.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/ionian.md",
+          "grade": "partial",
+          "anchor": "On a piano the white keys supply the collection. Establish D as the point of repose with those same keys and a Dorian hearing becomes possible.",
+          "reason": "Shows the Dorian relationship in one collection but does not transpose it to C or identify the flats."
+        }
+      ]
+    },
+    {
+      "n": 75,
+      "screened": 8,
+      "assessment": "The learning pages distinguish opportunity from performance. No evidence addresses the trainability of singing or the scope of anyone.",
+      "passages": []
+    },
+    {
+      "n": 76,
+      "screened": 12,
+      "assessment": "A reading identifies a concrete Photoshop workflow. It compares another program outside the requested group, leaving Elements and Lightroom out.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/panorama-tools.md",
+          "grade": "partial",
+          "anchor": "For a mostly automatic stitch within Photoshop, try Photomerge with overlapping files and a suitable layout.",
+          "reason": "Illustrates a specific image-editing task for one of the named tools. It neither profiles nor compares the other two."
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "screened": 12,
+      "assessment": "The scanning advice gives a useful quality check for some photographic originals. Organizing a large batch and handling the throughput tradeoff remain unresolved.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/film-to-file.md",
+          "grade": "partial",
+          "anchor": "A color negative scan must reverse the tones and compensate for the film’s colored mask, often orange. A simple digital invert can leave a strong cast.",
+          "reason": "Gives mode selection and a quality risk for negatives, without a process for a collection of hundreds of pictures."
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "screened": 13,
+      "assessment": "The camera entries explain mechanical versus electronic shutters. That distinction supplies no reason to set the exposure manually.",
+      "passages": []
+    },
+    {
+      "n": 79,
+      "screened": 12,
+      "assessment": "Aperture, viewing size and focus distance help judge the direction of a change. I found no way to estimate an actual near or far distance while shooting.",
+      "passages": [
+        {
+          "path": "tables/entries/depth-of-field.md",
+          "grade": "partial",
+          "anchor": "Focus distance, aperture, focal length and the viewing criterion matter. Changing the enlargement alone can change the judgment.",
+          "reason": "Identifies the parameters and a test at a stated output size. It gives no quick distance estimate."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/depth-and-bokeh.md",
+          "grade": "partial",
+          "anchor": "At fixed focal length and focus distance, opening the aperture from f/8 to f/2.8 generally narrows the range of acceptable sharpness.",
+          "reason": "Offers a conditional rule about direction of change, without estimating the extent of that sharp range."
+        }
+      ]
+    },
+    {
+      "n": 80,
+      "screened": 13,
+      "assessment": "Perception and photography meet in two explanations of color and depth cues. Neither describes a capture procedure for matching the appearance to the observer.",
+      "passages": [
+        {
+          "path": "tables/entries/color-constancy.md",
+          "grade": "partial",
+          "anchor": "Camera white balance also adjusts color appearance. An algorithm’s correction cannot establish a human observer’s experience.",
+          "reason": "Explains the difference between human constancy and a camera correction. It does not give a way to choose or check a setting to match the observed scene."
+        },
+        {
+          "path": "tables/entries/depth-cues.md",
+          "grade": "partial",
+          "anchor": "The two eyes see a scene from slightly different positions. Binocular disparity can support depth judgments.",
+          "reason": "Identifies what is lost from a two-eye view and lists residual cues in a still. It stops before applying them to a capture decision."
+        }
+      ]
+    },
+    {
+      "n": 81,
+      "screened": 16,
+      "assessment": "A worked literary device lets the narrator keep making self-serving judgments while the surrounding story repeatedly shows whom the actions harm. This gives the requested way to signal opposition to the speaker’s values.",
+      "passages": [
+        {
+          "path": "tables/entries/dramatic-irony.md",
+          "grade": "partial",
+          "anchor": "The audience sees a courier conceal the contract. A clerk praises the courier's openness.",
+          "reason": "Shows how to contradict a speaker through the evidence available to the audience. It concerns an uninformed character rather than a narrator’s prejudices."
+        },
+        {
+          "path": "tables/entries/implied-author.md",
+          "grade": "direct",
+          "anchor": "A boastful narrator calls every mistake a triumph. Other chapters display the costs to neighbors. A reader infers a critical attitude toward self-praise.",
+          "reason": "The device is to leave the narrator’s judgment in place and show the harm to others in contrasting scenes. The example uses self-praise, and the device directly addresses how the story can repudiate a value its narrator expresses."
+        },
+        {
+          "path": "tables/entries/narratorial-reliability.md",
+          "grade": "partial",
+          "anchor": "A narrator can report an event accurately yet misunderstand its cause or invite an evaluation the work encourages readers to question.",
+          "reason": "Distinguishes factual reliability from a value judgment, but its worked contradiction concerns an inference about arrivals, leaving the handling of bias open."
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "screened": 12,
+      "assessment": "The reading about using a favorite idea turns a motivation problem into a small writing task. It names two obstacles and gives a response to each.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/the-prized-idea.md",
+          "grade": "direct",
+          "anchor": "A trial scene lets you learn which obstacle is real while keeping the larger project open.",
+          "reason": "Offers a low-commitment start with an idea worth finishing. The two versions reveal a problem with voice or a gap in research and suggest the next exercise for either."
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "screened": 12,
+      "assessment": "There is programming material and there are individual narrative techniques, but no path from technical work into sustained novel writing.",
+      "passages": []
+    },
+    {
+      "n": 84,
+      "screened": 10,
+      "assessment": "The plot entry gives useful questions for individual events and the order of disclosure. It lacks a method to maintain several strands together.",
+      "passages": [
+        {
+          "path": "tables/entries/plot-function.md",
+          "grade": "partial",
+          "anchor": "A letter reaches a household before a departure. Readers learn its contents only at the end. The delivery motivates the departure while the delay creates suspense.",
+          "reason": "Illustrates tracking event dependencies separately from disclosure order. The page does not show how to align parallel story lines."
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "screened": 12,
+      "assessment": "Descriptions and gestures help characterize a person, and another character can notice a scar. No example lets the focal character convey their own outward appearance.",
+      "passages": []
+    },
+    {
+      "n": 86,
+      "screened": 11,
+      "assessment": "The many uses of conclusion belong to reasoning or research writing. None examines the words at the end of this play.",
+      "passages": []
+    },
+    {
+      "n": 87,
+      "screened": 10,
+      "assessment": "The story examples concern other books and authors. I found no identification of the named character.",
+      "passages": []
+    },
+    {
+      "n": 88,
+      "screened": 15,
+      "assessment": "Material on literary voices, Soviet history and the publishing of a different work does not check the prologue against evidence about the care described.",
+      "passages": []
+    },
+    {
+      "n": 89,
+      "screened": 17,
+      "assessment": "The distinctions among primary sources, remembered claims and invented editors identify no earlier passage behind this remark.",
+      "passages": []
+    },
+    {
+      "n": 90,
+      "screened": 13,
+      "assessment": "A book review case makes the challenge-versus-action distinction concrete. It offers no evidence concerning the specified novel or any national ban.",
+      "passages": [
+        {
+          "path": "guides/atlas/track-a-book-across-institutions.md",
+          "grade": "partial",
+          "anchor": "It contains a request and committee recommendation, without a final decision or an updated catalog record.",
+          "reason": "Demonstrates why a request to withdraw a book cannot establish implemented removal. The case is local and supplies no evidence about the named title."
+        }
+      ]
+    },
+    {
+      "n": 91,
+      "screened": 12,
+      "assessment": "The historical and demographic material gives no comparable annual mortality series or assessment of why a highest share would be hard to identify.",
+      "passages": []
+    },
+    {
+      "n": 92,
+      "screened": 17,
+      "assessment": "The results discuss trials as experiments, access permissions and rules in other settings. No passage supplies a court record from Nuremberg.",
+      "passages": []
+    },
+    {
+      "n": 93,
+      "screened": 8,
+      "assessment": "Methods for working with photographs cannot resolve whether this event was photographed. The ship and the sinking are unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 94,
+      "screened": 13,
+      "assessment": "A reading on period names warns about generalizing from sparse archives. It gives no evidence for transmission of Greek myths in medieval England.",
+      "passages": []
+    },
+    {
+      "n": 95,
+      "screened": 7,
+      "assessment": "Selection by lot concerns filling an office. No screened page supplies an instance of a ruler peacefully removed.",
+      "passages": []
+    },
+    {
+      "n": 96,
+      "screened": 13,
+      "assessment": "The US-related entries are about politics or history. None connects multiple places to one postal identifier.",
+      "passages": []
+    },
+    {
+      "n": 97,
+      "screened": 13,
+      "assessment": "A layer example gives a filter that can differ between views. Its condition is fixed and never follows the current Atlas feature.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/layer-and-data.md",
+          "grade": "partial",
+          "anchor": "Add the same shapefile to a map twice. Draw all wells as pale circles in the first layer. Filter the second layer to wells opened this year and draw them as blue squares.",
+          "reason": "Shows what to filter and how another layer can behave differently. No expression or relationship ties that filter to the current Atlas page."
+        }
+      ]
+    },
+    {
+      "n": 98,
+      "screened": 10,
+      "assessment": "An abbreviation involving a Roman name and unrelated meanings of stand do not expand the GIS initials.",
+      "passages": []
+    },
+    {
+      "n": 99,
+      "screened": 6,
+      "assessment": "The QGIS instructions concern geometry processing, launching the application or projection. They do not mention the registry or its replacement.",
+      "passages": []
+    },
+    {
+      "n": 100,
+      "screened": 12,
+      "assessment": "Two entries provide geospatial exercises with checks that could support a learner. The step from working with GIS to practicing programming is missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/coordinate-order.md",
+          "grade": "partial",
+          "anchor": "A GeoJSON position for that location under RFC 7946 starts with longitude, so its first two numbers are −2 and 51. Both orders pass ordinary range checks. Plot a known point to test an import.",
+          "reason": "Provides a concrete import task with expected coordinates and a test. It gives no programming tool or sequence for building skills."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/joins-by-location.md",
+          "grade": "partial",
+          "anchor": "Compare the number of distinct school IDs before and after, and inspect unmatched and multiple matches before counting.",
+          "reason": "The school and district example supplies a geospatial join exercise and a check on its output. It stops before showing how to implement it in a programming environment."
+        }
+      ]
+    }
+  ]
+}
