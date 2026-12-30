@@ -1,0 +1,500 @@
+{
+  "plan_commit": "1ab136e06a11e3ec7ed4c59fe416d8c2ac214c2b",
+  "plan_sha256": "eeac80b361b0bd61482ea4fcc7e56ac574e8473422e615af0daf499d47cdf2d7",
+  "questions_sha256": "d4e12e9b1cbf381b33fbfd0e072c14de331d89c750b8c9b76bfa4a059cd4ff06",
+  "queue_sha256": "1bd166437bcfa7850f06a0631681e06754b13635269888ad1205ca26c9895792",
+  "order": "From rank 51 in the earlier snapshot. Inspect in original order. Stop at five eligible questions per community.",
+  "accounts_including_prior": 500,
+  "decisions": {
+    "cs": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        55,
+        "Outside the safe scope for this access study."
+      ],
+      [
+        56,
+        "The plot, statistic and actual inspection rule are unspecified."
+      ],
+      [
+        57,
+        "keep"
+      ],
+      [
+        58,
+        "keep"
+      ]
+    ],
+    "academia": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "philosophy": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "psychology": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ]
+    ],
+    "christianity": [
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "Duplicate among prior titles, sources or accounts."
+      ],
+      [
+        57,
+        "keep"
+      ],
+      [
+        59,
+        "Duplicate among prior titles, sources or accounts."
+      ],
+      [
+        63,
+        "keep"
+      ]
+    ],
+    "buddhism": [
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "economics": [
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "politics": [
+      [
+        51,
+        "No date, text or meeting is given to identify the particular UN statement."
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        57,
+        "The countries, policy and effective date are not identified."
+      ],
+      [
+        58,
+        "keep"
+      ],
+      [
+        60,
+        "keep"
+      ]
+    ],
+    "english": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        57,
+        "Duplicate among prior titles, sources or accounts."
+      ],
+      [
+        59,
+        "keep"
+      ]
+    ],
+    "linguistics": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ]
+    ],
+    "stats": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ]
+    ],
+    "physics": [
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "engineering": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ]
+    ],
+    "cooking": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ]
+    ],
+    "music": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "The title refers to a missing audio example or notation."
+      ],
+      [
+        56,
+        "keep"
+      ]
+    ],
+    "photo": [
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ]
+    ],
+    "writing": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        58,
+        "keep"
+      ]
+    ],
+    "literature": [
+      [
+        51,
+        "The papers are identified only by an absent illustration."
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ],
+      [
+        56,
+        "keep"
+      ],
+      [
+        57,
+        "keep"
+      ]
+    ],
+    "history": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ]
+    ],
+    "gis": [
+      [
+        51,
+        "keep"
+      ],
+      [
+        52,
+        "keep"
+      ],
+      [
+        53,
+        "keep"
+      ],
+      [
+        54,
+        "keep"
+      ],
+      [
+        55,
+        "keep"
+      ]
+    ]
+  },
+  "source": {
+    "lexicon": "933e074418cf6926d72fbe83c5267c2d101d6563",
+    "octavo": "48543373d40eed318cd618ffb2fb033216af7eb4",
+    "folio": "a478972b7331df21e62869e2b3646e54d9085efc",
+    "start_sha256": "b9658ea52e27e5d198a07e3c15693ae2addba0ccdd54f7b630a56477b901abc2",
+    "catalog_sha256": {
+      "reading.json": "f912616c775462716f817acb25c8226274146d86038efc4c4a25ff6105ff335a",
+      "entities.json": "412deddfe634c780ce30e77c172e6fe17742af1c28e216c0776533351e9554d3",
+      "books.json": "886c6bb1a11e6e3384e6d720446767ee9b4355512719e5194e17d8ba343e0734",
+      "covers.json": "2b4d338da16b2b4bfee0d2e0e91d8fd62d977744c7e1d09eaf8518cff020196b",
+      "volumes.json": "70bde5e2652d641c295e804d8163d120193349e78d07da3747fecdeb6e578329"
+    },
+    "zip_sha256": "bffc8a8ba2d51c41d4f0ef0c4b88cb9eb0f883b0c6f9f0c26a14e5613272636d"
+  }
+}
