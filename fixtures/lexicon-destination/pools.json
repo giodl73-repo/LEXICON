@@ -1,0 +1,267 @@
+{
+  "collected": "2026-12-30",
+  "earlier_posts": 12692,
+  "earlier_authors": 300,
+  "queue_sha256": "1bd166437bcfa7850f06a0631681e06754b13635269888ad1205ca26c9895792",
+  "pools": [
+    {
+      "site": "cs",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=cs",
+      "sha256": "470ae7a091d46d2f6eedc34acf26e05c7724ef0b4bada789258283966b9fb5b1",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 13,
+        "earlier_pools": 9,
+        "earlier_authors": 2
+      },
+      "queued": 76
+    },
+    {
+      "site": "academia",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=academia",
+      "sha256": "1ef698ed6484fa53d29bedf61324af8d09011d16506151f5fc8047052d3136c6",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 11,
+        "earlier_authors": 3,
+        "closed_or_unanswered": 4,
+        "earlier_pools": 2
+      },
+      "queued": 80
+    },
+    {
+      "site": "philosophy",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=philosophy",
+      "sha256": "d1498b71ecd9ab4421e1c32d88808dc26825cc69f21f2f571bcc4c8b5cf0d91e",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 11,
+        "earlier_authors": 6,
+        "closed_or_unanswered": 4,
+        "missing_credit": 4
+      },
+      "queued": 75
+    },
+    {
+      "site": "psychology",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=psychology",
+      "sha256": "b8b2cfadeee1bb714cd93366c495cf6cd6e751750ea5db602f7fa743735bcb04",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 9,
+        "closed_or_unanswered": 1,
+        "missing_credit": 5,
+        "earlier_authors": 4
+      },
+      "queued": 81
+    },
+    {
+      "site": "christianity",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=christianity",
+      "sha256": "81526b5d6a0ecff14cded18e5a6d5945aab912e5c0b181d59fba3adda85b640f",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 9,
+        "earlier_pools": 15,
+        "closed_or_unanswered": 17,
+        "earlier_authors": 11,
+        "length": 1
+      },
+      "queued": 47
+    },
+    {
+      "site": "buddhism",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=buddhism",
+      "sha256": "d4df20751536795abd40d38a97d2d5e09edb6705617b1289bb55743598e00fa9",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_authors": 15,
+        "earlier_pools": 9,
+        "missing_credit": 10,
+        "closed_or_unanswered": 1
+      },
+      "queued": 65
+    },
+    {
+      "site": "economics",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=economics",
+      "sha256": "6e4d6f7a2a3ab33aeacedf6033b1e57467349fad3f086f22f522af2b1d1b8340",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 6,
+        "earlier_authors": 4,
+        "closed_or_unanswered": 3,
+        "missing_credit": 3
+      },
+      "queued": 84
+    },
+    {
+      "site": "politics",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=politics",
+      "sha256": "2b3313172b2aa26c4ed0480317d26666ea3352db4afa243efd372d3745ff759b",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 5,
+        "closed_or_unanswered": 2,
+        "earlier_pools": 7,
+        "earlier_authors": 7,
+        "length": 1
+      },
+      "queued": 78
+    },
+    {
+      "site": "english",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=english",
+      "sha256": "ce65da8c809be474e49e9330a7d07dde8f6dff8a69e26d65e245262900322161",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 15,
+        "closed_or_unanswered": 7,
+        "earlier_authors": 6,
+        "missing_credit": 3
+      },
+      "queued": 69
+    },
+    {
+      "site": "linguistics",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=linguistics",
+      "sha256": "c673602ac5df444579109cfe2487bfc046c0f0aa0b3c0c25134a372a0f0d7ee6",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 11,
+        "missing_credit": 6,
+        "earlier_authors": 10,
+        "closed_or_unanswered": 2
+      },
+      "queued": 71
+    },
+    {
+      "site": "stats",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=stats",
+      "sha256": "40e230bbc85be8dd10edac8eed8c40e8bdd336acd3d65aeef47cb198cb79351c",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_authors": 2,
+        "earlier_pools": 13,
+        "missing_credit": 6,
+        "closed_or_unanswered": 2
+      },
+      "queued": 77
+    },
+    {
+      "site": "physics",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=physics",
+      "sha256": "c754eb977416542603dbc8e2d1bb0b70229f25e285a6546f4949ccca2bcebc60",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "closed_or_unanswered": 4,
+        "earlier_pools": 6,
+        "earlier_authors": 3,
+        "missing_credit": 4
+      },
+      "queued": 83
+    },
+    {
+      "site": "engineering",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=engineering",
+      "sha256": "fe1c33cdad1a673b8aecf4b7e15c1eed14c65284eefd2f29c2ed49f05c869a68",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 3,
+        "earlier_pools": 9,
+        "earlier_authors": 5,
+        "length": 1,
+        "closed_or_unanswered": 1
+      },
+      "queued": 81
+    },
+    {
+      "site": "cooking",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=cooking",
+      "sha256": "dfb4f6a641fdd11870df3a567c9690461ad29107dbbd6eae86b14df077480ded",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 10,
+        "earlier_authors": 4,
+        "missing_credit": 3
+      },
+      "queued": 83
+    },
+    {
+      "site": "music",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=music",
+      "sha256": "f96e16adec5162458aec0b7637bc5c2045b2b62249a15cdb4579ec42d6c6f82c",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 8,
+        "missing_credit": 5,
+        "earlier_authors": 3
+      },
+      "queued": 84
+    },
+    {
+      "site": "photo",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=photo",
+      "sha256": "6df23518eb84ece1b6fe2fcdbf282e5bf539a0d225ad2041904e594b12dfb444",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 16,
+        "missing_credit": 2,
+        "closed_or_unanswered": 2,
+        "earlier_authors": 3
+      },
+      "queued": 77
+    },
+    {
+      "site": "writing",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=writing",
+      "sha256": "0cbba7293743663dfe34e57d6bd8e22ddf51101f4f11e3b234963c363e1c5ab5",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_pools": 3,
+        "missing_credit": 16,
+        "earlier_authors": 4,
+        "closed_or_unanswered": 2
+      },
+      "queued": 75
+    },
+    {
+      "site": "literature",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=literature",
+      "sha256": "e0356b76a65eddf218dd4663550d505e640febf56f627bab6325858a49955cd6",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_authors": 27,
+        "missing_credit": 14,
+        "closed_or_unanswered": 3,
+        "earlier_pools": 3
+      },
+      "queued": 53
+    },
+    {
+      "site": "history",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=history",
+      "sha256": "3d5ac5fa5a8af87ccfb6be70a64e5e03dc1e739e4755cc4fd3c06119ea135693",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "missing_credit": 5,
+        "earlier_authors": 6,
+        "earlier_pools": 4
+      },
+      "queued": 85
+    },
+    {
+      "site": "gis",
+      "url": "https://api.stackexchange.com/2.3/questions?page=4&pagesize=100&order=desc&sort=votes&site=gis",
+      "sha256": "a2d05244f344c89a156cc8bb4b7c02c5bef3f74a0d8c758acb7d58109739df8d",
+      "fetched": 100,
+      "automatic_exclusions": {
+        "earlier_authors": 8,
+        "closed_or_unanswered": 11,
+        "missing_credit": 2,
+        "earlier_pools": 1
+      },
+      "queued": 78
+    }
+  ]
+}
