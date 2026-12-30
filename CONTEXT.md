@@ -36,13 +36,21 @@ frozen HRR/bakeoff expectations. No failed control or approval hash was changed.
 ## Current wave
 
 [Collection Wave 4](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-4-RESULT.md)
-is complete at internal candidate maturity. The current `sim-79` proof has
+is complete at internal candidate maturity. The original `sim-79` proof has
 800 canonical entries plus [185 recipes and 750 synthetic cases](guides/atlas/INDEX.md).
 The [Atlas contract](specs/LEXICON-ATLAS.md) keeps recipe logic and case
 evidence separate within a Factor Guide. Replaying 1,500 traces exercises the
 existing query contract. The provisional Dewey crosswalk reaches 64 divisions
 across all ten classes. Independent classification and external reader
 observations remain open.
+
+The [Reader repair](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-READER-REPAIR-RESULT.md)
+in `sim-81` adds 308 applied readings across two internal revisions. Both
+familiar sets now return a direct answer first on all 100 titles. On the
+final unseen 100, the first five groups gave 7 direct answers, 14 partials
+and 79 misses. The [replay and work list](fixtures/lexicon-reader/README.md)
+keep all prior outcomes. Collection counts are unchanged. Wave 5 has
+200 concepts, 65 recipes and 250 cases left in the program.
 
 The Wave 4 recheck on 2026-12-29 found the same 56 historical mismatches in
 911 bindings, with no new mismatches. The Windows suite remains at 84 pass

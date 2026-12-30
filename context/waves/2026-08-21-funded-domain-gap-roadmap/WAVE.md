@@ -6,7 +6,8 @@ Status: internal implementation complete; external reader round pending
 
 The later [collection program](LEXICON-COLLECTION-PROGRAM.md) has its own wave
 numbers. Collection Wave 4 is delivered at internal candidate maturity with
-800 canonical entries, 185 recipes and 750 worked cases in `sim-79`. The earlier
+800 canonical entries, 185 recipes and 750 worked cases in `sim-79`. The companion now has
+308 applied readings in the internal `sim-81` revision. The earlier
 six funded roadmap waves and their external reader boundary remain intact.
 
 - [Atlas design and review](LEXICON-ATLAS-PLAN.md)
@@ -32,6 +33,10 @@ six funded roadmap waves and their external reader boundary remain intact.
   [archived search incident](LEXICON-100-QUESTIONS-INCIDENT.md) and
   [conditional results and roles review](LEXICON-100-QUESTIONS-RESULT.md)
 - [Source register, judgments and replay](../../../fixtures/lexicon-questions-100/README.md)
+
+- [Reader repair plan](LEXICON-READER-REPAIR-PLAN.md) and [follow-up plan](LEXICON-READER-FOLLOW-UP-PLAN.md)
+- [Reader result and role review](LEXICON-READER-REPAIR-RESULT.md) and [replay](../../../fixtures/lexicon-reader/README.md)
+- [Final 100 questions and coverage gaps](../../../fixtures/lexicon-reader/next-work.tsv)
 
 ## Owner decision
 

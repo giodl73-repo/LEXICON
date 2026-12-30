@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Lexicon · Can the book answer?</title>
+<link rel="stylesheet" href="review/reader.css">
+<script src="review/results.js" defer></script>
+<script src="review/reader.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to results</a>
+<header class="mast"><div class="wrap">
+<a class="logo" href="./START-HERE.html"><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M2 3Q11 1 17 7Q23 1 32 3V24Q24 22 17 28Q10 22 2 24ZM17 7V28M6 8Q10 7 13 10M6 13Q10 12 13 15M21 10Q24 7 28 8M21 15Q24 12 28 13"/></svg>Lexicon</a>
+<span class="small">Reader study</span>
+<nav aria-label="Review"><a href="#results">Compare</a><a href="#questions">Questions</a><a href="#method">Method</a><a class="book" href="lexicon/index.html">Open Lexicon <span aria-hidden="true">↗</span></a></nav>
+</div></header>
+<main id="main">
+<div class="hero wrap">
+<div>
+<p class="over"><span class="leaf"></span> Wave 4 &nbsp; / &nbsp; Final unseen set &nbsp; / &nbsp; sim-81</p>
+<h1>Could the book<br>answer the question?</h1>
+<p class="lede">Of 100 new questions, <strong>7 had a direct answer</strong> in the first five results. The book gave partial help on 14 and missed 79.</p>
+<p class="sub">The previous edition answered 6 of these same 100 directly. Both familiar sets now score 100 out of 100. Only the last set was unseen for this revision.</p>
+<div class="actions"><a class="primary" href="#questions">Inspect the questions <span aria-hidden="true">↓</span></a><a href="lexicon/readings.html">Browse 308 readings <span aria-hidden="true">↗</span></a></div>
+</div>
+<figure class="map" aria-label="Final 100 questions by subject">
+<figcaption><strong>100 questions by subject</strong><span>01 – 100</span></figcaption>
+<div id="matrix" role="group" aria-label="Questions in order, use arrow keys to move and Enter to open"></div>
+<div class="legend"><span><i class="direct"></i>7 direct</span><span><i class="partial"></i>14 partial</span><span><i class="miss"></i>79 missed</span></div>
+<div id="hover" class="small">Choose a mark to see the evidence. Use the arrow keys to move.</div>
+</figure>
+</div>
+<noscript><div class="wrap"><p>Interactive comparisons need JavaScript. The book, the <a href="fixtures/lexicon-reader/next-work.tsv">unseen results</a> and the <a href="fixtures/lexicon-reader/outcomes.tsv">full score table</a> are available separately.</p></div></noscript>
+<section id="results" class="lined"><div class="wrap">
+<div class="heading"><div><p class="over">01 &nbsp; / &nbsp; Results</p><h2>Compare the same questions</h2></div>
+<p class="aside">Three sets of 100 real Stack Exchange titles. One simulated search task per account. One AI reviewer judged passages. No participants were observed.</p></div>
+<div class="settings">
+<label>Question set and repair
+<select id="set">
+<option value="sim-81/third">Final 100 · unseen for sim-81</option>
+<option value="sim-80/fresh">Second 100 · unseen for sim-80</option>
+<option value="sim-81/fresh">Second 100 · familiar for sim-81</option>
+<option value="sim-80/original">First 100 · familiar for sim-80</option>
+<option value="sim-81/original">First 100 · familiar for sim-81</option>
+</select></label>
+<fieldset id="budget"><legend>What can the reader open?</legend><div class="seg">
+<label><input type="radio" name="budget" value="first"><span>First result</span></label>
+<label><input type="radio" name="budget" value="title" checked><span>First five</span></label>
+<label><input type="radio" name="budget" value="retry"><span>Short query</span></label>
+<label><input type="radio" name="budget" value="both"><span>Both searches</span></label></div></fieldset>
+</div>
+<p id="context" class="note"></p>
+<div id="compare"></div>
+<p class="small" id="delta" aria-live="polite"></p>
+<div id="work"></div>
+</div></section>
+<section id="questions" class="wrap">
+<div class="heading"><div><p class="over">02 &nbsp; / &nbsp; Evidence</p><h2>Follow a search</h2></div>
+<a class="small" href="#results" id="back">Change comparison ↑</a></div>
+<div class="filter">
+<label>Find a title, topic or number<input type="search" id="find" placeholder="Try variance or 51"></label>
+<label>Outcome<select id="grade"><option value="">All outcomes</option><option value="direct">Direct</option><option value="partial">Partial</option><option value="miss">Miss</option></select></label>
+<label>Subject<select id="area"><option value="">All subjects</option></select></label>
+<button id="reset">Reset filters</button>
+</div>
+<div class="workspace">
+<div class="picks"><div class="caption"><span id="found" role="status"></span><button id="prev" aria-label="Previous question">←</button><button id="next" aria-label="Next question">→</button></div>
+<div id="list" role="group" aria-label="Questions"></div></div>
+<article id="detail" tabindex="-1"></article>
+</div>
+</section>
+<section class="lined" id="method"><div class="wrap">
+<div class="heading"><div><p class="over">03 &nbsp; / &nbsp; Reading the results</p><h2>What counts as an answer?</h2></div></div>
+<div class="columns">
+<div><h3>One page must stand on its own</h3>
+<p>Search the full title in the home page’s grouped view. Group the first 20 records and read the main destination of the first five groups. The alternative query uses one to five title words fixed in advance. “Both” gives the best single page over these two searches. Two partials never make a direct answer.</p>
+<p><strong>Direct</strong> meets the central requirement. <strong>Partial</strong> supplies something usable and leaves a specified gap. A <strong>miss</strong> includes a topic match alone. Snippets, outside sources and extra clicks earn no credit. A wider review can identify a page the search missed. It cannot establish that the book has no answer.</p></div>
+<div><h3>Why there are five comparisons</h3>
+<p>All sets contain five titles per community across 20 communities. The first two emphasize distinctions and meanings. For the final set we took the first five eligible popular titles in each page-three queue. The titles are purposive samples. Their authors did not participate.</p>
+<p>After the first repair, sim-80 answered 3 of the second 100 directly. Those titles became development examples for sim-81. The final 100 stayed outside both revisions. Compare editions within one set. All unseen reviews screened pooled pages in path order with ranks and methods hidden.</p></div>
+<div><h3>What changed in the book</h3>
+<p>Wave 4 retains 800 Tables, 185 recipes and 750 worked cases. The repaired sim-79 baseline restores the Windows search controls. The two revisions add 180 and 128 applied readings respectively. They also revise ranking and how the book shows matching evidence.</p>
+<p>The controls pair old search with new material and new search with old material. BM25 ranks the expanded text with a lexical baseline. Each control uses the same budget. No control appears in the book’s search menu.</p></div>
+</div>
+<div class="resources">
+<a href="fixtures/lexicon-reader/next-work.tsv" download>Final 100 and gaps ↓</a>
+<a href="fixtures/lexicon-reader/outcomes.tsv" download>All outcomes ↓</a>
+<a href="fixtures/lexicon-reader/summary.json">Counts and gains</a>
+<a href="CREDITS.html">Title credits and licenses</a>
+<a href="README.txt">Replay instructions</a>
+<a href="lexicon/atlas.html">Worked cases</a>
+</div></div></section>
+</main>
+<footer class="wrap"><span>Lexicon · Internal candidate · © 2026 Gio Della-Libera</span>
+<a href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license">Book license · CC BY-NC 4.0</a>
+<a href="#main">Top ↑</a></footer>
+</body>
+</html>
