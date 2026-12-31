@@ -1,0 +1,258 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "account-for-a-collision",
+    "title": "Where did the motion go?",
+    "reader": "A physics tutor checking whether a description of a brief interaction could be right.",
+    "method": "Draw a boundary around the bodies in the claim, choose positive direction and identify which external pushes matter. Compare the predicted motion with the appropriate balance for that boundary.",
+    "limit": "Conserving momentum does not guarantee conservation of kinetic energy. Spin, deformation or an unnoticed support can matter. State which idealizations the calculation uses.",
+    "checks": [
+      {
+        "id": "setup",
+        "operation": "covers",
+        "observed": "Conditions in the model",
+        "criterion": "Conditions the argument needs",
+        "senses": [
+          "sense:mechanical-impulse/net-force-area",
+          "sense:head-on-collision/elastic-condition",
+          "sense:center-of-mass-motion/external-resultant",
+          "sense:system-composition-dependency/boundary"
+        ]
+      },
+      {
+        "id": "balance",
+        "operation": "same",
+        "observed": "Motion or transfer reported",
+        "criterion": "Result required by the stated balance",
+        "senses": [
+          "sense:mechanical-impulse/momentum-jump",
+          "sense:head-on-collision/velocity-exchange",
+          "sense:center-of-mass-motion/center-velocity",
+          "sense:stock-flow-balance/balance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "cart-brake",
+      "question": "Can the recorded pulse bring the cart exactly to rest?",
+      "observations": "A cart starts with six kilogram meters per second eastward. A rectangular net force of three newtons points west for two seconds. The report ends with the cart at rest.",
+      "proposal": "The pulse accounts for a stop.",
+      "rival": "The reported final momentum conflicts with the pulse.",
+      "inputs": {
+        "setup": {
+          "sense": "sense:mechanical-impulse/net-force-area",
+          "observed": [
+            "net force",
+            "full interval",
+            "east positive"
+          ],
+          "criterion": [
+            "net force",
+            "full interval",
+            "east positive"
+          ],
+          "reason": "The signed area includes all forces over the stopping interval."
+        },
+        "balance": {
+          "sense": "sense:mechanical-impulse/momentum-jump",
+          "observed": "at rest",
+          "criterion": "at rest",
+          "reason": "The initial six and the impulse of minus six cancel in consistent units."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/linear-momentum",
+          "reason": "Linear momentum includes the direction of motion."
+        }
+      ],
+      "judgment": "The pulse removes all the eastward momentum.",
+      "revision": {
+        "check": "balance",
+        "field": "observed",
+        "value": "moving east",
+        "evidence": "The last frame is relabeled moving east while the measured impulse and starting momentum remain unchanged.",
+        "judgment": "The amended ending cannot follow from that net pulse. Check the frame time and force record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "equal-carts",
+      "question": "Is the immediate stop predicted by the track model?",
+      "observations": "The collision is head-on between equal masses. The second cart starts at rest. Outside impulses are negligible. The model specifies an elastic impact and reports exchanged velocities.",
+      "proposal": "The stop follows under these conditions.",
+      "rival": "The equal-mass elastic argument is unavailable.",
+      "inputs": {
+        "setup": {
+          "sense": "sense:head-on-collision/elastic-condition",
+          "observed": [
+            "equal mass",
+            "second at rest",
+            "head on",
+            "elastic",
+            "isolated pair"
+          ],
+          "criterion": [
+            "equal mass",
+            "second at rest",
+            "head on",
+            "elastic",
+            "isolated pair"
+          ],
+          "reason": "Each premise contributes to this special exchange result."
+        },
+        "balance": {
+          "sense": "sense:head-on-collision/velocity-exchange",
+          "observed": "velocities exchanged",
+          "criterion": "velocities exchanged",
+          "reason": "The first cart receives the second cart’s initial zero velocity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:work-energy-power/kinetic-energy",
+          "reason": "Kinetic energy distinguishes this model from one where the carts stick."
+        }
+      ],
+      "judgment": "The specified impact transfers the moving cart’s velocity to its partner.",
+      "revision": {
+        "check": "setup",
+        "field": "observed",
+        "value": [
+          "unequal mass",
+          "second at rest",
+          "head on",
+          "elastic",
+          "isolated pair"
+        ],
+        "evidence": "The second cart is weighed again and found to have twice the moving cart’s mass.",
+        "judgment": "The equal-mass exchange no longer applies. Recompute the final velocities before accepting the reported stop."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "spring-pair",
+      "question": "Could the center of this pair start moving to the right?",
+      "observations": "A spring releases two initially stationary carts in opposite directions on a track. The record includes both carts and the spring. Horizontal force from the track has not been measured. The report claims a rightward drift of the center.",
+      "proposal": "The available record rules out the reported drift under the stated model.",
+      "rival": "An outside influence could still account for it.",
+      "inputs": {
+        "setup": {
+          "sense": "sense:center-of-mass-motion/external-resultant",
+          "observed": null,
+          "criterion": [
+            "fixed membership",
+            "no external horizontal impulse"
+          ],
+          "reason": "The isolation argument needs the complete system and an external impulse check."
+        },
+        "balance": {
+          "sense": "sense:center-of-mass-motion/center-velocity",
+          "observed": "rightward drift",
+          "criterion": "rightward drift",
+          "reason": "A contradiction requires the reported center to acquire motion from rest despite verified isolation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/conservation",
+          "reason": "Momentum conservation applies to the entire chosen system when net external impulse vanishes."
+        }
+      ],
+      "judgment": "The motion report is available. The external interaction is unsettled.",
+      "revision": {
+        "check": "setup",
+        "field": "observed",
+        "value": [
+          "fixed membership",
+          "no external horizontal impulse"
+        ],
+        "evidence": "A separate horizontal impulse record rules out any net external contribution over the interval.",
+        "judgment": "A center initially at rest cannot acquire rightward momentum in the stated model. Recheck the tracking data."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "reservoir-balance",
+      "question": "Can an internal transfer explain the gain in the two tank readings?",
+      "observations": "A ledger encloses two tanks and their connecting pipe. There is no crossing of the outside boundary or change in pipe contents. One tank gains ten liters and the other loses ten liters.",
+      "proposal": "The readings are consistent with redistribution inside the boundary.",
+      "rival": "The totals require an unrecorded change.",
+      "inputs": {
+        "setup": {
+          "sense": "sense:system-composition-dependency/boundary",
+          "observed": [
+            "both tanks",
+            "pipe",
+            "no outside exchange"
+          ],
+          "criterion": [
+            "both tanks",
+            "pipe",
+            "no outside exchange"
+          ],
+          "reason": "The system must contain both ends of the transfer with nothing entering or leaving."
+        },
+        "balance": {
+          "sense": "sense:stock-flow-balance/balance",
+          "observed": "zero net change",
+          "criterion": "zero net change",
+          "reason": "Equal gains and losses give a zero volume change for this fixed-density liquid."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:center-of-mass-motion/system-membership",
+          "reason": "Including every part prevents an internal handoff from being counted as new stock."
+        }
+      ],
+      "judgment": "The records fit an internal transfer.",
+      "revision": {
+        "check": "balance",
+        "field": "observed",
+        "value": "net gain",
+        "evidence": "A corrected gauge shows the receiving tank gained twelve liters against a loss of ten.",
+        "judgment": "Two extra liters remain unexplained within this boundary."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-boundary",
+    "title": "What does this line separate?",
+    "reader": "A geographer reviewing a boundary annotation on a public map.",
+    "method": "Name the kind of boundary being used. Look for the specific spatial or institutional relationship needed for the label. Allow the same line to serve more than one purpose only where independently supported.",
+    "limit": "This reading concerns the supplied geographic records. It cannot adjudicate disputed territory or determine anyone's legal rights.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Boundary in the source",
+        "criterion": "Boundary in the claim",
+        "senses": [
+          "sense:boundary-crossing/crossing-boundary",
+          "sense:enclave-exclave/enclosing-territory",
+          "sense:geographic-hierarchy/geographic-system",
+          "sense:political-representation-constituency-mandate-delegation-election/constituency"
+        ]
+      },
+      {
+        "id": "relation",
+        "operation": "includes",
+        "observed": "Relations established",
+        "criterion": "Relation required by the label",
+        "senses": [
+          "sense:boundary-crossing/crossing-event",
+          "sense:enclave-exclave/enclosure-test",
+          "sense:geographic-hierarchy/nested-extent",
+          "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/constitutive-norm"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "river-bus",
+      "question": "Does the recorded journey cross the county line?",
+      "observations": "The track meets the official county line. Both recorded points beside the contact are in the western county. The initial classification treats the contact as a turn.",
+      "proposal": "The track shows a passage between counties.",
+      "rival": "The record shows only a touch.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:boundary-crossing/crossing-boundary",
+          "observed": "county line",
+          "criterion": "county line",
+          "reason": "The river bends away from the official line nearby."
+        },
+        "relation": {
+          "sense": "sense:boundary-crossing/crossing-event",
+          "observed": [
+            "same side",
+            "contact"
+          ],
+          "criterion": "opposite sides",
+          "reason": "A passage requires locations on opposite sides in this exercise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mobility-displacement/cross-border-movement",
+          "reason": "A geographic crossing is a movement event even without a change of home."
+        }
+      ],
+      "judgment": "Two western points and a contact support a touch under the supplied track.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": [
+          "contact",
+          "opposite sides"
+        ],
+        "evidence": "A corrected track shows one uninterrupted crossing from west to east, with the next point on the eastern side.",
+        "judgment": "The corrected segment crosses the county line once. The passenger count remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "island-ward",
+      "question": "Is the detached ward surrounded by a single municipality?",
+      "observations": "The municipal map shows an inland ward of A detached from its main area. Every segment of the land perimeter borders B. The exercise concerns municipal boundaries.",
+      "proposal": "The ward is entirely enclosed by B.",
+      "rival": "Another municipality also touches its perimeter.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:enclave-exclave/enclosing-territory",
+          "observed": "municipal",
+          "criterion": "municipal",
+          "reason": "A ward-level line could split the surround without changing the municipality."
+        },
+        "relation": {
+          "sense": "sense:enclave-exclave/enclosure-test",
+          "observed": [
+            "all B",
+            "detached"
+          ],
+          "criterion": "all B",
+          "reason": "The strict condition requires a single surrounding municipality."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-operating-context/containment",
+          "reason": "Containment and membership can refer to different enclosing units."
+        }
+      ],
+      "judgment": "The ward is detached from A and surrounded by B under this rule.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": [
+          "B and C",
+          "detached"
+        ],
+        "evidence": "A corrected segment borders C at the municipal level.",
+        "judgment": "Detachment from A survives. Enclosure by B alone fails."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-counties",
+      "question": "Can the analyst assign district seven's entire count to North County?",
+      "observations": "A crosswalk covers the requested census vintage. It lists the county containing the district office without describing the whole area.",
+      "proposal": "The record establishes full containment.",
+      "rival": "The office location cannot establish the fit.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:geographic-hierarchy/geographic-system",
+          "observed": "census vintage",
+          "criterion": "census vintage",
+          "reason": "The district changed after the census."
+        },
+        "relation": {
+          "sense": "sense:geographic-hierarchy/nested-extent",
+          "observed": [
+            "office in North"
+          ],
+          "criterion": "whole district in North",
+          "reason": "An administrative point can lie within a county while part of its district lies outside."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:territorial-change/geographic-correspondence",
+          "reason": "Geographic correspondence needs matching areas at the relevant time."
+        }
+      ],
+      "judgment": "The correct year still leaves the district's extent in doubt.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": [
+          "office in North",
+          "whole district in North"
+        ],
+        "evidence": "A boundary overlay confirms the full district lies in North at the census date.",
+        "judgment": "For this count and vintage the assignment is supported. Other districts need the same test."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ward-seat",
+      "question": "Does residence in the museum district define the members who elect the board?",
+      "observations": "The neighborhood association prints a museum district map. Its charter defines an electoral constituency by a separate membership roll. An outline labels the district a visitor zone.",
+      "proposal": "The map establishes the electorate.",
+      "rival": "The governing rule defines membership elsewhere.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:political-representation-constituency-mandate-delegation-election/constituency",
+          "observed": "visitor zone",
+          "criterion": "electoral district",
+          "reason": "The geographic audience of a museum need not coincide with a constituency."
+        },
+        "relation": {
+          "sense": "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/constitutive-norm",
+          "observed": [
+            "visitor guidance"
+          ],
+          "criterion": "charter designation",
+          "reason": "The charter would have to give the boundary this electoral role."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geographic-hierarchy/parent-geography",
+          "reason": "A parent assignment in one system cannot be assumed in another."
+        }
+      ],
+      "judgment": "The district label and the charter do different work.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "electoral district",
+        "evidence": "A map commission relabels the same outline as an electoral district without any charter amendment.",
+        "judgment": "The map now carries the proposed label. The membership rule still supplies no authority for it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

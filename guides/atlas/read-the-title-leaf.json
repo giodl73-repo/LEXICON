@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-title-leaf",
+    "title": "Whose words are these at the front of the book?",
+    "reader": "A cataloger preparing a note for a particular edition.",
+    "method": "Distinguish the role indicated by the words from a name printed near them. Tie the claim to the exact edition and the records needed to establish that role. Allow a different hand in later printings.",
+    "limit": "A name can identify a role in the book while leaving the person's legal identity, motives or endorsement uncertain.",
+    "checks": [
+      {
+        "id": "role",
+        "operation": "same",
+        "observed": "Role established in the source",
+        "criterion": "Role claimed",
+        "senses": [
+          "sense:literary-epigraph/epigraph-voice",
+          "sense:book-dedication/patronage-claim",
+          "sense:literary-pseudonym/pen-name-role",
+          "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Evidence for this edition",
+        "criterion": "Evidence required for attribution",
+        "senses": [
+          "sense:literary-epigraph/epigraph-source",
+          "sense:book-dedication/funding-record",
+          "sense:literary-pseudonym/author-link",
+          "sense:norm-convention-custom-practice-tradition/custom"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "traveler-heading",
+      "question": "Can this edition credit the opening words to the traveler?",
+      "observations": "The chapter begins with a separate statement signed by a traveler. The source comparison calls for a matching edition and a dated notebook. Only the edition is available.",
+      "proposal": "The attribution has supporting evidence outside the novel.",
+      "rival": "Only the internal credit is established.",
+      "inputs": {
+        "role": {
+          "sense": "sense:literary-epigraph/epigraph-voice",
+          "observed": "quoted speaker",
+          "criterion": "quoted speaker",
+          "reason": "The edition presents the traveler in the role of quoted speaker."
+        },
+        "record": {
+          "sense": "sense:literary-epigraph/epigraph-source",
+          "observed": [
+            "edition"
+          ],
+          "criterion": [
+            "edition",
+            "notebook"
+          ],
+          "reason": "The notebook would provide a separate textual witness."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:intertextuality/source-access",
+          "reason": "Access to a source is relevant to attribution but cannot prove a writer used it."
+        }
+      ],
+      "judgment": "The signature supplies a proposed source without a second witness.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "edition",
+          "notebook"
+        ],
+        "evidence": "A dated notebook by the traveler contains the wording before publication.",
+        "judgment": "The notebook supports the credit. The novelist's reason for using the words remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "guild-letter",
+      "question": "Was the harbor guild a funder of this edition?",
+      "observations": "An account names the guild as a contributor. A linked invoice and payment identify the printing. The dedication also addresses the guild.",
+      "proposal": "The guild financed part of this edition.",
+      "rival": "The guild is documented as dedicatee alone.",
+      "inputs": {
+        "role": {
+          "sense": "sense:book-dedication/patronage-claim",
+          "observed": "funder",
+          "criterion": "funder",
+          "reason": "The role under review is material support."
+        },
+        "record": {
+          "sense": "sense:book-dedication/funding-record",
+          "observed": [
+            "invoice",
+            "payment"
+          ],
+          "criterion": [
+            "invoice",
+            "payment"
+          ],
+          "reason": "Both records tie funds to the edition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:art-commission/commissioning-purpose",
+          "reason": "A commission can specify who initiated a work independently of later praise."
+        }
+      ],
+      "judgment": "The account and payment support a contribution to this printing.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "dedicatee",
+        "evidence": "The corrected account key puts the guild in the dedication column. The invoice and payment name the printer's society as payer.",
+        "judgment": "The records still document funding of the edition. They no longer identify the guild as funder."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "shared-north",
+      "question": "Can the catalog record joint use of North for this book?",
+      "observations": "The printing carries the byline North. An archive identifies North as a shared pen name. Its partnership agreement is dated, but the book list is missing.",
+      "proposal": "The partners are linked to this particular book.",
+      "rival": "The archive establishes only joint use of the name.",
+      "inputs": {
+        "role": {
+          "sense": "sense:literary-pseudonym/pen-name-role",
+          "observed": "shared pen name",
+          "criterion": "shared pen name",
+          "reason": "The agreement attributes the public identity to two collaborators."
+        },
+        "record": {
+          "sense": "sense:literary-pseudonym/author-link",
+          "observed": [
+            "agreement"
+          ],
+          "criterion": [
+            "agreement",
+            "book list"
+          ],
+          "reason": "The list must connect this title to the period of joint work."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/alias",
+          "reason": "An alias record can link names while leaving authorship open."
+        }
+      ],
+      "judgment": "The byline and agreement leave a gap at the title level.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "agreement",
+          "book list"
+        ],
+        "evidence": "The agreement's appendix names this edition as a joint work.",
+        "judgment": "The title now has support for joint attribution. The division of labor remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "feast-host",
+      "question": "Can the program name the household as this year's feast host?",
+      "observations": "An old program calls the household an honored guest. The current program is missing. Local custom asks the host to issue a dated invitation, which the archive also lacks.",
+      "proposal": "The household is documented as this year's host.",
+      "rival": "The present host cannot be confirmed from this record.",
+      "inputs": {
+        "role": {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "observed": "guest",
+          "criterion": "host",
+          "reason": "An honored place in this practice differs from organizing the event."
+        },
+        "record": {
+          "sense": "sense:norm-convention-custom-practice-tradition/custom",
+          "observed": [
+            "old program"
+          ],
+          "criterion": [
+            "current program",
+            "invitation"
+          ],
+          "reason": "The local practice gives the invitation evidential weight for a particular year."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:book-dedication/dedicatee",
+          "reason": "A named recipient is easy to confuse with the person making an offering."
+        }
+      ],
+      "judgment": "The old guest label and missing current records both weaken the claim.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "host",
+        "evidence": "A correction to the old program names the household as host that year.",
+        "judgment": "Hosting in the earlier year is now supported. The present year remains undocumented."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

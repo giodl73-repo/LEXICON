@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-cost-unit",
+    "title": "What was counted in the performance promise?",
+    "reader": "A reviewer comparing estimates of the resources a task will consume.",
+    "method": "Identify the objects on the horizontal axis. Then check which work the numerator includes and over what interval it was accumulated. Accept a comparison only on the requested basis.",
+    "limit": "A correct accounting convention can still hide variation. Look for the slowest operation before using a total to promise a deadline.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Reported input or unit",
+        "criterion": "Unit in the promise",
+        "senses": [
+          "sense:encoded-input-length/argument-length",
+          "sense:amortized-operation/amortization-horizon",
+          "sense:memory-locality/fetch-block",
+          "sense:comparative-quantity/unit-rate"
+        ]
+      },
+      {
+        "id": "charges",
+        "operation": "covers",
+        "observed": "Items charged to the run",
+        "criterion": "Items required by the comparison",
+        "senses": [
+          "sense:encoded-input-length/iteration-range",
+          "sense:amortized-operation/resize-charge",
+          "sense:memory-locality/traffic-count",
+          "sense:operational-resource-capacity-demand/consumption"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "capacity-columns",
+      "question": "Does the planner report work against the length of its input?",
+      "observations": "A benchmark takes a binary budget. Its plotted size is the budget value. The counter includes the initial cell and all later capacity cells.",
+      "proposal": "The chart shows cell visits against binary length.",
+      "rival": "The chart uses a different size measure or leaves visits out.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:encoded-input-length/argument-length",
+          "observed": "budget units",
+          "criterion": "binary digits",
+          "reason": "The reader wants the space needed to write the budget."
+        },
+        "charges": {
+          "sense": "sense:encoded-input-length/iteration-range",
+          "observed": [
+            "zero",
+            "positive capacities"
+          ],
+          "criterion": [
+            "zero",
+            "positive capacities"
+          ],
+          "reason": "The loop visits every capacity including zero."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:number-numeral-quantity-magnitude-measurement/number",
+          "reason": "Different numeral lengths can carry the same quantity under other conventions."
+        }
+      ],
+      "judgment": "The counter is complete but the horizontal scale hides growth in the number of digits.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "binary digits",
+        "evidence": "The editor replots the same visits against the number of bits used in each budget.",
+        "judgment": "The plot now shows the requested dependence. A straight line on the old axes offers no such guarantee."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "resize-ledger",
+      "question": "Is the reported cost per append fully charged?",
+      "observations": "A test covers nine appends from an empty list with one free slot. The logger counts new writes. Its settings for copies are unavailable.",
+      "proposal": "The figure includes all item writes over the sequence.",
+      "rival": "The figure leaves some item writes uncharged.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:amortized-operation/amortization-horizon",
+          "observed": "nine calls from empty",
+          "criterion": "nine calls from empty",
+          "reason": "The starting state and endpoint determine which calls may share the cost."
+        },
+        "charges": {
+          "sense": "sense:amortized-operation/resize-charge",
+          "observed": null,
+          "criterion": [
+            "new writes",
+            "copies"
+          ],
+          "reason": "Moving old items to a larger array also writes items."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/consumption",
+          "reason": "Resource consumption includes work the caller never requests explicitly."
+        }
+      ],
+      "judgment": "The denominator fits. Whether the logger paid for the moves remains open.",
+      "revision": {
+        "check": "charges",
+        "field": "observed",
+        "value": [
+          "new writes"
+        ],
+        "evidence": "The logger configuration shows that bulk copies bypass its counter.",
+        "judgment": "The nine recorded writes understate the 24 item writes in this run."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "block-meter",
+      "question": "Can we compare the two traversals by block fills?",
+      "observations": "The simulator reports aligned four-word blocks. It counts both first visits and return visits after eviction. The comparison calls for all fills of those blocks.",
+      "proposal": "The simulator measures the requested traffic.",
+      "rival": "Its unit or exclusions distort the comparison.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:memory-locality/fetch-block",
+          "observed": "four-word block",
+          "criterion": "four-word block",
+          "reason": "A word request and a block fill can represent different amounts of data."
+        },
+        "charges": {
+          "sense": "sense:memory-locality/traffic-count",
+          "observed": [
+            "first fills",
+            "refills"
+          ],
+          "criterion": [
+            "first fills",
+            "refills"
+          ],
+          "reason": "An evicted block must be fetched again if revisited."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:software-module-service-resource/resource",
+          "reason": "The constrained resource here is traffic across the cache boundary."
+        }
+      ],
+      "judgment": "Both the initial fetch and later replacements are charged.",
+      "revision": {
+        "check": "charges",
+        "field": "observed",
+        "value": [
+          "first fills"
+        ],
+        "evidence": "A setting now suppresses repeat loads of previously seen addresses.",
+        "judgment": "The alternating traversal can look as cheap as the sequential one because the log lost refills."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "depot-fuel",
+      "question": "Do two depots use the same accounting for diesel per delivery?",
+      "observations": "Each depot divides its recorded fuel by completed drops. The east depot includes loaded journeys and empty returns. The west report lists loaded journeys alone.",
+      "proposal": "The west figure is comparable to the east figure.",
+      "rival": "The west figure uses a narrower accounting boundary.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:comparative-quantity/unit-rate",
+          "observed": "completed drop",
+          "criterion": "completed drop",
+          "reason": "The unit rate must use the same denominator at both depots."
+        },
+        "charges": {
+          "sense": "sense:operational-resource-capacity-demand/consumption",
+          "observed": [
+            "loaded"
+          ],
+          "criterion": [
+            "loaded",
+            "return"
+          ],
+          "reason": "Both legs consume the fuel included in the east report."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:amortized-operation/amortization-horizon",
+          "reason": "The sequence can include work between paid calls just as a route includes travel between deliveries."
+        }
+      ],
+      "judgment": "The west calculation omits fuel burned coming back.",
+      "revision": {
+        "check": "charges",
+        "field": "observed",
+        "value": [
+          "loaded",
+          "return"
+        ],
+        "evidence": "A revised meter export includes all empty return legs for the same completed drops.",
+        "judgment": "Both figures now charge the same kinds of travel per completed drop. Route length may still explain a difference."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

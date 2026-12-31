@@ -114,9 +114,16 @@ losing canonical entry identity.
 
 The roadmap refines these waves into R0-R8 milestones. It places the
 25-50-entry editorial pilot before interchange freeze, the completed 124-entry
-usability prototype at the top of the 75-125-entry band, and the current
-133-entry domain-expansion prototype before the approximately 250-entry first substantial
-volume, and the Workbench after the editorial contract is proven. The R5P
+usability prototype at the top of the 75-125-entry band, and the 133-entry
+domain-expansion prototype before the first substantial volume.
+[Collection Wave 5](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+reaches the [collection target](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
+of 1,000 entries, 250 embedded recipes and 1,000 synthetic cases. The
+400 applied readings support lookup and practice. These totals measure
+editorial coverage. The [simulated comparison](fixtures/lexicon-destination/README.md)
+shows substantial remaining gaps on unfamiliar questions. Independent
+reader evidence and publication approval remain separate. The Workbench
+follows proof of the editorial contract. The R5P
 Proof Set release bridge sits between the observed R4 prototype gate and R5
 public publication. It is an invited, non-promoted proof round rather than a
 public launch, confidential-source promise, or substitute for either gate.

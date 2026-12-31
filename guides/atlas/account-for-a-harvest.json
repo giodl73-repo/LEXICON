@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "account-for-a-harvest",
+    "title": "Where did the usable harvest go?",
+    "reader": "A grower reconciling a harvest sheet, a store inventory and a buyer's report.",
+    "method": "Follow one lot through weighing, storage and grading. Define what counts as usable at the comparison point. Reconcile transfers and use a common measurement basis before attributing the difference to a loss.",
+    "limit": "A smaller accepted quantity can reflect a new specification or water content. These checks support an account of the difference without assigning fault.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis of the reported quantity",
+        "criterion": "Basis required for comparison",
+        "senses": [
+          "sense:postharvest-loss/physical-shrinkage",
+          "sense:marketable-yield/marketable-yield-rate",
+          "sense:grain-moisture-basis/wet-basis-moisture",
+          "sense:produce-lot-grade/grade-specification"
+        ]
+      },
+      {
+        "id": "ledger",
+        "operation": "covers",
+        "observed": "Reconciled records for this lot",
+        "criterion": "Records needed to support the statement",
+        "senses": [
+          "sense:postharvest-loss/harvest-intake",
+          "sense:marketable-yield/picking-window",
+          "sense:grain-moisture-basis/grain-dry-matter",
+          "sense:produce-lot-grade/lot-tolerance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "packing-house",
+      "question": "Did the store physically lose all 30 crates missing from the fresh order?",
+      "observations": "One hundred full crates enter a store. Seventy still qualify for the fresh order. The closing ledger reports 70 physical crates and no other destinations. The rule compares identical full-crate units with no movements in or out.",
+      "proposal": "The record supports a shortage of 30 physical crates.",
+      "rival": "Some of the shortfall may instead be fruit excluded from the order.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:postharvest-loss/physical-shrinkage",
+          "observed": "physical crates",
+          "criterion": "physical crates",
+          "reason": "A physical shortage requires an inventory count independent of grade."
+        },
+        "ledger": {
+          "sense": "sense:postharvest-loss/harvest-intake",
+          "observed": [
+            "intake",
+            "close",
+            "transfers"
+          ],
+          "criterion": [
+            "intake",
+            "close",
+            "transfers"
+          ],
+          "reason": "These entries define the balance for the lot."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/balance",
+          "reason": "With no transfers, the intake and closing quantities determine the apparent shortage."
+        }
+      ],
+      "judgment": "On its original label the closing count supports a physical difference of 30 crates.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "fresh grade crates",
+        "evidence": "The storekeeper identifies the closing column as fresh-grade stock. Other grades were omitted.",
+        "judgment": "The fresh-order shortfall stands. A physical shortage is unresolved until all grades are counted."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "final-pick",
+      "question": "Can the two plots be ranked by whole-season marketable yield?",
+      "observations": "Both sheets give qualifying kilograms per harvested hectare under one buyer rule. The north plot includes its final pick. The south sheet stops after the first two of three picks.",
+      "proposal": "The reported rates support a seasonal ranking.",
+      "rival": "The missing south pick could change the ranking.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:marketable-yield/marketable-yield-rate",
+          "observed": "accepted per harvested hectare",
+          "criterion": "accepted per harvested hectare",
+          "reason": "Both reported rates use the same land and output basis."
+        },
+        "ledger": {
+          "sense": "sense:marketable-yield/picking-window",
+          "observed": [
+            "north complete",
+            "south partial"
+          ],
+          "criterion": [
+            "north complete",
+            "south complete"
+          ],
+          "reason": "Seasonal output requires all eligible picks on each side."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/unit-rate",
+          "reason": "The common area denominator allows a rate comparison after the totals are complete."
+        }
+      ],
+      "judgment": "The reported rates describe different harvest windows.",
+      "revision": {
+        "check": "ledger",
+        "field": "observed",
+        "value": [
+          "north complete",
+          "south complete"
+        ],
+        "evidence": "The missing south pick is added under the original grade and area rules.",
+        "judgment": "The seasonal rates can now be ranked. Retain the final pick in the calculation record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "dry-tonnes",
+      "question": "Does the store have enough evidence to compare the two dry matter totals?",
+      "observations": "The intake moisture is on a wet basis. A later ticket labels its reading dry basis. Both weights and moisture figures are present. The worksheet expects wet-basis inputs.",
+      "proposal": "The values can be entered directly in the worksheet.",
+      "rival": "The later fraction needs conversion or clarification.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:grain-moisture-basis/wet-basis-moisture",
+          "observed": "dry basis",
+          "criterion": "wet basis",
+          "reason": "The worksheet subtracts a fraction of total wet mass."
+        },
+        "ledger": {
+          "sense": "sense:grain-moisture-basis/grain-dry-matter",
+          "observed": [
+            "weights",
+            "moisture readings"
+          ],
+          "criterion": [
+            "weights",
+            "moisture readings"
+          ],
+          "reason": "The two kinds of observation are necessary to recover dry matter."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:amount-concentration-composition/mass-fraction",
+          "reason": "The fraction depends on what mass appears in its denominator."
+        }
+      ],
+      "judgment": "Entering the later value as written would mix denominators.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "wet basis",
+        "evidence": "The issuing office supplies a converted wet-basis reading for the second ticket.",
+        "judgment": "Both entries now fit the worksheet. Compare the calculated dry matter totals before attributing any loss."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "juice-contract",
+      "question": "Does the inspection support acceptance under the processing contract?",
+      "observations": "A fresh-market inspection lists a total defect count. The processing contract has separate overall and severe limits. The recorded sample lacks a severe count.",
+      "proposal": "The inspection certifies this processing lot.",
+      "rival": "Both the grade and the category evidence need review.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:produce-lot-grade/grade-specification",
+          "observed": "fresh market",
+          "criterion": "processing",
+          "reason": "The claim concerns a different intended use from the inspected grade."
+        },
+        "ledger": {
+          "sense": "sense:produce-lot-grade/lot-tolerance",
+          "observed": [
+            "overall"
+          ],
+          "criterion": [
+            "overall",
+            "severe"
+          ],
+          "reason": "The contract requires an independent check of severe defects."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/criterion",
+          "reason": "Acceptance is governed by the applicable decision criterion."
+        }
+      ],
+      "judgment": "The fresh-market result and incomplete category counts cannot establish contract compliance.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "processing",
+        "evidence": "The inspector locates the matching processing worksheet for the same sample. Its severe field is still blank.",
+        "judgment": "The standard now matches. Acceptance still waits on a severe-defect count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

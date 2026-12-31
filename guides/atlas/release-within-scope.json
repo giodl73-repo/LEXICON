@@ -1,0 +1,325 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "release-within-scope",
+    "title": "Does this proposed disclosure fit the recorded release terms?",
+    "reader": "An information steward reviewing a fictional archive or newsroom release.",
+    "method": "Identify the permitted purpose, users and material. Verify the required authority or review under that local policy. Look for content or access conditions expressly outside its scope. If the record is incomplete, keep the release decision open.",
+    "limit": "The exercise checks selected conditions of fictional policies. Its result cannot establish legal compliance, guarantee confidentiality or authorize a real disclosure.",
+    "checks": [
+      {
+        "id": "authority",
+        "operation": "covers",
+        "observed": "Conditions supported by the record",
+        "criterion": "Conditions required by policy",
+        "senses": [
+          "sense:data-minimization/collection-purpose",
+          "sense:statistical-disclosure-control/disclosure-assessment",
+          "sense:data-access-tier/approved-purpose",
+          "sense:source-confidentiality/editorial-authorization",
+          "sense:authentication-threat-attack-defense-security-control/authentication"
+        ]
+      },
+      {
+        "id": "limits",
+        "operation": "disjoint",
+        "observed": "Features of the proposed release",
+        "criterion": "Features barred by the recorded terms",
+        "senses": [
+          "sense:data-minimization/data-granularity",
+          "sense:statistical-disclosure-control/release-context",
+          "sense:data-access-tier/access-environment",
+          "sense:source-confidentiality/attribution-wording",
+          "sense:privacy-confidentiality-secrecy-anonymity-disclosure/disclosure"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "age-band",
+      "question": "Does the planning extract meet the museum's minimum-data rule?",
+      "observations": "The museum asks only for age bands and totals, with a recorded planning purpose. The proposed extract includes both and retains exact dates of birth, which this policy excludes.",
+      "proposal": "The extract fits the planning rule.",
+      "rival": "The file includes detail beyond the permitted need.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:data-minimization/collection-purpose",
+          "observed": [
+            "planning purpose",
+            "age bands",
+            "totals"
+          ],
+          "criterion": [
+            "planning purpose",
+            "age bands",
+            "totals"
+          ],
+          "reason": "The stated use and required data are documented."
+        },
+        "limits": {
+          "sense": "sense:data-minimization/data-granularity",
+          "observed": [
+            "exact birth dates"
+          ],
+          "criterion": [
+            "exact birth dates",
+            "names"
+          ],
+          "reason": "The policy excludes finer detail than the plan needs."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/variable-documentation",
+          "reason": "The field descriptions distinguish dates from grouped ages."
+        }
+      ],
+      "judgment": "Remove the excluded detail before marking the planning check complete.",
+      "revision": {
+        "check": "limits",
+        "field": "observed",
+        "value": [
+          "bands and totals"
+        ],
+        "evidence": "The review copy now contains only the approved bands and aggregate totals.",
+        "judgment": "The content check passes. The separate disclosure review still applies."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "region-review",
+      "question": "Does the release packet match the reviewed regional output?",
+      "observations": "Local policy requires version-specific review and a utility note and excludes unreviewed attachments. The packet contains the approved regional table and its utility note without attachments.",
+      "proposal": "The packet matches the recorded clearance.",
+      "rival": "An unreviewed appendix might exceed it.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:statistical-disclosure-control/disclosure-assessment",
+          "observed": [
+            "version review",
+            "utility note"
+          ],
+          "criterion": [
+            "version review",
+            "utility note"
+          ],
+          "reason": "The packet documents review of this version."
+        },
+        "limits": {
+          "sense": "sense:statistical-disclosure-control/release-context",
+          "observed": [],
+          "criterion": [
+            "unreviewed appendix"
+          ],
+          "reason": "The full packet determines the release context."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:assurance-assessment-audit-certification/assessment",
+          "reason": "The board assessed an identified output with a stated purpose."
+        }
+      ],
+      "judgment": "The packet meets these specific conditions.",
+      "revision": {
+        "check": "limits",
+        "field": "observed",
+        "value": [
+          "unreviewed appendix"
+        ],
+        "evidence": "The final packet adds a neighborhood appendix that was outside the recorded assessment.",
+        "judgment": "Return the changed packet for review. The original table's assessment remains in its own file."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "restricted-room",
+      "question": "Does the proposed work session fit the controlled access route?",
+      "observations": "The local agreement requires an approved researcher and project and excludes use outside the designated room. The venue is the room. The project approval field was omitted from the scanned record.",
+      "proposal": "The session fits this route.",
+      "rival": "The project approval may be missing.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:data-access-tier/approved-purpose",
+          "observed": null,
+          "criterion": [
+            "researcher approved",
+            "project approved"
+          ],
+          "reason": "Both person and purpose must be supported by the agreement."
+        },
+        "limits": {
+          "sense": "sense:data-access-tier/access-environment",
+          "observed": [
+            "designated room"
+          ],
+          "criterion": [
+            "outside room"
+          ],
+          "reason": "The proposed venue matches the stated environment."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:access-permission-authorization-entitlement/authorization-decision",
+          "reason": "Eligibility alone is separate from approval for a project."
+        }
+      ],
+      "judgment": "Keep access pending until the decision record is complete.",
+      "revision": {
+        "check": "authority",
+        "field": "observed",
+        "value": [
+          "researcher approved",
+          "project approved"
+        ],
+        "evidence": "The custodian confirms authorization of both the researcher and the specific project.",
+        "judgment": "The proposed session meets the stated terms. Any export still requires its own review."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "staff-description",
+      "question": "Does the draft fit the newsroom's agreed attribution rule?",
+      "observations": "The source permits a generic staff description. The exercise requires agreement and editorial approval, and bars a precise job title. The draft includes the title and the editor has not approved it.",
+      "proposal": "The attribution is ready under this rule.",
+      "rival": "The wording and approval both need attention.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:source-confidentiality/editorial-authorization",
+          "observed": [
+            "source agreement"
+          ],
+          "criterion": [
+            "source agreement",
+            "editor approval"
+          ],
+          "reason": "The editor's decision is a separate condition."
+        },
+        "limits": {
+          "sense": "sense:source-confidentiality/attribution-wording",
+          "observed": [
+            "precise title"
+          ],
+          "criterion": [
+            "precise title",
+            "name"
+          ],
+          "reason": "The agreed description is less specific."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:privacy-confidentiality-secrecy-anonymity-disclosure/confidentiality",
+          "reason": "The promise limits what the newsroom can reveal."
+        }
+      ],
+      "judgment": "Withhold this attribution on both grounds.",
+      "revision": {
+        "check": "limits",
+        "field": "observed",
+        "value": [
+          "generic staff description"
+        ],
+        "evidence": "The draft now uses the exact description the source agreed to.",
+        "judgment": "The wording now fits. Editorial approval is still outstanding."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "registered-visitor",
+      "question": "Does the visitor's verification cover the proposed disclosure?",
+      "observations": "A visitor has confirmed identity and approval to see a summary. The exercise requires both records and bars disclosure of individual records. The packet contains only the summary.",
+      "proposal": "The visitor may see this packet under the recorded terms.",
+      "rival": "The packet may exceed the disclosure scope.",
+      "inputs": {
+        "authority": {
+          "sense": "sense:authentication-threat-attack-defense-security-control/authentication",
+          "observed": [
+            "identity verified",
+            "summary approval"
+          ],
+          "criterion": [
+            "identity verified",
+            "summary approval"
+          ],
+          "reason": "The confirmed identity must match the person receiving approval."
+        },
+        "limits": {
+          "sense": "sense:privacy-confidentiality-secrecy-anonymity-disclosure/disclosure",
+          "observed": [
+            "summary"
+          ],
+          "criterion": [
+            "individual records"
+          ],
+          "reason": "The actual contents determine what is being disclosed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:data-access-tier/user-eligibility",
+          "reason": "Access is granted to an identified visitor for this route."
+        }
+      ],
+      "judgment": "The visitor and packet match the exercise rule.",
+      "revision": {
+        "check": "limits",
+        "field": "observed",
+        "value": [
+          "summary",
+          "individual records"
+        ],
+        "evidence": "A final check finds an additional sheet of individual records in the packet.",
+        "judgment": "Remove the extra sheet and review the packet again. Identity verification remains valid for the visitor."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

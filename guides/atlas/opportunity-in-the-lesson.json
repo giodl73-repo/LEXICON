@@ -1,0 +1,299 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "opportunity-in-the-lesson",
+    "title": "What opportunity to learn did this lesson actually provide?",
+    "reader": "A teacher comparing a lesson plan with observation notes.",
+    "method": "Name the target activity from the learner's point of view. Match the activity actually offered to that target. Check the conditions that make it possible to participate and distinguish an available opportunity from performance.",
+    "limit": "An observation of one lesson cannot establish what the learner knows, why someone participated or what happens in other lessons.",
+    "checks": [
+      {
+        "id": "activity",
+        "operation": "same",
+        "observed": "Activity evidenced",
+        "criterion": "Intended learner action",
+        "senses": [
+          "sense:curriculum-alignment/assessment-demand",
+          "sense:instructional-time/task-allocation",
+          "sense:opportunity-to-learn/practice-opportunity",
+          "sense:classroom-participation/observed-contribution",
+          "sense:learning-memory-attention-reasoning-skill/skill"
+        ]
+      },
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Conditions documented",
+        "criterion": "Conditions required for this opportunity",
+        "senses": [
+          "sense:curriculum-alignment/content-match",
+          "sense:instructional-time/instructional-interruption",
+          "sense:opportunity-to-learn/available-resources",
+          "sense:classroom-participation/peer-uptake",
+          "sense:function-impairment-activity-limitation-disability-participation/participation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "route-defense",
+      "question": "Does the final task sample the route choice students practiced?",
+      "observations": "Learners compared routes using cost and duration. The course requires a justified choice using both. The printed task asks learners to copy each route's cost and duration.",
+      "proposal": "The task elicits the intended reasoning.",
+      "rival": "The task elicits transcription.",
+      "inputs": {
+        "activity": {
+          "sense": "sense:curriculum-alignment/assessment-demand",
+          "observed": "copy values",
+          "criterion": "justify choice",
+          "reason": "The required response determines the work sampled."
+        },
+        "conditions": {
+          "sense": "sense:curriculum-alignment/content-match",
+          "observed": [
+            "cost",
+            "duration"
+          ],
+          "criterion": [
+            "cost",
+            "duration"
+          ],
+          "reason": "Both criteria appear even in a copying task."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/requirement",
+          "reason": "The course states the capability the task is meant to elicit."
+        }
+      ],
+      "judgment": "Topic coverage is present. A copied table cannot demonstrate the intended choice.",
+      "revision": {
+        "check": "activity",
+        "field": "observed",
+        "value": "justify choice",
+        "evidence": "The final task page asks for a defended choice using the completed table.",
+        "judgment": "The full task samples the intended action and criteria. Inspect the scoring rule separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "twenty-minutes",
+      "question": "Did both halves of the scheduled drawing exercise take place?",
+      "observations": "A ten minute sketch and a ten minute revision were planned. The observation sheet records both as drawing, with an uninterrupted interval for each.",
+      "proposal": "Both drawing intervals were available.",
+      "rival": "The revision interval may have been lost.",
+      "inputs": {
+        "activity": {
+          "sense": "sense:instructional-time/task-allocation",
+          "observed": "drawing",
+          "criterion": "drawing",
+          "reason": "The intended activity spans sketch and revision."
+        },
+        "conditions": {
+          "sense": "sense:instructional-time/instructional-interruption",
+          "observed": [
+            "sketch interval",
+            "revision interval"
+          ],
+          "criterion": [
+            "sketch interval",
+            "revision interval"
+          ],
+          "reason": "The observer must be able to account for both blocks."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/observation",
+          "reason": "The log records actual events during the lesson."
+        }
+      ],
+      "judgment": "Report both blocks as available. Individual engagement was outside the observation.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "sketch interval"
+        ],
+        "evidence": "The observer corrects the second block to an announcement that occupied the entire revision interval.",
+        "judgment": "Report only the sketch interval as delivered. The timetable overstates the opportunity."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "relief-map",
+      "question": "Could the west station practice tracing a ridge?",
+      "observations": "Tracing requires a usable relief map and an open practice slot. The log shows the ridge task and a slot. The material delivery record is missing.",
+      "proposal": "The station had the required opportunity.",
+      "rival": "The map may have been unavailable there.",
+      "inputs": {
+        "activity": {
+          "sense": "sense:opportunity-to-learn/practice-opportunity",
+          "observed": "ridge tracing",
+          "criterion": "ridge tracing",
+          "reason": "The activity was scheduled specifically for this station."
+        },
+        "conditions": {
+          "sense": "sense:opportunity-to-learn/available-resources",
+          "observed": null,
+          "criterion": [
+            "usable map",
+            "practice slot"
+          ],
+          "reason": "The station record must establish resources alongside time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:function-impairment-activity-limitation-disability-participation/participation",
+          "reason": "Joining a group task depends on conditions at the station."
+        }
+      ],
+      "judgment": "Access remains uncertain even with the right activity scheduled.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "usable map",
+          "practice slot"
+        ],
+        "evidence": "A station checklist confirms the working map was present throughout the slot.",
+        "judgment": "The opportunity is documented. Observe actual contributions before judging participation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "question-slip",
+      "question": "Can the teacher credit Jo with a question used by a peer?",
+      "observations": "The rubric accepts written questions with an author mark and a peer response. Jo's signed slip asks a question and the observer logs a reply.",
+      "proposal": "Jo made a qualifying contribution.",
+      "rival": "The slip might only record an invitation to respond.",
+      "inputs": {
+        "activity": {
+          "sense": "sense:classroom-participation/observed-contribution",
+          "observed": "ask a question",
+          "criterion": "ask a question",
+          "reason": "The slip contains an actual question from Jo."
+        },
+        "conditions": {
+          "sense": "sense:classroom-participation/peer-uptake",
+          "observed": [
+            "author mark",
+            "peer response"
+          ],
+          "criterion": [
+            "author mark",
+            "peer response"
+          ],
+          "reason": "The reply connects the question to group work."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:function-impairment-activity-limitation-disability-participation/participation",
+          "reason": "The class recognizes a written route to participation."
+        }
+      ],
+      "judgment": "Credit Jo with a written question taken up by another learner.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "author mark"
+        ],
+        "evidence": "A corrected log shows the reply addressed another slip.",
+        "judgment": "Keep the written question in the record. The peer-response condition remains unmet."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "planning-table",
+      "question": "Could Lee join the route-planning task and exercise the intended skill?",
+      "observations": "The plan calls for each learner to propose a route using a map and a turn to explain it. Lee has both resources but is assigned only to sort pencils.",
+      "proposal": "Lee has an opportunity to practice route planning.",
+      "rival": "A supporting role may omit the target skill.",
+      "inputs": {
+        "activity": {
+          "sense": "sense:learning-memory-attention-reasoning-skill/skill",
+          "observed": "sort pencils",
+          "criterion": "plan a route",
+          "reason": "The skill concerns constructing a route."
+        },
+        "conditions": {
+          "sense": "sense:function-impairment-activity-limitation-disability-participation/participation",
+          "observed": [
+            "map",
+            "explanation turn"
+          ],
+          "criterion": [
+            "map",
+            "explanation turn"
+          ],
+          "reason": "The material and the turn enable participation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:opportunity-to-learn/practice-opportunity",
+          "reason": "Participation in a group can include tasks unrelated to the learning target."
+        }
+      ],
+      "judgment": "Lee can contribute to the group without practicing route planning in this role.",
+      "revision": {
+        "check": "activity",
+        "field": "observed",
+        "value": "plan a route",
+        "evidence": "The rotation sheet assigns Lee to design the second route using that same map and turn.",
+        "judgment": "The assigned opportunity now includes the skill. The quality of Lee's route remains to be seen."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

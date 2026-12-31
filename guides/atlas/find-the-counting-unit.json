@@ -1,0 +1,266 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "find-the-counting-unit",
+    "title": "Are there enough examples of the kind the lesson promises?",
+    "reader": "An editor checking a collection of examples for a teaching activity.",
+    "method": "Find the unit that counts as one in the exercise. Check the count against the promised minimum in that unit. Repeated labels, related parts and other descriptions of the same thing can make a list look longer than it is.",
+    "limit": "The minimum belongs to the exercise. Meeting it does not establish representative coverage or the quality of the examples.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Unit in the recorded total",
+        "criterion": "Unit promised in the exercise",
+        "senses": [
+          "sense:mandarin-classifiers/individuation-basis",
+          "sense:japanese-counters/counter-identity",
+          "sense:material-culture-categories/reported-use",
+          "sense:information-data-signal-noise/record",
+          "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective"
+        ]
+      },
+      {
+        "id": "minimum",
+        "operation": "at-least",
+        "observed": "Count in that unit of record",
+        "criterion": "Minimum required in the promised unit",
+        "unit": "examples",
+        "senses": [
+          "sense:mandarin-classifiers/classifier-numeral",
+          "sense:japanese-counters/counter-pronunciation",
+          "sense:material-culture-categories/object-use-link",
+          "sense:type-token-instantiation-realization-embodiment/token-instantiation",
+          "sense:coordinated-work/task"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-boxes-of-pens",
+      "question": "Does the note establish at least five individual pens for the exercise?",
+      "observations": "A lesson requires five pens to hand out. A Mandarin packing note lists six boxes intended for pens. No count of individual pens is on file.",
+      "proposal": "The note directly counts enough individual pens.",
+      "rival": "The note supplies a different unit of count.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:mandarin-classifiers/individuation-basis",
+          "observed": "boxes",
+          "criterion": "pens",
+          "reason": "The expression counts boxes and provides no item inventory."
+        },
+        "minimum": {
+          "sense": "sense:mandarin-classifiers/classifier-numeral",
+          "observed": 6,
+          "criterion": 5,
+          "reason": "The numeral exceeds five when read in the unit on the note."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:number-numeral-quantity-magnitude-measurement/quantity",
+          "reason": "A quantity depends on what is counted as well as the numeral."
+        }
+      ],
+      "judgment": "Six is large enough as a number. A box count does not directly document the number of pens.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "pens",
+        "evidence": "An editor checks the original and corrects the translation. The numeral refers directly to pens. The boxes occur in the next line.",
+        "judgment": "The corrected note documents six pens and meets the stated minimum."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "three-pencils",
+      "question": "Does the recording give three spoken forms of one counter?",
+      "observations": "An annotated lesson groups three pencil counts under one counter and marks three distinct pronunciations. Its exercise calls for at least three.",
+      "proposal": "The recording meets the pronunciation target.",
+      "rival": "The recording falls short of the required variety.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:japanese-counters/counter-identity",
+          "observed": "spoken forms of one counter",
+          "criterion": "spoken forms of one counter",
+          "reason": "The exercise varies number while keeping the counter fixed."
+        },
+        "minimum": {
+          "sense": "sense:japanese-counters/counter-pronunciation",
+          "observed": 3,
+          "criterion": 3,
+          "reason": "The log identifies three distinct forms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:allomorphy/sound-conditioned-alternant",
+          "reason": "A sound-conditioned alternant can preserve morpheme identity."
+        }
+      ],
+      "judgment": "The lesson supplies the three examples without introducing three counting categories.",
+      "revision": {
+        "check": "minimum",
+        "field": "observed",
+        "value": 2,
+        "evidence": "A review of the audio finds that the last clip repeats the first despite its label. Only two forms are audible.",
+        "judgment": "The recording falls one form short even though it still contains three clips."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "grain-baskets",
+      "question": "Can the curator meet the display requirement for documented examples of grain measures?",
+      "observations": "A display calls for three objects with individually linked accounts of use as grain measures. The file links two maker accounts to two separate baskets. The third basket resembles them.",
+      "proposal": "The display has enough documented examples.",
+      "rival": "The file documents fewer uses than the display requires.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:material-culture-categories/reported-use",
+          "observed": "objects with accounts",
+          "criterion": "objects with accounts",
+          "reason": "Each candidate needs an account of this use."
+        },
+        "minimum": {
+          "sense": "sense:material-culture-categories/object-use-link",
+          "observed": 2,
+          "criterion": 3,
+          "reason": "Two separate object links are on record."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/artifact",
+          "reason": "An artifact can be studied as a made thing even if its use remains uncertain."
+        }
+      ],
+      "judgment": "The third basket is a candidate by form alone.",
+      "revision": {
+        "check": "minimum",
+        "field": "criterion",
+        "value": 2,
+        "evidence": "The curator reduces the requested number of individually documented examples to two, leaving the accounts unchanged.",
+        "judgment": "Two baskets now meet the brief. The use of the third remains an open question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tokens-in-the-file",
+      "question": "Does the archive contain four separate impressions of the motif?",
+      "observations": "A worksheet calls for four distinct impressions. Four records each point to a different impression. All are examples of one general motif.",
+      "proposal": "Four distinct impressions are documented.",
+      "rival": "Several records describe the same impression.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:information-data-signal-noise/record",
+          "observed": "distinct impressions",
+          "criterion": "distinct impressions",
+          "reason": "The record links let the editor identify physical occurrences."
+        },
+        "minimum": {
+          "sense": "sense:type-token-instantiation-realization-embodiment/token-instantiation",
+          "observed": 4,
+          "criterion": 4,
+          "reason": "The four record targets are initially distinct."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:material-culture-categories/object-category",
+          "reason": "The shared category can hold many examples without telling us how many survive."
+        }
+      ],
+      "judgment": "The four targets meet the requirement for four tokens.",
+      "revision": {
+        "check": "minimum",
+        "field": "observed",
+        "value": 3,
+        "evidence": "Two accession records are shown to be separate descriptions of the same impression. Three distinct targets remain.",
+        "judgment": "The record count is unchanged. The collection now falls short by one impression."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "activities-or-aims",
+      "question": "Does the course outline provide at least two distinct learning objectives?",
+      "observations": "The workshop lists three separate tasks. The lesson designer wants at least two different learning objectives. Every task is labeled with the same objective.",
+      "proposal": "The total establishes enough distinct aims.",
+      "rival": "The tally describes activities and cannot establish the requested range of aims.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:education-instruction-curriculum-learning-objective-educational-assessment/learning-objective",
+          "observed": "tasks",
+          "criterion": "objectives",
+          "reason": "A task is an activity. A learning objective describes what the learner should achieve."
+        },
+        "minimum": {
+          "sense": "sense:coordinated-work/task",
+          "observed": 3,
+          "criterion": 2,
+          "reason": "Three separate tasks are recorded."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:japanese-counters/counter-identity",
+          "reason": "Several different instances can share an underlying identity."
+        }
+      ],
+      "judgment": "The outline counts enough tasks but explicitly repeats one aim.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "objectives",
+        "evidence": "A replacement outline keeps the total of three and now counts separate objectives, each with a short description of what the learner will demonstrate.",
+        "judgment": "The three distinct aims exceed the stated minimum. The activities still need to serve them."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

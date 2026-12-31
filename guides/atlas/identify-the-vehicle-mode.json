@@ -1,0 +1,252 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-vehicle-mode",
+    "title": "Does this reading describe the vehicle under the advertised conditions?",
+    "reader": "A fleet analyst comparing a driving observation with a technical claim.",
+    "method": "Match the operating mode first. Trace the sound, motion or electricity to its source and check the measurements that distinguish it from the closest competing explanation.",
+    "limit": "A result for one vehicle, speed and operating state has a limited range. A vehicle label uses defined tests that may differ from an individual journey.",
+    "checks": [
+      {
+        "id": "mode",
+        "operation": "same",
+        "observed": "Operating state in the record",
+        "criterion": "State named by the explanation",
+        "senses": [
+          "sense:electric-vehicle-sound/low-speed-state",
+          "sense:regenerative-braking/generator-mode",
+          "sense:vehicle-energy-intensity/driving-cycle",
+          "sense:seasonal-generating-capacity/availability-window"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Source and measurement evidence",
+        "criterion": "Checks needed for this attribution",
+        "senses": [
+          "sense:electric-vehicle-sound/sound-attribution",
+          "sense:regenerative-braking/recovered-energy",
+          "sense:vehicle-energy-intensity/charge-boundary",
+          "sense:energy-service/delivered-energy"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "depot-tone",
+      "question": "Can this reversing tone be attributed to the exterior alert?",
+      "observations": "The van reverses at the documented low speed. A microphone records the expected pattern. The synchronized emitter log is unavailable.",
+      "proposal": "The recording contains the designed alert.",
+      "rival": "The suspected tone came from another source.",
+      "inputs": {
+        "mode": {
+          "sense": "sense:electric-vehicle-sound/low-speed-state",
+          "observed": "low-speed reverse",
+          "criterion": "low-speed reverse",
+          "reason": "The example specification enables this alert during slow reversing."
+        },
+        "evidence": {
+          "sense": "sense:electric-vehicle-sound/sound-attribution",
+          "observed": null,
+          "criterion": [
+            "pattern match",
+            "emitter active"
+          ],
+          "reason": "An acoustic resemblance alone does not identify the active source."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/sound-source",
+          "reason": "The source of a sound must be distinguished from its propagation to the observer."
+        }
+      ],
+      "judgment": "The operating mode fits. The attribution remains open.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "pattern match",
+          "emitter active"
+        ],
+        "evidence": "A synchronized emitter recording reproduces the distinctive pattern at the same instant.",
+        "judgment": "The trace supports an alert contribution. Other sounds may coexist."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "brake-meter",
+      "question": "Did this test return energy to the battery?",
+      "observations": "The test report identifies generator operation. A time-aligned battery meter records positive net inflow during the run. Both meters use a common sign convention.",
+      "proposal": "The test demonstrates recovery into storage.",
+      "rival": "The generator operated without net battery recovery.",
+      "inputs": {
+        "mode": {
+          "sense": "sense:regenerative-braking/generator-mode",
+          "observed": "generator",
+          "criterion": "generator",
+          "reason": "The drive must be supplying electrical output during this interval."
+        },
+        "evidence": {
+          "sense": "sense:regenerative-braking/recovered-energy",
+          "observed": [
+            "battery inflow",
+            "aligned interval"
+          ],
+          "criterion": [
+            "battery inflow",
+            "aligned interval"
+          ],
+          "reason": "The claim concerns the battery boundary and the same deceleration window."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:storage-round-trip-efficiency/charge-energy",
+          "reason": "Charge energy enters the storage device, downstream of other electrical loads."
+        }
+      ],
+      "judgment": "The drive state and pack measurement support actual recovery.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "aligned interval",
+          "zero net flow"
+        ],
+        "evidence": "The corrected battery channel shows that other loads absorbed all generator output in that interval.",
+        "judgment": "The generator did work, but no net energy reached storage in this record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "route-comparison",
+      "question": "Can the fleet compare the depot’s wall figure with this run?",
+      "observations": "Both reports cover the same standard route and distance. The depot measures electricity to restore the starting charge. The run report uses battery discharge.",
+      "proposal": "Both numbers use the same recharge convention.",
+      "rival": "The run uses a different energy boundary.",
+      "inputs": {
+        "mode": {
+          "sense": "sense:vehicle-energy-intensity/driving-cycle",
+          "observed": "standard route",
+          "criterion": "standard route",
+          "reason": "Conditions and distance must be aligned before comparing rates."
+        },
+        "evidence": {
+          "sense": "sense:vehicle-energy-intensity/charge-boundary",
+          "observed": [
+            "trip distance",
+            "pack discharge"
+          ],
+          "criterion": [
+            "trip distance",
+            "wall recharge",
+            "restored charge"
+          ],
+          "reason": "Wall measurements must include the charge needed to return to the initial state."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:energy-service/energy-intensity",
+          "reason": "An energy intensity is meaningful only for a stated service and boundary."
+        }
+      ],
+      "judgment": "The route matches while the energy figures refer to different parts of the vehicle system.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "trip distance",
+          "wall recharge",
+          "restored charge"
+        ],
+        "evidence": "The operator supplies a recharge-meter log restoring the same initial state for the run.",
+        "judgment": "The two reports now address the same consumption measure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "plant-meter",
+      "question": "Can the utility credit the stated output as energy delivered during the winter test?",
+      "observations": "The plant runs during the specified winter window. The log provides generator output and a grid meter reading after on-site loads. The report uses the grid reading.",
+      "proposal": "The record supports the delivered energy claim.",
+      "rival": "The report counts production before internal use.",
+      "inputs": {
+        "mode": {
+          "sense": "sense:seasonal-generating-capacity/availability-window",
+          "observed": "winter test",
+          "criterion": "winter test",
+          "reason": "The availability window must match the period of the utility claim."
+        },
+        "evidence": {
+          "sense": "sense:energy-service/delivered-energy",
+          "observed": [
+            "grid meter",
+            "site use excluded"
+          ],
+          "criterion": [
+            "grid meter",
+            "site use excluded"
+          ],
+          "reason": "Delivered energy is measured after the plant’s own use at this boundary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:vehicle-energy-intensity/charge-boundary",
+          "reason": "As in a vehicle recharge, moving a meter can change which losses are included."
+        }
+      ],
+      "judgment": "The stated interval and meter support the delivery figure.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "generator meter"
+        ],
+        "evidence": "A corrected footnote reveals that the quoted value comes from generator terminals alone.",
+        "judgment": "That value precedes site consumption. Use the grid reading to support a delivered total."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

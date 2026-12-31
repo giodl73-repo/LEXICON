@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-a-field-water-budget",
+    "title": "Does this water allowance cover the stated use?",
+    "reader": "An irrigation analyst evaluating an existing seasonal account.",
+    "method": "Locate the water at the relevant boundary, identify the time and area, and convert volumes to equivalent depths over that area. Compare the recorded amount with the allowance and check whether the two depths describe the same quantity.",
+    "limit": "These comparisons audit a stated budget. They do not establish crop requirements, prescribe irrigation or show how a change affects other water users.",
+    "checks": [
+      {
+        "id": "quantity",
+        "operation": "same",
+        "observed": "Kind of water depth reported",
+        "criterion": "Kind of depth in the allowance",
+        "senses": [
+          "sense:irrigation-efficiency/field-delivery",
+          "sense:available-soil-water/effective-rooting-depth",
+          "sense:crop-evapotranspiration/reference-evapotranspiration",
+          "sense:crop-water-productivity/water-denominator"
+        ]
+      },
+      {
+        "id": "depth",
+        "operation": "at-most",
+        "observed": "Depth charged to this account",
+        "criterion": "Maximum in the account",
+        "unit": "millimeters",
+        "senses": [
+          "sense:irrigation-efficiency/conveyance-efficiency",
+          "sense:available-soil-water/root-zone-depletion",
+          "sense:crop-evapotranspiration/crop-coefficient",
+          "sense:crop-water-productivity/productive-interval"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "canal-limit",
+      "question": "Does the field delivery fit the monthly ledger allowance?",
+      "observations": "A ledger charges 85 millimeters over one parcel against a 90 millimeter field allowance. The meter column is labeled diversion. The accountant needs evidence at the field boundary.",
+      "proposal": "The ledger establishes compliance with the field delivery allowance.",
+      "rival": "The column could describe upstream diversion.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:irrigation-efficiency/field-delivery",
+          "observed": "diversion",
+          "criterion": "field delivery",
+          "reason": "The allowance is expressed at the field gate."
+        },
+        "depth": {
+          "sense": "sense:irrigation-efficiency/conveyance-efficiency",
+          "observed": 85,
+          "criterion": 90,
+          "reason": "The depth comparison has meaning only at the required boundary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "The boundary determines which flow enters the monthly account."
+        }
+      ],
+      "judgment": "The number lies within the allowance but carries the wrong boundary label.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "field delivery",
+        "evidence": "The instrument register identifies the meter at the field gate and corrects the label.",
+        "judgment": "The recorded delivery is five millimeters within the allowance for that parcel and month."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lower-layer",
+      "question": "Is root-zone depletion within the trial's 40 millimeter reporting band?",
+      "observations": "The trial uses a declared 40 millimeter band to classify observations. The root-zone record shows a 46 millimeter deficit across the included layers.",
+      "proposal": "The observation belongs inside the band.",
+      "rival": "The recorded deficit exceeds the trial boundary.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:available-soil-water/effective-rooting-depth",
+          "observed": "root zone",
+          "criterion": "root zone",
+          "reason": "The reporting rule is confined to rooted layers."
+        },
+        "depth": {
+          "sense": "sense:available-soil-water/root-zone-depletion",
+          "observed": 46,
+          "criterion": 40,
+          "reason": "Current deficit is compared with the declared band."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/stock",
+          "reason": "A deficit is relative to the reference stock at field capacity."
+        }
+      ],
+      "judgment": "The record is six millimeters beyond the band.",
+      "revision": {
+        "check": "depth",
+        "field": "observed",
+        "value": 38,
+        "evidence": "A corrected layer thickness changes the integrated deficit to 38 millimeters without changing which layers are rooted.",
+        "judgment": "Classify this observation inside the study band. The band is a reporting convention for this trial."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "weekly-depth",
+      "question": "Is the standard crop estimate within the demonstration plot budget?",
+      "observations": "The worksheet gives 28 millimeters of standard crop evapotranspiration this week. The plot budget permits 30 on that same basis. The workbook cites a stage coefficient.",
+      "proposal": "The model estimate falls within the crop budget.",
+      "rival": "An incorrect coefficient might put the estimate above budget.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:crop-evapotranspiration/reference-evapotranspiration",
+          "observed": "standard crop",
+          "criterion": "standard crop",
+          "reason": "The plot budget uses a crop-adjusted reference depth."
+        },
+        "depth": {
+          "sense": "sense:crop-evapotranspiration/crop-coefficient",
+          "observed": 28,
+          "criterion": 30,
+          "reason": "The chosen stage coefficient determines the weekly crop depth."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/model",
+          "reason": "The comparison concerns a modeled surface under defined conditions."
+        }
+      ],
+      "judgment": "The workbook gives two millimeters of remaining margin for the modeled crop.",
+      "revision": {
+        "check": "depth",
+        "field": "observed",
+        "value": 32,
+        "evidence": "The author corrects the stage coefficient and the same weather series now gives 32 millimeters.",
+        "judgment": "The revised estimate is two millimeters above the budget. Actual field loss remains a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "plot-bonus",
+      "question": "Does the productivity report qualify under the trial's consumption cap?",
+      "observations": "The incentive trial requires a stated seasonal consumption depth of at most 100 millimeters on the credited area. A plot's output ledger reports 105 millimeters of delivered irrigation.",
+      "proposal": "The plotted water figure satisfies the consumption condition.",
+      "rival": "The report may be charging the wrong water stream.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:crop-water-productivity/water-denominator",
+          "observed": "delivery",
+          "criterion": "consumption",
+          "reason": "A delivered volume and a consumed volume can differ."
+        },
+        "depth": {
+          "sense": "sense:crop-water-productivity/productive-interval",
+          "observed": 105,
+          "criterion": 100,
+          "reason": "The cap applies over the same production season."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/consumption",
+          "reason": "The report must establish use within the selected consumption boundary."
+        }
+      ],
+      "judgment": "The figure is above the cap and describes a different quantity. Consumption itself is unknown.",
+      "revision": {
+        "check": "depth",
+        "field": "observed",
+        "value": 98,
+        "evidence": "The delivery office removes a duplicate meter entry and revises the delivery total to 98 millimeters.",
+        "judgment": "The numerical test now passes for delivery. The report still lacks consumption on the credited area."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

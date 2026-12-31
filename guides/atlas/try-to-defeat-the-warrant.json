@@ -1,0 +1,207 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "try-to-defeat-the-warrant",
+    "title": "What would undermine this claim to knowledge?",
+    "reader": "A seminar reader deciding how much weight a successful explanation deserves.",
+    "method": "Write the standard being invoked. Ask what evidence actually supports this instance and what specific defect could sever that support. Check both without assuming that a true conclusion validates its route.",
+    "limit": "A defective argument can have a true conclusion. A claim surviving one challenge may still fail a different one.",
+    "checks": [
+      {
+        "id": "grounds",
+        "operation": "covers",
+        "observed": "Support documented",
+        "criterion": "Support called for",
+        "senses": [
+          "sense:self-application-test/self-support-test",
+          "sense:epistemic-luck/apparent-warrant",
+          "sense:empirical-testability/forbidden-outcome"
+        ]
+      },
+      {
+        "id": "defect",
+        "operation": "disjoint",
+        "observed": "Complications present",
+        "criterion": "Defects defeating this particular warrant",
+        "senses": [
+          "sense:self-application-test/criterion-reach",
+          "sense:epistemic-luck/accidental-match",
+          "sense:empirical-testability/posthoc-adjustment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "rule-about-rules",
+      "question": "Does the record-only standard meet its own requirement?",
+      "observations": "A club claims to know that every rule in force must appear in its register. The standard is itself a club rule. It has an entry, but the edition date is missing.",
+      "proposal": "The club can establish the standard by its own record test.",
+      "rival": "The register leaves the standard short of its own test.",
+      "inputs": {
+        "grounds": {
+          "sense": "sense:self-application-test/self-support-test",
+          "observed": [
+            "entry"
+          ],
+          "criterion": [
+            "entry",
+            "current edition"
+          ],
+          "reason": "The test requires an entry in the edition in force."
+        },
+        "defect": {
+          "sense": "sense:self-application-test/criterion-reach",
+          "observed": [
+            "ordinary rule"
+          ],
+          "criterion": [
+            "self exemption"
+          ],
+          "reason": "Applying the test without a special exemption keeps the argument consistent."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:knowledge-belief-justification-doubt-ignorance-understanding/epistemic-justification",
+          "reason": "Justification concerns the grounds offered for knowing the rule."
+        }
+      ],
+      "judgment": "A page without its edition cannot establish current standing by this test.",
+      "revision": {
+        "check": "grounds",
+        "field": "observed",
+        "value": [
+          "entry",
+          "current edition"
+        ],
+        "evidence": "A certified copy locates the same entry in the edition in force.",
+        "judgment": "The rule now passes its own documentation test. Its wisdom is a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "station-clock",
+      "question": "Does a correct time reading escape the stopped-clock objection?",
+      "observations": "A visitor reads noon. The time is indeed noon. The station clock has stopped at noon and appears ordinary to the visitor.",
+      "proposal": "The reading escapes the stopped-clock objection.",
+      "rival": "The belief is true through a coincidence.",
+      "inputs": {
+        "grounds": {
+          "sense": "sense:epistemic-luck/apparent-warrant",
+          "observed": [
+            "visible display",
+            "correct time"
+          ],
+          "criterion": [
+            "visible display",
+            "correct time"
+          ],
+          "reason": "The person has a readable display and the belief happens to be true."
+        },
+        "defect": {
+          "sense": "sense:epistemic-luck/accidental-match",
+          "observed": [
+            "stopped mechanism"
+          ],
+          "criterion": [
+            "stopped mechanism"
+          ],
+          "reason": "A frozen indication cannot track changes in the current time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterfactual-dependence/counterfactual-consequent",
+          "reason": "The same display a minute later would support the wrong conclusion."
+        }
+      ],
+      "judgment": "Apparent justification and truth coincide by accident.",
+      "revision": {
+        "check": "defect",
+        "field": "observed",
+        "value": [
+          "working mechanism"
+        ],
+        "evidence": "Maintenance evidence instead establishes that the hands advanced normally throughout the visit.",
+        "judgment": "The specific stopped-clock objection falls away. Other sources of error remain possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sorting-model",
+      "question": "Can the preference study expose the grouping model to failure?",
+      "observations": "The model predicts that group P will choose charts more often than group Q. A tie counts against the prediction. Researchers sort participants into groups after seeing those choices.",
+      "proposal": "This setup gives the prediction an independent test.",
+      "rival": "The classification procedure protects the expected result.",
+      "inputs": {
+        "grounds": {
+          "sense": "sense:empirical-testability/forbidden-outcome",
+          "observed": [
+            "tie counts",
+            "group comparison"
+          ],
+          "criterion": [
+            "tie counts",
+            "group comparison"
+          ],
+          "reason": "The design names a comparison and a possible adverse observation."
+        },
+        "defect": {
+          "sense": "sense:empirical-testability/posthoc-adjustment",
+          "observed": [
+            "sorting by outcome"
+          ],
+          "criterion": [
+            "sorting by outcome"
+          ],
+          "reason": "Using the outcome to assign groups can manufacture the contrast."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:empirical-underdetermination/discriminating-prediction",
+          "reason": "A discriminating prediction requires outcomes that can genuinely differ across accounts."
+        }
+      ],
+      "judgment": "The named failure is undermined by outcome-based grouping.",
+      "revision": {
+        "check": "defect",
+        "field": "observed",
+        "value": [
+          "independent assignment"
+        ],
+        "evidence": "A fresh trial groups participants using the locked questionnaire before chart choices are recorded.",
+        "judgment": "A tie can now count against the forecast under the stated design."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

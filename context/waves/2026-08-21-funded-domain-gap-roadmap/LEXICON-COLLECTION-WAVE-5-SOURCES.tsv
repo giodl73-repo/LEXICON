@@ -1,0 +1,464 @@
+entry_path	label	url	link_check
+tables/entries/amortized-operation.md	Cornell, amortized analysis	https://www.cs.cornell.edu/courses/cs3110/2009sp/recitations/rec21.html	http-200
+tables/entries/amortized-operation.md	Cornell, dynamic tables	https://www.cs.cornell.edu/courses/cs3110/2013sp/supplemental/recitations/rec21.html	http-200
+tables/entries/assembly-instruction.md	Cornell, RISC-V assembly and control flow	https://www.cs.cornell.edu/courses/cs3410/2025sp/notes/riscv-mem_ctrl.html	http-200
+tables/entries/assembly-instruction.md	GNU assembler manual	https://sourceware.org/binutils/docs/as/GNU-Assembler.html	http-200
+tables/entries/bloom-membership.md	Stanford, approximate membership	https://web.stanford.edu/class/archive/cs/cs106b/cs106b.1206/lectures/esoteric-data-structures/	http-200
+tables/entries/bloom-membership.md	Redis, probabilistic structures	https://redis.io/docs/latest/stack/bloom/	http-200
+tables/entries/bounded-key-cache.md	Virginia, direct-mapped caches	https://www.cs.virginia.edu/~cr4bd/3130/S2026/readings/cache.html	http-200
+tables/entries/bounded-key-cache.md	Stream processing with bounded memory	https://bravenewgeek.com/stream-processing-and-probabilistic-methods/	http-200
+tables/entries/breadth-first-distance.md	Cornell, shortest paths	https://www.cs.cornell.edu/courses/cs2110/2026sp/lectures/lec23/	http-200
+tables/entries/breadth-first-distance.md	Princeton, undirected graphs	https://algs4.cs.princeton.edu/41graph/	http-200
+tables/entries/decision-verifier.md	Portland State, polynomial time and verification	https://web.cecs.pdx.edu/~maier/cs584/Lectures/lect09-11-ink.pdf	http-200
+tables/entries/decision-verifier.md	Illinois, verifiers and reductions	https://courses.grainger.illinois.edu/cs374al1/fa2026/lectures/NP-hardness-proofs.html	http-200
+tables/entries/delimited-records.md	RFC 4180, common CSV format	https://www.rfc-editor.org/rfc/rfc4180.html	http-200
+tables/entries/delimited-records.md	W3C, model for tabular data	https://www.w3.org/TR/tabular-data-model/	http-200
+tables/entries/digital-representation.md	Analog Devices, essential ADC concepts	https://ez.analog.com/cfs-file/__key/articles/8a56fb5ed0454b23996ae2e309e29f31-a-ef8121e1a1bd423fab7335f41be05ee8/2110.ADC-Basics_5F00_-Module-1-_2D00_-Essential-ADC-Concepts.pdf	http-200
+tables/entries/digital-representation.md	UC San Diego, discrete time and digital signals	https://musicweb.ucsd.edu/~trsmyth/digitalAudio171/Discrete_Time_Digital_Signa.html	http-200
+tables/entries/distinct-count-sketch.md	Redis, HyperLogLog	https://redis.io/docs/latest/data-types/probabilistic/hyperloglogs/	http-200
+tables/entries/distinct-count-sketch.md	LogLog counting of distinct elements	https://people.cs.umass.edu/~cmusco/CS514F22/slides/lecture8/lecture8Annotated.pdf	http-200
+tables/entries/encoded-input-length.md	Illinois, dynamic programming and input size	https://courses.physics.illinois.edu/cs473/sp2021/Slides/03-dynamic-programming.pdf	http-200
+tables/entries/encoded-input-length.md	Toronto, the knapsack recurrence	https://www.cs.toronto.edu/~vassos/c73-notes/Notes.pdf	http-200
+tables/entries/encoded-input-length.md	Portland State, polynomial time	https://web.cecs.pdx.edu/~maier/cs584/Lectures/lect09-11-ink.pdf	http-200
+tables/entries/exactly-one-constraint.md	Klieber and Kwon, selecting one in CNF	https://www.cs.cmu.edu/~wklieber/papers/2007_efficient-cnf-encoding-for-selecting-1.pdf	http-200
+tables/entries/exactly-one-constraint.md	Reencoding unique literal clauses	https://www.cs.cmu.edu/~mheule/publications/reorder-SAT25.pdf	http-200
+tables/entries/grapheme-boundary.md	Unicode Standard Annex 29, text segmentation	https://www.unicode.org/reports/tr29/	http-200
+tables/entries/grapheme-boundary.md	MDN, internationalization	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Internationalization	http-200
+tables/entries/grapheme-boundary.md	MDN, string length	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length	http-200
+tables/entries/join-multiplicity.md	PostgreSQL, table expressions	https://www.postgresql.org/docs/current/queries-table-expressions.html	http-200
+tables/entries/join-multiplicity.md	dplyr, mutating joins and multiple matches	https://dplyr.tidyverse.org/reference/join.html	http-200
+tables/entries/mapping-reduction.md	Cornell, polynomial reductions	https://www.cs.cornell.edu/courses/cs4820/2013sp/Handouts/reductions.pdf	http-200
+tables/entries/mapping-reduction.md	Stanford, mapping reductions	https://web.stanford.edu/class/archive/cs/cs103/cs103.1134/lectures/22/Slides22.pdf	http-200
+tables/entries/memory-locality.md	Cornell, memory and locality	https://www.cs.cornell.edu/courses/cs3110/2008fa/lectures/lec24.html	http-200
+tables/entries/memory-locality.md	NVIDIA, coalescing memory accesses	https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html	http-200
+tables/entries/planar-noding.md	PostGIS, ST Node	https://postgis.net/docs/ST_Node.html	http-200
+tables/entries/planar-noding.md	LocationTech JTS, unary union	https://locationtech.github.io/jts/javadoc/org/locationtech/jts/operation/union/UnaryUnionOp.html	http-200
+tables/entries/point-polygon-test.md	PostGIS, ST Contains	https://postgis.net/docs/ST_Contains.html	http-200
+tables/entries/point-polygon-test.md	QGIS, vector selection	https://docs.qgis.org/3.10/en/docs/user_manual/processing_algs/qgis/vectorselection.html	http-200
+tables/entries/relational-key.md	W3C, model for tabular data	https://www.w3.org/TR/tabular-data-model/	http-200
+tables/entries/relational-key.md	PostgreSQL, constraints	https://www.postgresql.org/docs/current/ddl-constraints.html	http-200
+tables/entries/restore-objectives.md	NIST, recovery point objective	https://csrc.nist.gov/glossary/term/recovery_point_objective	http-200
+tables/entries/restore-objectives.md	NIST, recovery time objective	https://csrc.nist.gov/glossary/term/recovery_time_objective	http-200
+tables/entries/restore-objectives.md	Microsoft, testing a recovery strategy	https://learn.microsoft.com/en-us/azure/well-architected/reliability/testing-strategy	http-200
+tables/entries/shared-arc-topology.md	RFC 7946, GeoJSON format	https://www.rfc-editor.org/rfc/rfc7946.html	http-200
+tables/entries/shared-arc-topology.md	TopoJSON specification	https://github.com/topojson/topojson-specification/blob/master/README.md	http-200
+tables/entries/stack-queue-order.md	OpenDSA, stacks and queues	https://opendsa-server.cs.vt.edu/ODSA/Books/ucsc/tst-101p/spring-2025/TST-101P-01/html/StackQueue.html	http-200
+tables/entries/stack-queue-order.md	Python, data structures	https://docs.python.org/3/tutorial/datastructures.html	http-200
+tables/entries/tree-visit-order.md	OpenDSA, tree traversals	https://opendsa-server.cs.vt.edu/ODSA/Books/CS3/html/BinaryTreeTraversal.html	http-200
+tables/entries/tree-visit-order.md	Princeton, binary search trees	https://algs4.cs.princeton.edu/32bst/index.php	http-200
+tables/entries/unicode-encoding-length.md	Unicode Consortium, UTF encodings	https://www.unicode.org/faq/utf_bom.html	http-200
+tables/entries/unicode-encoding-length.md	MDN, string length	https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/length	http-200
+tables/entries/unicode-normalization.md	Unicode Standard Annex 15, normalization forms	https://www.unicode.org/reports/tr15/	http-200
+tables/entries/unicode-normalization.md	Unicode Consortium, programming issues	https://unicode.org/faq/programming.html	http-200
+tables/entries/virtual-machine-state.md	Oracle, structure of the Java Virtual Machine	https://docs.oracle.com/javase/specs/jvms/se26/html/jvms-2.html	http-200
+tables/entries/virtual-machine-state.md	WebAssembly specification	https://webassembly.github.io/threads/core/_download/WebAssembly.pdf	http-200
+tables/entries/citation-chasing.md	UEA Library, advanced searching	https://uea-uk.libguides.com/skills-guide/advanced-searching/step-six	http-200
+tables/entries/citation-chasing.md	University of Melbourne, citation searching	https://unimelb.libguides.com/c.php?g=677555&p=6916598	http-200
+tables/entries/publication-date.md	Crossref, date filters	https://www.crossref.org/documentation/retrieve-metadata/rest-api/rest-api-filters/	http-200
+tables/entries/publication-date.md	Crossref, online and issue dates	https://community.crossref.org/t/this-publication-date-doesnt-match-the-date-online/5772	http-200
+tables/entries/citation-window.md	Clarivate, field baselines	https://esi.help.clarivate.com/Content/field-baselines.htm	http-200
+tables/entries/citation-window.md	DORA, responsible use of indicators	https://sfdora.org/wp-content/uploads/2024/05/DORA_indicators_guidance.pdf	http-200
+tables/entries/database-search-translation.md	Cornell Library, translating search strategies	https://guides.library.cornell.edu/evidence-synthesis/translate	http-200
+tables/entries/database-search-translation.md	PubMed, search field descriptions	https://pubmed.ncbi.nlm.nih.gov/help/	http-200
+tables/entries/file-fixity.md	Digital Preservation Coalition, fixity and checksums	https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums	http-200
+tables/entries/file-fixity.md	NDSA, report on fixity practices	https://ndsa.org/documents/Report_2017NDSAFixitySurvery.pdf	http-200
+tables/entries/independent-storage-copy.md	Library of Congress, personal archiving	https://blogs.loc.gov/thesignal/2016/05/how-to-begin-a-personal-archiving-project/	http-200
+tables/entries/independent-storage-copy.md	Digital Preservation Coalition, getting started	https://www.dpconline.org/handbook/getting-started	http-200
+tables/entries/independent-storage-copy.md	Digital Preservation Coalition, fixity and checksums	https://www.dpconline.org/handbook/technical-solutions-and-tools/fixity-and-checksums	http-200
+tables/entries/inverted-index.md	Apache Lucene, inverted index file formats	https://lucene.apache.org/core/3_1_0/fileformats.html	http-200
+tables/entries/inverted-index.md	Elastic, full-text search	https://www.elastic.co/what-is/full-text-search	http-200
+tables/entries/positional-search.md	SQLite, the FTS5 extension	https://www.sqlite.org/fts5.html	http-200
+tables/entries/positional-search.md	Elastic, phrase queries	https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-match-query-phrase	http-200
+tables/entries/search-tokenization.md	Elastic, tokenizer reference	https://www.elastic.co/docs/reference/text-analysis/tokenizer-reference	http-200
+tables/entries/search-tokenization.md	Elastic, index and search analysis	https://www.elastic.co/docs/manage-data/data-store/text-analysis/index-search-analysis	http-200
+tables/entries/article-version.md	NISO, journal article versions	https://www.niso.org/publications/niso-rp-8-2008-jav	http-200
+tables/entries/article-version.md	Crossref, posted content	https://support.crossref.org/hc/en-us/articles/213126346-Posted-content-includes-preprints	http-200
+tables/entries/conflicting-editorial-notices.md	PLOS One, editorial process	https://journals.plos.org/plosone/s/editorial-and-peer-review-process	http-200
+tables/entries/conflicting-editorial-notices.md	PLOS, assessing reports and making decisions	https://explore.plos.org/editor-resources/editorial-decisions	http-200
+tables/entries/conflicting-editorial-notices.md	Nature Human Behaviour, appeals	https://www.nature.com/articles/s41562-021-01174-w	web-record
+tables/entries/conflicting-editorial-notices.md	Elsevier, publishing ethics	https://www.elsevier.com/en-gb/about/policies-and-standards/publishing-ethics	http-200
+tables/entries/publication-notice.md	Crossref, tracking retractions and other updates	https://www.crossref.org/documentation/retrieve-metadata/retraction-watch/	http-200
+tables/entries/publication-notice.md	PLOS One, corrections and editorial notices	https://journals.plos.org/plosone/s/corrections-expressions-of-concern-and-retractions	http-200
+tables/entries/publication-notice.md	Crossref, Crossmark	https://www.crossref.org/services/crossmark/	http-200
+tables/entries/referee-recommendation.md	PLOS One, editorial process	https://journals.plos.org/plosone/s/editorial-and-peer-review-process	http-200
+tables/entries/referee-recommendation.md	PLOS, assessing reports and making decisions	https://explore.plos.org/editor-resources/editorial-decisions	http-200
+tables/entries/referee-recommendation.md	Elsevier, publishing ethics	https://www.elsevier.com/en-gb/about/policies-and-standards/publishing-ethics	http-200
+tables/entries/review-variability.md	PLOS One, agreement of referee recommendations	https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0061401	http-200
+tables/entries/review-variability.md	NeurIPS 2021 consistency experiment	https://blog.neurips.cc/2021/12/08/the-neurips-2021-consistency-experiment/	http-200
+tables/entries/foreknowledge-power.md	Stanford Encyclopedia of Philosophy, foreknowledge and free will	https://plato.stanford.edu/entries/free-will-foreknowledge/	http-200
+tables/entries/foreknowledge-power.md	Stanford Encyclopedia of Philosophy, omniscience	https://plato.stanford.edu/entries/omniscience/	http-200
+tables/entries/foreknowledge-power.md	Stanford Encyclopedia of Philosophy, omnipotence	https://plato.stanford.edu/entries/omnipotence/	http-200
+tables/entries/foreknowledge-power.md	Internet Encyclopedia of Philosophy, omnipotence	https://iep.utm.edu/omnipote/	http-200
+tables/entries/modal-basis.md	Stanford Encyclopedia of Philosophy, epistemology of modality	https://plato.stanford.edu/entries/modality-epistemology/	http-200
+tables/entries/modal-basis.md	Stanford Encyclopedia of Philosophy, varieties of modality	https://plato.stanford.edu/entries/modality-varieties/	http-200
+tables/entries/belief-substitution.md	Stanford Encyclopedia of Philosophy, attitude reports	https://plato.stanford.edu/entries/prop-attitude-reports/	http-200
+tables/entries/belief-substitution.md	Internet Encyclopedia of Philosophy, propositional attitudes	https://iep.utm.edu/prop-ati/	http-200
+tables/entries/compatibilist-agency.md	Stanford Encyclopedia of Philosophy, compatibilism	https://plato.stanford.edu/entries/compatibilism/	http-200
+tables/entries/compatibilist-agency.md	Internet Encyclopedia of Philosophy, free will	https://iep.utm.edu/freewill/	http-200
+tables/entries/empirical-testability.md	Stanford Encyclopedia of Philosophy, science and pseudoscience	https://plato.stanford.edu/entries/pseudo-science/	http-200
+tables/entries/empirical-testability.md	Stanford Encyclopedia of Philosophy, prediction and accommodation	https://plato.stanford.edu/entries/prediction-accommodation/	http-200
+tables/entries/epistemic-luck.md	Internet Encyclopedia of Philosophy, epistemic luck	https://iep.utm.edu/epi-luck/	http-200
+tables/entries/epistemic-luck.md	Stanford Encyclopedia of Philosophy, analysis of knowledge	https://plato.stanford.edu/entries/knowledge-analysis/	http-200
+tables/entries/self-application-test.md	Internet Encyclopedia of Philosophy, scientism	https://iep.utm.edu/scientism/	http-200
+tables/entries/self-application-test.md	Stanford Encyclopedia of Philosophy, relativism	https://plato.stanford.edu/entries/relativism/	http-200
+tables/entries/weakness-of-will.md	Stanford Encyclopedia of Philosophy, weakness of will	https://plato.stanford.edu/entries/weakness-will/	http-200
+tables/entries/weakness-of-will.md	Stanford Encyclopedia of Philosophy, intention	https://plato.stanford.edu/entries/intention/	http-200
+tables/entries/attentional-blink.md	Target cueing in the attentional blink	https://pmc.ncbi.nlm.nih.gov/articles/PMC3358257/	web-record
+tables/entries/attentional-blink.md	Reconsidering temporal selection in the attentional blink	https://pubmed.ncbi.nlm.nih.gov/27407133/	web-record
+tables/entries/auditory-streaming.md	The what, where and how of auditory-object perception	https://pmc.ncbi.nlm.nih.gov/articles/PMC4082027/	http-200
+tables/entries/auditory-streaming.md	Time intervals and tone durations in auditory stream segregation	https://pubmed.ncbi.nlm.nih.gov/10909253/	web-record
+tables/entries/bayesian-cognition.md	Inference in the brain, redundant population codes	https://pmc.ncbi.nlm.nih.gov/articles/PMC5543692/	web-record
+tables/entries/bayesian-cognition.md	Predictive coding and Bayesian inference in the brain	https://pmc.ncbi.nlm.nih.gov/articles/PMC5836998/	web-record
+tables/entries/bayesian-cognition.md	Stanford Encyclopedia of Philosophy, computational theory of mind	https://plato.stanford.edu/entries/computational-mind/	http-200
+tables/entries/color-constancy.md	Color perception and constancy, Paton lecture	https://pmc.ncbi.nlm.nih.gov/articles/PMC11514330/	http-200
+tables/entries/color-constancy.md	Cross-illumination color selection	https://pmc.ncbi.nlm.nih.gov/articles/PMC4445272/	http-200
+tables/entries/conjunction-fallacy.md	Tversky and Kahneman, intuitive and extensional reasoning	https://pages.ucsd.edu/~cmckenzie/TverskyKahneman1983PsychRev.pdf	http-200
+tables/entries/conjunction-fallacy.md	Judgment and decision making, fuzzy-trace theory	https://pmc.ncbi.nlm.nih.gov/articles/PMC5512727/	http-200
+tables/entries/cue-blocking.md	Noba, conditioning and learning	https://nobaproject.com/textbooks/daniel-kay-new-textbook/modules/conditioning-and-learning	http-200
+tables/entries/cue-blocking.md	Prediction errors, attention and associative learning	https://pmc.ncbi.nlm.nih.gov/articles/PMC4862921/	http-200
+tables/entries/cue-blocking.md	Prior experience and human causal learning	https://pmc.ncbi.nlm.nih.gov/articles/PMC7734345/	http-200
+tables/entries/depth-cues.md	NYU, perception of depth and size	https://www.cns.nyu.edu/~msl/courses/0022X/lecturenotes/depth/depth-size.html	http-200
+tables/entries/depth-cues.md	Depth perception from motion parallax	https://pmc.ncbi.nlm.nih.gov/articles/PMC4901450/	http-200
+tables/entries/depth-cues.md	Webvision, perception of depth	https://www.webvision.pitt.edu/book/part-viii-psychophysics-of-vision/perception-of-depth/	http-200
+tables/entries/distributed-representation.md	Stanford Encyclopedia of Philosophy, connectionism	https://plato.stanford.edu/entries/connectionism/	http-200
+tables/entries/distributed-representation.md	Stanford Encyclopedia of Philosophy, mental representation	https://plato.stanford.edu/entries/mental-representation/	http-200
+tables/entries/distributed-representation.md	Inference in the brain, redundant population codes	https://pmc.ncbi.nlm.nih.gov/articles/PMC5543692/	web-record
+tables/entries/double-dissociation.md	Representational explanations of process dissociations	https://pmc.ncbi.nlm.nih.gov/articles/PMC3045270/	web-record
+tables/entries/double-dissociation.md	Measuring unconscious cognition, dissociation criteria	https://pmc.ncbi.nlm.nih.gov/articles/PMC2864967/	web-record
+tables/entries/extinction-renewal.md	Noba, conditioning and learning	https://nobaproject.com/textbooks/daniel-kay-new-textbook/modules/conditioning-and-learning	http-200
+tables/entries/extinction-renewal.md	Context and extinction performance	https://pmc.ncbi.nlm.nih.gov/articles/PMC3461305/	http-200
+tables/entries/habituation.md	Rankin and colleagues, habituation revisited	https://pmc.ncbi.nlm.nih.gov/articles/PMC2754195/	http-200
+tables/entries/habituation.md	Interstimulus intervals and habituation	https://pubmed.ncbi.nlm.nih.gov/41973824/	web-record
+tables/entries/inattentional-blindness.md	Noba, attention	https://nobaproject.com/textbooks/ramon-herrera-new-textbook/modules/attention	http-200
+tables/entries/inattentional-blindness.md	Perceptual experience and failures of awareness	https://pmc.ncbi.nlm.nih.gov/articles/PMC4898652/	web-record
+tables/entries/inner-speech-reading.md	Phonological coding during reading	https://pmc.ncbi.nlm.nih.gov/articles/PMC4211933/	web-record
+tables/entries/inner-speech-reading.md	Rayner and colleagues, reading speed and comprehension	https://pubmed.ncbi.nlm.nih.gov/26769745/	web-record
+tables/entries/inner-speech-reading.md	Speed-reading apps and comprehension	https://pubmed.ncbi.nlm.nih.gov/29461715/	web-record
+tables/entries/levels-of-analysis.md	Stanford Encyclopedia of Philosophy, computational theory of mind	https://plato.stanford.edu/entries/computational-mind/	http-200
+tables/entries/levels-of-analysis.md	Brain and Cognition, levels of analysis	https://papers.cnl.salk.edu/PDFs/Brain%20and%20Cognition%201989-3022.pdf	http-200
+tables/entries/outcome-bias.md	Baron and Hershey, outcome bias in decision evaluation	https://pubmed.ncbi.nlm.nih.gov/3367280/	web-record
+tables/entries/outcome-bias.md	Cognitive biases in professional decisions	https://pmc.ncbi.nlm.nih.gov/articles/PMC8763848/	http-200
+tables/entries/planning-fallacy.md	Previous tasks and estimates of duration	https://pmc.ncbi.nlm.nih.gov/articles/PMC5976789/	http-200
+tables/entries/planning-fallacy.md	Buehler and colleagues, the planning fallacy	https://web.mit.edu/curhan/www/docs/Articles/biases/67_J_Personality_and_Social_Psychology_366%2C_1994.pdf	http-200
+tables/entries/reading-eye-movements.md	Rayner and colleagues, reading speed and comprehension	https://pubmed.ncbi.nlm.nih.gov/26769745/	web-record
+tables/entries/reading-eye-movements.md	Eye movements during reading across age groups	https://pmc.ncbi.nlm.nih.gov/articles/PMC7157620/	web-record
+tables/entries/reading-eye-movements.md	Speed-reading apps and comprehension	https://pubmed.ncbi.nlm.nih.gov/29461715/	web-record
+tables/entries/task-switch-cost.md	Monsell, task switching	https://pubmed.ncbi.nlm.nih.gov/12639695/	web-record
+tables/entries/task-switch-cost.md	Cognitive control processes in task switching	https://pmc.ncbi.nlm.nih.gov/articles/PMC7171593/	http-200
+tables/entries/word-decoding.md	Pathway control in visual word processing	https://pmc.ncbi.nlm.nih.gov/articles/PMC2809422/	web-record
+tables/entries/word-decoding.md	Sublexical orthography and phonology during reading	https://pmc.ncbi.nlm.nih.gov/articles/PMC4152910/	web-record
+tables/entries/word-decoding.md	Phonological coding during reading	https://pmc.ncbi.nlm.nih.gov/articles/PMC4211933/	web-record
+tables/entries/empty-restriction.md	Stanford Encyclopedia of Philosophy, quantification	https://plato.stanford.edu/entries/quantification/	http-200
+tables/entries/empty-restriction.md	Open Logic, first-order logic	https://forallx.openlogicproject.org/bookml/Ch23.html	http-200
+tables/entries/empty-restriction.md	Open Logic, forall x Calgary	https://forallx.openlogicproject.org/forallxyyc.html	http-200
+tables/entries/equivocation-argument.md	Internet Encyclopedia of Philosophy, fallacies	https://iep.utm.edu/fallacy/	http-200
+tables/entries/equivocation-argument.md	Stanford Encyclopedia of Philosophy, fallacies	https://plato.stanford.edu/archives/sum2026/entries/fallacies/	http-200
+tables/entries/equivocation-argument.md	Stanford Encyclopedia of Philosophy, informal logic	https://plato.stanford.edu/entries/logic-informal/?trk=article-ssr-frontend-pulse_little-text-block	http-200
+tables/entries/existential-elimination.md	Open Logic, basic rules for first-order logic	https://forallx.openlogicproject.org/html/Ch36.html	http-200
+tables/entries/existential-elimination.md	Washington, methods of proof for quantifiers	https://staff.washington.edu/smcohen/120/Chapter12.pdf	http-200
+tables/entries/inclusive-disjunction.md	Open Logic, truth-functional connectives	https://forallx.openlogicproject.org/bookml/Ch5.html	http-200
+tables/entries/inclusive-disjunction.md	Vermont, Boolean logic	https://www.uvm.edu/~cbcafier/cs-fundamentals/05_logic/boolean_logic.html	http-200
+tables/entries/inclusive-disjunction.md	Fordham, structures of computer science	https://www.dsm.fordham.edu/~agw/structures/handouts/ch03.pdf	http-200
+tables/entries/material-conditional.md	Open Logic, truth-functional connectives	https://forallx.openlogicproject.org/bookml/Ch5.html	http-200
+tables/entries/material-conditional.md	Stanford Encyclopedia of Philosophy, indicative conditionals	https://plato.stanford.edu/entries/conditionals/	http-200
+tables/entries/material-conditional.md	Vermont, Boolean logic	https://www.uvm.edu/~cbcafier/cs-fundamentals/05_logic/boolean_logic.html	http-200
+tables/entries/negation-scope.md	Open Logic, truth-functional connectives	https://forallx.openlogicproject.org/bookml/Ch5.html	http-200
+tables/entries/negation-scope.md	Open Logic, semantic concepts	https://forallx.openlogicproject.org/bookml/Ch12.html	http-200
+tables/entries/negation-scope.md	Fordham, structures of computer science	https://www.dsm.fordham.edu/~agw/structures/handouts/ch03.pdf	http-200
+tables/entries/quantifier-order.md	Open Logic, ambiguity	https://forallx.openlogicproject.org/bookml/Ch29.html	http-200
+tables/entries/quantifier-order.md	Northeastern, quantifiers and negation	https://www.khoury.northeastern.edu/home/vip/teach/DiscreteMathACC/html/Honors/m300Quantifiers.pdf	http-200
+tables/entries/quantifier-order.md	Stanford Encyclopedia of Philosophy, quantification	https://plato.stanford.edu/entries/quantification/	http-200
+tables/entries/slippery-slope.md	Internet Encyclopedia of Philosophy, fallacies	https://iep.utm.edu/fallacy/	http-200
+tables/entries/slippery-slope.md	Stanford Encyclopedia of Philosophy, fallacies	https://plato.stanford.edu/archives/sum2026/entries/fallacies/	http-200
+tables/entries/slippery-slope.md	Stanford Encyclopedia of Philosophy, informal logic	https://plato.stanford.edu/entries/logic-informal/?trk=article-ssr-frontend-pulse_little-text-block	http-200
+tables/entries/sorites-chain.md	Stanford Encyclopedia of Philosophy, sorites paradox	https://plato.stanford.edu/entries/sorites-paradox/	http-200
+tables/entries/sorites-chain.md	Stanford Encyclopedia of Philosophy, fallacies	https://plato.stanford.edu/archives/sum2026/entries/fallacies/	http-200
+tables/entries/unique-existence.md	Stanford Encyclopedia of Philosophy, quantification	https://plato.stanford.edu/entries/quantification/	http-200
+tables/entries/unique-existence.md	Open Logic, first-order logic	https://forallx.openlogicproject.org/bookml/Ch23.html	http-200
+tables/entries/unique-existence.md	Open Logic, forall x Calgary	https://forallx.openlogicproject.org/forallxyyc.html	http-200
+tables/entries/beyond-duty.md	Stanford Encyclopedia of Philosophy, supererogation	https://plato.stanford.edu/entries/supererogation/	http-200
+tables/entries/beyond-duty.md	Stanford Encyclopedia of Philosophy, moral demands and permissions	https://plato.stanford.edu/entries/moral-demands-permissions/	http-200
+tables/entries/coercive-proposal.md	Stanford Encyclopedia of Philosophy, coercion	https://plato.stanford.edu/archives/win2025/entries/coercion/	http-200
+tables/entries/coercive-proposal.md	Stanford Encyclopedia of Philosophy, applications of coercion theories	https://plato.stanford.edu/entries/coercion/applications.html	http-200
+tables/entries/intended-side-effect.md	Stanford Encyclopedia of Philosophy, double effect	https://plato.stanford.edu/entries/double-effect/	http-200
+tables/entries/intended-side-effect.md	Stanford Encyclopedia of Philosophy, intention	https://plato.stanford.edu/entries/intention/	http-200
+tables/entries/moral-luck.md	Stanford Encyclopedia of Philosophy, moral luck	https://plato.stanford.edu/entries/moral-luck/	http-200
+tables/entries/moral-luck.md	Internet Encyclopedia of Philosophy, moral luck	https://iep.utm.edu/moralluc/	http-200
+tables/entries/plague-narrative-scope.md	USCCB, Exodus 9 with notes	https://bible.usccb.org/bible/exodus/9	http-200
+tables/entries/plague-narrative-scope.md	Sefaria, Exodus 9 and the livestock in the fields	https://www.sefaria.org/Exodus.9.3?lang2=en&with=all	http-200
+tables/entries/divine-sonship.md	Orthodox Church in America, Son of God	https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/son-of-god	http-200
+tables/entries/divine-sonship.md	Orthodox Church in America, the Nicene Creed	https://www.oca.org/orthodoxy/the-orthodox-faith/doctrine-scripture/the-symbol-of-faith/nicene-creed	http-200
+tables/entries/communion-cup.md	Christian History Institute, temperance and the Methodist cup	https://christianhistoryinstitute.org/magazine/article/raise-a-juice-box	http-200
+tables/entries/communion-cup.md	Welch’s, a company account of preserving communion juice	https://www.welchs.com/b2b/about-us/who-we-are/	http-200
+tables/entries/communion-cup.md	Orthodox Church in America, preparation of the gifts	https://www.oca.org/orthodoxy/the-orthodox-faith/worship/the-church-building/oblation-table	http-200
+tables/entries/awakening-comparison.md	Access to Insight, introduction to the Dhammapada on four stages	https://accesstoinsight.org/tipitaka/kn/dhp/dhp.intro.than	http-200
+tables/entries/awakening-comparison.md	Access to Insight, Into the Stream	https://accesstoinsight.org/lib/study/into_the_stream	http-200
+tables/entries/awakening-comparison.md	Stanford Encyclopedia of Philosophy, Japanese Zen Buddhist Philosophy	https://plato.stanford.edu/archives/win2025/entries/japanese-zen/	http-200
+tables/entries/householder-path.md	Access to Insight, AN 5.179 on the householder	https://accesstoinsight.org/tipitaka/an/an05/an05.179.than.html	http-200
+tables/entries/householder-path.md	SuttaCentral, MN 73 on lay disciples	https://suttacentral.net/mn73/en/sujato	http-200
+tables/entries/householder-path.md	SuttaCentral, Milinda on laypeople and Nirvana	https://suttacentral.net/mil6.4.2/en/tw_rhysdavids?highlight=false&reference=none	http-200
+tables/entries/householder-path.md	Access to Insight, introduction to the Dhammapada on four stages	https://accesstoinsight.org/tipitaka/kn/dhp/dhp.intro.than	http-200
+tables/entries/previous-buddhas.md	SuttaCentral, DN 14 and the earlier Buddhas	https://suttacentral.net/dn14/en/sujato?reference=main	http-200
+tables/entries/previous-buddhas.md	Access to Insight, AN 4.67 translator’s note on the seven Buddhas	https://accesstoinsight.org/tipitaka/an/an04/an04.067.than	http-200
+tables/entries/previous-buddhas.md	Access to Insight, DN 32 on the sequence of Buddhas	https://accesstoinsight.org/tipitaka/dn/dn.32.0.piya.html	http-200
+tables/entries/campaign-contact.md	US Special Counsel, June 9 meeting in volume I section IV.A.5	https://www.justice.gov/d9/report.pdf	http-200
+tables/entries/campaign-contact.md	US Senate Select Committee on Intelligence, Russia investigation volume 5	https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-report-volume5.pdf	http-200
+tables/entries/goods-border-controls.md	Northern Ireland Assembly, the Windsor Framework	https://www.niassembly.gov.uk/assembly-business/brexit-and-beyond/the-windsor-framework	http-200
+tables/entries/goods-border-controls.md	European Commission, Windsor Framework	https://commission.europa.eu/strategy-and-policy/relations-united-kingdom/eu-uk-withdrawal-agreement/windsor-framework_en	http-200
+tables/entries/presidential-veto.md	National Archives, US Constitution Article I section 7	https://www.archives.gov/founding-docs/constitution-transcript	http-200
+tables/entries/presidential-veto.md	US Senate, veto and veto override	https://www.senate.gov/glossary/	http-200
+tables/entries/publishing-censorship.md	Asymptote, interview with translator Olena Bormashenko on editorial pressure	https://www.asymptotejournal.com/interview/an-interview-with-olena-bormashenko/	web-record
+tables/entries/publishing-censorship.md	Chicago Review Press, Roadside Picnic and its afterword	https://www.chicagoreviewpress.com/roadside-picnic-products-9781613743423.php?page_id=21	http-200
+tables/entries/publishing-censorship.md	University of Illinois, the Strugatsky brothers in Soviet science fiction	https://seventeenmoments.web.illinois.edu/1973-2/strugatsky-brothers/	http-200
+tables/entries/convex-production-cost.md	Columbia, production and cost in a one-input model	https://www.columbia.edu/~md3405/Choice_PHD_Producer_1_18.pdf	http-200
+tables/entries/convex-production-cost.md	OpenStax, costs in the short run	https://openstax.org/books/principles-economics-3e/pages/7-3-costs-in-the-short-run	http-200
+tables/entries/fiscal-feedback.md	OpenStax, automatic stabilizers and fiscal policy	https://openstax.org/books/principles-macroeconomics-3e/pages/17-key-concepts-and-summary	http-200
+tables/entries/fiscal-feedback.md	St. Louis Fed, Making Sense of the National Debt	https://www.stlouisfed.org/publications/page-one-economics/2019/11/01/making-sense-of-the-national-debt	http-200
+tables/entries/fiscal-feedback.md	Richmond Fed, how the government budget works	https://www.richmondfed.org/publications/research/economic_brief/2026/eb_26-41	http-200
+tables/entries/provision-threshold.md	Rondeau and colleagues, threshold public goods	https://econweb.ucsd.edu/~jandreon/Econ264/papers/Rondeau%20et%20al%20JPubE%201999.pdf	http-200
+tables/entries/provision-threshold.md	OpenStax, public goods and free riding	https://openstax.org/books/principles-microeconomics-3e/pages/13-3-public-goods	http-200
+tables/entries/provision-threshold.md	Stanford Encyclopedia of Philosophy, the free rider problem	https://plato.stanford.edu/entries/free-rider/	http-200
+tables/entries/wage-price-feedback.md	Cleveland Fed, productivity and inflation	https://www.clevelandfed.org/center-for-inflation-research/inflation-explained-your-guide-to-inflation-basics/what-causes-inflation	http-200
+tables/entries/wage-price-feedback.md	Boston Fed, the link between wages and inflation	https://www.bostonfed.org/publications/current-policy-perspectives/2024/is-post-pandemic-wage-growth-fueling-inflation	http-200
+tables/entries/clitic-host.md	SIL, clitics and hosts	https://glossary.sil.org/term/clitic-grammar	http-200
+tables/entries/clitic-host.md	Cambridge, clitics and morphology	https://www.cambridge.org/core/books/abs/clitics/clitics-and-morphology/4BF06C6FB260552D8FC0B12F8F0A716D	http-200
+tables/entries/clitic-host.md	SIL, grammatical particles	https://glossary.sil.org/term/particle	http-200
+tables/entries/language-modality.md	Essentials of Linguistics, what language is	https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/1-1-what-even-is-language/	http-200
+tables/entries/language-modality.md	Essentials of Linguistics, language and writing	https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/open/download?type=pdf	http-200
+tables/entries/language-modality.md	Cambridge, how writing changes language	https://www.cambridge.org/core/books/abs/language-change/how-writing-changes-language/4B3B69AFA52B12EA52ACD31433A67870	http-200
+tables/entries/orthographic-depth.md	Measuring orthographic transparency	https://pmc.ncbi.nlm.nih.gov/articles/PMC5574968/	http-200
+tables/entries/orthographic-depth.md	Orthographic depth and reading	https://pmc.ncbi.nlm.nih.gov/articles/PMC4033006/	http-200
+tables/entries/transcription-detail.md	International Phonetic Association, phonemic transcription	https://www.internationalphoneticassociation.org/sites/default/files/ipaexam/Writing_a_phonemic_transcription_2015.pdf	http-200
+tables/entries/transcription-detail.md	Essentials of Linguistics, broad and narrow transcription	https://ecampusontario.pressbooks.pub/essentialsoflinguistics/chapter/3-2-broad-and-narrow-transcription/	http-200
+tables/entries/word-class-distribution.md	Kupu, active and passive examples of mahi	https://kupu.maori.nz/kupu/mahi%28a%29	http-200
+tables/entries/word-class-distribution.md	Te Aka Māori Dictionary, mahi	https://maoridictionary.co.nz/search?histLoanWords=&idiom=&keywords=mahi&loan=0&phrase=0&proverb=0	http-200
+tables/entries/alphabet-recitation.md	Princeton, history of the ampersand in recitation	https://artandarchaeology.princeton.edu/sites/g/files/toruqf1651/files/documents/AmpersandRFS.pdf	http-200
+tables/entries/alphabet-recitation.md	University of Virginia, On Words on the ampersand	https://archive.news.virginia.edu/content/words-ampersand/	http-200
+tables/entries/alphabet-recitation.md	CSUN University Library, nineteenth-century primers	https://library.csun.edu/sca/peek-stacks/primers	http-200
+tables/entries/expressive-clipping.md	Cambridge Grammar, clippings and acronyms	https://dictionary.cambridge.org/us/grammar/british-grammar/abbreviations-initials-and-acronyms	http-200
+tables/entries/expressive-clipping.md	Michael Quinion, the informal ending -o	https://www.affixes.org/-o.html	http-200
+tables/entries/expressive-clipping.md	Red Hat, usage of distro	https://www.redhat.com/en/topics/linux/fedora-vs-red-hat-enterprise-linux	http-200
+tables/entries/hyphenated-title.md	APA Style, capitalization in title case	https://apastyle.apa.org/style-grammar-guidelines/capitalization/title-case/	http-200
+tables/entries/hyphenated-title.md	Government Commercial Agency, sentence case	https://www.gca.gov.uk/government-commercial-agency-style-guide/language	http-200
+tables/entries/neither-agreement.md	Cambridge Grammar, neither and nor	https://dictionary.cambridge.org/grammar/british-grammar/neither-neither-nor-and-not-either_2	http-200
+tables/entries/neither-agreement.md	Purdue OWL, subject and verb agreement	https://owl.purdue.edu/owl/general_writing/grammar/subject_verb_agreement.html	http-200
+tables/entries/parenthetical-stop.md	MLA Style Center, parentheses in prose	https://style.mla.org/how-to-use-parentheses/	http-200
+tables/entries/parenthetical-stop.md	MLA Style Center, the period at a closing parenthesis	https://style.mla.org/sentences-in-parentheses/	http-200
+tables/entries/saying-attestation.md	Quote Investigator, tracing the morale joke	https://quoteinvestigator.com/2020/07/15/morale/	http-200
+tables/entries/saying-attestation.md	Wordorigins, dates and dating of sources	https://www.wordorigins.org/harmless-drudge/dates-and-dating-of-sources-and-entries	http-200
+tables/entries/french-subject-expression.md	Canadian Journal of Linguistics, old French subject omission	https://www.cambridge.org/core/journals/canadian-journal-of-linguistics-revue-canadienne-de-linguistique/article/topic-focus-and-null-subjects-in-old-french/28E2CB4C9116DBF1A82D9A5C4A36439A	http-200
+tables/entries/french-subject-expression.md	Journal of French Language Studies, the rise of the preverbal subject	https://www.cambridge.org/core/journals/journal-of-french-language-studies/article/abs/de-s0-a-sv-vers-le-sujet-obligatoire-et-antepose-en-francais-les-dernieres-phases-dun-changement/5988D320C1636B3BBB3EC8C4ABCF2375	http-200
+tables/entries/bayes-reversal.md	Penn State, conditional probability	https://online.stat.psu.edu/stat414/Lesson04	http-200
+tables/entries/bayes-reversal.md	Penn State, Bayes’ theorem	https://online.stat.psu.edu/stat414/Lesson06	http-200
+tables/entries/beta-moment-fit.md	Statlect, beta distribution	https://www.statlect.com/probability-distributions/beta-distribution	http-200
+tables/entries/beta-moment-fit.md	R reference, beta density and moments	https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Beta.html	http-200
+tables/entries/convex-function.md	Boyd and Vandenberghe, Convex Optimization	https://web.stanford.edu/~boyd/cvxbook/bv_cvxbook.pdf	http-200
+tables/entries/convex-function.md	Washington, convexity	https://sites.math.washington.edu/~burke/crs/cvx15/notes/RoW_convexity.pdf	http-200
+tables/entries/exponential-change.md	OpenStax, exponential functions	https://openstax.org/books/college-algebra/pages/6-1-exponential-functions	http-200
+tables/entries/exponential-change.md	LibreTexts, exponential and logarithmic models	https://math.libretexts.org/Courses/Cosumnes_River_College/Math_333%3A_Introduction_to_College_Algebra/06%3A_Exponential_and_Logarithmic_Functions/6.07%3A_Exponential_and_Logarithmic_Models	http-200
+tables/entries/exponential-monitor.md	NIST, EWMA control chart	https://www.itl.nist.gov/div898/handbook/mpc/section2/mpc2211.htm	http-200
+tables/entries/exponential-monitor.md	NIST, exponentially weighted monitoring	https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/ewma.htm	http-200
+tables/entries/group-variance-partition.md	Penn State, analysis of variance	https://online.stat.psu.edu/stat800/Lesson09	http-200
+tables/entries/group-variance-partition.md	SciPy, point-biserial correlation	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.pointbiserialr.html	http-200
+tables/entries/group-variance-partition.md	Penn State, introduction to ANOVA	https://online.stat.psu.edu/stat500/Lesson10	http-200
+tables/entries/inclusion-exclusion-count.md	Levin, Discrete Mathematics	https://discrete.openmathbooks.org/pdfs/dmoi.pdf	http-200
+tables/entries/inclusion-exclusion-count.md	Levin, counting by inclusion and exclusion	https://discrete.openmathbooks.org/dmoi4/sec_advPIE.html	http-200
+tables/entries/independent-versus-disjoint.md	Penn State, conditional probability	https://online.stat.psu.edu/stat414/Lesson04	http-200
+tables/entries/independent-versus-disjoint.md	OpenStax, independent and mutually exclusive events	https://openstax.org/books/statistics/pages/3-2-independent-and-mutually-exclusive-events	http-200
+tables/entries/inverse-function-domain.md	OpenStax, inverse functions	https://openstax.org/books/college-algebra/pages/3-7-inverse-functions	http-200
+tables/entries/inverse-function-domain.md	LibreTexts, inverse functions	https://math.libretexts.org/Bookshelves/Algebra/Intermediate_Algebra_for_Science_Technology_Engineering_and_Mathematics_%28Diaz%29/12%3A_Exponential_and_Logarithmic_Functions/12.01%3A_Inverse_functions	http-200
+tables/entries/median-absolute-deviation.md	NIST, measures of scale	https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm	http-200
+tables/entries/median-absolute-deviation.md	R reference, median absolute deviation	https://stat.ethz.ch/R-manual/R-devel/RHOME/library/stats/help/mad.html	http-200
+tables/entries/multiple-testing.md	Penn State, comparisons in one-way analysis	https://online.stat.psu.edu/stat503/Lesson03	http-200
+tables/entries/multiple-testing.md	SciPy, false discovery control	https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html	http-200
+tables/entries/online-anomaly-score.md	Microsoft, anomaly detection in streams	https://learn.microsoft.com/azure/stream-analytics/stream-analytics-machine-learning-anomaly-detection	http-200
+tables/entries/online-anomaly-score.md	scikit-learn, time series training splits	https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html	http-200
+tables/entries/online-anomaly-score.md	statsmodels, forecast errors and evaluation	https://www.statsmodels.org/stable/examples/notebooks/generated/statespace_forecasting.html	http-200
+tables/entries/ordered-selection.md	Penn State, counting techniques	https://online.stat.psu.edu/stat414/Lesson03	http-200
+tables/entries/ordered-selection.md	OpenStax, contemporary mathematics formula review	https://openstax.org/books/contemporary-mathematics/pages/7-formula-review	http-200
+tables/entries/ordered-selection.md	Levin, Discrete Mathematics	https://discrete.openmathbooks.org/pdfs/dmoi.pdf	http-200
+tables/entries/p-value-interpretation.md	Penn State, hypothesis tests and power	https://online.stat.psu.edu/stat415/Lesson09	http-200
+tables/entries/p-value-interpretation.md	American Statistical Association, statement on p-values	https://www.stat.berkeley.edu/~aldous/Real_World/ASA_statement.pdf	http-200
+tables/entries/p-value-interpretation.md	Penn State, hypothesis testing	https://online.stat.psu.edu/stat200/Lesson06	http-200
+tables/entries/replacement-sampling.md	Penn State, binomial distribution	https://online.stat.psu.edu/stat414/Lesson10	http-200
+tables/entries/replacement-sampling.md	OpenStax, hypergeometric distribution	https://openstax.org/books/introductory-statistics-2e/pages/4-5-hypergeometric-distribution	http-200
+tables/entries/standardized-residual.md	NIST, detection of outliers	https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm	http-200
+tables/entries/standardized-residual.md	NIST, measures of scale	https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm	http-200
+tables/entries/test-error-direction.md	Penn State, hypothesis tests and power	https://online.stat.psu.edu/stat415/Lesson09	http-200
+tables/entries/test-error-direction.md	OpenStax, Type I and Type II errors	https://openstax.org/books/introductory-statistics-2e/pages/9-2-outcomes-and-the-type-i-and-type-ii-errors	http-200
+tables/entries/unordered-selection.md	Penn State, counting techniques	https://online.stat.psu.edu/stat414/Lesson03	http-200
+tables/entries/unordered-selection.md	OpenStax, contemporary mathematics formula review	https://openstax.org/books/contemporary-mathematics/pages/7-formula-review	http-200
+tables/entries/unordered-selection.md	Levin, Discrete Mathematics	https://discrete.openmathbooks.org/pdfs/dmoi.pdf	http-200
+tables/entries/variance-divisor.md	Penn State, summarizing quantitative data	https://online.stat.psu.edu/stat500/Lesson01	http-200
+tables/entries/variance-divisor.md	Penn State, mathematical expectation	https://online.stat.psu.edu/stat414/Lesson08	http-200
+tables/entries/variance-divisor.md	NIST, measures of scale	https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm	http-200
+tables/entries/acoustic-beats.md	LibreTexts, superposition and interference	https://phys.libretexts.org/Courses/University_of_California_Davis/Physics_9B_Fall_2020_Taufour/01%3A_Waves/1.04%3A_Superposition_and_Interference	http-200
+tables/entries/acoustic-beats.md	OpenStax, sound interference and resonance	https://openstax.org/books/physics/pages/14-4-sound-interference-and-resonance	http-200
+tables/entries/acoustic-beats.md	Physics Classroom, interference and beats	https://www.physicsclassroom.com/getattachment/Physics-Video-Tutorial/Sound-Waves/Interference-and-Beats/Lecture-Notes/LessonNotes.pdf?disposition=inline&ext=.pdf&lang=en-US	http-200
+tables/entries/center-of-mass-motion.md	LibreTexts, center of mass	https://phys.libretexts.org/Bookshelves/University_Physics/Physics_%28Boundless%29/7%3A_Linear_Momentum_and_Collisions/7.5%3A_Center_of_Mass	http-200
+tables/entries/center-of-mass-motion.md	OpenStax, conservation of momentum	https://openstax.org/books/physics/pages/8-2-conservation-of-momentum	http-200
+tables/entries/continuity-flow.md	OpenStax, fluid dynamics	https://openstax.org/books/university-physics-volume-1/pages/14-5-fluid-dynamics	http-200
+tables/entries/continuity-flow.md	LibreTexts, continuity equation	https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/52%3A_Fluid_Dynamics/52.02%3A_The_Continuity_Equation	http-200
+tables/entries/controlled-descent.md	OpenStax, work and energy in human movement	https://openstax.org/books/college-physics-2e/pages/7-8-work-energy-and-power-in-humans	http-200
+tables/entries/controlled-descent.md	LibreTexts, mechanical work	https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_%28OpenStax%29/Book%253A_University_Physics_I_-_Mechanics_Sound_Oscillations_and_Waves_%28OpenStax%29/07%253A_Work_and_Kinetic_Energy/7.02%253A_Work	http-200
+tables/entries/controlled-descent.md	OpenStax, potential energy and energy conservation	https://openstax.org/books/university-physics-volume-1/pages/8-summary	http-200
+tables/entries/critical-angle.md	OpenStax, refraction and total internal reflection	https://openstax.org/books/university-physics-volume-3/pages/1-summary	http-200
+tables/entries/critical-angle.md	OpenStax, total internal reflection	https://openstax.org/books/university-physics-volume-3/pages/1-4-total-internal-reflection	http-200
+tables/entries/diffraction-resolution.md	OpenStax, circular apertures and resolution	https://openstax.org/books/university-physics-volume-3/pages/4-5-circular-apertures-and-resolution	http-200
+tables/entries/diffraction-resolution.md	LibreTexts, circular apertures and resolution	https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_%28OpenStax%29/University_Physics_III_-_Optics_and_Modern_Physics_%28OpenStax%29/04%3A_Diffraction/4.06%3A_Circular_Apertures_and_Resolution	http-200
+tables/entries/diffusion-scale.md	OpenStax, molecular transport	https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes	http-200
+tables/entries/diffusion-scale.md	LibreTexts, Brownian motion	https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Fluctuations_Near_Equilibrium/05%3A_Einstein_and_Markov_Equations_for_Brownian_Motion-_Historical_Foundations_and_Modern_Perspective	http-200
+tables/entries/fluid-displacement.md	OpenStax, fluid mechanics	https://openstax.org/books/university-physics-volume-1/pages/14-summary	http-200
+tables/entries/fluid-displacement.md	LibreTexts, Archimedes’ principle	https://phys.libretexts.org/Courses/Prince_Georges_Community_College/General_Physics_I%3A_Classical_Mechanics/51%3A_Fluid_Statics/51.01%3A_Archimedes_Principle	http-200
+tables/entries/head-on-collision.md	OpenStax, elastic and inelastic collisions	https://openstax.org/books/physics/pages/8-3-elastic-and-inelastic-collisions	http-200
+tables/entries/head-on-collision.md	Physics Classroom, elastic collisions	https://www.physicsclassroom.com/PhysicsClassroom/media/LessonPlans/HonorsPhysics/MomentumCollisions/ElasticCollisions.pdf	http-200
+tables/entries/head-on-collision.md	OpenStax, conservation of momentum	https://openstax.org/books/physics/pages/8-2-conservation-of-momentum	http-200
+tables/entries/heating-substitution.md	OpenStax, heat pumps and refrigerators	https://openstax.org/books/college-physics/pages/15-5-applications-of-thermodynamics-heat-pumps-and-refrigerators	http-200
+tables/entries/heating-substitution.md	US Department of Energy, residential lighting	https://www1.eere.energy.gov/buildings/publications/pdfs/building_america/strategy_guideline_high_perf_lighting.pdf	http-200
+tables/entries/hydrostatic-head.md	OpenStax, fluid mechanics	https://openstax.org/books/university-physics-volume-1/pages/14-summary	http-200
+tables/entries/hydrostatic-head.md	LibreTexts, pressure and depth	https://phys.libretexts.org/Bookshelves/College_Physics/College_Physics_1e_%28OpenStax%29/11%3A_Fluid_Statics/11.04%3A_Variation_of_Pressure_with_Depth_in_a_Fluid	http-200
+tables/entries/landauer-erasure.md	Stanford Encyclopedia of Philosophy, information processing and thermodynamic entropy	https://plato.stanford.edu/entries/information-entropy/	http-200
+tables/entries/landauer-erasure.md	Nature, experimental test of Landauer’s principle	https://www.nature.com/articles/nature10872	web-record
+tables/entries/mechanical-impulse.md	OpenStax, impulse	https://openstax.org/books/college-physics/pages/8-2-impulse	http-200
+tables/entries/mechanical-impulse.md	OpenStax, linear momentum and force	https://openstax.org/books/physics/pages/8-1-linear-momentum-force-and-impulse	http-200
+tables/entries/particle-settling.md	Penn State, Stokes particle settling	https://www.me.psu.edu/cimbala/me433/Lesson_Notes/ME433_Lesson_10_C_Stokes_Particle_Settling.pdf	http-200
+tables/entries/particle-settling.md	OpenStax, drag and terminal speed	https://openstax.org/books/university-physics-volume-1/pages/6-4-drag-force-and-terminal-speed	http-200
+tables/entries/polarized-reflection.md	OpenStax, polarization	https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization	http-200
+tables/entries/polarized-reflection.md	Edmund Optics, polarizer selection guide	https://www.edmundoptics.com/knowledge-center/application-notes/optics/polarizer-selection-guide	http-200
+tables/entries/quantum-alternatives.md	OpenStax, probability and electron interference	https://openstax.org/books/college-physics-ap-courses-2e/pages/29-7-probability-the-heisenberg-uncertainty-principle	http-200
+tables/entries/quantum-alternatives.md	Feynman Lectures, probability amplitudes	https://www.feynmanlectures.caltech.edu/III_03.html	http-200
+tables/entries/real-virtual-image.md	OpenStax, thin lenses	https://openstax.org/books/university-physics-volume-3/pages/2-4-thin-lenses	http-200
+tables/entries/real-virtual-image.md	Physics Classroom, lenses	https://www.physicsclassroom.com/getattachment/Teacher-Toolkits/Lenses/Lenses-PDF-Version/LensesNEW.pdf?ext=.pdf&lang=en-US	http-200
+tables/entries/wave-superposition.md	OpenStax, wave properties	https://openstax.org/books/physics/pages/13-section-summary	http-200
+tables/entries/wave-superposition.md	LibreTexts, superposition and interference	https://phys.libretexts.org/Courses/University_of_California_Davis/Physics_9B_Fall_2020_Taufour/01%3A_Waves/1.04%3A_Superposition_and_Interference	http-200
+tables/entries/equilibrium-vapor-pressure.md	OpenStax, phase changes	https://openstax.org/books/university-physics-volume-2/pages/1-5-phase-changes	http-200
+tables/entries/equilibrium-vapor-pressure.md	Chemistry LibreTexts, vapor pressure	https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_%28Physical_and_Theoretical_Chemistry%29/Physical_Properties_of_Matter/States_of_Matter/Properties_of_Liquids/Vapor_Pressure	http-200
+tables/entries/groundwater-transmission.md	USGS, aquifers and groundwater	https://www.usgs.gov/water-science-school/science/aquifers-and-groundwater	http-200
+tables/entries/groundwater-transmission.md	Physical Geology, groundwater	https://opentextbc.ca/wp-content/uploads/sites/298/2019/08/Physical-Geology-2nd-Ed-Chapter-14-Groundwater.pdf	http-200
+tables/entries/radiometric-clock.md	USGS, radiometric time scale	https://pubs.usgs.gov/gip/geotime/radiometric.html	http-200
+tables/entries/radiometric-clock.md	USGS, a beginner’s guide to dating rocks	https://www.usgs.gov/observatories/yvo/news/a-beginners-guide-dating-rocks	http-200
+tables/entries/seismic-arrival-gap.md	USGS, earthquake travel times	https://www.usgs.gov/programs/earthquake-hazards/earthquake-travel-times	http-200
+tables/entries/seismic-arrival-gap.md	IRIS, locating earthquakes	https://www.iris.edu/hq/inclass/fact-sheet/how_are_earthquakes_located	http-200
+tables/entries/provider-attribution.md	CMS, shared savings assignment methodology, version 4	https://www.cms.gov/medicare/medicare-fee-for-service-payment/sharedsavingsprogram/downloads/shared-savings-losses-assignment-spec-v4.pdf	http-200
+tables/entries/provider-attribution.md	MedPAC, accountable care organization payment systems, 2024	https://www.medpac.gov/wp-content/uploads/2024/10/MedPAC_Payment_Basics_24_ACOs_FINAL_SEC.pdf	http-200
+tables/entries/service-run-chart.md	Institute for Healthcare Improvement, run charts	https://www.ihi.org/library/tools/run-chart-tool	http-200
+tables/entries/service-run-chart.md	IHI, quality improvement essentials toolkit	https://dev.ihi.org/sites/default/files/QIEssentialsToolkit.pdf	http-200
+tables/entries/survey-mode-effect.md	CMS, survey methods and adjustments	https://www.cms.gov/medicare/quality-initiatives-patient-assessment-instruments/hospitalqualityinits/downloads/hcahpsfaq092713.pdf	http-200
+tables/entries/survey-mode-effect.md	CMS, hospital survey methods	https://www.cms.gov/medicare/quality-initiatives-patient-assessment-instruments/hospitalqualityinits/downloads/hospitalhcahpsfactsheet201007.pdf	http-200
+tables/entries/antialias-filter.md	NI, system identification toolkit and sampling	https://download.ni.com/pub/gdc/tut/usermanual.pdf	http-200
+tables/entries/antialias-filter.md	NI, anti-aliasing filters	https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/anti-aliasing-filters-and-their-usage-explained..html	http-200
+tables/entries/batch-plot-override.md	Autodesk, create a drawing set for publishing	https://help.autodesk.com/cloudhelp/2026/ENU/DWGTrueView/files/GUID-954CC742-A6FC-42A4-8776-CD40B47AB220.htm	http-200
+tables/entries/batch-plot-override.md	Autodesk, importing page setups	https://help.autodesk.com/view/ACD/2027/ENU/?guid=GUID-AD77C304-90AC-43E2-8380-434FFEF7C4D7	http-200
+tables/entries/batch-plot-override.md	Autodesk, true color and monochrome output	https://help.autodesk.com/view/ACD/2022/ENU/?caas=caas%2Fsfdcarticles%2Fsfdcarticles%2FPlotting-True-Color-objects-in-monochrome.html	http-200
+tables/entries/battery-aging-history.md	Department of Energy, energy storage performance assessment	https://www.energy.gov/sites/default/files/2022-09/2022%20Grid%20Energy%20Storage%20Technology%20Cost%20and%20Performance%20Assessment.pdf	http-200
+tables/entries/battery-aging-history.md	System Advisor Model, battery life calculations	https://samrepo.nlr.gov/help/battery_life.html	http-200
+tables/entries/battery-charge-health.md	Sandia, energy storage management systems	https://www.sandia.gov/app/uploads/sites/163/2023/01/ESHB2020_Ch15_ESMS_Nguyen.pdf	http-200
+tables/entries/battery-charge-health.md	Department of Energy, energy storage performance assessment	https://www.energy.gov/sites/default/files/2022-09/2022%20Grid%20Energy%20Storage%20Technology%20Cost%20and%20Performance%20Assessment.pdf	http-200
+tables/entries/battery-charge-health.md	US Department of Energy, usable battery energy	https://www.energy.gov/documents/chapter13-electricpdf	http-200
+tables/entries/converter-clipping.md	Analog Devices, signal conditioning and conversion	https://www.analog.com/media/en/training-seminars/design-handbooks/ADCs_for_Signal_Conditioning_chapter8.pdf	http-200
+tables/entries/converter-clipping.md	NI, acquisition specifications	https://www.ni.com/en/support/documentation/supplemental/19/specifications-explained--ni-dsa---sc-express-daq.html	http-200
+tables/entries/echo-ranging.md	NOAA, what is sonar	https://oceanservice.noaa.gov/facts/sonar.html?ftag=MSF0951a18	http-200
+tables/entries/echo-ranging.md	OpenStax, speed of sound and echoes	https://openstax.org/books/physics/pages/14-1-speed-of-sound-frequency-and-wavelength	http-200
+tables/entries/electric-vehicle-sound.md	NHTSA, minimum sound requirements and vehicle audibility	https://www.nhtsa.gov/sites/nhtsa.gov/files/documents/812347-minimumsoundrequirements.pdf	http-200
+tables/entries/electric-vehicle-sound.md	SAE, plug-in vehicle noise and vibration	https://saemobilus.sae.org/papers/plug-hybrid-range-extender-nvh-challenges-solutions-2025-01-0101	http-200
+tables/entries/filter-response.md	NI, Butterworth filters	https://www.ni.com/docs/en-US/bundle/ni-scope/page/butterworth-filters.html	http-200
+tables/entries/filter-response.md	Analog Devices, analog filter response	https://www.analog.com/media/en/training-seminars/design-handbooks/P2%20Ch5_final_PtA.pdf	http-200
+tables/entries/heat-exchanger-effectiveness.md	University of Washington, heat exchanger laboratory	https://courses.washington.edu/mengr331/lab/heatxchanger-sol_SP17_0523.pdf	http-200
+tables/entries/heat-exchanger-effectiveness.md	Purdue, heat exchanger analysis and design	https://www.purdue.edu/freeform/me418/wp-content/uploads/sites/30/2025/10/ME-418-Lec-9-Heat-Exchanger-Analysis-and-Design-annotated.pdf	http-200
+tables/entries/illuminant-estimation.md	Adobe, color adjustments in Camera Raw	https://helpx.adobe.com/camera-raw/desktop/using/make-color-tonal-adjustments-camera.html	http-200
+tables/entries/illuminant-estimation.md	Cambridge in Colour, white balance	https://www.cambridgeincolour.com/tutorials/white-balance.htm	http-200
+tables/entries/image-sensor-noise.md	Cambridge in Colour, image noise	https://www.cambridgeincolour.com/tutorials/image-noise.htm	http-200
+tables/entries/image-sensor-noise.md	Hamamatsu, calculating signal-to-noise ratio	https://camera.hamamatsu.com/eu/en/learn/technical_information/thechnical_guide/calculating_snr.html	http-200
+tables/entries/instrument-resolution.md	NI, accuracy, sensitivity, precision and noise	https://www.ni.com/en/shop/data-acquisition/measurement-fundamentals/analog-fundamentals/analog-sample-quality--accuracy--sensitivity--precision--and-noi.html	http-200
+tables/entries/instrument-resolution.md	Analog Devices, converters for signal conditioning	https://www.analog.com/media/en/training-seminars/design-handbooks/ADCs_for_Signal_Conditioning_chapter8.pdf	http-200
+tables/entries/layout-viewport-scale.md	Autodesk, scaling layout viewports	https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-A576A246-5D21-45C8-8C12-F1FA2F9E373D	http-200
+tables/entries/layout-viewport-scale.md	Autodesk, model and layout space	https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-MAC-GettingStarted/files/GUID-775647A9-6289-47B2-84A1-3DD463696FD7.htm	http-200
+tables/entries/level-transducer-datum.md	USGS, submersible pressure transducers	https://pubs.usgs.gov/twri/twri8a3/index.html	http-200
+tables/entries/level-transducer-datum.md	USGS, streamgaging basics	https://www.usgs.gov/mission-areas/water-resources/science/streamgaging-basics	http-200
+tables/entries/nested-drawing-reference.md	Autodesk, nesting and overlaying referenced drawings	https://help.autodesk.com/view/ACD/2026//ENU/?guid=GUID-0D7D1315-B58A-4BCD-9953-282FF578B144	http-200
+tables/entries/nested-drawing-reference.md	Autodesk, binding external references	https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-E3039A04-4524-462B-AA27-E5F7DE8C4E9E	http-200
+tables/entries/regenerative-braking.md	Department of Energy, electric vehicle energy flows	https://www.energy.gov/cmei/vehicles/articles/fotw-1360-sept-16-2024-typical-ev-87-91-efficient-compared-30-conventional	http-200
+tables/entries/regenerative-braking.md	Tesla Model Y manual, regenerative braking conditions	https://service.tesla.com/docs/Public/OwnersManual/modely/en_us/GUID-3DFFB071-C0F6-474D-8A45-17BE1A006365.html	http-200
+tables/entries/shutter-actuation.md	Canon, interval timer shooting	https://cam.start.canon/en/C026/manual/html/UG-04_Shooting_0470.html	http-200
+tables/entries/shutter-actuation.md	Nikon, silent electronic photography	https://onlinemanual.nikonimglib.com/z50/en/05_basic_settings_03.html	http-200
+tables/entries/shutter-actuation.md	Nikon D3, shutter testing and specifications	https://www.nikonusa.com/fileuploads/pdfs/D3_brochure.pdf	http-200
+tables/entries/vehicle-energy-intensity.md	EPA, electric vehicle range testing	https://www.epa.gov/greenvehicles/fuel-economy-and-ev-range-testing	http-200
+tables/entries/vehicle-energy-intensity.md	EPA, electric vehicle label	https://www.epa.gov/fueleconomy/text-version-electric-vehicle-label	http-200
+tables/entries/composite-soil-sample.md	Minnesota Extension, collecting soil samples	https://apps.extension.umn.edu/agriculture/nutrient-management/docs/SF-990-1.pdf	http-200
+tables/entries/composite-soil-sample.md	Penn State Extension, interpreting soil test reports	https://extension.psu.edu/interpreting-your-soil-test-reports	http-200
+tables/entries/crop-stand-density.md	Minnesota Extension, seeding rates for small grains	https://extension.umn.edu/agriculture/crop-production/small-grains/seeding-rate-for-small-grains	http-200
+tables/entries/crop-stand-density.md	Penn State Extension, assessing crop populations	https://extension.psu.edu/assessing-corn-and-soybean-populations-and-replanting-decisions	http-200
+tables/entries/harvest-pass-loss.md	Iowa State Extension, measuring crop harvest losses	https://crops.extension.iastate.edu/cropnews/2019/09/verifying-combine-adjustments-during-crop-harvest	http-200
+tables/entries/harvest-pass-loss.md	Iowa State Extension, combine performance and field losses	https://crops.extension.iastate.edu/post/five-steps-reduce-loss-improve-combine-performance-and-prepare-next-year	http-200
+tables/entries/produce-chilling-injury.md	Penn State Extension, produce storage	https://extension.psu.edu/keeping-produce-fresh-best-practices-for-producers	http-200
+tables/entries/produce-chilling-injury.md	University of Minnesota Extension, growing and storing tomatoes	https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/growing-tomatoes	http-200
+tables/entries/aromatic-sequence.md	Arkansas Extension, onion flavor	https://www.uaex.uada.edu/counties/miller/news/fcs/fruits-veggies/What%20Is%20So%20Great%20About%20Onions.aspx	http-200
+tables/entries/aromatic-sequence.md	America’s Test Kitchen, timing garlic	https://www.americastestkitchen.com/articles/7557-why-you-should-wait-to-add-garlic	http-200
+tables/entries/cleaning-surface-compatibility.md	King Arthur Baking, cleaning a pizza stone or baking steel	https://www.kingarthurbaking.com/blog/2024/07/03/clean-pizza-stone-baking-steel	http-200
+tables/entries/cleaning-surface-compatibility.md	Ooni, pizza stone care	https://ooni.com/blogs/ooni-insights/how-to-clean-a-pizza-stone	http-200
+tables/entries/cleaning-surface-compatibility.md	Lodge, pan scrapers	https://www.lodgecastiron.com/products/grill-pan-scrapers	http-200
+tables/entries/cleaning-surface-compatibility.md	Minnesota Extension, cleaning food contact surfaces	https://extension.umn.edu/food/preparing/cooking-at-home/sanitizing-equipment-and-food-contact-surfaces	http-200
+tables/entries/culinary-mint.md	University of California, culinary mints	https://ipm.ucanr.edu/home-and-landscape/mint/	http-200
+tables/entries/culinary-mint.md	Royal Horticultural Society, peppermint	https://www.rhs.org.uk/plants/11050/mentha-%C3%97-piperita/details	http-200
+tables/entries/freeze-texture.md	National Center for Home Food Preservation, freezing questions	https://nchfp.uga.edu/faqs/general-freezing/category/faq-freezing	http-200
+tables/entries/freeze-texture.md	University of Minnesota Extension, freezing quality	https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freezing	http-200
+tables/entries/freezer-burn.md	FDA, food storage and freezer burn	https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely	http-200
+tables/entries/freezer-burn.md	National Center for Home Food Preservation, freezing questions	https://nchfp.uga.edu/faqs/general-freezing/category/faq-freezing	http-200
+tables/entries/freezer-burn.md	University of Minnesota Extension, freezing quality	https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/freezing	http-200
+tables/entries/frozen-quality-date.md	US cold food storage recommendations	https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts	http-200
+tables/entries/frozen-quality-date.md	National Center for Home Food Preservation, freezing questions	https://nchfp.uga.edu/faqs/general-freezing/category/faq-freezing	http-200
+tables/entries/frozen-quality-date.md	FDA, food storage and freezer burn	https://www.fda.gov/consumers/consumer-updates/are-you-storing-food-safely	http-200
+tables/entries/economic-order-quantity.md	Inventory control models, economic order quantity	https://faculty.fortlewis.edu/huggins_e/inventory.pdf	http-200
+tables/entries/economic-order-quantity.md	MIT, manufacturing systems and inventory	https://live.ocw.mit.edu/courses/2-854-introduction-to-manufacturing-systems-fall-2016/6c8fec8f99bcf7059b73b82e96d43901_MIT2_854F16_Inventory.pdf	http-200
+tables/entries/inventory-cutoff.md	Oracle, cycle counting	https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/famml/cycle-counting.html	http-200
+tables/entries/inventory-cutoff.md	GAO, consistent physical inventory counts	https://www.gao.gov/assets/gao-01-763g.pdf	http-200
+tables/entries/order-fill-rate.md	Oracle, order management and shipment measures	https://docs.oracle.com/en/cloud/saas/analytics/26r4/fascm/order-management-subject-area-metric-details.html	http-200
+tables/entries/order-fill-rate.md	IBM, first-ship fill rate by quantity	https://www.ibm.com/support/pages/first-ship-fill-rate-quantity	http-200
+tables/entries/overhead-driver.md	OpenStax, activity-based product costs	https://openstax.org/books/principles-managerial-accounting/pages/6-3-calculate-activity-based-product-costs	http-200
+tables/entries/overhead-driver.md	OpenStax, activity costing summary	https://openstax.org/books/principles-managerial-accounting/pages/6-summary	http-200
+tables/entries/responsibility-matrix.md	California State University Channel Islands, RACI matrix	https://www.csuci.edu/office-departments/oe/documents/self-serve-raci.pdf	http-200
+tables/entries/responsibility-matrix.md	University of Washington, making a responsibility assignment matrix	https://it.uw.edu/wp-content/uploads/2024/06/RACI_Instructions.pdf	http-200
+tables/entries/acceptance-sampling.md	NIST, choosing a single sampling plan	https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc23.htm	http-200
+tables/entries/acceptance-sampling.md	NIST, acceptance sampling	https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc21.htm	http-200
+tables/entries/build-direction.md	NIST, mechanical properties of additively manufactured steel	https://nvlpubs.nist.gov/nistpubs/jres/119/jres.119.015.pdf	http-200
+tables/entries/build-direction.md	Manufacturing.gov, additive manufacturing	https://www.manufacturing.gov/topic/additive-manufacturing	http-200
+tables/entries/first-pass-yield.md	Karlsruhe Institute of Technology, first pass yield	https://publikationen.bibliothek.kit.edu/1000140407/135162473	http-200
+tables/entries/first-pass-yield.md	Lean Production, first-pass quality	https://www.leanproduction.com/faq/	http-200
+tables/entries/heat-affected-zone.md	TWI, the heat-affected zone	https://www.twi-global.com/technical-knowledge/faqs/what-is-the-heat-affected-zone	http-200
+tables/entries/heat-affected-zone.md	Kaunas University of Technology, changes near welds	https://epubl.ktu.edu/object/elaba%3A8662155/8662155.pdf	http-200
+tables/entries/process-capability.md	NIST, process capability	https://www.itl.nist.gov/div898/handbook/pmc/section1/pmc16.htm	http-200
+tables/entries/process-capability.md	Ohio State, measurement and process capability	https://ximera.osu.edu/qcstats/QC_stats/STAT_QC-0100/main	http-200
+tables/entries/tempered-steel-state.md	Naval Academy, metals and alloys	https://www.usna.edu/NAOE/_files/documents/Courses/EN380/Course_Notes/Ch08_Metals_and_Alloys.pdf	http-200
+tables/entries/tempered-steel-state.md	Cambridge, tempered martensite	https://www.phase-trans.msm.cam.ac.uk/2004/Tempered.Martensite/tempered.martensite.html	http-200
+tables/entries/building-thermal-mass.md	US Department of Energy, guide to passive solar home design	https://www.energy.gov/sites/prod/files/guide_to_passive_solar_home_design.pdf	http-200
+tables/entries/building-thermal-mass.md	Energy Education, thermal mass	https://energyeducation.ca/encyclopedia/Thermal_mass	http-200
+tables/entries/thermal-bridge.md	US Department of Energy, high performance buildings	https://www.energy.gov/sites/prod/files/2013/11/f5/nationalbestpracticesmanual31545.pdf	http-200
+tables/entries/thermal-bridge.md	Building Science Corporation, analysis of high-R walls	https://buildingscience.com/sites/default/files/migrate/pdf/RR-1014_High-R_Walls_Pacific_Northwest.pdf	http-200
+tables/entries/chromatic-solfege.md	University of Utah, Foundations of Aural Skills on solfège	https://uen.pressbooks.pub/auralskills/chapter/solfege/	http-200
+tables/entries/chromatic-solfege.md	Florida State, systems of pitch solmization	https://myweb.fsu.edu/nrogers/Handouts/Pitch_Solmization_Handout.pdf	http-200
+tables/entries/chromatic-solfege.md	Open Music Theory, modes and the chromatic scale	https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-diatonic-modes-and-the-chromatic-scale/	http-200
+tables/entries/counterpoint-harmony.md	Open Music Theory, composing a first-species counterpoint	https://openmusictheory.github.io/firstSpecies.html	http-200
+tables/entries/counterpoint-harmony.md	Open Music Theory, an introduction to harmonic schemas	https://viva.pressbooks.pub/openmusictheory/chapter/intro-to-pop-schemas/	http-200
+tables/entries/counterpoint-harmony.md	Open Music Theory, strict voice leading	https://openmusictheory.github.io/speciesIntro.html	http-200
+tables/entries/piano-soft-control.md	Yamaha, comparing grand and upright pianos	https://www.yamaha.com/en/musical_instrument_guide/piano/selection/	http-200
+tables/entries/piano-soft-control.md	Penn State, hammer dynamics and piano sound	https://www.acs.psu.edu/drussell/Piano/Dynamics.html	http-200
+tables/entries/piano-soft-control.md	Yamaha, acoustic piano actions and pedals	https://hub.yamaha.com/pianos/p-acoustic/whats-the-difference-between-a-grand-piano-and-an-upright-piano/	http-200
+tables/entries/character-discovery.md	University of Vermont, writing fiction	https://site.uvm.edu/tutortips/creative-writing-fiction/	http-200
+tables/entries/character-discovery.md	Rhode Island School of Design, creative writing revision exercises	https://artsandlanguage.risd.edu/creative-writing-revision	http-200
+tables/entries/draft-revision-order.md	University of Vermont, writing fiction	https://site.uvm.edu/tutortips/creative-writing-fiction/	http-200
+tables/entries/draft-revision-order.md	Rhode Island School of Design, creative writing revision exercises	https://artsandlanguage.risd.edu/creative-writing-revision	http-200
+tables/entries/draft-revision-order.md	Amherst College, a reverse outline for revision	https://www.amherst.edu/academiclife/support/writingcenter/resourcesforwriters/reverse-outline	http-200
+tables/entries/draft-revision-order.md	UMass Boston, revising with feedback	https://www.umb.edu/writingcenter/services-for-students/graduate-writing-resources/revising-writing-by-integrating-feedback/	http-200
+tables/entries/narrative-tense-shift.md	McKendree University, verb tense consistency	https://www.mckendree.edu/offices/writing-center/resources/grammar/verb-tense.php	http-200
+tables/entries/narrative-tense-shift.md	BYU–Idaho, shifts in time	https://courses.byui.edu/AcademicSupport/writing-center/pdf/new/shifts-in-time.pdf	http-200
+tables/entries/narrative-tense-shift.md	University of Vermont, writing fiction	https://site.uvm.edu/tutortips/creative-writing-fiction/	http-200
+tables/entries/fictional-abridgment.md	NC State, analysis of Goldman’s narrative	https://repository.lib.ncsu.edu/server/api/core/bitstreams/24698cfc-fa1c-4367-8a03-9fae0b050623/content	http-200
+tables/entries/fictional-abridgment.md	The Teacher’s Pet, The Princess Bride teaching unit	https://www.tpet.com/content/PHSamples/PrincessBridePHTUs.pdf	http-200
+tables/entries/fictional-abridgment.md	LitCharts, the fact and fiction theme in The Princess Bride	https://www.litcharts.com/lit/the-princess-bride/themes/fact-vs-fiction	http-200
+tables/entries/representative-character.md	Orwell Foundation, Animal Farm and its history	https://www.orwellfoundation.com/the-orwell-foundation/orwell/books-by-orwell/animal-farm/	http-200
+tables/entries/representative-character.md	LitCharts, Benjamin’s role in Animal Farm	https://www.litcharts.com/lit/animal-farm/characters/benjamin	http-200
+tables/entries/representative-character.md	Animal Farm, Orwell Foundation text	https://www.orwellfoundation.com/wp-content/uploads/2010/09/Animal-Farm1.pdf	http-200
+tables/entries/calendar-reconciliation.md	Jules Verne, Around the World in Eighty Days, chapter 37	https://www.gutenberg.org/files/103/103-h/103-h.htm	http-200
+tables/entries/calendar-reconciliation.md	University of South Florida, chapter 37 of Verne’s novel	https://etc.usf.edu/lit2go/55/around-the-world-in-80-days/1082/chapter-37-in-which-it-is-shown-that-phileas-fogg-gained-nothing-by-his-tour-around-the-world-unless-it-were-happiness/	http-200
+tables/entries/calendar-reconciliation.md	Yale, citing Old Style dates	https://rbc-cataloging-manual.beinecke.library.yale.edu/citing-old-style-dates	http-200
+tables/entries/calendar-reconciliation.md	University of Hawaiʻi, locating points on a globe	https://www.manoa.hawaii.edu/exploringourfluidearth/physical/world-ocean/locating-points-globe	http-200

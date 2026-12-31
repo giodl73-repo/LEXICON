@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-reading-tradeoff",
+    "title": "Did the new way of reading preserve the skill we care about?",
+    "reader": "A learner evaluating a claim about faster or easier reading.",
+    "method": "Choose an outcome test matched to the purpose of reading. Compare performance under both strategies against a declared minimum, then check that the comparison uses material with the relevant demands.",
+    "limit": "A successful trial for skimming cannot establish deep comprehension. Distinguish support for an observed performance from an explanation of the underlying process.",
+    "checks": [
+      {
+        "id": "retention",
+        "operation": "at-least",
+        "observed": "Correct on the agreed probe",
+        "criterion": "Minimum under the stated criterion",
+        "unit": "correct responses",
+        "senses": [
+          "sense:inner-speech-reading/comprehension-probe",
+          "sense:reading-eye-movements/rereading-benefit",
+          "sense:word-decoding/decoding-score",
+          "sense:retrieval-practice/retention-check"
+        ]
+      },
+      {
+        "id": "demand",
+        "operation": "same",
+        "observed": "Probe actually used",
+        "criterion": "Probe needed for the claim",
+        "senses": [
+          "sense:inner-speech-reading/suppression-task",
+          "sense:reading-eye-movements/return-context",
+          "sense:word-decoding/novel-string",
+          "sense:curriculum-alignment/assessment-demand"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "faster-outlines",
+      "question": "Did repeating a syllable while reading preserve the required inferences?",
+      "observations": "A learner normally gets eight of ten inference questions right. The comparison requires at least eight on matched passages. During the competing speech task the learner finishes sooner and answers six correctly.",
+      "proposal": "The faster trial preserves the required performance.",
+      "rival": "The faster trial falls short on understanding.",
+      "inputs": {
+        "retention": {
+          "sense": "sense:inner-speech-reading/comprehension-probe",
+          "observed": 6,
+          "criterion": 8,
+          "reason": "The criterion retains the learner’s ordinary score on this ten-item check."
+        },
+        "demand": {
+          "sense": "sense:inner-speech-reading/suppression-task",
+          "observed": "inferences during repetition",
+          "criterion": "inferences during repetition",
+          "reason": "The trial must ask for inferences while the competing syllable task is in force."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:divided-attention/dual-task-cost",
+          "reason": "A second activity can consume resources even when it changes the experience of reading."
+        }
+      ],
+      "judgment": "A time saving came with two fewer correct inferences.",
+      "revision": {
+        "check": "retention",
+        "field": "observed",
+        "value": 8,
+        "evidence": "A new matched passage under the same faster procedure yields eight correct inferences.",
+        "judgment": "This trial meets the local criterion. The two scores together call for replication before changing habits."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pronoun-repair",
+      "question": "Does the no-return display preserve reference tracking?",
+      "observations": "Readers who could move back answered nine of ten reference questions correctly. The restricted trial also reports nine correct. The instrument log has no labels for the second quiz.",
+      "proposal": "The restricted trial meets the reference-tracking target.",
+      "rival": "The recorded score concerns a different task.",
+      "inputs": {
+        "retention": {
+          "sense": "sense:reading-eye-movements/rereading-benefit",
+          "observed": 9,
+          "criterion": 9,
+          "reason": "The predeclared floor equals the unrestricted score on this ten-item test."
+        },
+        "demand": {
+          "sense": "sense:reading-eye-movements/return-context",
+          "observed": null,
+          "criterion": "pronoun reference",
+          "reason": "The task must require resolving the ambiguous link that could prompt rereading."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:selective-attention/selection-evidence",
+          "reason": "Eye movements offer evidence about selection, with task performance needed for interpretation."
+        }
+      ],
+      "judgment": "The raw score meets the floor but its meaning is uncertain.",
+      "revision": {
+        "check": "demand",
+        "field": "observed",
+        "value": "topic recognition",
+        "evidence": "The second quiz asks for paragraph topics only.",
+        "judgment": "A topic score cannot establish preserved reference tracking."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "new-labels",
+      "question": "Does the lesson meet the class criterion for unfamiliar spellings?",
+      "observations": "The teacher requires seven acceptable pronunciations in ten unfamiliar combinations. A pupil gives eight accepted responses on ten familiar cards.",
+      "proposal": "The score meets the new-item criterion.",
+      "rival": "The pupil has supplied a practice score only.",
+      "inputs": {
+        "retention": {
+          "sense": "sense:word-decoding/decoding-score",
+          "observed": 8,
+          "criterion": 7,
+          "reason": "The count exceeds the declared floor for an appropriate set."
+        },
+        "demand": {
+          "sense": "sense:word-decoding/novel-string",
+          "observed": "practiced cards",
+          "criterion": "unfamiliar strings",
+          "reason": "The scoring set must rule out exact item repetition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-transfer/target-task",
+          "reason": "The transfer target is a new combination of the taught patterns."
+        }
+      ],
+      "judgment": "The score clears the number but misses the intended task.",
+      "revision": {
+        "check": "demand",
+        "field": "observed",
+        "value": "unfamiliar strings",
+        "evidence": "The teacher administers a matched set of ten unseen strings and records the same eight accepted responses.",
+        "judgment": "This new score meets the stated criterion for transfer to these spellings."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "retrieval-exam",
+      "question": "Did the delayed history check show that students could use the timeline?",
+      "observations": "The department asks for eight correct judgments on ten new event-order problems after a week. A group scores seven on that exact delayed task.",
+      "proposal": "The class result meets the delayed-use criterion.",
+      "rival": "The class falls short on the agreed task.",
+      "inputs": {
+        "retention": {
+          "sense": "sense:retrieval-practice/retention-check",
+          "observed": 7,
+          "criterion": 8,
+          "reason": "The delayed retention check must meet the department’s eight-item floor."
+        },
+        "demand": {
+          "sense": "sense:curriculum-alignment/assessment-demand",
+          "observed": "new ordering problems",
+          "criterion": "new ordering problems",
+          "reason": "The assessment asks students to order events they have not practiced in this arrangement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:word-decoding/route-comparison",
+          "reason": "A different error pattern across tasks can help distinguish recall of familiar wording from application."
+        }
+      ],
+      "judgment": "The assessment fits the aim. Seven correct still falls below the target.",
+      "revision": {
+        "check": "retention",
+        "field": "observed",
+        "value": 8,
+        "evidence": "A second scorer applies the recorded rule for simultaneous events and awards one previously missed answer.",
+        "judgment": "Eight correct meets the local criterion after the scoring correction."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

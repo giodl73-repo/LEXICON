@@ -1,0 +1,164 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-reading",
+    "title": "Which text actually contains this reading?",
+    "reader": "An editor checking quotations against versions, witnesses and translations.",
+    "method": "Identify the exact passage by neighboring text or a stable locator. Locate the words within the layers of the edition. Check whether the evidence comes from the layer to which the quotation is attributed.",
+    "limit": "Attestation establishes a reading in a particular source. Deciding precedence, authorial intent or the best text requires further editorial argument.",
+    "checks": [
+      {
+        "id": "passage",
+        "operation": "same",
+        "observed": "Located passage",
+        "criterion": "Passage being cited",
+        "senses": [
+          "sense:literary-translation-reception/source-passage",
+          "sense:textual-variant/variant-locus"
+        ]
+      },
+      {
+        "id": "layer",
+        "operation": "same",
+        "observed": "Where the words occur",
+        "criterion": "Where the claim places them",
+        "senses": [
+          "sense:critical-edition/conjectural-emendation",
+          "sense:literary-translation-reception/paratextual-framing",
+          "sense:serialization/publication-installment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "north-or-south",
+      "question": "Does manuscript B say that the wind came from the north?",
+      "observations": "The reading text prints north at the harbor scene. The apparatus marks the word as an editorial restoration. A tear interrupts manuscript B at precisely that point.",
+      "proposal": "An image of manuscript B attests the word north.",
+      "rival": "Only the editor’s supplied reading is available for this gap.",
+      "inputs": {
+        "passage": {
+          "sense": "sense:textual-variant/variant-locus",
+          "observed": "harbor wind",
+          "criterion": "harbor wind",
+          "reason": "The adjacent words locate the same gap."
+        },
+        "layer": {
+          "sense": "sense:critical-edition/conjectural-emendation",
+          "observed": "editorial restoration",
+          "criterion": "manuscript B",
+          "reason": "A restoration needs to be marked as supplied."
+        }
+      },
+      "judgment": "Cite the editor’s restoration as such. A transcription of B must mark the lacuna.",
+      "revision": {
+        "check": "layer",
+        "field": "observed",
+        "value": "manuscript B",
+        "evidence": "A pre-damage photograph of B clearly shows north between the same words.",
+        "judgment": "The photograph now attests north in B before damage. Retain a note about the present physical gap."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-farewells",
+      "question": "Was the final farewell shorter in the serial?",
+      "observations": "The monthly issue has a two-line goodbye at a station. The collected version has a long goodbye at the quay. Two departures occur under the same chapter heading.",
+      "proposal": "The same final scene is longer in the collected book.",
+      "rival": "The compared passages concern different departures.",
+      "inputs": {
+        "passage": {
+          "sense": "sense:textual-variant/variant-locus",
+          "observed": "station farewell",
+          "criterion": "quay farewell",
+          "reason": "The surrounding scene distinguishes repeated formulas."
+        },
+        "layer": {
+          "sense": "sense:serialization/publication-installment",
+          "observed": "serial issue",
+          "criterion": "serial issue",
+          "reason": "The two-line passage comes from the monthly issue. Its place in the story must still be established."
+        }
+      },
+      "judgment": "The short station passage cannot establish expansion of the quay scene. Locate the second farewell in the issue.",
+      "revision": {
+        "check": "passage",
+        "field": "observed",
+        "value": "quay farewell",
+        "evidence": "The next serial page contains the quay scene, also in two lines, with the same preceding departure as the book.",
+        "judgment": "The matched quay passages now support a longer collected version. Their difference does not identify who revised it."
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/version",
+          "reason": "The version label picks the edition. Matching the passage is a further step."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "foreword-voice",
+      "question": "Did the translator add a warning to the opening paragraph?",
+      "observations": "A review quotes a warning on the first page of a translated volume. The scan crops the heading. The source paragraph contains no warning. The page includes a translated opening and publisher material.",
+      "proposal": "The translator inserted a caution into the narrative.",
+      "rival": "An editorial foreword frames the translation.",
+      "inputs": {
+        "passage": {
+          "sense": "sense:literary-translation-reception/source-passage",
+          "observed": "opening page",
+          "criterion": "opening page",
+          "reason": "The comparison starts at the same opening."
+        },
+        "layer": {
+          "sense": "sense:literary-translation-reception/paratextual-framing",
+          "observed": null,
+          "criterion": "translated narrative",
+          "reason": "Page position cannot establish whether a line is paratext."
+        }
+      },
+      "judgment": "Ask for the uncut page before recording a translation shift.",
+      "revision": {
+        "check": "layer",
+        "field": "observed",
+        "value": "publisher foreword",
+        "evidence": "A full image places the sentence under a signed publisher’s foreword above a rule.",
+        "judgment": "Attribute the warning to the publisher’s framing. Readers may encounter it before the story without finding it in the translated paragraph."
+      },
+      "context": [
+        {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation",
+          "reason": "A translation claim needs material in the translated passage itself."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

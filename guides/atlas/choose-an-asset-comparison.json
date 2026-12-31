@@ -1,0 +1,193 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-an-asset-comparison",
+    "title": "What does a network condition score justify?",
+    "reader": "An infrastructure board evaluating claims based on inspection and preservation records.",
+    "method": "Trace a network summary back to the asset measure, weighting rule and period it represents. Check which conditions or treatment paths the underlying records cover. Keep observed condition distinct from a forecast of future service.",
+    "limit": "The examples concern interpretation of records and alternatives. No score here authorizes a repair, certifies safety or sets an operational threshold.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis used for the result",
+        "criterion": "Basis in the board's question",
+        "senses": [
+          "sense:bridge-condition-share/deck-area-share",
+          "sense:pavement-roughness/segment-aggregation",
+          "sense:asset-life-cycle-plan/analysis-horizon"
+        ]
+      },
+      {
+        "id": "coverage",
+        "operation": "covers",
+        "observed": "Components or scenarios documented",
+        "criterion": "Components or scenarios required",
+        "senses": [
+          "sense:bridge-condition-share/component-condition-rating",
+          "sense:pavement-roughness/visible-distress",
+          "sense:asset-life-cycle-plan/treatment-sequence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "river-inventory",
+      "question": "Does the county's ten percent figure answer the deck-area question?",
+      "observations": "The county lists all ten bridges with their classes and measured deck areas. Its ten percent figure counts structures. The board asks about the portion of area in the class.",
+      "proposal": "The published share uses the board's requested basis.",
+      "rival": "The published figure gives each structure one vote.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:bridge-condition-share/deck-area-share",
+          "observed": "structures",
+          "criterion": "deck area",
+          "reason": "The question requires weighting by each deck's area."
+        },
+        "coverage": {
+          "sense": "sense:bridge-condition-share/component-condition-rating",
+          "observed": [
+            "classes",
+            "areas"
+          ],
+          "criterion": [
+            "classes",
+            "areas"
+          ],
+          "reason": "The inventory provides both the classification and weights needed for recalculation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/mixture-weight",
+          "reason": "Weights determine the contribution of each bridge to the network result."
+        }
+      ],
+      "judgment": "Use the class entries and areas to compute the requested share. Ten percent describes the count basis.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "deck area",
+        "evidence": "The county issues an area-weighted calculation using the same inventory and class assignments.",
+        "judgment": "The revised calculation answers the area question. Preserve the earlier figure as a separate count statistic."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "west-lane",
+      "question": "Does the segment file support the requested joint description of ride and cracking?",
+      "observations": "The file covers the westbound lane over the specified kilometer. An index derived from the longitudinal profile is present. The crack survey for that lane is absent.",
+      "proposal": "The two dimensions of the report are documented.",
+      "rival": "The file describes ride alone.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:pavement-roughness/segment-aggregation",
+          "observed": "westbound segment",
+          "criterion": "westbound segment",
+          "reason": "The lane and length fix the spatial comparison."
+        },
+        "coverage": {
+          "sense": "sense:pavement-roughness/visible-distress",
+          "observed": [
+            "roughness"
+          ],
+          "criterion": [
+            "roughness",
+            "cracks"
+          ],
+          "reason": "A crack claim needs a separate record of surface distress."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:infrastructure-service/asset-condition",
+          "reason": "Asset condition can have multiple independent dimensions."
+        }
+      ],
+      "judgment": "The ride result is available, but the file leaves the crack description unsupported.",
+      "revision": {
+        "check": "coverage",
+        "field": "observed",
+        "value": [
+          "roughness",
+          "cracks"
+        ],
+        "evidence": "The matching lane and date are found in a visual distress survey with an explicit crack classification.",
+        "judgment": "The file now supports reporting both observations together, each with its own method."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "twenty-year-road",
+      "question": "Are the two road plans ready for comparison over twenty years?",
+      "observations": "Both summaries list initial and repeat work plus terminal condition. Each initially claims a twenty-year horizon and the same service requirement. The review checks documentary coverage only.",
+      "proposal": "The plans provide the requested horizon and treatment records.",
+      "rival": "One forecast could end earlier than its heading implies.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:asset-life-cycle-plan/analysis-horizon",
+          "observed": "twenty years",
+          "criterion": "twenty years",
+          "reason": "The board fixes a common time horizon."
+        },
+        "coverage": {
+          "sense": "sense:asset-life-cycle-plan/treatment-sequence",
+          "observed": [
+            "initial",
+            "repeat",
+            "terminal"
+          ],
+          "criterion": [
+            "initial",
+            "repeat",
+            "terminal"
+          ],
+          "reason": "Later interventions and remaining condition belong in the comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:maintenance-threshold/intervention-lead-time",
+          "reason": "Intervention timing affects how much service the plan can supply over the horizon."
+        }
+      ],
+      "judgment": "The summaries appear to cover the required years and decision points. The assumptions still need evaluation.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "fifteen years",
+        "evidence": "The second model's date axis shows that its terminal entry is for year fifteen. The twenty-year heading was copied.",
+        "judgment": "Extend or reconcile the horizon before comparing twenty-year outcomes. The existing entries describe the shorter plan."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

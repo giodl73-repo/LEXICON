@@ -2,6 +2,10 @@ name: Build Lexicon inspector and preserved book
 
 on:
   workflow_call:
+    outputs:
+      inspector_commit:
+        description: Source checked out for the preserved inspector
+        value: ${{ jobs.build.outputs.inspector_commit }}
 
 permissions:
   contents: read
@@ -10,12 +14,18 @@ jobs:
   build:
     name: Inspector source, browser and pinned-book qualification
     runs-on: ubuntu-latest
+    outputs:
+      inspector_commit: ${{ steps.source.outputs.commit }}
     env:
       CARGO_TARGET_DIR: ${{ github.workspace }}/target/cargo-inspector
     steps:
-      - uses: actions/checkout@v4
+      # This public source archive includes the reference it was reviewed with.
+      - name: Check out the published inspector independently of the candidate
+        id: source
+        uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          repository: giodl73-repo/LEXICON
+          ref: 59e62748c3fdb15d1e5acc82609b9e3124dce1c7
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
@@ -63,6 +73,7 @@ jobs:
       - name: Check out the published book source independently
         uses: actions/checkout@v4
         with:
+          repository: giodl73-repo/LEXICON
           ref: 0526d86ff5629abbda26affb9bf8666e7bee7088
           path: target/published-source
       - name: Install the published renderer version

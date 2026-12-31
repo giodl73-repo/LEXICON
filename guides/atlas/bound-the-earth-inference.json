@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "bound-the-earth-inference",
+    "title": "How much can one field observation tell us?",
+    "reader": "A science writer checking whether a measured interval or material property is enough to support a map or a date.",
+    "method": "State what the instrument or sample directly constrains. Identify the independent observations and model assumptions required to convert that constraint into the proposed place, event or rate.",
+    "limit": "A physically consistent result can still depend on an imperfect Earth model. Distinguish the quantity estimated from the historical interpretation attached to it.",
+    "checks": [
+      {
+        "id": "quantity",
+        "operation": "same",
+        "observed": "Quantity accessible from the evidence",
+        "criterion": "Quantity needed as the starting constraint",
+        "senses": [
+          "sense:seismic-arrival-gap/arrival-difference",
+          "sense:radiometric-clock/decay-interval",
+          "sense:groundwater-transmission/hydraulic-conductivity",
+          "sense:climate-anomaly/absolute-anomaly"
+        ]
+      },
+      {
+        "id": "bridge",
+        "operation": "covers",
+        "observed": "Independent information available",
+        "criterion": "Information needed to extend the inference",
+        "senses": [
+          "sense:seismic-arrival-gap/station-geometry",
+          "sense:radiometric-clock/dated-event",
+          "sense:groundwater-transmission/head-gradient",
+          "sense:timestamp-semantics/event-timestamp"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-circles",
+      "question": "Do these arrivals uniquely locate the event in the map exercise?",
+      "observations": "Two stations provide P-to-S lags. The exercise assumes a common velocity model and fixed source depth. Two surface intersections remain possible.",
+      "proposal": "The evidence chooses one map position.",
+      "rival": "More than one position remains compatible.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:seismic-arrival-gap/arrival-difference",
+          "observed": "matched arrival gaps",
+          "criterion": "matched arrival gaps",
+          "reason": "Both intervals must compare arrivals from the same event."
+        },
+        "bridge": {
+          "sense": "sense:seismic-arrival-gap/station-geometry",
+          "observed": [
+            "model",
+            "fixed depth"
+          ],
+          "criterion": [
+            "model",
+            "fixed depth",
+            "independent separation"
+          ],
+          "reason": "A further independent constraint must separate the two intersections."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:map-position-uncertainty/position-inference",
+          "reason": "The location inference can have several admissible positions."
+        }
+      ],
+      "judgment": "The two lags leave two candidates.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "model",
+          "fixed depth",
+          "independent separation"
+        ],
+        "evidence": "A third well-placed station gives a gap consistent with only the northern intersection within the exercise tolerance.",
+        "judgment": "The additional observation selects the northern point in this simplified model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "old-grain",
+      "question": "Does the dated crystal establish the deposition date?",
+      "observations": "The age calculation is accepted. The crystal lies within a sedimentary layer. The sample notes about its origin are missing.",
+      "proposal": "The age directly records deposition here.",
+      "rival": "The crystal predates the layer.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:radiometric-clock/decay-interval",
+          "observed": "closure age",
+          "criterion": "closure age",
+          "reason": "The measurement supplies the mineral’s clock age."
+        },
+        "bridge": {
+          "sense": "sense:radiometric-clock/dated-event",
+          "observed": null,
+          "criterion": [
+            "clock preserved",
+            "formed with deposit"
+          ],
+          "reason": "A direct age assignment needs both retention of the clock and a link to deposition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geologic-relative-age/depositional-sequence",
+          "reason": "Relative sequence places the grain in a layer but does not date when it first formed."
+        }
+      ],
+      "judgment": "The numerical age is available. The event it can date is unresolved.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "clock preserved",
+          "reworked older crystal"
+        ],
+        "evidence": "Petrography and field notes identify an older transported grain with an intact source-rock clock.",
+        "judgment": "The crystal predates this deposit. Use its age as a constraint, not the exact layer date."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "layer-flow",
+      "question": "Can the field sheet support a Darcy discharge estimate per unit area?",
+      "observations": "The sheet reports hydraulic conductivity for the local water, confirms saturation and lists a head change over a known path length. Flow is within the stated Darcy regime.",
+      "proposal": "The sheet supports the specified estimate.",
+      "rival": "The starting coefficient is inadequate.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:groundwater-transmission/hydraulic-conductivity",
+          "observed": "hydraulic conductivity",
+          "criterion": "hydraulic conductivity",
+          "reason": "The calculation needs the conductivity for this fluid and medium."
+        },
+        "bridge": {
+          "sense": "sense:groundwater-transmission/head-gradient",
+          "observed": [
+            "saturation",
+            "known gradient",
+            "Darcy regime"
+          ],
+          "criterion": [
+            "saturation",
+            "known gradient",
+            "Darcy regime"
+          ],
+          "reason": "The head change and path length supply the gradient under the stated conditions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:groundwater-storage/specific-yield",
+          "reason": "Specific yield concerns drainage and storage, a different role from conductivity."
+        }
+      ],
+      "judgment": "Conductivity times gradient gives the required magnitude in this model.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "total porosity",
+        "evidence": "The original heading shows the coefficient was total porosity and no conductivity was measured.",
+        "judgment": "Porosity alone cannot replace the missing transport coefficient."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "station-reference",
+      "question": "Can these station departures be assigned to the same storm hour?",
+      "observations": "The reports give hourly temperature departures from a shared seasonal normal. One stamp refers to receipt at headquarters. The other is the time of observation.",
+      "proposal": "Both departures can be attributed to the same observing hour.",
+      "rival": "The clocks have yet to be reconciled.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:climate-anomaly/absolute-anomaly",
+          "observed": "absolute departures",
+          "criterion": "absolute departures",
+          "reason": "Both records express a difference in the same temperature unit."
+        },
+        "bridge": {
+          "sense": "sense:timestamp-semantics/event-timestamp",
+          "observed": [
+            "shared normal"
+          ],
+          "criterion": [
+            "shared normal",
+            "same event hour"
+          ],
+          "reason": "The storm comparison must align measurements by event time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:seismic-arrival-gap/phase-pick",
+          "reason": "Arrival picks belong together only after their event association has been checked."
+        }
+      ],
+      "judgment": "A shared anomaly definition cannot turn receipt into observation time.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "shared normal",
+          "same event hour"
+        ],
+        "evidence": "The station log recovers the delayed reading’s observation time and both fall in the same hour.",
+        "judgment": "The time and reference now agree for this local comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

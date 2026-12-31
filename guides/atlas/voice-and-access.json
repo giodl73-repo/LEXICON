@@ -1,0 +1,241 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "voice-and-access",
+    "title": "Who speaks, and who could know?",
+    "reader": "A reader comparing possible sources of a sentence in a story.",
+    "method": "Mark the narrative level and distinguish the voice that tells the sentence from the perspective that supplies its information. List only the observations or thoughts available at that point. Compare them with what the reading attributes to the speaker.",
+    "limit": "Passing the access test makes a reading possible. Irony, reliability, style and the views of a historical author still need separate arguments.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Level of the evidence",
+        "criterion": "Level of the proposed reading",
+        "senses": [
+          "sense:frame-narrative/narrative-level",
+          "sense:free-indirect-discourse/free-indirect-style",
+          "sense:implied-author/authorial-persona",
+          "sense:narrator-focalization/narrating-voice"
+        ]
+      },
+      {
+        "id": "access",
+        "operation": "covers",
+        "observed": "Information available there",
+        "criterion": "Information the reading requires",
+        "senses": [
+          "sense:free-indirect-discourse/expressive-cue",
+          "sense:narrator-focalization/internal-focalization",
+          "sense:narratorial-reliability/internal-discrepancy",
+          "sense:narratorial-reliability/narratorial-access"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "closed-shutters",
+      "question": "Can the daughter see who is waiting on the quay?",
+      "observations": "A third-person teller follows a daughter behind closed shutters. She hears two footsteps. The next sentence identifies a sailor carrying a blue parcel, without saying who noticed it.",
+      "proposal": "The daughter recognizes the sailor by sight.",
+      "rival": "The identification might come from the teller’s wider view.",
+      "inputs": {
+        "level": {
+          "sense": "sense:narrator-focalization/narrating-voice",
+          "observed": "main story",
+          "criterion": "main story",
+          "reason": "The telling has not entered an embedded account."
+        },
+        "access": {
+          "sense": "sense:narrator-focalization/internal-focalization",
+          "observed": [
+            "footsteps"
+          ],
+          "criterion": [
+            "view of quay",
+            "sailor"
+          ],
+          "reason": "The character’s sensory access constrains a reading through her eyes."
+        }
+      },
+      "judgment": "The auditory evidence cannot carry the visual identification. A temporary shift of perspective fits the passage.",
+      "revision": {
+        "check": "access",
+        "field": "observed",
+        "value": [
+          "footsteps",
+          "view of quay",
+          "sailor"
+        ],
+        "evidence": "An intervening line shows her looking through a gap and recognizing the sailor.",
+        "judgment": "Her view now permits the identification. Third-person narration remains unchanged even if the perspective stays with her."
+      },
+      "context": [
+        {
+          "sense": "sense:stance-tone-voice-mood-atmosphere/narrative-voice",
+          "reason": "Grammatical voice and limits on knowledge are independent choices in this passage."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "borrowed-exclamation",
+      "question": "Whose impatience colors the sentence about another endless Tuesday?",
+      "observations": "A clerk watches the office clock. The narration stays in the third person but breaks into an exclamation about another endless Tuesday. Earlier pages containing the clerk’s usual speech are missing.",
+      "proposal": "The narration borrows the clerk’s habitual phrasing.",
+      "rival": "The narrator supplies an independent wry comment.",
+      "inputs": {
+        "level": {
+          "sense": "sense:free-indirect-discourse/free-indirect-style",
+          "observed": "office scene",
+          "criterion": "office scene",
+          "reason": "The expressive break sits within the clerk’s scene."
+        },
+        "access": {
+          "sense": "sense:free-indirect-discourse/expressive-cue",
+          "observed": null,
+          "criterion": [
+            "clerk’s repeated phrase",
+            "clock in view"
+          ],
+          "reason": "A match to the clerk’s diction would support an echo."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:free-indirect-discourse/dual-voicing",
+          "reason": "A sentence need not assign grammar and evaluation to the same voice."
+        }
+      ],
+      "judgment": "Keep both readings in play. Look for a recurrence in the clerk’s own speech.",
+      "revision": {
+        "check": "access",
+        "field": "observed",
+        "value": [
+          "clerk’s repeated phrase",
+          "clock in view"
+        ],
+        "evidence": "Earlier dialogue has the clerk use the same unusual phrase twice while looking at the clock.",
+        "judgment": "The echo strengthens a free indirect reading. It can carry the clerk’s impatience alongside the narrator’s inflection."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "editor-and-captain",
+      "question": "Who claims the island has no inhabitants?",
+      "observations": "An editor introduces a captain’s journal. The disputed sentence appears between two dated shipboard entries. The captain saw the shore at low tide. The editor never traveled.",
+      "proposal": "The framing editor endorses an empty island.",
+      "rival": "The disputed claim belongs to the captain’s own account.",
+      "inputs": {
+        "level": {
+          "sense": "sense:frame-narrative/narrative-level",
+          "observed": "journal",
+          "criterion": "editorial frame",
+          "reason": "A claim inside the journal need not be the editor’s assertion."
+        },
+        "access": {
+          "sense": "sense:narratorial-reliability/narratorial-access",
+          "observed": [
+            "shore at low tide"
+          ],
+          "criterion": [
+            "shore at low tide"
+          ],
+          "reason": "The captain’s account supplies a narrow observational basis."
+        }
+      },
+      "judgment": "Attribute the sentence first to the captain. An unoccupied shore at one tide does not establish an uninhabited island.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "editorial frame",
+        "evidence": "A displaced closing quotation mark places the sentence in the editor’s summary of the journal.",
+        "judgment": "The editor now makes the broader assertion using the captain’s limited evidence. Its weak support survives the change of speaker."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "preface-promise",
+      "question": "Does the opening promise of perfect accuracy express the novelist’s personal belief?",
+      "observations": "A fictional editor signs a preface promising exact dates. The novel later gives two birthdays for the hero. A critic cites the promise as a statement by the historical novelist.",
+      "proposal": "The novelist personally warrants the dates.",
+      "rival": "The fictional editor’s promise sets up a joke about unreliable records.",
+      "inputs": {
+        "level": {
+          "sense": "sense:implied-author/authorial-persona",
+          "observed": "fictional preface",
+          "criterion": "historical correspondence",
+          "reason": "A constructed persona cannot stand in for a documented personal statement."
+        },
+        "access": {
+          "sense": "sense:narratorial-reliability/internal-discrepancy",
+          "observed": [
+            "promise",
+            "two birthdays"
+          ],
+          "criterion": [
+            "promise",
+            "two birthdays"
+          ],
+          "reason": "The discrepancy matters to either interpretation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:implied-author/implied-author",
+          "reason": "A pattern of irony inferred from the whole work belongs to a different argument."
+        },
+        {
+          "sense": "sense:persona-self-presentation-mask-disguise-avatar/persona",
+          "reason": "The editor who signs the preface is a constructed speaking identity."
+        }
+      ],
+      "judgment": "The preface and discrepancy support a reading of the fictional editor. Seek independent statements before discussing personal beliefs.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "historical correspondence",
+        "evidence": "A dated private letter in the author’s hand also makes the same personal promise about the dates.",
+        "judgment": "The letter supplies a personal commitment. It still cannot decide whether the contradiction in the novel was deliberate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

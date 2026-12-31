@@ -1,0 +1,255 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-frozen-food-record",
+    "title": "What does this freezer observation establish?",
+    "reader": "A household or store reviewing a package date or a change in quality.",
+    "method": "Identify the observation and the precise claim being made from it. Check the storage history and comparison evidence required for that claim. Keep decisions about safe handling separate from the diagnosis of quality change.",
+    "limit": "A date, smell or visible defect cannot certify the safety of an individual item. For a suspected interruption or an uncertain history, use current official guidance for the specific food and event.",
+    "checks": [
+      {
+        "id": "claim",
+        "operation": "same",
+        "observed": "Question the observation addresses",
+        "criterion": "Question the report asks",
+        "senses": [
+          "sense:frozen-quality-date/label-language",
+          "sense:freezer-burn/quality-effect",
+          "sense:freeze-texture/thaw-comparison",
+          "sense:postharvest-loss/quality-loss"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Information established",
+        "criterion": "History this interpretation needs",
+        "senses": [
+          "sense:frozen-quality-date/temperature-continuity",
+          "sense:freezer-burn/surface-exposure",
+          "sense:freeze-texture/freezing-rate",
+          "sense:produce-lot-grade/inspection-sample"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "freezer-card",
+      "question": "Does the card support this quality-rotation decision?",
+      "observations": "A store rotates a frozen product using the producer’s best-quality window under continuous specified freezing. The printed card clearly identifies a quality date. Part of the temperature history is unavailable.",
+      "proposal": "The lot has the record required by the rotation plan.",
+      "rival": "The lot requires a separate history review.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:frozen-quality-date/label-language",
+          "observed": "quality planning",
+          "criterion": "quality planning",
+          "reason": "The label refers to the producer’s quality window."
+        },
+        "record": {
+          "sense": "sense:frozen-quality-date/temperature-continuity",
+          "observed": null,
+          "criterion": [
+            "continuous specified storage",
+            "complete lot record"
+          ],
+          "reason": "The plan applies only to lots with that documented history."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:postharvest-loss/quality-loss",
+          "reason": "Quality loss can occur without any change in the mass recorded at intake."
+        }
+      ],
+      "judgment": "The date fits the task but the storage basis remains unresolved.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "continuous specified storage",
+          "complete lot record"
+        ],
+        "evidence": "A second logger and complete lot file establish the missing interval under the specified conditions.",
+        "judgment": "The lot qualifies for this rotation rule. The comparison makes no independent safety determination."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "wrapper-corner",
+      "question": "Does the patch pattern support localized freezer drying?",
+      "observations": "The quality report records a dry pale area. A photograph shows the loose corner of the wrapper over that same area, while the tightly wrapped region is unaffected.",
+      "proposal": "The comparison supports a local exposure explanation.",
+      "rival": "The recorded pattern fails to link the patch to exposure.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:freezer-burn/quality-effect",
+          "observed": "surface quality",
+          "criterion": "surface quality",
+          "reason": "The claim concerns appearance and texture, independent of any safety inference."
+        },
+        "record": {
+          "sense": "sense:freezer-burn/surface-exposure",
+          "observed": [
+            "loose corner",
+            "matching patch",
+            "covered comparison"
+          ],
+          "criterion": [
+            "loose corner",
+            "matching patch",
+            "covered comparison"
+          ],
+          "reason": "The local comparison links the defect to the packaging difference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:exhibit-enclosure/enclosure-boundary",
+          "reason": "An enclosure boundary controls where material can cross into a surrounding space."
+        }
+      ],
+      "judgment": "The alignment supports the drying account, though other causes remain possible.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "loose corner",
+          "covered comparison"
+        ],
+        "evidence": "The photograph is reoriented from its registration marks. The dry patch is under intact wrapping on the other side.",
+        "judgment": "The proposed link to that loose corner loses its evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "berry-trial",
+      "question": "Does the berry comparison isolate freezing rate for the texture claim?",
+      "observations": "A trial uses matched ripe berries, equal portions and a common thaw endpoint. The records confirm different freezing rates. The slower group is softer inside.",
+      "proposal": "The history supports a comparison of internal texture by freezing rate.",
+      "rival": "The histories do not separate freezing rate.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:freeze-texture/thaw-comparison",
+          "observed": "internal texture",
+          "criterion": "internal texture",
+          "reason": "The trial compares the texture of the thawed flesh."
+        },
+        "record": {
+          "sense": "sense:freeze-texture/freezing-rate",
+          "observed": [
+            "matched fruit",
+            "different rates",
+            "same endpoint"
+          ],
+          "criterion": [
+            "matched fruit",
+            "different rates",
+            "same endpoint"
+          ],
+          "reason": "These controls keep the observed texture contrast tied to the freezing comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:plant-phenophase/phase-status",
+          "reason": "Ripeness at the start can influence firmness after thawing."
+        }
+      ],
+      "judgment": "The pattern is compatible with rate-related damage. It does not measure crystal size.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "matched fruit",
+          "same rates",
+          "same endpoint"
+        ],
+        "evidence": "A timing correction shows the two portions froze at the same rate.",
+        "judgment": "The texture difference now needs another explanation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "crate-score",
+      "question": "Can the damaged-crate count support the lot’s appearance grade?",
+      "observations": "The grader applies an appearance rule. Inspectors sampled crates by the specified plan, using the contract’s definition of visible damage. The count sheet lacks a link to the current lot.",
+      "proposal": "The count is eligible evidence for this lot’s appearance review.",
+      "rival": "The count belongs to another lot.",
+      "inputs": {
+        "claim": {
+          "sense": "sense:postharvest-loss/quality-loss",
+          "observed": "appearance quality",
+          "criterion": "appearance quality",
+          "reason": "The defect affects grade and is recorded separately from weight loss."
+        },
+        "record": {
+          "sense": "sense:produce-lot-grade/inspection-sample",
+          "observed": null,
+          "criterion": [
+            "planned sample",
+            "current lot",
+            "contract definition"
+          ],
+          "reason": "A valid inspection sample must come from the lot being graded."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:freezer-burn/quality-effect",
+          "reason": "The observed quality effect must correspond to the criterion being scored."
+        }
+      ],
+      "judgment": "The criterion fits. Lot identity remains unresolved.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "planned sample",
+          "other lot",
+          "contract definition"
+        ],
+        "evidence": "A recovered tag ties the sample to yesterday’s shipment.",
+        "judgment": "The sample cannot establish the current lot’s grade."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

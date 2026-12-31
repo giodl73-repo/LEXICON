@@ -1,0 +1,173 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "balance-detections",
+    "title": "Does this decision rule find enough without flagging too much?",
+    "reader": "A reviewer balancing detections against the cost of investigating false alarms.",
+    "method": "Fix the test set, the reference judgments and the threshold. Count correct detections among actual positives and false alarms among actual negatives. Check both counts against the limits set for that particular panel.",
+    "limit": "Counts belong to the stated panel. A new mix of positives and negatives can change the burden of review. A different response criterion can move both counts.",
+    "checks": [
+      {
+        "id": "hits",
+        "operation": "at-least",
+        "observed": "Confirmed detections",
+        "criterion": "Required detections",
+        "unit": "items",
+        "senses": [
+          "sense:signal-detection/observer-hit",
+          "sense:retrieval-effectiveness/retrieval-hit",
+          "sense:classification-threshold/true-positive-cell"
+        ]
+      },
+      {
+        "id": "alarms",
+        "operation": "at-most",
+        "observed": "Confirmed false alarms",
+        "criterion": "False alarms allowed",
+        "unit": "items",
+        "senses": [
+          "sense:signal-detection/observer-false-alarm",
+          "sense:retrieval-effectiveness/irrelevant-return",
+          "sense:classification-threshold/false-positive-cell"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "quiet-trials",
+      "question": "Does the listener meet the study's two practice targets?",
+      "observations": "The test contains 20 tones and 20 silent trials. The record shows 17 detected tones and four reports in silence. Practice requires at least 16 hits and at most three false alarms.",
+      "proposal": "The listener meets both targets.",
+      "rival": "Extra reports on silent trials prevent a pass.",
+      "inputs": {
+        "hits": {
+          "sense": "sense:signal-detection/observer-hit",
+          "observed": 17,
+          "criterion": 16,
+          "reason": "The hit target counts correct reports on tone trials."
+        },
+        "alarms": {
+          "sense": "sense:signal-detection/observer-false-alarm",
+          "observed": 4,
+          "criterion": 3,
+          "reason": "Reports on silent trials have their own allowance."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/stimulus",
+          "reason": "The presentation log establishes when a tone was present."
+        }
+      ],
+      "judgment": "The listener clears the hit minimum and misses the false-alarm limit by one.",
+      "revision": {
+        "check": "alarms",
+        "field": "observed",
+        "value": 3,
+        "evidence": "A review finds a duplicate button event on a single silent trial. The trial-level count falls to three.",
+        "judgment": "The corrected counts meet both local targets. They cannot by themselves distinguish a criterion shift from a sensitivity change."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "archive-shortlist",
+      "question": "Does the archive search meet the curator's retrieval contract?",
+      "observations": "The reviewed collection has 24 relevant cards. A search returns 21 of them plus five irrelevant cards. The curator requires 20 hits and permits five irrelevant returns.",
+      "proposal": "The shortlist meets both requirements.",
+      "rival": "The irrelevant cards exceed the available review capacity.",
+      "inputs": {
+        "hits": {
+          "sense": "sense:retrieval-effectiveness/retrieval-hit",
+          "observed": 21,
+          "criterion": 20,
+          "reason": "The target refers to distinct relevant cards in the judged set."
+        },
+        "alarms": {
+          "sense": "sense:retrieval-effectiveness/irrelevant-return",
+          "observed": 5,
+          "criterion": 5,
+          "reason": "Five extra cards use the entire review allowance."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:search-relevance/information-need",
+          "reason": "The curator specified which subject and collection the judgment concerns."
+        }
+      ],
+      "judgment": "The shortlist passes exactly at the limit for irrelevant cards. Three relevant cards still lie outside it.",
+      "revision": {
+        "check": "alarms",
+        "field": "criterion",
+        "value": 4,
+        "evidence": "The curator loses a review slot and reduces the allowance to four irrelevant cards.",
+        "judgment": "The same results now miss the capacity requirement. The search's precision and recall have stayed fixed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "parcel-flags",
+      "question": "Can the sorter qualify while some of the review labels are unknown?",
+      "observations": "A locked evaluation panel contains 30 oversized and 70 ordinary parcels. The current sorter flags 26 confirmed oversized parcels. The false-alarm column has not been reconciled. The contract requires 27 detections and allows six false alarms.",
+      "proposal": "The sorter can be approved on current performance.",
+      "rival": "The detection shortfall already rules out approval.",
+      "inputs": {
+        "hits": {
+          "sense": "sense:classification-threshold/true-positive-cell",
+          "observed": 26,
+          "criterion": 27,
+          "reason": "The known true positives fall short on the fixed panel."
+        },
+        "alarms": {
+          "sense": "sense:classification-threshold/false-positive-cell",
+          "observed": null,
+          "criterion": 6,
+          "reason": "The review needs a separate count of flagged ordinary parcels."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:control-monitoring-response/threshold",
+          "reason": "The score threshold was fixed before scoring the panel."
+        }
+      ],
+      "judgment": "The missing column leaves one check open. Its best possible value cannot create a twenty-seventh detection.",
+      "revision": {
+        "check": "alarms",
+        "field": "observed",
+        "value": 4,
+        "evidence": "The reconciled register shows that four ordinary parcels were flagged.",
+        "judgment": "Four false alarms meet the allowance. The sorter still misses its detection target by one."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

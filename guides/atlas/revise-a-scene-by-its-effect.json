@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "revise-a-scene-by-its-effect",
+    "title": "Which change should survive the next draft?",
+    "reader": "A writer deciding whether a revision solved the problem a reader encountered.",
+    "method": "Name the intended effect before comparing versions. Choose one observable sign of that effect and examine a neighboring passage for a new cost. Retain an experiment when the intended change survives that second check.",
+    "limit": "Reader reports can reveal where a scene loses someone. The author still chooses whether ambiguity, surprise or disorientation belongs there. One reading cannot settle a style for everyone.",
+    "checks": [
+      {
+        "id": "effect",
+        "operation": "same",
+        "observed": "Effect reported in the new reading",
+        "criterion": "Effect the writer intended",
+        "senses": [
+          "sense:narrative-tense-shift/reader-timeline",
+          "sense:character-discovery/revealed-priority",
+          "sense:draft-revision-order/scene-inventory",
+          "sense:narrator-focalization/internal-focalization"
+        ]
+      },
+      {
+        "id": "cost",
+        "operation": "disjoint",
+        "observed": "Problems found in the related passages",
+        "criterion": "Costs the writer has ruled out for this revision",
+        "senses": [
+          "sense:narrative-tense-shift/return-cue",
+          "sense:character-discovery/story-consequence",
+          "sense:draft-revision-order/payoff-recheck",
+          "sense:stance-tone-voice-mood-atmosphere/narrative-voice"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "gate-memory",
+      "question": "Does the new paragraph give the memory a clear exit?",
+      "observations": "The writer wants the locking before the opening and the call in the current scene. A test reader puts the locking first and returns to the gate for the call.",
+      "proposal": "Keep the transition for the next draft.",
+      "rival": "Revise the point where the call returns to the present scene.",
+      "inputs": {
+        "effect": {
+          "sense": "sense:narrative-tense-shift/reader-timeline",
+          "observed": "locking before opening",
+          "criterion": "locking before opening",
+          "reason": "The reader reconstructs the earlier action as intended."
+        },
+        "cost": {
+          "sense": "sense:narrative-tense-shift/return-cue",
+          "observed": [
+            "longer paragraph"
+          ],
+          "criterion": [
+            "call trapped in memory"
+          ],
+          "reason": "The extra length is acceptable. Moving the call into the past would change the event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-time/story-chronology",
+          "reason": "Story order can differ from the order in which the narrator supplies the facts."
+        }
+      ],
+      "judgment": "This reading preserves the intended sequence and return.",
+      "revision": {
+        "check": "cost",
+        "field": "observed",
+        "value": [
+          "longer paragraph",
+          "call trapped in memory"
+        ],
+        "evidence": "A follow-up retelling reveals that the reader thinks the call happened in the earlier winter.",
+        "judgment": "Keep the entry to the memory and sharpen the return before the call."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "clerk-promise",
+      "question": "Should the clerk’s unexpected choice stay?",
+      "observations": "The reader identifies the promise as the reason for concealment. In the next scene an audit forces the clerk either to confess or to implicate a friend.",
+      "proposal": "Keep the choice for the next draft.",
+      "rival": "Give the action a consequence before keeping it.",
+      "inputs": {
+        "effect": {
+          "sense": "sense:character-discovery/revealed-priority",
+          "observed": "debt to mentor",
+          "criterion": "debt to mentor",
+          "reason": "The action makes the competing loyalty visible to this reader."
+        },
+        "cost": {
+          "sense": "sense:character-discovery/story-consequence",
+          "observed": [
+            "added tension"
+          ],
+          "criterion": [
+            "no later consequence"
+          ],
+          "reason": "The audit changes the choices available afterward."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motive-desire-intention-rationale/motive",
+          "reason": "A motive can make two outwardly similar actions mean different things."
+        }
+      ],
+      "judgment": "The choice reveals the debt and creates a new predicament.",
+      "revision": {
+        "check": "cost",
+        "field": "observed",
+        "value": [
+          "no later consequence"
+        ],
+        "evidence": "A new outline removes the audit and every later reference to the concealed error. Both versions now lead to the same situation.",
+        "judgment": "The motive is visible, but the experiment no longer meets the writer’s consequence test."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "messenger-scenes",
+      "question": "Is the combined scene ready for a sentence pass?",
+      "observations": "The outline shows one refusal instead of two. A reader sees the seal in the combined scene and recognizes it in the final chapter.",
+      "proposal": "The merge has removed the repetition and kept the clue.",
+      "rival": "The clue needs restoring before line editing.",
+      "inputs": {
+        "effect": {
+          "sense": "sense:draft-revision-order/scene-inventory",
+          "observed": "one refusal",
+          "criterion": "one refusal",
+          "reason": "The merged passage removes the duplicate action."
+        },
+        "cost": {
+          "sense": "sense:draft-revision-order/payoff-recheck",
+          "observed": [
+            "faster pacing"
+          ],
+          "criterion": [
+            "unprepared recognition"
+          ],
+          "reason": "The reader can still explain how the seal was recognized."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-closure/settlement-cue",
+          "reason": "A final settlement depends on a cue the audience has had a chance to see."
+        }
+      ],
+      "judgment": "Keep the merge and proceed to wording.",
+      "revision": {
+        "check": "cost",
+        "field": "observed",
+        "value": [
+          "unprepared recognition"
+        ],
+        "evidence": "In the latest copy the seal has been cut. The fresh reader can no longer explain the recognition.",
+        "judgment": "Restore the preparation first. The shorter structure by itself is insufficient."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "voice-through-viewpoint",
+      "question": "Can the new opening preserve the child’s limited view?",
+      "observations": "The writer wants a close account from the child’s perspective without adult hindsight. A reader infers only what the child notices. The language belongs to the child’s present world.",
+      "proposal": "Keep the limited opening.",
+      "rival": "Remove a disclosure that depends on the adult narrator’s later knowledge.",
+      "inputs": {
+        "effect": {
+          "sense": "sense:narrator-focalization/internal-focalization",
+          "observed": "child perspective",
+          "criterion": "child perspective",
+          "reason": "The reader follows what the child can perceive in the room."
+        },
+        "cost": {
+          "sense": "sense:stance-tone-voice-mood-atmosphere/narrative-voice",
+          "observed": [
+            "short sentences"
+          ],
+          "criterion": [
+            "adult hindsight"
+          ],
+          "reason": "The short syntax introduces no knowledge beyond the scene."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-tense-shift/scene-now",
+          "reason": "The scene’s present is the reference point for what the child can know here."
+        }
+      ],
+      "judgment": "The limited opening works on this reading.",
+      "revision": {
+        "check": "cost",
+        "field": "observed",
+        "value": [
+          "adult hindsight"
+        ],
+        "evidence": "An added aside gives the outcome of the parents’ dispute twenty years later in the adult narrator’s voice.",
+        "judgment": "The aside breaks the declared limit. Move it or reconsider the narrative contract."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

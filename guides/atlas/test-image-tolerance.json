@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-image-tolerance",
+    "title": "Does the photograph pass the agreed image test?",
+    "reader": "A photographer selecting frames for a measurement archive.",
+    "method": "Fix the output scale and the test region. Measure the extent of the specified defect in pixels under the stated test. Compare with the agreed inclusive maximum before changing any setting.",
+    "limit": "The limit belongs to this brief. An expressive image may deliberately preserve the very effect that the test excludes.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Measurement basis",
+        "criterion": "Basis in the brief",
+        "senses": [
+          "sense:camera-exposure/capture-level",
+          "sense:depth-of-field/sharpness-condition",
+          "sense:motion-blur/streak-reference",
+          "sense:temporal-organization/duration"
+        ]
+      },
+      {
+        "id": "span",
+        "operation": "at-most",
+        "observed": "Measured span",
+        "criterion": "Largest acceptable span",
+        "unit": "pixels",
+        "senses": [
+          "sense:camera-exposure/highlight-clipping",
+          "sense:depth-of-field/defocus-diameter",
+          "sense:motion-blur/image-travel",
+          "sense:motion-measure/displacement"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "white-arch",
+      "question": "Can the archive accept the bright arch on the capture test?",
+      "observations": "The archive allows a saturated run of at most four pixels in a specified row of the capture. A technician measures four in the thumbnail.",
+      "proposal": "The measurement clears the capture test.",
+      "rival": "The technician measured the wrong file.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:camera-exposure/capture-level",
+          "observed": "thumbnail",
+          "criterion": "capture",
+          "reason": "Thumbnail processing can change both clipping and scale."
+        },
+        "span": {
+          "sense": "sense:camera-exposure/highlight-clipping",
+          "observed": 4,
+          "criterion": 4,
+          "reason": "Four is the inclusive limit in the specified row."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:preservation-surrogate/access-derivative",
+          "reason": "An access copy may have different values from the original."
+        }
+      ],
+      "judgment": "The number fits. The file does not supply the requested evidence.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "capture",
+        "evidence": "The technician checks the same row in the capture and finds the same run of four.",
+        "judgment": "The capture passes at the limit. This says nothing about clipping outside the row."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "back-row",
+      "question": "Does the rear row still pass at poster size?",
+      "observations": "A poster test measures a point target at the rear row. Its blur disk spans three pixels. The poster brief allows three. The front row has already passed.",
+      "proposal": "The rear row meets the poster brief.",
+      "rival": "The blur exceeds the agreed diameter.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:depth-of-field/sharpness-condition",
+          "observed": "poster",
+          "criterion": "poster",
+          "reason": "A small proof would hide some of the spread."
+        },
+        "span": {
+          "sense": "sense:depth-of-field/defocus-diameter",
+          "observed": 3,
+          "criterion": 3,
+          "reason": "The test uses diameter, including both edges of the spot."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/instrument-resolution",
+          "reason": "The target must resolve the difference the brief specifies."
+        }
+      ],
+      "judgment": "The three-pixel disk is exactly at the limit.",
+      "revision": {
+        "check": "span",
+        "field": "criterion",
+        "value": 2,
+        "evidence": "A new version of the poster brief sets the maximum at two pixels.",
+        "judgment": "The same point target now fails. The camera setting has not changed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "finish-tape",
+      "question": "Is the lane number sharp enough for the finish strip?",
+      "observations": "The editor allows two pixels of image travel relative to the sensor. A tracking overlay reports five for the painted number. The athlete is sharp.",
+      "proposal": "The number passes the motion requirement.",
+      "rival": "The number exceeds the streak limit.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:motion-blur/streak-reference",
+          "observed": "sensor",
+          "criterion": "sensor",
+          "reason": "The camera follows the runner while the number stays on the track."
+        },
+        "span": {
+          "sense": "sense:motion-blur/image-travel",
+          "observed": 5,
+          "criterion": 2,
+          "reason": "The test concerns travel of the number alone."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/displacement",
+          "reason": "Displacement needs a reference frame even when the object is painted on the ground."
+        }
+      ],
+      "judgment": "The number fails despite the sharp runner.",
+      "revision": {
+        "check": "span",
+        "field": "observed",
+        "value": 2,
+        "evidence": "A second exposure of the same scene reduces the measured travel to two pixels.",
+        "judgment": "The second strip passes this test. Reading the digits may also depend on contrast."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "moving-pointer",
+      "question": "Can a screen animation tick serve as a single position sample?",
+      "observations": "The recorder integrates for one tick. Its rule allows one pixel between pointer endpoints in that interval. A technician reports one pixel over half a tick.",
+      "proposal": "The sample meets the endpoint rule.",
+      "rival": "The reported interval is too short.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:temporal-organization/duration",
+          "observed": "half tick",
+          "criterion": "one tick",
+          "reason": "The record integrates over the entire tick."
+        },
+        "span": {
+          "sense": "sense:motion-measure/displacement",
+          "observed": 1,
+          "criterion": 1,
+          "reason": "The rule measures separation of endpoints on the screen."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-blur/shutter-window",
+          "reason": "The full recording window determines what movement can enter a sample."
+        }
+      ],
+      "judgment": "Endpoint separation over half the window cannot settle the rule.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "one tick",
+        "evidence": "The complete tick also shows one pixel between endpoints.",
+        "judgment": "The sample passes the endpoint rule. A loop within the tick could still be hidden."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

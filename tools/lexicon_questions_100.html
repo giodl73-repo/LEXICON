@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>100 real questions · Lexicon Reader Study</title>
+<style>
+:root{--paper:#f9f7ef;--sheet:#fffef9;--ink:#172f29;--quiet:#4a6057;--line:#c8cfc1;--brand:#075841;--red:#9f390e;--faint:#e6efe2;--warm:#ffebd8;--off:#e5e6df;--pale:#ece9df;--alert:#753222;--accent:#bb3c1b;--serif:Georgia,'Times New Roman',serif;--mono:'Cascadia Mono',Consolas,monospace;--serif-scale:clamp(2.35rem,4.65vw,4.05rem)}
+@media(prefers-color-scheme:dark){:root{--paper:#11221f;--sheet:#172c27;--ink:#f6f3e8;--quiet:#bfd0c9;--line:#485e52;--brand:#93e9bf;--red:#ffb27e;--faint:#1d4438;--warm:#502c19;--off:#303e38;--pale:#273831;--alert:#ffc199;--accent:#ff9f7b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.48 'Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+.wrap{max-width:1200px;margin:auto;padding:22px 36px 55px}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:.19em}
+a:hover{text-decoration-thickness:2px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--brand)}
+select,input{border:1px solid var(--line);border-radius:4px;background:var(--sheet);min-width:0;padding:8px 12px;max-width:100%}
+button,summary,select{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button{background:transparent;border:0;padding:0}
+[hidden]{display:none!important}
+header,nav,.row,.navlinks,.switch,.filters,.badge,.legend,.foot,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header,.row,.foot{justify-content:space-between}
+header{border-top:4px solid var(--brand);border-bottom:1px solid var(--line);padding:13px 0}
+.wordmark{color:var(--ink);font:bold 1.98rem/1 var(--serif);text-decoration:none;margin-right:12px;letter-spacing:-1.35px}
+.eyebrow,.kicker,.cap,.label,.badge,.progress{font:700 .77rem/1.4 var(--mono);letter-spacing:.085em;text-transform:uppercase}
+.eyebrow,.kicker{color:var(--red)}
+.cap,.label,.progress{color:var(--quiet)}
+.eyebrow{border-left:1px solid var(--line);padding-left:19px}
+nav{gap:20px}
+nav a,.navlinks a,.actions a{font-size:.9rem;font-weight:650}
+a.action{background:var(--brand);color:var(--sheet);padding:10px 16px;text-decoration:none;border-radius:3px;display:inline-block}
+a.action:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);line-height:1.09;letter-spacing:-.035em}
+h1{font-size:var(--serif-scale);margin:12px 0 18px;max-width:700px}
+h2{font-size:clamp(1.65rem,3vw,2.35rem)}
+h3{font-size:1.34rem}
+.intro{display:grid;grid-template-columns:1.14fr 1fr;gap:5.6%;align-items:center;padding:32px 0 28px}
+.deck{font:1.19rem/1.48 var(--serif);max-width:49ch}
+.small{color:var(--quiet);font-size:.88rem;line-height:1.45}
+.note{padding:13px 16px;display:flex;gap:14px;align-items:baseline;background:var(--warm);border-left:3px solid var(--red);font-size:.92rem}
+.note b{color:var(--alert);white-space:nowrap}
+.inset{background:var(--sheet);padding:19px 21px;border:1px solid var(--line)}
+.switch{gap:7px;font-size:.86rem;font-weight:600}
+.switch button{border-radius:3px;border:1px solid var(--line);padding:7px 11px;line-height:1.32;background:var(--sheet)}
+.switch button[aria-pressed=true]{background:var(--brand);color:var(--sheet);border-color:var(--brand)}
+.switch button:hover{border-color:var(--brand)}
+.bigscore{display:grid;grid-template-columns:repeat(3,1fr);padding:14px 0}
+.bigscore button{text-align:left;display:flex;flex-direction:column;align-items:start;gap:3px}
+.bigscore button:hover span{text-decoration:underline}
+.bigscore button+button{border-left:1px solid var(--line);padding-left:15%}
+.value{font:700 clamp(2rem,3.6vw,3.2rem)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.035em}
+.direct{color:var(--brand)}
+.partial{color:var(--red)}
+.miss{color:var(--quiet)}
+.bigscore span{font-size:.9rem;font-weight:600}
+.summarybar{display:flex;gap:2px;height:13px;margin-bottom:12px}
+.block.direct{background:var(--brand)}
+.block.partial{background:repeating-linear-gradient(120deg,var(--red) 0,var(--red) 3px,var(--warm) 3px,var(--warm) 5px)}
+.block.miss{background:var(--line)}
+#byline{min-height:2.9em}
+.section{padding:29px 0 32px;border-bottom:1px solid var(--line)}
+.compare{display:grid;grid-template-columns:1.08fr .92fr;gap:5%}
+.compare h2,.findings h2{margin:0 0 12px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:8px 9px 8px 4px;border-bottom:1px solid var(--line);font-size:.92rem}
+th{text-transform:uppercase;font:700 .738rem/1.35 var(--mono);letter-spacing:.04em;color:var(--quiet)}
+td:first-child,th:first-child{text-align:left}
+tr.current{background:var(--faint);font-weight:700}
+tr.current td:first-child{padding-left:9px}
+tbody button{font-weight:600;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.23em}
+tbody button:hover{text-decoration-color:currentColor}
+.compare aside{padding-left:22px;border-left:1px solid var(--line)}
+.compare aside p{margin:9px 0}
+.moves{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:13px 0 10px}
+.moves b{font:700 1.9rem/1.1 var(--serif);display:block}
+.moves span{font-size:.87rem;color:var(--quiet)}
+.navlinks{margin-top:15px;gap:16px}
+.findings{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:17px}
+.findings article{border-top:2px solid var(--brand);padding-top:10px}
+.findings h3{margin:9px 0}
+.findings p{font-size:.94rem;margin-bottom:9px}
+#diagnose{display:flex;align-items:center;gap:13px 24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin-top:12px}
+#diagnose button{font-size:.9rem;font-weight:650;text-decoration:underline;text-underline-offset:.2em;color:var(--brand)}
+#diagnose button:hover{text-decoration-thickness:2px}
+.filters{display:grid;grid-template-columns:2fr 1.05fr 1fr 1.32fr auto;gap:10px;margin:18px 0 14px;align-items:end}
+.filters label{display:grid;gap:5px;min-width:0}
+.filters input,.filters select{border-color:var(--quiet);width:100%;height:42px;font-size:.94rem}
+.filters button{height:42px;text-decoration:underline;text-underline-offset:.18em;color:var(--brand);font-weight:600;padding:0 4px}
+#grid{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:5px;margin:14px 0 10px}
+.cell{font:650 .8rem/1 var(--mono);min-height:34px;border-radius:3px;border:1px solid transparent;background:var(--off)}
+.cell.direct,.badge.direct{background:var(--faint);color:var(--brand)}
+.cell.direct{background:var(--brand);color:var(--sheet)}
+.cell.partial,.badge.partial{background:var(--warm);color:var(--red)}
+.cell.partial{border-color:var(--red)}
+.cell:hover{outline:2px solid var(--ink);outline-offset:1px}
+.cell[aria-disabled=true]{opacity:.22}
+#hover{min-height:2.6rem;font-size:.91rem;margin-bottom:12px}
+#results{border-top:2px solid var(--brand);margin-top:12px}
+details{border-bottom:1px solid var(--line);scroll-margin-top:8px}
+summary{list-style:none}
+summary::-webkit-details-marker{display:none}
+.task>summary{display:grid;grid-template-columns:42px 9.3rem 1fr 106px 20px;gap:15px;align-items:center;padding:13px 8px;line-height:1.35}
+.task>summary:hover,.task[open]>summary{background:var(--sheet)}
+.task[open]{border-top:2px solid var(--brand);background:var(--sheet);margin:6px 0}
+.task[open]>summary .qtitle{font-weight:700}
+.task .num{color:var(--quiet);font:700 .82rem var(--mono)}
+.task .comm{font-size:.84rem;color:var(--quiet);font-weight:600}
+.task .qtitle{font:1.11rem/1.34 var(--serif);letter-spacing:-.009em}
+.task>summary:after,.more>summary:after{content:'+';font:1.35rem/1 var(--mono);text-align:center;color:var(--brand)}
+.task[open]>summary:after,.more[open]>summary:after{content:'−'}
+.badge{font-size:.72rem;letter-spacing:.045em;justify-content:center;background:var(--off);border-radius:2px;min-width:76px;padding:5px 9px}
+.answer{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;padding:12px 24px 18px 65px}
+.answer p{margin:5px 0 16px}
+.answer .explain{font-size:1.02rem}
+.answer .label,.answer .cap{display:block;margin-top:8px}
+.answer aside{padding-left:22px;border-left:1px solid var(--line)}
+.rank{margin:8px 0 18px;padding-left:20px;font-size:.92rem}
+.rank li{margin:6px 0}
+.rank li::marker{color:var(--quiet);font-family:var(--mono)}
+.tag{font:700 .73rem/1.3 var(--mono);margin-left:5px}
+.passage{padding:11px 13px;border-left:3px solid var(--brand);background:var(--faint);margin:8px 0;font-size:.93rem}
+.passage.partial{border-color:var(--red);background:var(--warm);color:var(--ink)}
+.passage p{margin:6px 0 0;font:1.02rem/1.4 var(--serif)}
+.passage a{font-weight:650}
+.by{background:var(--pale);padding:12px 18px;font-size:.835rem}
+.pathline{display:flex;flex-wrap:wrap;gap:12px;font-size:.86rem}
+.pathline span{font-weight:600}
+.ways{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 15px}
+.ways button{border:1px solid var(--line);border-radius:3px;font-size:.84rem;line-height:1.3;text-align:left;padding:8px 10px}
+.ways button:hover{border-color:var(--brand)}
+.ways button[aria-pressed="true"]{border-color:var(--brand);background:var(--faint)}
+.ways b{display:block;margin-top:3px;font-size:.9rem}
+.more{margin-top:17px;padding:4px 0;border-top:1px solid var(--line)}
+.more>summary{display:flex;justify-content:space-between;gap:18px;padding:13px 0;font-weight:700}
+.more p{margin-bottom:12px;max-width:88ch}
+.more li{margin-bottom:7px}
+.footer{padding:24px 0;font-size:.86rem}
+.footer p{margin-top:8px;max-width:96ch}
+#records,#notes,#compare{scroll-margin-top:16px}
+.filterline{font-size:.87rem}
+@media(max-width:925px){.wrap{padding:19px 22px 45px}.intro{gap:3%;grid-template-columns:1fr 1fr}.inset{padding:14px}.deck{font-size:1.1rem}.compare{gap:3%}.filters{grid-template-columns:1.5fr 1fr 1fr}.filters label:first-child{grid-column:span 2}.findings{gap:15px}#grid{grid-template-columns:repeat(20,minmax(0,1fr))}.task>summary{grid-template-columns:34px 7rem 1fr 82px 18px;gap:9px}.answer{gap:19px;padding:14px 16px}.compare aside{padding-left:14px}nav{gap:12px}}
+@media(max-width:745px){.intro,.compare,.findings,.answer{grid-template-columns:1fr;gap:22px}.compare aside,.answer aside{border-left:0;padding:0}.intro{padding:24px 0}.note{display:block}.note b{display:block;margin:0 0 5px}.section{padding:24px 0}.bigscore button+button{padding-left:15%}#grid{grid-template-columns:repeat(10,minmax(0,1fr))}.task>summary{grid-template-columns:35px 1fr 82px 20px;gap:6px}.task .qtitle{grid-row:2;grid-column:1/-1}.task .comm{font-size:.83rem}.answer{gap:0}.answer aside{border-top:1px solid var(--line);padding-top:10px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:1/-1}header{gap:15px}.filters select{font-size:.86rem;padding:5px}h1{font-size:clamp(2.3rem,8.5vw,3.5rem)}.task>summary:after{grid-column:4;grid-row:1}.by{padding:12px}.findings{gap:18px}}
+@media(max-width:470px){.wrap{padding:12px 13px 35px}.wordmark{margin-right:3px}.eyebrow{padding-left:12px}.switch{gap:5px}.switch button{font-size:.81rem;padding:8px}.navlinks{gap:12px}nav{gap:10px}nav a,.actions a{font-size:.83rem}.bigscore button+button{padding-left:11%}.bigscore span{font-size:.82rem}td,th{padding:8px 4px;font-size:.8rem}th{font-size:.675rem}#grid{gap:3px}.cell{min-height:30px;font-size:.71rem}.answer{padding:9px}.inset{padding:12px}.moves{gap:8px}.moves span{font-size:.81rem}}
+@media print{body{background:#fff;color:#142d26}.wrap{padding:0}nav,.filters,#grid,#hover,.switch,button.action{display:none!important}.intro{grid-template-columns:1fr 1fr}.task{break-inside:avoid}.note,.inset,.findings{break-inside:avoid}.answer{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="row"><a class="wordmark" href="#top" id="top">Lexicon</a><span class="eyebrow">Reader study &nbsp; 01</span></div>
+<nav aria-label="Study navigation"><a href="#compare">Waves</a><a href="#records">Questions</a><a href="#notes">Method</a><a class="action" href="site/index.html#search">Try the repaired search ↗</a></nav></header>
+<main>
+<section class="intro">
+<div><div class="kicker">100 real questions &nbsp; / &nbsp; 20 communities</div>
+<h1>How often did Lexicon help?</h1>
+<p class="deck">In 100 simulated reader sessions, Wave 4 answered 11 questions directly and helped with 9 more on the first search after repair.</p>
+<div class="navlinks"><a href="#q-76">See a new answer</a><a href="#q-57">See a buried answer</a><a href="#q-27">See a miss</a></div></div>
+<div class="inset"><div class="row"><span class="cap" id="scorecap">Wave 4 · 100 questions</span></div>
+<div class="bigscore" id="totals"></div>
+<div class="summarybar" id="bar" aria-hidden="true"></div>
+<div class="switch" id="modes" aria-label="Search method" role="group">
+<button type="button" data-mode="title" aria-pressed="true">Original title</button>
+<button type="button" data-mode="both" aria-pressed="false">With retry</button>
+<button type="button" data-mode="bm25" aria-pressed="false">BM25 test</button>
+</div><p class="small" style="margin-top:12px" id="byline"></p>
+</div>
+</section>
+<div class="note"><b>What broke</b><span>The four archived Windows home pages returned a blank list for all 800 attempts. Restoring a missing control made search work. The scores use the repaired search or the separate ranking test. The books, ranking logic and questions stayed fixed. <a href="data/LEXICON-100-QUESTIONS-INCIDENT.md">Read the incident note</a>.</span></div>
+<section id="compare" class="compare section">
+<div>
+<h2>One test, four editions</h2>
+<p class="small" id="wave-caption">Each reader enters a question and opens up to five pages.</p>
+<table aria-describedby="wave-caption"><thead><tr><th>Edition</th><th>Direct</th><th>Partial</th><th>Miss</th><th>Any help</th></tr></thead><tbody id="comparison"></tbody></table>
+<p class="small" style="margin-top:9px">Direct requires a complete answer on one page. Partial gives a useful piece. A matching word alone counts as a miss.</p>
+</div>
+<aside><div class="cap">Wave 3 → Wave 4 &nbsp; / &nbsp; Original title</div>
+<div class="moves"><div><b class="direct">4</b><span>Improved</span></div><div><b class="miss">95</b><span>Unchanged</span></div><div><b class="partial">1</b><span>Slipped</span></div></div>
+<p><a href="#q-76">A photograph’s blur</a> went from a miss to a direct answer. <a href="#q-73">Tempo</a>, <a href="#q-78">exposure</a> and <a href="#q-86">fables</a> gained partial answers.</p>
+<p>The <a href="#q-31">labor question</a> lost its useful page when it slipped from rank 5 to 6. A shorter query recovered it.</p>
+</aside></section>
+<section class="section">
+<h2>What got in the way?</h2>
+<div class="findings">
+<article><span class="kicker">01 &nbsp; Search intent</span><h3>“Difference” gets in the way</h3>
+<p>A page about paired data appeared in 30 of 40 comparisons. It even surfaced for <a href="#q-47">phonetics and phonology</a>. The entry about speech sounds explained the distinction.</p></article>
+<article><span class="kicker">02 &nbsp; Reach</span><h3>Five answers were buried</h3>
+<p>The wider review turned up 16 direct answers. Five lay outside the first five results. The page on <a href="#q-57">momentum and kinetic energy</a> moved from rank 11 to 1 on a shorter search.</p></article>
+<article><span class="kicker">03 &nbsp; Scope</span><h3>Some questions need new material</h3>
+<p>Across the wider review, 21 questions received partial help and 63 had no useful passage identified. Finding a discussion of <a href="#q-27">chemical concentration</a> cannot explain a meditation practice.</p></article>
+</div>
+<div id="diagnose">
+  <span class="cap">Explore the 80 misses</span>
+  <button type="button" data-value="buried">5 direct answers elsewhere</button>
+  <button type="button" data-value="buriedpart">12 partial answers elsewhere</button>
+  <button type="button" data-value="unresolved">63 without known support</button>
+</div></section>
+<section class="section" id="records">
+<div class="row"><h2>Open any question</h2><div class="actions"><a href="data/scores.tsv" download>Download all 100 ↓</a><a href="data/questions.json">Source register</a></div></div>
+<p class="small" style="margin-top:8px">Each number represents one question. Select it to inspect the requirement, the returned pages and the evidence. Question titles belong to their credited Stack Exchange contributors.</p>
+<div class="filters">
+<label><span class="label">Search the study</span><input id="query" type="search" placeholder="Try camera, belief or 57" autocomplete="off"></label>
+<label><span class="label">Wave 4 result</span><select id="result"><option value="all">All results</option><option value="direct">Direct</option><option value="partial">Partial</option><option value="miss">Miss</option><option value="buried">Buried answers</option><option value="buriedpart">Buried partials</option><option value="unresolved">No help found</option><option value="changed">Wave 3 changes</option></select></label>
+<label><span class="label">Task</span><select id="kind"><option value="all">All tasks</option></select></label>
+<label><span class="label">Subject</span><select id="area"><option value="all">All subjects</option></select></label>
+<button type="button" id="clear">Reset</button>
+</div>
+<div class="row filterline"><div id="visible" aria-live="polite"></div>
+<div class="legend"><span class="badge direct">Direct</span><span class="badge partial">Partial</span><span class="badge miss">Miss</span></div></div>
+<div id="grid" aria-label="Question numbers"></div>
+<p id="hover" class="small"></p>
+<div id="results"></div>
+</section>
+<section id="notes" class="section">
+<h2>How to read this result</h2>
+<p style="margin-top:14px;max-width:85ch">I simulated 100 reader sessions using one public question apiece from 100 different Stack Exchange accounts. One AI reviewer rated what the returned pages supported. Nobody was recruited or observed. This is a diagnostic sample, selected for variety and weighted toward popular comparison questions.</p>
+<details class="more" open><summary>Results by subject and task</summary>
+<p class="small">These tables always show the original title in Wave 4 after the repair. Subject bands group questions for sampling. They do not assign official Dewey numbers.</p>
+<div id="bands"></div></details>
+<details class="more"><summary>What counted as an answer?</summary>
+<p>Two comparisons, one meaning, one application and one popular open question came from each community. Four slots were editorial choices and one used the highest-ranked eligible popular title. Titles were decoded from HTML. The test did not use post bodies, community answers or author details to search.</p>
+<p>I froze the title, short query and minimum answer before searching. For each query the site groups its first 20 matching records. I inspected the main pages linked by the first five group headings. The best single page determines the grade. When the grades tie, the original title gets credit, then the earlier page. Two fragments cannot add up to a direct answer. The retry uses up to five words already in the title.</p>
+<p>I screened the pooled candidates without displayed ranks, wave names or methods, then examined relevant passages. All credit has a text anchor. The notes are AI editorial judgments. A short quote can locate the passage, but reading the page is important. The review neither validates truth independently nor measures what a reader learned.</p>
+<p>The direct-answer gain rests on <a href="#q-76">one photograph question</a>. I counted the clue about fixed detail and the example of a moving camera as enough. If a reader needed a step-by-step test for all three causes, that judgment could fall to partial. The direct count would then tie Wave 3.</p>
+<p>The wider review included pages outside budget. A wider miss means no useful page was identified. It cannot establish that none exists. Once published as a test, these prompts are best used to catch regressions. New claims should use fresh questions.</p></details>
+<details class="more"><summary>What changed in the search test?</summary>
+<p>A missing form control kept the search code from starting in the four Windows builds tested. In isolated copies I restored the missing selector. Chromium then reproduced the expected result order for all 800 searches. The corrected build repeated all 200 Wave 4 searches against the same index. Two shorter queries yielded no matches. The other 198 returned lists of varying usefulness. All 100 full titles produced five or more grouped results.</p>
+<p>BM25 gives rarer terms more weight and accounts for page length. This separate test uses a conventional ranking method with the same Wave 4 records and five-page budget. It returned 11 direct and 14 partial answers. Different tasks benefited. It never changed the search in the book.</p>
+<p>On the original title, 29 readers would encounter at least one Atlas recipe among the first five pages. None of those recipes earned credit for the particular question. After a retry, recipes helped with <a href="#q-9">identifying a software release</a> and <a href="#q-34">counting production</a>. The exercise measures what home search surfaces. It does not evaluate learning inside the Atlas.</p>
+<p>All article links in this study open the repaired Wave 4 copy. Historical results are preserved in the score file and ranked lists. The wider notes can describe stronger evidence than a given route actually retrieved.</p></details>
+<details class="more"><summary>Evidence and reproduction</summary>
+<div class="navlinks"><a href="data/LEXICON-100-QUESTIONS-PLAN.md">Protocol</a><a href="data/LEXICON-100-QUESTIONS-RESULT.md">Findings</a><a href="data/SOURCES.md">Attribution</a><a href="data/review.json">Page judgments</a><a href="data/scores.json">Scores</a><a href="data/routes.json">Rankings</a><a href="data/browser.json">Browser checks</a><a href="data/diagnostics.json">Misses and comparisons</a><a href="data/README.md">Replay instructions</a></div>
+<p style="margin-top:15px">These books are internal candidates. The worked cases in the books are synthetic. The 100 question titles come from public posts. The reader study is separate from editorial approval, independent classification and the publication checks.</p></details>
+</section>
+</main>
+<footer class="footer"><div class="foot"><strong>Lexicon &nbsp; / &nbsp; Reader study 01</strong><a href="#top">Back to the top ↑</a></div>
+<p>29 December 2026 · Collection Wave 4 · sim-79 · <a href="LICENSE-CONTENT.md">Content license</a> · <a href="LICENSE">Software license</a>. Question titles retain their individual source licenses. The public repository is LEXICON. The product is Lexicon. A local checkout can use <code>repos/knowledge-systems/factorium</code>. The historical Formarium and Factorium imports remain frozen.</p></footer>
+</div>
+<noscript>Enable JavaScript for the question cards. The static findings and tab-separated export under data are also available offline.</noscript>
+<script type="application/json" id="study-data">%%STUDY_DATA%%</script>
+<script>
+"use strict";
+const DATA=JSON.parse(document.getElementById("study-data").textContent);
+const $=id=>document.getElementById(id);
+const titles={title:"Original title",both:"With retry",bm25:"BM25 test"};
+const badges={direct:"Direct",partial:"Partial",miss:"Miss"};
+const tasks=DATA.tasks;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digit=n=>String(n).padStart(2,"0");
+const safeURL=url=>{if(!url.startsWith("https://"))throw Error("External URL");return esc(url);};
+const pageName=p=>esc(DATA.pages[p].title);
+const link=p=>'<a href="site/'+esc(DATA.pages[p].href)+'">'+pageName(p)+'</a>';
+const browse=q=>'<a href="site/index.html?q='+encodeURIComponent(q).replace(/'/g,"%27")+'#search">Run search ↗</a>';
+const mark=g=>'<span class="badge '+g+'">'+badges[g]+'</span>';
+const order={miss:0,partial:1,direct:2};
+const rankName=n=>"Rank "+n;
+let mode="title";
+let active=0;
+const chosen=q=>q.scores[mode];
+const info={
+  title:"First five pages for the exact title. Six direct answers ranked first.",
+  both:"Best single page after the title and a shorter query. Five misses gained help.",
+  bm25:"Separate Wave 4 ranking test with the same five-page limit. The book still uses its own search."
+};
+function changes(q){
+  const now=q.waves[3], old=q.waves[2];
+  return order[now]-order[old];
+}
+function summary(){
+  const totals=mode==="bm25"?DATA.bm25:DATA.waves[3][mode];
+  $("totals").innerHTML=Object.keys(badges).map(g=>'<button type="button" class="'+g+'" data-grade="'+g+'" aria-label="Show '+totals[g]+' '+g+' results"><b class="value">'+totals[g]+'</b><span>'+badges[g]+'</span></button>').join("");
+  $("bar").innerHTML=Object.keys(badges).map(g=>'<span class="block '+g+'" style="flex:'+totals[g]+'"></span>').join("");
+  $("scorecap").textContent=mode==="bm25"?"Wave 4 · diagnostic only":"Wave 4 · 100 questions";
+  $("byline").textContent=info[mode];
+  $("wave-caption").textContent=mode==="both"?"Best single page across the original title and one shorter query.":"First five pages for each original title after restoring search.";
+  $("comparison").innerHTML=DATA.waves.map(w=>{
+    const v=mode==="both"?w.both:w.title;
+    return '<tr'+(w.wave===4?' class="current"':'')+'><td>Wave '+w.wave+'</td><td>'+v.direct+'</td><td>'+v.partial+'</td><td>'+v.miss+'</td><td>'+(v.direct+v.partial)+'</td></tr>';
+  }).join("");
+  for(const button of $("modes").querySelectorAll("button"))button.setAttribute("aria-pressed",String(mode===button.dataset.mode));
+}
+function table(group,name){
+  return '<table style="margin:14px 0 20px"><thead><tr><th>'+name+'</th><th>Total</th><th>Direct</th><th>Partial</th><th>Miss</th></tr></thead><tbody>'+
+    Object.entries(group).map(([label,stat])=>'<tr><td><button type="button" data-filter="'+(name==="Task"?"kind":"area")+'" data-value="'+esc(label)+'">'+esc(label)+'</button></td><td>'+stat.n+'</td><td>'+stat.title.direct+'</td><td>'+stat.title.partial+'</td><td>'+stat.title.miss+'</td></tr>').join("")+'</tbody></table>';
+}
+function ranking(q,i,label){
+  const keys=q.routes[i].slice(0,5);
+  return '<span class="cap">'+label+'</span>'+(keys.length?'<ol class="rank">'+keys.map(p=>{
+    const hit=q.passages.find(x=>x.path===p);
+    return '<li>'+link(p)+(hit?' <span class="tag '+hit.grade+'">'+badges[hit.grade]+'</span>':'')+'</li>';
+  }).join("")+'</ol>':'<p class="small">No matches returned.</p>');
+}
+function evidence(q){
+  if(!q.passages.length)return '<p class="small">No supporting passage was identified in the wider review.</p>';
+  const pages=q.passages.slice().sort((a,b)=>Number(b.path===chosen(q).path)-Number(a.path===chosen(q).path)||order[b.grade]-order[a.grade]);
+  return '<span class="label">Passages from the wider review</span>'+pages.map(v=>{
+    const group=mode==="bm25"?[2]:mode==="both"?[0,1]:[0];
+    const caption=group.map(i=>{
+      const n=q.routes[i].indexOf(v.path)+1;
+      const place=n?rankName(n)+(n>5?" · Outside budget":""):"Outside displayed groups";
+      return ["Title","Retry","BM25"][i]+" · "+place;
+    }).join(" / ");
+    return '<div class="passage '+v.grade+'"><div class="small">'+badges[v.grade]+' · '+caption+'</div>'+link(v.path)+'<p>“'+esc(v.anchor)+'”</p></div>';
+  }).join("");
+}
+function detail(q){
+  const selected=chosen(q);
+  const status=selected.grade==="miss"?"No page earned credit in this search.":badges[selected.grade]+" answer at rank "+selected.rank+" · "+({title:"Original title",retry:"Retry",control:"BM25 test"}[selected.via])+(mode==="both"&&selected.via==="title"?". The retry did not improve the grade.":"");
+  let panels=mode==="bm25"?ranking(q,2,"BM25 control"):ranking(q,0,"Original title");
+  if(mode==="both")panels+=ranking(q,1,"Shorter query");
+  const options=Object.entries(titles).map(([id,name])=>'<button type="button" data-via="'+id+'" aria-pressed="'+(mode===id)+'">'+name+'<b class="'+q.scores[id].grade+'">'+badges[q.scores[id].grade]+'</b></button>').join("");
+  const trend=q.waves.map((g,i)=>'<span class="'+g+'">W'+(i+1)+' '+badges[g]+'</span>').join("");
+  const wider=order[q.wider]>order[selected.grade];
+  const limit=wider?'<p class="small">More evidence exists outside this search budget. It has no effect on the displayed grade.</p>':"";
+  return '<div class="answer"><div><span class="kicker">'+esc(q.kind)+' · '+esc(q.area)+'</span>'+
+    '<span class="label">Minimum for a direct answer</span><p>'+esc(q.requirement)+'</p>'+
+    '<span class="label">Change method for the study</span><div class="ways">'+options+'</div><p>'+status+'</p>'+
+    '<span class="label">What the wider review found</span><p class="explain">'+esc(q.assessment)+'</p>'+limit+
+    evidence(q)+'</div><aside><span class="label">Original title across editions</span><p class="pathline">'+trend+'</p>'+
+    panels+'<span class="label">Reproduce in Wave 4</span><p class="small">Original title · '+browse(q.question)+'</p>'+
+    '<p class="small">Shorter query “'+esc(q.retry)+'” · '+browse(q.retry)+'</p>'+
+    '<p class="small">The BM25 test is a separate comparison. These links use the repaired book.</p>'+
+    '<a class="small" href="#q-'+q.n+'">Link to question '+digit(q.n)+'</a> · <a class="small" href="#records">Back to the grid</a></aside></div>'+
+    '<div class="by">Question <a href="'+safeURL(q.source)+'">from '+esc(q.community_name)+'</a> by <a href="'+safeURL(q.profile)+'">'+esc(q.author)+'</a> · <a href="'+safeURL(q.license_url)+'">'+esc(q.license)+'</a> · Stack Exchange · HTML entities decoded. External links require internet access.</div>';
+}
+function selectedRows(){
+  const query=$("query").value.toLowerCase().trim();
+  return tasks.filter(q=>{
+    if($("kind").value!=="all"&&q.kind!==$("kind").value)return false;
+    if($("area").value!=="all"&&q.area!==$("area").value)return false;
+    const r=$("result").value;
+    if(r==="buried"){if(q.wider!=="direct"||q.scores.title.grade==="direct")return false;}
+    else if(r==="buriedpart"){if(q.wider!=="partial"||q.scores.title.grade!=="miss")return false;}
+    else if(r==="unresolved"){if(q.wider!=="miss")return false;}
+    else if(r==="changed"){if(!changes(q))return false;}
+    else if(r!=="all"&&chosen(q).grade!==r)return false;
+    if(!query)return true;
+    if(/^\d+$/.test(query)&&Number(query)>=1&&Number(query)<=100)return q.n===Number(query);
+    return [q.question,q.community_name,q.area,q.retry].join(" ").toLowerCase().includes(query);
+  });
+}
+function ensureCard(el,q){
+  if(!el.querySelector(".answer"))el.insertAdjacentHTML("beforeend",detail(q));
+}
+function render(){
+  const list=selectedRows(), visible=new Set(list.map(q=>q.n));
+  const showAll=["changed","buried","buriedpart","unresolved"].includes($("result").value);
+  $("visible").textContent=list.length+" of 100 · "+titles[mode]+(showAll?" · Filter uses original titles":"");
+  $("hover").textContent=list.length?"The numbers follow the original sample order. The grade uses the selected method.":"No question matches these filters. Reset to view all 100.";
+  $("grid").innerHTML=tasks.map(q=>{
+    const g=chosen(q).grade;
+    return '<button type="button" class="cell '+g+'" data-n="'+q.n+'" '+(visible.has(q.n)?"":'aria-disabled="true" disabled ')+'aria-label="'+esc(q.n+" · "+badges[g]+" · "+q.question)+'">'+digit(q.n)+'</button>';
+  }).join("");
+  $("results").innerHTML=list.map(q=>'<details class="task" id="q-'+q.n+'" data-n="'+q.n+'"><summary><span class="num">'+digit(q.n)+'</span><span class="comm">'+esc(q.community_name)+'</span><span class="qtitle">'+esc(q.question)+'</span>'+mark(chosen(q).grade)+'</summary></details>').join("");
+  for(const el of $("results").children){
+    const q=tasks[Number(el.dataset.n)-1];
+    el.addEventListener("toggle",()=>{
+      if(el.open){active=q.n;ensureCard(el,q);}
+      else if(active===q.n)active=0;
+    });
+    if(q.n===active){ensureCard(el,q);el.open=true;}
+  }
+}
+function clearFilters(){
+  $("query").value="";
+  for(const id of ["kind","area","result"])$(id).value="all";
+}
+function jump(n){
+  const q=tasks[n-1];
+  if(!q)return;
+  if(!$("q-"+n)){clearFilters();render();}
+  const el=$("q-"+n);
+  ensureCard(el,q);el.open=true;active=n;
+  el.querySelector("summary").focus({preventScroll:true});
+  el.scrollIntoView({block:"start"});
+}
+function jumpHash(){
+  const match=/^#q-(\d+)$/.exec(location.hash);
+  if(match)jump(Number(match[1]));
+}
+function focusList(id,value){
+  clearFilters();$(id).value=value;active=0;render();
+  $("records").scrollIntoView({block:"start"});
+}
+for(const key of ["kind","area"])for(const val of new Set(tasks.map(q=>q[key])))$(key).add(new Option(val,val));
+$("modes").addEventListener("click",event=>{
+  const t=event.target.closest("button");if(!t)return;
+  mode=t.dataset.mode;summary();render();
+});
+$("results").addEventListener("click",event=>{
+  const t=event.target.closest("button[data-via]");if(!t)return;
+  const id=Number(t.closest("details").dataset.n);
+  if(mode===t.dataset.via)return;
+  mode=t.dataset.via;active=id;
+  if(!selectedRows().some(q=>q.n===id))$("result").value="all";
+  summary();render();jump(id);
+  $("q-"+id).querySelector('button[aria-pressed="true"]').focus({preventScroll:true});
+});
+$("totals").addEventListener("click",e=>{const t=e.target.closest("button");if(t)focusList("result",t.dataset.grade);});
+$("bands").innerHTML=table(DATA.by_task,"Task")+table(DATA.by_area,"Subject");
+$("bands").addEventListener("click",e=>{const t=e.target.closest("button");if(t){mode="title";summary();focusList(t.dataset.filter,t.dataset.value);}});
+$("diagnose").addEventListener("click",e=>{const t=e.target.closest("button");if(t){mode="title";summary();focusList("result",t.dataset.value);}});
+for(const id of ["query","kind","area","result"])$(id).addEventListener(id==="query"?"input":"change",()=>{active=0;render();});
+$("clear").addEventListener("click",()=>{clearFilters();active=0;render();$("query").focus();});
+$("grid").addEventListener("click",e=>{const t=e.target.closest("button");if(t){const n=Number(t.dataset.n);if(location.hash==="#q-"+n)jump(n);else location.hash="q-"+n;}});
+for(const evt of ["mouseover","focusin"])$("grid").addEventListener(evt,e=>{const t=e.target.closest("button");if(t){const q=tasks[Number(t.dataset.n)-1];$("hover").textContent=digit(q.n)+" · "+q.question;}});
+document.addEventListener("click",e=>{
+  const t=e.target.closest('a[href^="#q-"]');
+  if(t&&location.hash===t.getAttribute("href")){e.preventDefault();jumpHash();}
+});
+window.addEventListener("hashchange",jumpHash);
+summary();render();jumpHash();
+</script>
+</body>
+</html>

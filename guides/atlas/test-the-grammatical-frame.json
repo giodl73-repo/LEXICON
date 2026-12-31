@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-grammatical-frame",
+    "title": "What does this expression do in this sentence?",
+    "reader": "An editor choosing a grammatical explanation for an unfamiliar form.",
+    "method": "Preserve the surrounding construction. Identify the elements that carry the grammatical relation and check a contrasting context that could change the analysis. State whose usage or analysis supplies the comparison.",
+    "limit": "A diagnostic can work for one language or register and fail for another. Several compatible analyses may remain until a wider distribution of uses is available.",
+    "checks": [
+      {
+        "id": "frame",
+        "operation": "same",
+        "observed": "Construction observed",
+        "criterion": "Construction under review",
+        "senses": [
+          "sense:word-class-distribution/verbal-frame",
+          "sense:clitic-host/attachment-domain",
+          "sense:neither-agreement/negative-coordination",
+          "sense:register-style-genre-variety-idiolect/genre"
+        ]
+      },
+      {
+        "id": "tests",
+        "operation": "covers",
+        "observed": "Diagnostic evidence supplied",
+        "criterion": "Evidence the proposed reading requires",
+        "senses": [
+          "sense:word-class-distribution/nominal-frame",
+          "sense:clitic-host/phonological-host",
+          "sense:neither-agreement/nearest-conjunct",
+          "sense:syntax-grammar-acceptability-grammaticality-usage/usage"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mahi-context",
+      "question": "Does the handout demonstrate both uses of mahi?",
+      "observations": "One extract gives te mahi with an article. The second gives kei te mahi in a clause describing someone working. The annotation links both to the same base.",
+      "proposal": "The handout supplies a nominal and a verbal use.",
+      "rival": "The handout supplies only a nominal example and an isolated gloss.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:word-class-distribution/verbal-frame",
+          "observed": "aspect construction",
+          "criterion": "aspect construction",
+          "reason": "The second phrase contains the relevant verbal environment."
+        },
+        "tests": {
+          "sense": "sense:word-class-distribution/nominal-frame",
+          "observed": [
+            "article example",
+            "shared base"
+          ],
+          "criterion": [
+            "article example",
+            "shared base"
+          ],
+          "reason": "The first occurrence has a determiner and the two forms can be compared."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:english-stress-shift/noun-use",
+          "reason": "A noun use in a particular frame need not classify every use of the form."
+        }
+      ],
+      "judgment": "The two environments support distinct uses of the base.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "English gloss only",
+        "evidence": "The editor discovers that the second example on the distributed sheet was replaced with the English word work.",
+        "judgment": "That copy lacks the needed Māori verbal frame. Restore the clause before making the comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "edge-marker",
+      "question": "Does this constructed language sample support the proposed clitic analysis?",
+      "observations": "The same marker follows a whole possessor phrase. The final word can be a noun or a modifier. A stress record is missing.",
+      "proposal": "The sample supports both phrase-edge attachment and spoken dependence.",
+      "rival": "The form is independently stressed under the test conditions.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:clitic-host/attachment-domain",
+          "observed": "phrase edge",
+          "criterion": "phrase edge",
+          "reason": "The marker follows the entire possessor despite a change in its last word."
+        },
+        "tests": {
+          "sense": "sense:clitic-host/phonological-host",
+          "observed": null,
+          "criterion": [
+            "unstressed",
+            "needs adjacent host"
+          ],
+          "reason": "The proposed analysis requires evidence of phonological dependence as well as position."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:syntactic-constituency/candidate-span",
+          "reason": "A candidate constituent can include several words before the attachment site."
+        }
+      ],
+      "judgment": "The syntactic behavior fits. Prosodic evidence is still missing.",
+      "revision": {
+        "check": "tests",
+        "field": "observed",
+        "value": [
+          "unstressed",
+          "needs adjacent host"
+        ],
+        "evidence": "Recordings show no independent stress and attachment to the nearest host under both word orders.",
+        "judgment": "Both diagnostics now support the proposed analysis in this sample."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lamps-agree",
+      "question": "Does the house proximity rule support are in this caption?",
+      "observations": "The caption says “Neither the mirror nor the lamps are clean.” The house guide follows the nearer subject in mixed-number coordinations.",
+      "proposal": "The plural follows the house rule.",
+      "rival": "The nearer subject calls for a singular.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:neither-agreement/negative-coordination",
+          "observed": "neither nor coordination",
+          "criterion": "neither nor coordination",
+          "reason": "The two explicit subjects form a coordination."
+        },
+        "tests": {
+          "sense": "sense:neither-agreement/nearest-conjunct",
+          "observed": [
+            "lamps nearest",
+            "plural controller"
+          ],
+          "criterion": [
+            "lamps nearest",
+            "plural controller"
+          ],
+          "reason": "The word nearest the verb is the plural head of the second conjunct."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spanish-adjective-agreement/agreement-controller",
+          "reason": "An agreement controller is the expression whose features govern a dependent form."
+        }
+      ],
+      "judgment": "The plural follows lamps under the declared convention.",
+      "revision": {
+        "check": "tests",
+        "field": "observed",
+        "value": [
+          "mirror nearest",
+          "singular controller"
+        ],
+        "evidence": "The caption is reordered to place the mirror after nor, leaving are untouched.",
+        "judgment": "Change the verb to is or recast the caption under that guide."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "editorial-voice",
+      "question": "Can the dialogue retain a form the house guide would change in formal prose?",
+      "observations": "The text is a recorded interview. The agreement form is attested in the conversation and the transcript policy preserves the speaker’s grammar. The guide for edited exposition prefers the formal variant.",
+      "proposal": "The transcript convention supports retaining the form.",
+      "rival": "The passage is governed by the rule for expository prose.",
+      "inputs": {
+        "frame": {
+          "sense": "sense:register-style-genre-variety-idiolect/genre",
+          "observed": "recorded interview",
+          "criterion": "recorded interview",
+          "reason": "The genre determines which editorial convention governs."
+        },
+        "tests": {
+          "sense": "sense:syntax-grammar-acceptability-grammaticality-usage/usage",
+          "observed": [
+            "attested usage",
+            "transcript policy"
+          ],
+          "criterion": [
+            "attested usage",
+            "transcript policy"
+          ],
+          "reason": "The decision needs both the actual usage and a policy for handling it."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:neither-agreement/agreement-register",
+          "reason": "A register distinction prevents a rule for formal prose from erasing a spoken example."
+        }
+      ],
+      "judgment": "The transcript should preserve the recorded usage under the stated policy.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "edited exposition",
+        "evidence": "The passage is identified instead as the reporter’s own introduction outside the transcript.",
+        "judgment": "Use the convention for the introduction. The permission to preserve interview grammar no longer controls it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-earth-images",
+    "title": "Did the landscape change, or did the mapmaking rule change?",
+    "reader": "Someone interpreting a sequence of maps or remote-sensing images.",
+    "method": "Choose the property to compare, recover its definition in each product and list the processing steps that must agree. Trace one apparent change through the metadata before extending it to the whole scene.",
+    "limit": "Compatible products support a comparison at their documented scale. Attribution of a change to weather, people or an instrument needs additional evidence.",
+    "checks": [
+      {
+        "id": "property",
+        "operation": "same",
+        "observed": "Property shown in the second product",
+        "criterion": "Property selected in the first",
+        "senses": [
+          "sense:sea-ice-coverage/sea-ice-area",
+          "sense:surface-reflectance/surface-reflectance-estimate",
+          "sense:land-cover-transition-matrix/persistent-cover",
+          "sense:false-color-composite/channel-assignment"
+        ]
+      },
+      {
+        "id": "controls",
+        "operation": "covers",
+        "observed": "Comparability checks established",
+        "criterion": "Checks needed for the comparison",
+        "senses": [
+          "sense:sea-ice-coverage/ice-inclusion-threshold",
+          "sense:surface-reflectance/quality-mask",
+          "sense:land-cover-transition-matrix/outgoing-transition",
+          "sense:false-color-composite/display-stretch"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-ice-products",
+      "question": "Can the chart show a loss of 90 square kilometers between these reports?",
+      "observations": "The first map shows extent of 200 square kilometers and the second shows ice area of 110. They use the same grid, shoreline mask and nominal threshold.",
+      "proposal": "The 90-unit gap is a measured loss of extent.",
+      "rival": "The difference might come entirely from the two cell rules.",
+      "inputs": {
+        "property": {
+          "sense": "sense:sea-ice-coverage/sea-ice-area",
+          "observed": "ice area",
+          "criterion": "ice extent",
+          "reason": "A concentration-weighted area differs from the full area of included cells."
+        },
+        "controls": {
+          "sense": "sense:sea-ice-coverage/ice-inclusion-threshold",
+          "observed": [
+            "grid",
+            "mask",
+            "threshold"
+          ],
+          "criterion": [
+            "grid",
+            "mask",
+            "threshold"
+          ],
+          "reason": "The mask and threshold are already aligned."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/area",
+          "reason": "The measures share a dimension, which makes a misleading subtraction possible."
+        }
+      ],
+      "judgment": "Do not interpret the gap as a trend. Recover extent for the second report.",
+      "revision": {
+        "check": "property",
+        "field": "observed",
+        "value": "ice extent",
+        "evidence": "The second product also reports extent of 200 square kilometers for the same region.",
+        "judgment": "Matched extent is constant at 200. A separate paired area comparison would be needed to assess an area trend."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "clear-pixel",
+      "question": "Is the orchard pixel suitable for the planned surface comparison?",
+      "observations": "Both dates use the same surface reflectance product and band. The published checklist requires correct scaling, coregistration and valid cloud masks. The initial quality report records all three.",
+      "proposal": "The pair can enter the surface comparison.",
+      "rival": "An unrecognized cloud shadow may contaminate the later value.",
+      "inputs": {
+        "property": {
+          "sense": "sense:surface-reflectance/surface-reflectance-estimate",
+          "observed": "surface reflectance",
+          "criterion": "surface reflectance",
+          "reason": "Both products estimate the same physical quantity."
+        },
+        "controls": {
+          "sense": "sense:surface-reflectance/quality-mask",
+          "observed": [
+            "scale",
+            "alignment",
+            "clear mask"
+          ],
+          "criterion": [
+            "scale",
+            "alignment",
+            "clear mask"
+          ],
+          "reason": "The selection rules require clear observations at both dates."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:proxy-construct-validity/operational-indicator",
+          "reason": "A usable reflected signal would still be only an indicator of orchard condition."
+        }
+      ],
+      "judgment": "The initial file permits the comparison. Keep the two quality masks beside the values.",
+      "revision": {
+        "check": "controls",
+        "field": "observed",
+        "value": [
+          "scale",
+          "alignment"
+        ],
+        "evidence": "A corrected mask flags the second observation as cloud shadow.",
+        "judgment": "Exclude this pair under the checklist. A low value in shadow cannot carry the proposed surface interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "grass-patches",
+      "question": "Can the planners identify which grass patches persisted from the two inventories?",
+      "observations": "Both files classify grass using the same rule and cover the same boundary. The office has totals but the location overlay is missing.",
+      "proposal": "The records already identify stable patches.",
+      "rival": "Losses and gains might offset in the two totals.",
+      "inputs": {
+        "property": {
+          "sense": "sense:land-cover-transition-matrix/persistent-cover",
+          "observed": "grass cover",
+          "criterion": "grass cover",
+          "reason": "The target is physical cover at the same locations."
+        },
+        "controls": {
+          "sense": "sense:land-cover-transition-matrix/outgoing-transition",
+          "observed": [
+            "class rule",
+            "boundary"
+          ],
+          "criterion": [
+            "class rule",
+            "boundary",
+            "cell alignment"
+          ],
+          "reason": "Transition counts depend on spatial correspondence as well as comparable totals."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:landscape-change/land-cover-transition",
+          "reason": "The change in each location connects its two classifications."
+        }
+      ],
+      "judgment": "The totals cannot show persistence. Obtain an aligned overlay and inspect both margins.",
+      "revision": {
+        "check": "controls",
+        "field": "observed",
+        "value": [
+          "class rule",
+          "boundary",
+          "cell alignment"
+        ],
+        "evidence": "The office recovers a registered overlay. It shows 20 hectares leaving grass and a different 20 entering it.",
+        "judgment": "The overlay identifies stable cells and demonstrates compensating turnover. Verify borderline classifications before attributing causes."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "red-canopy",
+      "question": "Do the red patches in both images encode near-infrared response on the same scale?",
+      "observations": "The captions identify near-infrared in red on both dates. The band list is present, but the display stretch used for the second date is unknown.",
+      "proposal": "Equal reds indicate a common encoded response.",
+      "rival": "The displays may assign different data to red.",
+      "inputs": {
+        "property": {
+          "sense": "sense:false-color-composite/channel-assignment",
+          "observed": "near infrared",
+          "criterion": "near infrared",
+          "reason": "The proposed reading depends on the band in the red channel."
+        },
+        "controls": {
+          "sense": "sense:false-color-composite/display-stretch",
+          "observed": [
+            "band list"
+          ],
+          "criterion": [
+            "band list",
+            "shared stretch"
+          ],
+          "reason": "Different stretches can give the same red to different input values."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-viewpoint/picture-plane",
+          "reason": "The visible arrangement is a constructed picture of the scene."
+        }
+      ],
+      "judgment": "Recover the stretch before comparing intensities. The caption alone is insufficient.",
+      "revision": {
+        "check": "property",
+        "field": "observed",
+        "value": "visible red",
+        "evidence": "The image archive corrects the second caption. Its red channel used the visible red band.",
+        "judgment": "The input bands differ and the stretch is still uncertain. Request the underlying data for a matched rendering."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

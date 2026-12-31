@@ -1,0 +1,244 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "settled-or-decided",
+    "title": "What does the disposition actually settle?",
+    "reader": "A clinic tutor marking a file of invented disputes.",
+    "method": "Name the outcome claimed. Identify the kind of act in the file and list the matters it expressly covers. Compare both with the outcome before describing an issue as settled or decided.",
+    "limit": "This reading describes the stated disposition. Enforcement and challenges to its validity require further authority.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Act documented",
+        "criterion": "Act needed for this outcome",
+        "senses": [
+          "sense:dispute-resolution-process/neutral-role",
+          "sense:interim-relief/provisional-measure",
+          "sense:compensatory-damages/award-component",
+          "sense:responsibility-answerability-blame-liability-excuse/normative-liability"
+        ]
+      },
+      {
+        "id": "extent",
+        "operation": "covers",
+        "observed": "Matters reached",
+        "criterion": "Matters in the proposed summary",
+        "senses": [
+          "sense:dispute-resolution-process/party-agreement",
+          "sense:interim-relief/required-restraint",
+          "sense:compensatory-damages/recognized-loss",
+          "sense:good-benefit-welfare-harm-flourishing/prudential-harm"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "shared-stage",
+      "question": "Have the clubs settled both rehearsal days?",
+      "observations": "The club rule counts signed terms. A mediator proposes Monday and Tuesday in a single sheet sent to both clubs. The file labels it a recommendation.",
+      "proposal": "The clubs agreed to both days.",
+      "rival": "The sheet records the mediator's proposal.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:dispute-resolution-process/neutral-role",
+          "observed": "recommendation",
+          "criterion": "signed agreement",
+          "reason": "The mediator can facilitate but cannot impose a timetable."
+        },
+        "extent": {
+          "sense": "sense:dispute-resolution-process/party-agreement",
+          "observed": [
+            "Monday",
+            "Tuesday"
+          ],
+          "criterion": [
+            "Monday",
+            "Tuesday"
+          ],
+          "reason": "The proposed scope matches the summary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "reason": "The clubs reserved the act of acceptance to themselves."
+        }
+      ],
+      "judgment": "The schedule covers both days but lacks documented assent.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "signed agreement",
+        "evidence": "Both clubs supply the same sheet bearing their signatures of acceptance.",
+        "judgment": "Record the agreed days. The file does not establish performance of the schedule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "banner-storage",
+      "question": "Did the panel direct both storage and inspection until the hearing?",
+      "observations": "The panel issued an interim order for the banner. The extract requires storage. The register has no inspection clause and marks the extract complete.",
+      "proposal": "Both acts are directed for the interval.",
+      "rival": "The order currently establishes storage alone.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:interim-relief/provisional-measure",
+          "observed": "interim direction",
+          "criterion": "interim direction",
+          "reason": "The abstract concerns a temporary measure."
+        },
+        "extent": {
+          "sense": "sense:interim-relief/required-restraint",
+          "observed": [
+            "storage"
+          ],
+          "criterion": [
+            "storage",
+            "inspection"
+          ],
+          "reason": "The requested abstract includes an additional instruction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-obligation",
+          "reason": "The reader needs the acts the club is obliged to perform."
+        }
+      ],
+      "judgment": "List storage and leave inspection out of the abstract.",
+      "revision": {
+        "check": "extent",
+        "field": "observed",
+        "value": [
+          "storage",
+          "inspection"
+        ],
+        "evidence": "The signed order includes an inspection paragraph omitted from the extract.",
+        "judgment": "Include both temporary instructions. Title to the banner awaits the hearing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "torn-curtain",
+      "question": "Did the award compensate for fabric and labor?",
+      "observations": "A signed award allocates compensation to fabric and labor in an attached schedule. The exercise distinguishes awards from amounts claimed.",
+      "proposal": "The panel compensated both components.",
+      "rival": "One or both may appear only in the demand.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:compensatory-damages/award-component",
+          "observed": "compensatory award",
+          "criterion": "compensatory award",
+          "reason": "The signed allocation identifies the payment's purpose."
+        },
+        "extent": {
+          "sense": "sense:compensatory-damages/recognized-loss",
+          "observed": [
+            "fabric",
+            "labor"
+          ],
+          "criterion": [
+            "fabric",
+            "labor"
+          ],
+          "reason": "Both components are named in the schedule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:law-legal-rule-precedent-judgment-remedy-enforcement/legal-remedy",
+          "reason": "The question concerns the remedy granted."
+        }
+      ],
+      "judgment": "Report both components in the compensation entry.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "claimant estimate",
+        "evidence": "The clerk finds that the attached schedule is the claimant's estimate. The decision contains no allocation.",
+        "judgment": "Keep the amounts as requested costs. The approved split remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "loss-without-blame",
+      "question": "Did the hearing assign responsibility for both losses?",
+      "observations": "A club requires an express liability determination for each loss. The record lists a damaged frame and lost use of the room. The disposition page is missing.",
+      "proposal": "The custodian was held liable for both.",
+      "rival": "The file may only describe harm.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:responsibility-answerability-blame-liability-excuse/normative-liability",
+          "observed": null,
+          "criterion": "liability determination",
+          "reason": "A liability finding would allocate responsibility for the losses."
+        },
+        "extent": {
+          "sense": "sense:good-benefit-welfare-harm-flourishing/prudential-harm",
+          "observed": [
+            "frame damage",
+            "lost use"
+          ],
+          "criterion": [
+            "frame damage",
+            "lost use"
+          ],
+          "reason": "Both adverse effects appear in the hearing record."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:compensatory-damages/loss-attribution",
+          "reason": "Attribution of losses needs an explicit connection to the conduct."
+        }
+      ],
+      "judgment": "The recorded harm leaves the determination unresolved.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "finding of harm alone",
+        "evidence": "The recovered page reserves liability and confirms both losses.",
+        "judgment": "Report the harm finding and the reservation. No liability decision is recorded."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

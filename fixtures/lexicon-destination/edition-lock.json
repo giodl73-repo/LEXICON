@@ -1,0 +1,110 @@
+{
+  "protocol": "Three development sets. Only the fourth set is held out. Judge one page at a time.",
+  "previous": {
+    "edition": "sim-81",
+    "commit": "5dd32e1014b131d9d70d3e499731a1543a0d4c8e",
+    "identity": "aaaeea4dcd1e5f33aba45b0f0dfed533b3d9d1d507e7681bf2e42cb16f9dbfa0",
+    "records": 1431,
+    "groups": 1331,
+    "files": {
+      "manifest.json": "a0de9e3a4a54f6e89e35ca5a1534c8300ac72df2c4615a9b81c5189eaeb60932",
+      "assets/site-data.js": "aaa9aa3eed0c3b31e06474070a3937a28e935efb196e73e5d99ea4d6dac28156",
+      "assets/search.js": "65eb1f7e552a50eee29492371f8e301d255ad7e212dbe5fdc5cc685dd57d9a6c",
+      "assets/site.css": "72d500324b645981dcbca3033189a0eec4f3e9bd10824aa0e4ed8fdb2fab9263",
+      "search-index.json": "6a96dbf8bdf1059a9f69f87ec7dfb196d8fff09a608d11318131d8d49e2745ed",
+      "index.html": "019f3ab9be4c0637d98e5d8e7ac3c9983aa976fd10eaacd3f84076591e57a2e7",
+      "readings.html": "9306b63811124241fc40701e38d382e5a661fcd9cdca854340543efe9789d6da",
+      "atlas.html": "707f15d064d8f3513ae12f47a5a32d057fbaa35951cae835c8d3157bb2f268ef"
+    },
+    "pages_sha256": "3499eb5d563d47dd4dfc95a6d082472bff11dbc48c320882d9fa17bf32c808d6"
+  },
+  "combined": {
+    "edition": "sim-82",
+    "commit": "933e074418cf6926d72fbe83c5267c2d101d6563",
+    "identity": "09ad83d51a35732cc2088af16d82ea361ad476db7851006f2de832e0ee64cdaa",
+    "records": 1788,
+    "groups": 1688,
+    "files": {
+      "manifest.json": "d87e74cbbaf60c22715f6ad8cbc3c5116ba6e8cacc4c5225716a3e3d563b6e75",
+      "assets/site-data.js": "b6f8d51ccf9701af71f770ac1c002b16cdfaed902c6e409a8a05406e0a0ebc81",
+      "assets/search.js": "8b2567f88bbdfc21ace7ef5aca3cddbced1dfa080d3cf9f8bf8c0cb325c9d699",
+      "assets/site.css": "72d500324b645981dcbca3033189a0eec4f3e9bd10824aa0e4ed8fdb2fab9263",
+      "search-index.json": "73d1042afb57c69bd469b368b40fdc43256ef37c4819e03e8f0eee4dd524bf59",
+      "index.html": "148f3d9d800b5c709812e87727f2acc629ac3b49bed0cd1f490be6322ddc6d90",
+      "readings.html": "f50b3f3bdff7f0df6c383b62175f15805a4a6d45c9e8d8f4e0438912ea8cd45c",
+      "atlas.html": "5258710124693e11b9309f1c488eaa6ab103e1a4eee66ec913354572b2931813"
+    },
+    "pages_sha256": "771ff7d52d64b4cc92f0d5b81ed234b8b12d882ed459908036966f26165255db"
+  },
+  "plan_sha256": "b76ba7a612b8ab2e224cfe98f1de326c7dca6e890f4da42087afbca80a258810",
+  "comparison_sha256": "47d6e84e733b6f03ff6e025e070f2d3e4f5069683cdb24d098f35e4ba8fc1534",
+  "methods": {
+    "previous": [
+      81,
+      81
+    ],
+    "ranking": [
+      82,
+      81
+    ],
+    "material": [
+      81,
+      82
+    ],
+    "combined": [
+      82,
+      82
+    ],
+    "bm25": [
+      "BM25",
+      82
+    ]
+  },
+  "budget": {
+    "records_before_grouping": 20,
+    "groups_read": 5,
+    "retries": 1
+  },
+  "pools_sha256": "d5b585c67184ed846a9886a3b247cf9ab07c34e9219b8a4f7b6dc1c53b26f179",
+  "queue_sha256": "1bd166437bcfa7850f06a0631681e06754b13635269888ad1205ca26c9895792",
+  "files": {
+    "fixtures/lexicon-questions-100/lock.json": "eafe9390dd0daa177f3a47ae80758fc5670751b889dd312e334e201b3dd495c5",
+    "fixtures/lexicon-questions-100/review.json": "c5cfc90758d88e210ee56979933703f10057272cb89c96542722fd2fc5ca50d1",
+    "fixtures/lexicon-reach/original-review.json": "e636090145b83de2a040cc52ddc2b1bb28ef71316a1b3b38800a68206476809a",
+    "fixtures/lexicon-reach/fresh-review.json": "723ade1532c852c4daa4617a9260ad4f2cc16e2d6847826788347423384b4ce1",
+    "fixtures/lexicon-reader/known-review.json": "a7b600dd9fdc6b0671292bb2353f16c992bd7d086ca18822577f1860c8f3d198",
+    "fixtures/lexicon-reader/third-review.json": "c2b7df8728b5dcdf35c10a75100dfb7e4553cc71297cc230e73a5196e4231d46",
+    "fixtures/lexicon-reader/edition-lock.json": "dc1d50c43ca2092ad68d32f1635d0abddc67d9a7113074fd731bba1713467f3b",
+    "tools/run_lexicon_destination.js": "fd3e68297eea868c188c7e55b8a6864f9a6fa0094df5b48f0e4645ba3d10bd7a",
+    "tools/run_lexicon_questions_100.js": "dc2c84f5c5c3f4eb6e57834752fe4764e5d765643db05be8795a08ab87588904",
+    "tools/check_lexicon_destination.py": "984c7636901e094a12f8c301bae369fcf857d98ad41a654aa435a01e8756d789",
+    "tools/select_lexicon_destination.py": "2773345f8b1e717362e0d5479c8e7815e5be010eef2f3de9db42addbdc33b1c3",
+    "tools/freeze_lexicon_destination.py": "7893dfae0ea2e6ecad1b2a88c75b03820545690f26ab504fab1746f48d08f947",
+    "tools/check_lexicon_reader.py": "4ce634354da429b7ee2d0c7710fd76f5a0c628d56ed1b78fc4c3c8916eb85d95",
+    "tools/check_lexicon_questions_100.py": "0225792b86c8a5b33e905011592995f2160eb08126e5bca8ece874be0b9ff6ba",
+    "tools/select_lexicon_reach.py": "136ee6b468f3f1524b1508457078c8de29b68f370c765468334a873fc36383cb",
+    "tools/freeze_lexicon_reach.py": "78067e0d0716f25a213dd41a0d8c05f7e09e92cec6e8230e1130016afdbe2fe7",
+    "tools/select_lexicon_reader.py": "06ba2a2381c30690275a1ec07998268c0d05f64e98bb5cba1fa80e5d2fee8df3",
+    "tools/freeze_lexicon_reader.py": "e606c194450af65fb14b8ba4a406a8bd86b2b0f2abfda531a166cc7161934eb5"
+  },
+  "questions": {
+    "original": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+    "fresh": "5908aa7baf523adaa30abab1544f2f2928c949eedc619751a28ed9b301e3a409",
+    "third": "7815af624616aec47b06463ae88172de6183c8d78568d557d29c847a11fbe6bf"
+  },
+  "known_review_sha256": "1eeae4bb9a3164951f6a839fbbf706dc780a1a66c0b178a01c50f06abf379281",
+  "known_results": {
+    "catalog.json": "467ff9e215be0f21998c04c46f0c6f3214b307ca9e15eadf272913e46077bc57",
+    "original-routes.json": "7e99cb6dc55c0321cdcc899f4485fd4559f1be543582b445f2aa8540c7d14583",
+    "original-browser.json": "41a7f7e604bd123c40f2cdf26aafa4b35cb4d51bb176db1fcb6396f591de46aa",
+    "fresh-routes.json": "4dfa0b2d88b0ab1e6198a41377a38ca5e2d96bc4c34109238d2b65d47229b2e5",
+    "fresh-browser.json": "f49ae28e64148377f0f3c5c5efb42846dfc775c11c0e628ae1b1b2936f9e4804",
+    "third-routes.json": "c87550e0eff8f9fabae543f948592d315ae6054bcb1f6d88c7c597ab84e70391",
+    "third-browser.json": "72d6fd880b4942442d3a9136016eb72d1c5ff44f7ff5f60f2094d15961148dee"
+  },
+  "earlier_results": {
+    "original": "63d2b7c1f8a2e6346ab99277e1ba97b37faaf4deb97fc7a5af81923d0c7b2cf8",
+    "fresh": "78603ecda1beae0deef92c3be9853bd7d57309353518f011c37cdb5d1ebc8f30",
+    "third": "35e8b8d7e45b1c4d2bd54ad7cf368213b5aef7e2b227537f19a58bc9f1c862aa"
+  }
+}

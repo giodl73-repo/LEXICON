@@ -1,0 +1,265 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "agree-on-the-count",
+    "title": "Are two people counting the same thing?",
+    "reader": "A rehearsal leader comparing annotations from two listeners.",
+    "method": "State the recurring event that counts as one unit. Identify the interval or group over which it is counted. Compare totals only when both descriptions agree.",
+    "limit": "Two descriptions can agree arithmetically and still leave more than one way to hear a passage.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit actually used",
+        "criterion": "Unit called for",
+        "senses": [
+          "sense:musical-pulse/pulse-level",
+          "sense:musical-tempo/tempo-unit",
+          "sense:musical-meter/beat-division",
+          "sense:periodic-wave-quantity/period",
+          "sense:electrical-quantity/electrical-power"
+        ]
+      },
+      {
+        "id": "window",
+        "operation": "same",
+        "observed": "Extent of the count",
+        "criterion": "Extent required by the comparison",
+        "senses": [
+          "sense:musical-pulse/pulse-span",
+          "sense:musical-tempo/tempo-window",
+          "sense:musical-meter/beat-group",
+          "sense:temporal-organization/time-interval",
+          "sense:work-energy-power/power"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "twice-the-taps",
+      "question": "Did the second listener rush through the exercise?",
+      "observations": "A leader expects eight large beats across the exercise. A visitor records sixteen taps in the same span and calls them subdivisions, two per large beat.",
+      "proposal": "The visitor's raw count uses the leader's beat.",
+      "rival": "The visitor counted a finer layer.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:musical-pulse/pulse-level",
+          "observed": "subdivision",
+          "criterion": "large beat",
+          "reason": "The count doubles if each beat contributes two taps."
+        },
+        "window": {
+          "sense": "sense:musical-pulse/pulse-span",
+          "observed": "whole exercise",
+          "criterion": "whole exercise",
+          "reason": "Different stopping points could also change the total."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choreography-notation/choreographic-sequence",
+          "reason": "A movement sequence can keep the large pulse while the hands mark its divisions."
+        }
+      ],
+      "judgment": "The raw totals use different units. Eight large beats fit both records.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "large beat",
+        "evidence": "The visitor corrects the annotation to sixteen large beats in that same span.",
+        "judgment": "Both now claim the same unit, so sixteen implies twice the leader's rate. Check the tapping record before assigning a cause."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "slow-ending",
+      "question": "Does the report support a pace of ninety large beats per minute over the entire test?",
+      "observations": "An observer counts 45 large beats in a 30 second test. The first report identifies the full test as the timed span.",
+      "proposal": "The report gives the requested whole-test rate.",
+      "rival": "The count covers only an excerpt.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:musical-tempo/tempo-unit",
+          "observed": "large beat",
+          "criterion": "large beat",
+          "reason": "The direction names the large beat."
+        },
+        "window": {
+          "sense": "sense:musical-tempo/tempo-window",
+          "observed": "whole test",
+          "criterion": "whole test",
+          "reason": "The rate is meant to summarize all thirty seconds."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "A duration needs both a start and a stop."
+        }
+      ],
+      "judgment": "Forty-five beats in half a minute give ninety per minute over the test.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": "final excerpt",
+        "evidence": "The observer explains that the thirty seconds were the ending of a longer test.",
+        "judgment": "Ninety remains the local rate. The full test needs its own timing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-sweeps",
+      "question": "Do the dancers use the requested two groups of three?",
+      "observations": "The leader calls for two large beats in one cycle, each divided into three. A rehearsal note describes groups of three without giving the length of the cycle.",
+      "proposal": "The note confirms the complete grouping.",
+      "rival": "The dancers used three groups of three.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:musical-meter/beat-division",
+          "observed": "three divisions",
+          "criterion": "three divisions",
+          "reason": "Each main beat is meant to hold three smaller units."
+        },
+        "window": {
+          "sense": "sense:musical-meter/beat-group",
+          "observed": null,
+          "criterion": "two beats",
+          "reason": "The group size cannot fix the number of groups."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:improvisation-convention/ensemble-coordination",
+          "reason": "Shared gestures help coordinate an ensemble across different ways of counting."
+        }
+      ],
+      "judgment": "The division agrees. The total number of beats is still undocumented.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": "two beats",
+        "evidence": "A movement diagram shows the second beat ending the cycle.",
+        "judgment": "The diagram completes the requested two-by-three account for this rehearsal."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "buoy-bell",
+      "question": "Can two observers compare their count of buoy oscillations?",
+      "observations": "The station counts complete cycles between two time flags. A volunteer counts every crossing through center between those flags. Each cycle crosses twice.",
+      "proposal": "The totals use the same count convention.",
+      "rival": "Crossings and cycles are mixed.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:periodic-wave-quantity/period",
+          "observed": "crossing",
+          "criterion": "full cycle",
+          "reason": "One period returns to the same phase and direction."
+        },
+        "window": {
+          "sense": "sense:temporal-organization/time-interval",
+          "observed": "between flags",
+          "criterion": "between flags",
+          "reason": "Both readings must cover the flagged interval."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:musical-pulse/pulse-level",
+          "reason": "A count can follow a faster layer of the same recurrence."
+        }
+      ],
+      "judgment": "The volunteer's events occur twice per complete cycle.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "full cycle",
+        "evidence": "The volunteer retallies crossings in the outward direction only, starting and stopping at the flagged phase.",
+        "judgment": "The retally counts complete periods over the same interval. Edge fragments no longer enter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "motor-hour",
+      "question": "Can a reader compare electrical input power with mechanical output power for this hour?",
+      "observations": "A display gives average input power in watts for an hour. An output report gives mechanical power in watts for the busiest minute. The comparison specifies averages over the same hour.",
+      "proposal": "The two power figures share a basis for comparison.",
+      "rival": "The time windows still differ.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:electrical-quantity/electrical-power",
+          "observed": "watts",
+          "criterion": "watts",
+          "reason": "The input is reported as a rate of energy transfer."
+        },
+        "window": {
+          "sense": "sense:work-energy-power/power",
+          "observed": "peak minute",
+          "criterion": "same hour",
+          "reason": "Mechanical output power varies with time and needs a matching average."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:musical-tempo/tempo-window",
+          "reason": "A local pace can differ from the whole-interval rate."
+        }
+      ],
+      "judgment": "Both readings are rates in watts. The minute may overstate the hour's typical output.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": "same hour",
+        "evidence": "The report supplies the average output power over the same hour as the input.",
+        "judgment": "The rates can now be compared over this hour. A longer performance claim needs more observations."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

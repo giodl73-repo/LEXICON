@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "recheck-the-mark",
+    "title": "Does this mark survive the scoring check?",
+    "reader": "A marking team testing a sample before returning results.",
+    "method": "Name the scoring rule and identify the work it applies to. Match the rule to the one actually used. Count qualifying decisions under that rule against the predeclared minimum, keeping the original marks intact.",
+    "limit": "The counts concern this sample and protocol. Agreement on a mistaken criterion can still produce a poor assessment.",
+    "checks": [
+      {
+        "id": "protocol",
+        "operation": "same",
+        "observed": "Protocol recorded",
+        "criterion": "Protocol required",
+        "senses": [
+          "sense:scoring-rubric/analytic-scoring",
+          "sense:interrater-agreement/agreement-tolerance",
+          "sense:score-moderation/reference-exemplars",
+          "sense:requirement-specification-verification-validation/specification"
+        ]
+      },
+      {
+        "id": "count",
+        "operation": "at-least",
+        "observed": "Qualifying decisions found",
+        "criterion": "Decisions required",
+        "senses": [
+          "sense:scoring-rubric/rubric-aggregation",
+          "sense:interrater-agreement/exact-agreement",
+          "sense:score-moderation/moderation-record",
+          "sense:assurance-assessment-audit-certification/attestation"
+        ],
+        "unit": "decisions"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-traits",
+      "question": "Can the portfolio receive the studio's combined distinction?",
+      "observations": "The studio requires advanced decisions on both originality and explanation under its analytic rubric. The marker records advanced originality and adequate explanation.",
+      "proposal": "The portfolio qualifies for distinction.",
+      "rival": "One trait remains below the required level.",
+      "inputs": {
+        "protocol": {
+          "sense": "sense:scoring-rubric/analytic-scoring",
+          "observed": "analytic rubric",
+          "criterion": "analytic rubric",
+          "reason": "The two traits must be judged separately."
+        },
+        "count": {
+          "sense": "sense:scoring-rubric/rubric-aggregation",
+          "observed": 1,
+          "criterion": 2,
+          "reason": "Only one of the two decisions reaches advanced."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/ordinal-scale-value",
+          "reason": "The named levels describe ordered results."
+        }
+      ],
+      "judgment": "Retain the two marks and withhold the combined distinction.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 2,
+        "evidence": "A second sheet shows an approved correction of explanation to advanced, with evidence cited.",
+        "judgment": "Both criteria meet the stated rule. The evidence behind each judgment remains available for review."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ten-posters",
+      "question": "Did the judges reach eight exact matches in ten independent pairs?",
+      "observations": "Ten posters were scored independently on a four-level scale. The summary calls nine pairs matches under a rule allowing adjacent levels. The sheet lists seven identical pairs.",
+      "proposal": "The judges met the exact-match target.",
+      "rival": "The summary used a wider matching rule.",
+      "inputs": {
+        "protocol": {
+          "sense": "sense:interrater-agreement/agreement-tolerance",
+          "observed": "adjacent allowed",
+          "criterion": "exact only",
+          "reason": "Tolerance determines what the summary counts."
+        },
+        "count": {
+          "sense": "sense:interrater-agreement/exact-agreement",
+          "observed": 7,
+          "criterion": 8,
+          "reason": "Seven identical pairs fall short of the minimum."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:assurance-assessment-audit-certification/assessment",
+          "reason": "Each pair comes from two assessments of one poster."
+        }
+      ],
+      "judgment": "The summary uses the wrong tolerance and the exact count is short.",
+      "revision": {
+        "check": "protocol",
+        "field": "observed",
+        "value": "exact only",
+        "evidence": "The analyst issues a summary under exact matching, retaining the seven identical pairs.",
+        "judgment": "The protocol now matches. Seven out of ten still fails the threshold."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "four-borders",
+      "question": "Can the panel sign off the borderline review?",
+      "observations": "The local protocol requires a review against exemplars and four signed decisions on borderline reports. The panel log shows exemplar review and four signed decisions.",
+      "proposal": "The sample review meets the procedure.",
+      "rival": "A borderline decision may still lack confirmation.",
+      "inputs": {
+        "protocol": {
+          "sense": "sense:score-moderation/reference-exemplars",
+          "observed": "exemplar review",
+          "criterion": "exemplar review",
+          "reason": "The reviewers compared work with the shared standard."
+        },
+        "count": {
+          "sense": "sense:score-moderation/moderation-record",
+          "observed": 4,
+          "criterion": 4,
+          "reason": "The record reaches the specified number of completed judgments."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/verification",
+          "reason": "The check concerns compliance with the panel procedure."
+        }
+      ],
+      "judgment": "Sign off this sample under the stated protocol.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 3,
+        "evidence": "A duplicate signature page belongs to the same report as the first.",
+        "judgment": "A fourth distinct report still needs review. The recorded standard remains the right one."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "map-specification",
+      "question": "Can the department attest that both mapping requirements were checked?",
+      "observations": "The department needs two documented verification decisions against its current map specification. The observer cites the current version, confirms scale and leaves the legend entry blank.",
+      "proposal": "The department has enough evidence for the attestation.",
+      "rival": "One requirement still needs a decision.",
+      "inputs": {
+        "protocol": {
+          "sense": "sense:requirement-specification-verification-validation/specification",
+          "observed": "current map specification",
+          "criterion": "current map specification",
+          "reason": "The reference version fixes which features must be checked."
+        },
+        "count": {
+          "sense": "sense:assurance-assessment-audit-certification/attestation",
+          "observed": 1,
+          "criterion": 2,
+          "reason": "The attestation is limited to requirements with documented decisions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:scoring-rubric/scoring-criterion",
+          "reason": "A distinct criterion identifies each feature requiring a judgment."
+        }
+      ],
+      "judgment": "Withhold the attestation until the legend check is documented.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 2,
+        "evidence": "The independent checklist supplies a dated decision for the legend as well.",
+        "judgment": "The department can attest that both checks occurred. Whether both features passed is another question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

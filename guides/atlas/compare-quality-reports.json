@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-quality-reports",
+    "title": "Would the ranking survive a common reporting rule?",
+    "reader": "A service board comparing two organizations with different reporting practices.",
+    "method": "Rebuild each score from its eligible group, component definitions and reference population. Vary the contested choice while holding the underlying reports fixed. Distinguish a change in score from a change in the service.",
+    "limit": "A shared calculation rule supports the named comparison. It does not by itself identify a better provider or establish the fairness of the rule.",
+    "checks": [
+      {
+        "id": "rule",
+        "operation": "same",
+        "observed": "Rule applied in the second report",
+        "criterion": "Rule fixed by the comparison",
+        "senses": [
+          "sense:quality-measure-denominator/denominator-exception",
+          "sense:case-mix-adjustment/risk-adjusted-comparison",
+          "sense:composite-care-measure/component-weight",
+          "sense:service-coverage-gap/absolute-coverage-gap"
+        ]
+      },
+      {
+        "id": "detail",
+        "operation": "covers",
+        "observed": "Available parts of the calculation",
+        "criterion": "Parts needed to interpret the comparison",
+        "senses": [
+          "sense:quality-measure-denominator/performance-numerator",
+          "sense:case-mix-adjustment/baseline-risk-variable",
+          "sense:composite-care-measure/quality-component",
+          "sense:service-coverage-gap/coverage-groups"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "excused-records",
+      "question": "Can the sites compare scores under the unmet-cases-only rule?",
+      "observations": "Site A removes an exception only after checking for a success. Site B removes all exception flags first. Both retain the original eligibility, success and reason fields.",
+      "proposal": "The sites already use a comparable scoring rule.",
+      "rival": "A successful case with a reason flag could disappear from site B.",
+      "inputs": {
+        "rule": {
+          "sense": "sense:quality-measure-denominator/denominator-exception",
+          "observed": "remove flags first",
+          "criterion": "unmet cases only",
+          "reason": "The order determines whether a success remains in scope."
+        },
+        "detail": {
+          "sense": "sense:quality-measure-denominator/performance-numerator",
+          "observed": [
+            "eligibility",
+            "success",
+            "reason"
+          ],
+          "criterion": [
+            "eligibility",
+            "success",
+            "reason"
+          ],
+          "reason": "These fields permit a reconstruction of the decision."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:policy-rule-constraint-decision-exception/exception",
+          "reason": "The allowance is conditional on the record's status under the rule."
+        }
+      ],
+      "judgment": "The first-pass removal can alter both the numerator and denominator.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": "unmet cases only",
+        "evidence": "Site B reruns the retained records with site A's exception order.",
+        "judgment": "The two scores can now be compared on the specified denominator rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "entry-model",
+      "question": "Can the outcome team reproduce the adjusted comparison using its admission model?",
+      "observations": "Both reports cite admission model M. Site A supplies baseline variables and expected totals. Site B supplies expected totals but omits the timing of its predictor measurements.",
+      "proposal": "The submitted records support the specified baseline comparison.",
+      "rival": "The timing of the predictors remains uncertain.",
+      "inputs": {
+        "rule": {
+          "sense": "sense:case-mix-adjustment/risk-adjusted-comparison",
+          "observed": "model m",
+          "criterion": "model m",
+          "reason": "The selected model must be common to both sites."
+        },
+        "detail": {
+          "sense": "sense:case-mix-adjustment/baseline-risk-variable",
+          "observed": [
+            "expected totals"
+          ],
+          "criterion": [
+            "expected totals",
+            "entry timing"
+          ],
+          "reason": "The same formula can use variables measured at different stages."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/model",
+          "reason": "Expected counts depend on the model and its actual inputs."
+        }
+      ],
+      "judgment": "The model label matches. The team cannot yet verify that site B supplied baseline values.",
+      "revision": {
+        "check": "detail",
+        "field": "observed",
+        "value": [
+          "expected totals",
+          "entry timing"
+        ],
+        "evidence": "A time-stamped input file confirms entry values for every predictor and allows the team to reproduce the totals.",
+        "judgment": "The specified baseline calculation is now reproducible. The model's adequacy still needs separate evaluation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "balanced-card",
+      "question": "Do the two overall scores implement the same equal-weight comparison?",
+      "observations": "Both sites report two components on the same scale with identical missing-item rules. The first summary describes both as equally weighted. Each site supplies its component values.",
+      "proposal": "The reported composites can be compared under equal weights.",
+      "rival": "A site-specific weighting could change the ordering.",
+      "inputs": {
+        "rule": {
+          "sense": "sense:composite-care-measure/component-weight",
+          "observed": "equal weights",
+          "criterion": "equal weights",
+          "reason": "The comparison fixes the relative contribution of the two components."
+        },
+        "detail": {
+          "sense": "sense:composite-care-measure/quality-component",
+          "observed": [
+            "first item",
+            "second item"
+          ],
+          "criterion": [
+            "first item",
+            "second item"
+          ],
+          "reason": "Both components are present on both scorecards."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "reason": "Weights determine how component values contribute to the reported mean."
+        }
+      ],
+      "judgment": "Both scores appear comparable under the stated equal-weight rule.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": "two to one",
+        "evidence": "The second site's workbook gives the first item twice the weight of the second.",
+        "judgment": "Recalculate that composite from its published components before ranking. The individual values are still usable."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "neighborhood-gap",
+      "question": "Can the two reports establish whether the point gap narrowed?",
+      "observations": "The first year lists both neighborhoods' coverage percentages. The second summary gives a relative ratio and the larger neighborhood's enrollment count only. The review requires comparable point gaps.",
+      "proposal": "The summary establishes a change in the point gap.",
+      "rival": "The ratio and enrollment count are insufficient to reconstruct the rates.",
+      "inputs": {
+        "rule": {
+          "sense": "sense:service-coverage-gap/absolute-coverage-gap",
+          "observed": "ratio",
+          "criterion": "point difference",
+          "reason": "The trend question concerns an absolute gap."
+        },
+        "detail": {
+          "sense": "sense:service-coverage-gap/coverage-groups",
+          "observed": [
+            "first pair"
+          ],
+          "criterion": [
+            "first pair",
+            "second pair"
+          ],
+          "reason": "Two sets of group rates are needed for the requested independent check."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/stratum-contrast",
+          "reason": "Each contrast needs values for both groups under stable definitions."
+        }
+      ],
+      "judgment": "The second summary uses the wrong scale and omits the group rates.",
+      "revision": {
+        "check": "rule",
+        "field": "observed",
+        "value": "point difference",
+        "evidence": "A correction publishes the second-year point difference but still withholds the two underlying rates.",
+        "judgment": "The headline now uses the requested scale. The independent reconstruction still needs both rates."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

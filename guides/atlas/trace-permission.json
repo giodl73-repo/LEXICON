@@ -1,0 +1,306 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-permission",
+    "title": "Does the documented permission cover this use?",
+    "reader": "An archivist reviewing an exhibition checklist.",
+    "method": "Name the object, the requested use and the person or document supplying authority. Match the evidence to that scope. List the conditions of this permission and check the record against each one.",
+    "limit": "This exercise checks one documented route. It leaves other rights, exceptions and independent permissions open.",
+    "checks": [
+      {
+        "id": "scope",
+        "operation": "same",
+        "observed": "Scope or identity shown",
+        "criterion": "Scope or identity required",
+        "senses": [
+          "sense:copyright-license/licensed-act",
+          "sense:creative-commons-attribution/license-designation",
+          "sense:archival-access-restriction/restricted-unit",
+          "sense:rights-metadata/rights-subject",
+          "sense:authentication-threat-attack-defense-security-control/authentication"
+        ]
+      },
+      {
+        "id": "terms",
+        "operation": "covers",
+        "observed": "Conditions documented as met",
+        "criterion": "Conditions in the stated route",
+        "senses": [
+          "sense:copyright-license/license-condition",
+          "sense:creative-commons-attribution/modification-notice",
+          "sense:archival-access-restriction/opening-event",
+          "sense:rights-metadata/permission-link",
+          "sense:privacy-confidentiality-secrecy-anonymity-disclosure/confidentiality"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mural-card",
+      "question": "Does the mural grant cover the printed postcard?",
+      "observations": "The exercise file identifies a grant for wall labels only. A proposed postcard carries the required credit and archive number.",
+      "proposal": "The postcard fits this permission.",
+      "rival": "The permission covers a different medium.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:copyright-license/licensed-act",
+          "observed": "wall label",
+          "criterion": "postcard",
+          "reason": "The licensed act is reproduction on a specific item."
+        },
+        "terms": {
+          "sense": "sense:copyright-license/license-condition",
+          "observed": [
+            "credit",
+            "archive number"
+          ],
+          "criterion": [
+            "credit",
+            "archive number"
+          ],
+          "reason": "The artwork file calls for both identifiers."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-permission",
+          "reason": "The claim concerns authorization for one use."
+        }
+      ],
+      "judgment": "The credit is complete. This grant does not cover the postcard.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "postcard",
+        "evidence": "The rights holder supplies the separate postcard grant with the same conditions.",
+        "judgment": "The documented postcard use passes these checks. The result is limited to the granted edition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "cropped-plan",
+      "question": "Does this caption pass the archive's CC BY 4.0 checklist?",
+      "observations": "For a cropped plan the archive requires the supplied credit block, license link and change note. The file identifies CC BY 4.0. The caption contains all three.",
+      "proposal": "The caption meets this checklist.",
+      "rival": "The crop might be undisclosed.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:creative-commons-attribution/license-designation",
+          "observed": "CC BY 4.0",
+          "criterion": "CC BY 4.0",
+          "reason": "The archive record fixes the version being tested."
+        },
+        "terms": {
+          "sense": "sense:creative-commons-attribution/modification-notice",
+          "observed": [
+            "credit block",
+            "license link",
+            "crop note"
+          ],
+          "criterion": [
+            "credit block",
+            "license link",
+            "crop note"
+          ],
+          "reason": "The change must remain visible to the reader of this caption."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/document-edition",
+          "reason": "The credit must identify the source edition used for the cropped plan."
+        }
+      ],
+      "judgment": "Approve this caption for the stated checklist.",
+      "revision": {
+        "check": "terms",
+        "field": "observed",
+        "value": [
+          "credit block",
+          "license link"
+        ],
+        "evidence": "The typeset proof drops the final line describing the crop.",
+        "judgment": "Restore the change note before approval. The other two fields remain present."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "box-twelve",
+      "question": "Can the visitor consult box twelve today?",
+      "observations": "A folder exception covers box twelve. The reading room requires a review release and visitor registration for this box. The register shows registration and a scheduled review.",
+      "proposal": "The visitor has satisfied the consultation rule.",
+      "rival": "The release may still be outstanding.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:archival-access-restriction/restricted-unit",
+          "observed": "box twelve",
+          "criterion": "box twelve",
+          "reason": "The folder note is more specific than the collection heading."
+        },
+        "terms": {
+          "sense": "sense:archival-access-restriction/opening-event",
+          "observed": [
+            "registration",
+            "review scheduled"
+          ],
+          "criterion": [
+            "registration",
+            "review release"
+          ],
+          "reason": "Scheduling alone leaves the release outstanding."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:privacy-confidentiality-secrecy-anonymity-disclosure/confidentiality",
+          "reason": "The restriction implements a promise concerning correspondence."
+        }
+      ],
+      "judgment": "Withhold clearance on this evidence and consult the decision file.",
+      "revision": {
+        "check": "terms",
+        "field": "observed",
+        "value": [
+          "registration",
+          "review release"
+        ],
+        "evidence": "The file contains a signed release for this box effective today.",
+        "judgment": "The visitor passes the consultation rule. Permission to reproduce letters remains a separate inquiry."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "scan-export",
+      "question": "Can the portal show the grant as covering the scan?",
+      "observations": "The portal demands a grant for the scan plus a license link and credit block. The export labels the licensed object as catalog text. The supporting fields did not load.",
+      "proposal": "Reuse of the scan is documented.",
+      "rival": "Only the catalog description appears to be licensed.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:rights-metadata/rights-subject",
+          "observed": "catalog text",
+          "criterion": "scan",
+          "reason": "The licensed object determines the reach of the permission."
+        },
+        "terms": {
+          "sense": "sense:rights-metadata/permission-link",
+          "observed": null,
+          "criterion": [
+            "license link",
+            "credit block"
+          ],
+          "reason": "The supporting terms are unavailable in this export."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/field",
+          "reason": "The same column can carry values for different objects."
+        }
+      ],
+      "judgment": "Do not display a scan grant on the strength of the text field.",
+      "revision": {
+        "check": "terms",
+        "field": "observed",
+        "value": [
+          "license link",
+          "credit block"
+        ],
+        "evidence": "The missing fields load with a complete credit and license for catalog text.",
+        "judgment": "The added information documents the text permission. The scan still lacks this grant."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "guest-curator",
+      "question": "May the registrar share a closed inventory with this guest?",
+      "observations": "A fictional archive permits a named guest to see the inventory after an identity check and recorded confidentiality undertaking. The identity desk confirms the guest. A signed undertaking is recorded.",
+      "proposal": "The named guest can receive the inventory.",
+      "rival": "The undertaking might cover another disclosure.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:authentication-threat-attack-defense-security-control/authentication",
+          "observed": "named guest",
+          "criterion": "named guest",
+          "reason": "The identity desk connects the visitor to the named person."
+        },
+        "terms": {
+          "sense": "sense:privacy-confidentiality-secrecy-anonymity-disclosure/confidentiality",
+          "observed": [
+            "identity check",
+            "inventory undertaking"
+          ],
+          "criterion": [
+            "identity check",
+            "inventory undertaking"
+          ],
+          "reason": "The promise must cover this particular disclosure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-access-restriction/eligible-researcher",
+          "reason": "The exception is personal and does not open the collection to everyone."
+        }
+      ],
+      "judgment": "Release the inventory to the named guest under this procedure.",
+      "revision": {
+        "check": "terms",
+        "field": "observed",
+        "value": [
+          "identity check",
+          "photograph undertaking"
+        ],
+        "evidence": "The registrar finds the signed form covers photographs alone.",
+        "judgment": "The visitor's identity remains established. Request the inventory undertaking before disclosure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

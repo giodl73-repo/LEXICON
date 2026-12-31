@@ -145,6 +145,10 @@ function stableId(value) {
 function promotedEntryRecord(admission) {
   const sourcePath = `tables/entries/${admission.id}.md`;
   const text = read(sourcePath);
+  if (admission.manifest.contract.startsWith("lexicon-collection-wave-") &&
+      admission.source_sha256 !== sha256(text)) {
+    throw new Error("Collection review does not cover these source bytes: " + sourcePath);
+  }
   const titleMatch = /^# (.+)$/m.exec(text);
   if (!titleMatch) {
     throw new Error(`missing title: ${sourcePath}`);
@@ -222,7 +226,7 @@ if (
 const allAdmissionManifests = admissionIndex.manifests.map((relative) => {
   const manifest = JSON.parse(read(relative));
   if (
-    !/^lexicon-(?:candidate|domain|roadmap-wave-[0-9]+)-admissions-v[0-9]+$/.test(
+    !/^lexicon-(?:candidate|domain|roadmap-wave-[0-9]+|collection-wave-[0-9]+)-admissions-v[0-9]+$/.test(
       manifest.contract,
     ) ||
     !/^\d{4}-\d{2}-\d{2}$/.test(manifest.date) ||

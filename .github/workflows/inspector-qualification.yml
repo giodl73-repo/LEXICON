@@ -1,4 +1,4 @@
-name: Qualify Lexicon inspector draft
+name: Qualify Lexicon source and preserved publication
 
 on:
   pull_request:
@@ -42,6 +42,61 @@ jobs:
             target/content-native.log
             target/content-custody.json
           if-no-files-found: error
+
+  current-collection:
+    name: Lexicon candidate and Atlas replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check shared production code and founding artifacts
+        run: git diff --exit-code 59e62748c3fdb15d1e5acc82609b9e3124dce1c7 HEAD -- src Cargo.toml Cargo.lock browser/inspector artifacts
+      - name: Check current identity
+        shell: pwsh
+        run: ./tests/check-identity-boundary.ps1
+      - name: Build the native query engine
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          cargo +1.95.0 build --locked
+      - name: Install the published renderer version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          archive="pandoc-3.9-linux-amd64.tar.gz"
+          install_dir="${RUNNER_TEMP}/pandoc-3.9"
+          gh release download 3.9 --repo jgm/pandoc --pattern "${archive}" --dir "${RUNNER_TEMP}"
+          echo "872a10c7ec29d5278831d855b11bd4ade0df4d5ec9a089a3197bc63a37eb4003  ${RUNNER_TEMP}/${archive}" | sha256sum --check
+          mkdir -p "${install_dir}"
+          tar --extract --gzip --file "${RUNNER_TEMP}/${archive}" --directory "${install_dir}" --strip-components=1
+          echo "${install_dir}/bin" >> "${GITHUB_PATH}"
+      - name: Check reader, search and collection tooling
+        run: |
+          node --test tests/lexicon_atlas.test.js tests/lexicon_reader.test.js tests/lexicon_search_shell.test.js
+          python -B -m unittest discover -s tests -p 'test_lexicon*.py'
+      - name: Replay the case traces and compare the checked-in guides
+        run: node tools/build_lexicon_atlas.js --check
+      - name: Render the candidate locally
+        shell: pwsh
+        run: ./tools/render_proof_set.ps1 -Edition sim-82
+      - name: Check collection coverage and ordinary language
+        run: |
+          node tools/check_lexicon_roadmap_ordinary_language.js sim-82
+          node tools/check_lexicon_collection_wave_5.js
+      - name: Exercise the reader and both directions of the example link
+        run: |
+          npm --prefix browser/inspector ci
+          npm --prefix browser/inspector exec -- playwright install --with-deps chromium
+          node --test tests/lexicon_examples.test.js
+          node tools/check_lexicon_atlas_browser.js
+          git diff --exit-code
 
   inspector-and-preserved-book:
     if: github.event_name != 'push'

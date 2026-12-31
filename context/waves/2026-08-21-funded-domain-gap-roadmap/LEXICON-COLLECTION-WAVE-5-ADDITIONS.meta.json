@@ -1,0 +1,7 @@
+{
+  "source": "lexicon-collection-wave-5-admissions-v1",
+  "date": "2026-12-30",
+  "unit": "canonical Factor Table entry",
+  "inclusion_rules": "Assign each new governing question to one provisional primary division. Count each new owner once by its first digit.",
+  "declared_total": 200
+}

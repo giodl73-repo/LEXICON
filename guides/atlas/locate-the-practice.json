@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-practice",
+    "title": "Which spatial relationship matters to the practice?",
+    "reader": "An educator preparing a comparative visit to places of worship.",
+    "method": "Use the account of the particular community to identify the relevant direction, route or threshold. Check the spatial evidence alongside the locally stated convention. Keep any permission specific to the activity and place.",
+    "limit": "Plans and descriptions can locate features. They cannot establish an individual's intention, certify observance or grant a visitor access.",
+    "checks": [
+      {
+        "id": "relation",
+        "operation": "same",
+        "observed": "Relation shown by the evidence",
+        "criterion": "Relation in the account",
+        "senses": [
+          "sense:qibla-orientation/mihrab-location",
+          "sense:circumambulation/circuit-path",
+          "sense:shrine-threshold/threshold-crossing",
+          "sense:consent-assent-refusal-withdrawal-revocation/consent"
+        ]
+      },
+      {
+        "id": "authority",
+        "operation": "covers",
+        "observed": "Context documented",
+        "criterion": "Context needed for interpretation",
+        "senses": [
+          "sense:qibla-orientation/orientation-record",
+          "sense:circumambulation/circuit-convention",
+          "sense:shrine-threshold/visitor-condition",
+          "sense:access-permission-authorization-entitlement/permission"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "turned-hall",
+      "question": "Does the exhibition arrow show the direction identified by the mosque guide?",
+      "observations": "The plan labels the prayer wall and the street entrance. A local guide confirms the wall. The exhibition arrow currently follows the street approach.",
+      "proposal": "The arrow follows the indicated prayer orientation.",
+      "rival": "The arrow follows the entrance.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:qibla-orientation/mihrab-location",
+          "observed": "entrance",
+          "criterion": "prayer wall",
+          "reason": "These two axes differ at this site."
+        },
+        "authority": {
+          "sense": "sense:qibla-orientation/orientation-record",
+          "observed": [
+            "plan key",
+            "site guide"
+          ],
+          "criterion": [
+            "plan key",
+            "site guide"
+          ],
+          "reason": "The building feature and its interpretation must be linked."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "reason": "A frame identifies which direction an arrow represents."
+        }
+      ],
+      "judgment": "The key is sufficient to see that the arrow follows the approach.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "prayer wall",
+        "evidence": "The curator turns the arrow to point toward the marked prayer wall in the plan.",
+        "judgment": "The diagram now agrees with the guide's description of this hall."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "garden-circuit",
+      "question": "Can the archive call this recorded circuit devotional?",
+      "observations": "An observer traces a walk around the stupa. A community guide describes the practice. No statement by the person walking has been linked to this record. The archive requires both accounts.",
+      "proposal": "The archive has its required attribution.",
+      "rival": "The individual purpose remains unrecorded.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:circumambulation/circuit-path",
+          "observed": "around stupa",
+          "criterion": "around stupa",
+          "reason": "The route must encircle the stated focus."
+        },
+        "authority": {
+          "sense": "sense:circumambulation/circuit-convention",
+          "observed": [
+            "community guide"
+          ],
+          "criterion": [
+            "community guide",
+            "walker account"
+          ],
+          "reason": "The practice can be known while a particular walk serves another purpose."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pilgrimage-itinerary/pilgrimage-intention",
+          "reason": "A journey's intention needs evidence beyond its destination."
+        }
+      ],
+      "judgment": "The route and guide show a possible reading. The walker has yet to supply one.",
+      "revision": {
+        "check": "authority",
+        "field": "observed",
+        "value": [
+          "community guide",
+          "walker account"
+        ],
+        "evidence": "The walker gives a dated account calling this particular circuit devotional.",
+        "judgment": "The description can now be attributed to this walker on the named occasion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-courts",
+      "question": "Does the notice cover entry to the inner court for this event?",
+      "observations": "The site guide distinguishes two courts. A dated event notice from the shrine office names the inner court and states the visitor conditions.",
+      "proposal": "The notice addresses the inner court.",
+      "rival": "The invitation concerns only the outer court.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:shrine-threshold/threshold-crossing",
+          "observed": "inner court",
+          "criterion": "inner court",
+          "reason": "The question depends on the particular boundary named."
+        },
+        "authority": {
+          "sense": "sense:shrine-threshold/visitor-condition",
+          "observed": [
+            "office",
+            "event date",
+            "conditions"
+          ],
+          "criterion": [
+            "office",
+            "event date",
+            "conditions"
+          ],
+          "reason": "The reported scope depends on issuer, occasion and terms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:shrine-presence/shrine-custodianship",
+          "reason": "The local custodian identifies which area is being described."
+        }
+      ],
+      "judgment": "The notice explicitly addresses that area for the named event. Its conditions still apply.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "outer court",
+        "evidence": "The shrine office issues a correction limiting this event's notice to the outer court.",
+        "judgment": "The invitation now gives no basis for a claim about the inner court."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "gallery-image",
+      "question": "Does a visitor's release cover this portrait in the traveling show?",
+      "observations": "A visitor agreed to a photograph for a local lobby. The gallery rule requires permission for the destination and an item record. The caption sheet identifies the portrait alone.",
+      "proposal": "The file meets the traveling show's inclusion rule.",
+      "rival": "The visitor's choice does not cover the traveling show.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:consent-assent-refusal-withdrawal-revocation/consent",
+          "observed": "local lobby",
+          "criterion": "traveling show",
+          "reason": "The recorded choice concerns a specific use."
+        },
+        "authority": {
+          "sense": "sense:access-permission-authorization-entitlement/permission",
+          "observed": [
+            "portrait"
+          ],
+          "criterion": [
+            "portrait",
+            "travel record"
+          ],
+          "reason": "The gallery requires a matching permission record for the traveling exhibition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:shrine-threshold/visitor-condition",
+          "reason": "Conditions tied to one place need to be checked again when the place changes."
+        }
+      ],
+      "judgment": "The local choice and missing travel record both limit the use.",
+      "revision": {
+        "check": "authority",
+        "field": "observed",
+        "value": [
+          "portrait",
+          "travel record"
+        ],
+        "evidence": "A travel record is located. It repeats the visitor's decision for the local lobby only.",
+        "judgment": "The paperwork is present. The visitor has still agreed only to the local use, so the file fails the show's rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

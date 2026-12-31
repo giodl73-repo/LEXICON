@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-two-transport-services",
+    "title": "Would travelers experience the improvement in the timetable?",
+    "reader": "A transport analyst checking service claims against observations along a route.",
+    "method": "Match the direction, locations and periods covered by each series. Distinguish vehicles from people, schedules from realized trips and typical times from long delays. Compare the measure a traveler would actually encounter.",
+    "limit": "Passing a record check supports the specific service description. A welfare or accessibility claim requires evidence about the travelers affected and their alternatives.",
+    "checks": [
+      {
+        "id": "journey",
+        "operation": "same",
+        "observed": "Unit represented in the observations",
+        "criterion": "Unit in the service claim",
+        "senses": [
+          "sense:traffic-flow-density/vehicle-density",
+          "sense:travel-time-reliability/trip-definition",
+          "sense:transit-headway/observed-headway",
+          "sense:transit-boardings/linked-passenger-journey"
+        ]
+      },
+      {
+        "id": "window",
+        "operation": "covers",
+        "observed": "Observations represented in the file",
+        "criterion": "Observations required by the comparison",
+        "senses": [
+          "sense:traffic-flow-density/traffic-section",
+          "sense:travel-time-reliability/planning-percentile",
+          "sense:transit-headway/vehicle-bunching",
+          "sense:transit-boardings/transfer-leg"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "tunnel-count",
+      "question": "Can the corridor team compare vehicle density on the same segment before and after a schedule change?",
+      "observations": "The file contains vehicles per kilometer on the specified lane and kilometer range during the earlier peak. After the change it contains only a point count. The team wants comparable density observations for both peaks.",
+      "proposal": "The file already documents a density change.",
+      "rival": "A comparable after-period density is missing.",
+      "inputs": {
+        "journey": {
+          "sense": "sense:traffic-flow-density/vehicle-density",
+          "observed": "vehicles per kilometer",
+          "criterion": "vehicles per kilometer",
+          "reason": "The available segment measurement uses the intended unit."
+        },
+        "window": {
+          "sense": "sense:traffic-flow-density/traffic-section",
+          "observed": [
+            "before"
+          ],
+          "criterion": [
+            "before",
+            "after"
+          ],
+          "reason": "The second period needs a measurement over the same segment."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/speed",
+          "reason": "Point flow could describe different densities at different speeds."
+        }
+      ],
+      "judgment": "The earlier density is usable. The later point count cannot by itself establish a change.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": [
+          "before",
+          "after"
+        ],
+        "evidence": "A matched segment record supplies vehicles per kilometer for the later peak over the same lane and length.",
+        "judgment": "Compare the two observed densities. The schedule's causal effect is still open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "morning-bridge",
+      "question": "Can the report compare the 95th percentile for outbound morning trips?",
+      "observations": "Both files contain trip times and documented percentile summaries. The first covers outbound mornings. The second combines both directions in that time band.",
+      "proposal": "Both summaries answer the outbound planning question.",
+      "rival": "The mixed route can change the upper percentile.",
+      "inputs": {
+        "journey": {
+          "sense": "sense:travel-time-reliability/trip-definition",
+          "observed": "both directions",
+          "criterion": "outbound",
+          "reason": "Direction is part of the repeated trip definition."
+        },
+        "window": {
+          "sense": "sense:travel-time-reliability/planning-percentile",
+          "observed": [
+            "trip times",
+            "percentiles"
+          ],
+          "criterion": [
+            "trip times",
+            "percentiles"
+          ],
+          "reason": "The file contains the distribution and selected planning measure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/quantile",
+          "reason": "A percentile depends on the population whose travel times were ranked."
+        }
+      ],
+      "judgment": "The second percentile mixes two journey directions.",
+      "revision": {
+        "check": "journey",
+        "field": "observed",
+        "value": "outbound",
+        "evidence": "The analyst filters to outbound mornings and recomputes the percentile from those trips alone.",
+        "judgment": "Compare the two outbound planning times for the stated departure band."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "midroute-stop",
+      "question": "Does the record establish regular arrivals at the middle stop?",
+      "observations": "Actual arrivals at the middle stop are logged for every departure in the early and late peaks. The project requires both periods for its regularity calculation.",
+      "proposal": "The records cover the stop and periods needed to assess regularity.",
+      "rival": "A terminal-only log could omit bunching along the way.",
+      "inputs": {
+        "journey": {
+          "sense": "sense:transit-headway/observed-headway",
+          "observed": "middle stop arrivals",
+          "criterion": "middle stop arrivals",
+          "reason": "The measurement location must match the passenger question."
+        },
+        "window": {
+          "sense": "sense:transit-headway/vehicle-bunching",
+          "observed": [
+            "early peak",
+            "late peak"
+          ],
+          "criterion": [
+            "early peak",
+            "late peak"
+          ],
+          "reason": "Clustering can differ between the two windows."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/schedule",
+          "reason": "Observed timing must be distinguished from scheduled departures."
+        }
+      ],
+      "judgment": "The log supports a calculation of regularity at this stop across the two peaks.",
+      "revision": {
+        "check": "journey",
+        "field": "observed",
+        "value": "terminal departures",
+        "evidence": "A metadata review shows that the timestamps were terminal departures assigned the route's middle-stop label.",
+        "judgment": "The two periods are present, but terminal spacing cannot establish regular arrivals at the middle stop."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "new-feeder",
+      "question": "Do the reported totals establish an increase in completed journeys?",
+      "observations": "The legacy service has linked journey totals. The redesigned service reports only feeder boardings and omits train records. The comparison requires both legs under one linking rule.",
+      "proposal": "The totals show more completed journeys.",
+      "rival": "The new figures use boardings and omit the second leg.",
+      "inputs": {
+        "journey": {
+          "sense": "sense:transit-boardings/linked-passenger-journey",
+          "observed": "boardings",
+          "criterion": "linked journeys",
+          "reason": "The outcome is arrival at a destination through a connected journey."
+        },
+        "window": {
+          "sense": "sense:transit-boardings/transfer-leg",
+          "observed": [
+            "feeder"
+          ],
+          "criterion": [
+            "feeder",
+            "train"
+          ],
+          "reason": "Both legs are necessary for the redesigned route."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:census-coverage/duplicate-enumeration",
+          "reason": "Repeated boarding by a traveler can inflate a journey count."
+        }
+      ],
+      "judgment": "The new records use a different counting unit and cover only part of the route.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": [
+          "feeder",
+          "train"
+        ],
+        "evidence": "The agency adds the train boarding totals without linking the two sources.",
+        "judgment": "Both legs are represented. The agency still needs linked journeys to test the claimed increase."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

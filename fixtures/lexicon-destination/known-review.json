@@ -1,0 +1,1334 @@
+{
+  "scope": "Additional passage judgments on three development sets. Ratings on earlier pages are retained. One page must supply a reason as well as the conclusion. No passages on this list belong to sim-81. A reader may need to open the page beyond the excerpt. These are editorial regression checks after development on all three sets.",
+  "sets": {
+    "original": [
+      {
+        "n": 7,
+        "path": "tables/entries/citation-chasing.md",
+        "grade": "partial",
+        "anchor": "Follow a paper’s reference list backward to sources it cites. Follow a cited-by index forward to later works that cite it. Search alternate versions and inspect the citing passages for actual engagement. Repeat from relevant neighbors while tracking which seeds and dates you covered.",
+        "reason": "The backward search identifies what a reference list records. The distinction from a bibliography remains open."
+      },
+      {
+        "n": 11,
+        "path": "tables/entries/epistemic-luck.md",
+        "grade": "direct",
+        "anchor": "In a Gettier-style example a person has apparently adequate grounds and the belief is true, yet a coincidence disconnects those grounds from the fact. Ask what made the claim true and separately why it was believed. Competing theories of knowledge diagnose the gap differently.",
+        "reason": "Accidental truth despite apparently adequate grounds illustrates a demand for knowledge beyond simply believing something."
+      },
+      {
+        "n": 12,
+        "path": "tables/entries/material-conditional.md",
+        "grade": "direct",
+        "anchor": "In classical propositional logic the material conditional from P to Q excludes just the row where P is true and Q false. “P only if Q” has that direction. “P if Q” goes from Q to P. A false antecedent leaves no violation on the row. This convention alone establishes no connection of cause or relevance.",
+        "reason": "The excluded row supplies a truth condition with no requirement of a causal connection. The visitor example gives a noncausal permission rule."
+      },
+      {
+        "n": 49,
+        "path": "tables/entries/transcription-detail.md",
+        "grade": "direct",
+        "anchor": "A broad transcription can preserve the contrasts needed to identify words while leaving predictable phonetic variation unmarked. A narrower record can add articulatory details such as aspiration. State the variety, speaker and conventions. Slashes often enclose phonemic representations and square brackets phonetic ones. The amount of detail can vary within those conventions.",
+        "reason": "Contrast-level representations and phonetic detail are assigned to their two common notational conventions."
+      },
+      {
+        "n": 53,
+        "path": "tables/entries/p-value-interpretation.md",
+        "grade": "partial",
+        "anchor": "A p-value measures, under a specified model including the null, the probability of a test result at least as extreme as the observed one in the chosen direction or directions. It describes a tail of the reference distribution. Assigning probability to a hypothesis given the data needs a different analysis. Report the effect estimate and its uncertainty too.",
+        "reason": "Explains a p-value under the null, leaving the requested relation to a t statistic open."
+      },
+      {
+        "n": 57,
+        "path": "tables/entries/head-on-collision.md",
+        "grade": "partial",
+        "anchor": "For two equal masses in a one-dimensional elastic collision with negligible external impulse, conservation of momentum and kinetic energy imply exchanged velocities for a nontrivial collision. If the second ball starts at rest, the first comes to rest. A glancing hit, different masses, spin or energy loss changes the prediction.",
+        "reason": "The inelastic case conserves momentum while losing kinetic energy. It does not give the two general velocity dependencies."
+      },
+      {
+        "n": 70,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/first-in-the-pan.md",
+        "grade": "direct",
+        "anchor": "Before you chop the onions, chill them in the refrigerator. Ventilate so air moves away from your eyes. Chilling can reduce the irritant released when the cells break, and carrying the vapor away can help keep your eyes from watering. If you start crying hard enough to affect your vision, put down the knife and wait until you can see clearly.",
+        "reason": "Refrigeration and airflow are concrete ways to limit the irritant reaching the eyes before frying."
+      },
+      {
+        "n": 98,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/first-spatial-project.md",
+        "grade": "partial",
+        "anchor": "Try y <- st_transform(x, 4326) . Compare coordinates for the same feature, the feature count and its name. A transformation uses the original coordinate reference system to express locations in another one. A new label alone would leave the original coordinate numbers in place.",
+        "reason": "Uses 4326 as a target and distinguishes transformation from relabelling. Its geographic meaning and planar projection status are left open."
+      },
+      {
+        "n": 100,
+        "path": "tables/entries/instrument-resolution.md",
+        "grade": "partial",
+        "anchor": "An ideal converter divides a finite input span into code bins. With b bits there are two to the power b possible codes. A smaller step can distinguish closer inputs under favorable conditions. Noise, calibration error, offset and drift can exceed that step. Check the complete measuring chain against known values.",
+        "reason": "Explains why more bins do not guarantee accuracy and the role of known values. Geographic position is left implicit."
+      }
+    ],
+    "fresh": [
+      {
+        "n": 8,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/old-exams.md",
+        "grade": "partial",
+        "anchor": "An instructor may release past exams for practice or restrict their circulation. Whether obtaining or using one counts as cheating depends on the applicable rule and the source of the copy. A good grade alone cannot establish access, use or a violation. Preparation and prior knowledge can produce the same result.",
+        "reason": "Permission and actual use differ. The page focuses on a past paper and does not spell out permitted collaboration in an open-book setting."
+      },
+      {
+        "n": 16,
+        "path": "tables/entries/depth-cues.md",
+        "grade": "partial",
+        "anchor": "The two eyes see a scene from slightly different positions. Binocular disparity can support depth judgments. As one eye moves through a scene, relative image motion also carries information about depth. Occlusion, perspective and familiar size can help even in a still image. Identify which information a demonstration preserves.",
+        "reason": "Connects different eye positions to depth but lacks the two signs relative to fixation."
+      },
+      {
+        "n": 19,
+        "path": "tables/entries/task-switch-cost.md",
+        "grade": "partial",
+        "anchor": "Compare correct responses after a task switch with repetitions in the same mixed block. That difference estimates a local switch cost. Comparing mixed-block repeats with a single-task block asks about mixing costs. Match preparation time and consider errors, cue changes and repeated responses.",
+        "reason": "Terms and preparation effects for a switch are explicit. A key response cost is different from the time to regain concentration."
+      },
+      {
+        "n": 19,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/two-counts.md",
+        "grade": "partial",
+        "anchor": "A person sorting cards by color and then by number can be slower on the first card after a switch. To measure that local cost, compare a switch with a repeat inside the same mixed block. A comparison against a whole block with just one rule includes the work of keeping both rules available.",
+        "reason": "Shows one measured switching contrast and why cue timing matters, with no claim that it times the recovery of sustained attention."
+      },
+      {
+        "n": 32,
+        "path": "tables/entries/fiscal-feedback.md",
+        "grade": "partial",
+        "anchor": "A national government’s spending can change incomes across the economy and thereby its own tax base. In a downturn receipts can fall and benefit spending rise under existing rules. An individual household cutting an expense rarely changes its own income through a comparable economy-wide channel. A planned public cut can therefore save less than its face amount.",
+        "reason": "Spending can affect receipts and borrowing constraints. The stock-flow reconciliation is missing."
+      },
+      {
+        "n": 32,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/public-and-private-budgets.md",
+        "grade": "partial",
+        "anchor": "A national budget can affect the incomes from which the government collects taxes. A household rarely changes its own income by cutting a purchase in the same way. That feedback means that a spending cut need not shrink the public deficit by its full announced amount.",
+        "reason": "Gives a reason for the deficit to change by less than planned spending. It leaves debt changes outside the calculation."
+      },
+      {
+        "n": 81,
+        "path": "tables/entries/parenthetical-stop.md",
+        "grade": "partial",
+        "anchor": "Under the MLA guidance for English prose, put the full stop after the closing parenthesis when a parenthetical ends the surrounding sentence. If a whole separate sentence follows in parentheses, put its period inside. Check which sentence the period finishes.",
+        "reason": "Gives two uses of parentheses. The comparison with commas and dashes remains open."
+      }
+    ],
+    "third": [
+      {
+        "n": 1,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/three-switches.md",
+        "grade": "direct",
+        "anchor": "To encode exactly one of n choices for a SAT solver, put all the choice variables in one OR clause. For each distinct pair add a clause saying at least one of those two must be false. Conjoin the clauses. The first rules out zero choices. Any group of two or more contains a forbidden pair.",
+        "reason": "The long clause forces a choice and the paired negations prevent two or more. The three-mode example tests a surviving singleton."
+      },
+      {
+        "n": 2,
+        "path": "tables/entries/decision-verifier.md",
+        "grade": "direct",
+        "anchor": "A decider answers yes or no from the instance alone. A verifier also receives a candidate witness. For NP, each yes instance has a polynomial-length witness that passes a polynomial-time check and no witness can pass for a no instance. A polynomial-time decider already serves as a verifier by ignoring its witness. The converse is the open P versus NP question.",
+        "reason": "The verifier can ignore its proposed certificate and run the polynomial decision procedure. This covers decision problems."
+      },
+      {
+        "n": 3,
+        "path": "tables/entries/digital-representation.md",
+        "grade": "direct",
+        "anchor": "A digital design uses distinguishable symbols. In a common audio converter, sampling selects instants and quantization assigns an amplitude level to each reading. A code represents that level. A finite recording can describe a process that varies continuously between readings. Computing also studies continuous models and analog devices.",
+        "reason": "The converter example separates distinct stored codes from a continuously varying physical input."
+      },
+      {
+        "n": 3,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/stored-samples.md",
+        "grade": "direct",
+        "anchor": "A digital computer treats a range of physical signals as one symbol so small fluctuations can leave the stored data unchanged. Discrete choices also let it copy and compare codes. A temperature can vary smoothly while its stored record uses only a finite set of readings.",
+        "reason": "A temperature is rounded to a code with finitely many choices. The physical input need not have those steps."
+      },
+      {
+        "n": 4,
+        "path": "tables/entries/assembly-instruction.md",
+        "grade": "direct",
+        "anchor": "Assembly is a symbolic language tied to a target instruction set and assembler. It lets a programmer name operations, registers and locations. Labels can name addresses without emitting an instruction. Directives can reserve data and a pseudo-instruction may expand into several real instructions. Inspect the assembled listing for the chosen target.",
+        "reason": "Inspection of an assembler listing reveals pseudo-instruction expansion and which lines emit instructions."
+      },
+      {
+        "n": 4,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/reading-a-byte.md",
+        "grade": "direct",
+        "anchor": "Assembly language is useful when a programmer needs to see which machine operations a compiler chose. If a sensor’s negative readings turn into large positive numbers, the load instruction can show whether the processor extended the sign or filled the upper bits with zeros.",
+        "reason": "A signed sensor value and its unsigned interpretation give a reason to inspect a specific machine instruction."
+      },
+      {
+        "n": 5,
+        "path": "tables/entries/bloom-membership.md",
+        "grade": "partial",
+        "anchor": "A standard insertion-only Bloom filter sets several bits for each key. A lookup checks those same positions. One clear bit proves absence from the inserted set. Other keys can jointly set all the positions for a new key, so a positive answer needs confirmation when false positives matter.",
+        "reason": "Establishes the normal direction of Bloom errors. The reverse design is missing."
+      },
+      {
+        "n": 5,
+        "path": "tables/entries/bounded-key-cache.md",
+        "grade": "direct",
+        "anchor": "Keep a bounded table of whole keys. Map each arrival to a slot, compare the stored key before replacing it, and require exact equality in an occupied slot for a hit. This simple reverse Bloom design can forget old keys through replacement. It cannot invent a previous match if keys are stable and fully compared.",
+        "reason": "A cache compares whole keys to rule out false reports of previous use but can forget an evicted key."
+      },
+      {
+        "n": 5,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/remembering-tickets.md",
+        "grade": "direct",
+        "anchor": "An anti-Bloom filter can reverse the usual error guarantee. Store a limited number of whole ticket IDs. Report a repeat only when an occupied slot holds exactly the ID just presented. A hit establishes a prior insertion, while a miss might mean that the old ID was evicted.",
+        "reason": "Storing whole keys makes a positive reliable while replacement can hide an earlier insertion."
+      },
+      {
+        "n": 6,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/common-scale.md",
+        "grade": "direct",
+        "anchor": "An admissions committee might keep the GRE because it gives applicants from different grading systems a common task and scale. That makes one comparison easier. Whether the comparison helps select people for a particular graduate program is a further question.",
+        "reason": "A shared scale can help a department compare preparation across different grading systems, with limits on prediction."
+      },
+      {
+        "n": 7,
+        "path": "tables/entries/article-version.md",
+        "grade": "partial",
+        "anchor": "A preprint can circulate before review. An accepted manuscript reflects acceptance and may lack later production edits. The version of record is the formally published version designated by the publisher. Match the repository statement, venue record and version links. The same title can span materially different arguments.",
+        "reason": "Identifies which version has been accepted but offers no reconciliation of two contradictory notices."
+      },
+      {
+        "n": 7,
+        "path": "tables/entries/referee-recommendation.md",
+        "grade": "partial",
+        "anchor": "At a journal where the editor decides, reviewers supply arguments and recommendations. The editor weighs the reports against the venue’s criteria, resolves conflicts and issues a decision. Counting votes can miss a decisive methodological objection or a difference in what each report assessed.",
+        "reason": "Distinguishes a recommendation from a final decision. The response to a later rejection after actual acceptance remains open."
+      },
+      {
+        "n": 7,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/conflicting-decisions.md",
+        "grade": "direct",
+        "anchor": "If a journal says an accepted paper has been rejected, save both dated decisions and ask the editorial office which one governs. Quote the manuscript number and version, attach the two letters and ask whether the later notice supersedes the first and on what ground.",
+        "reason": "The author can compare identifiers, preserve both notices and ask the journal which decision applies before an appeal."
+      },
+      {
+        "n": 8,
+        "path": "tables/entries/review-variability.md",
+        "grade": "direct",
+        "anchor": "Different panels can weight novelty, evidential detail and fit differently. Assigning the same manuscripts independently to two panels allows a study of consistency under that process. Compare like outcomes at the same stage. Disagreement measures sensitivity to the process and does not by itself establish that reviewing is random.",
+        "reason": "Different weights on novelty, evidence and fit explain why reviewers can differ about an unchanged submission."
+      },
+      {
+        "n": 9,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/old-exams.md",
+        "grade": "direct",
+        "anchor": "An instructor may release past exams for practice or restrict their circulation. Whether obtaining or using one counts as cheating depends on the applicable rule and the source of the copy. A good grade alone cannot establish access, use or a violation. Preparation and prior knowledge can produce the same result.",
+        "reason": "A released paper and a restricted test can have different permissions. A high mark also fits honest preparation."
+      },
+      {
+        "n": 10,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/quiet-results.md",
+        "grade": "direct",
+        "anchor": "Some journals judge whether a question was investigated soundly without requiring a dramatic result. A paper that finds little change may be published and studied because it tests a popular explanation, sets a limit on a plausible effect or saves another group from repeating a blind alley.",
+        "reason": "Journals can value informative negative findings. A carefully bounded result can save work even when it looks unremarkable."
+      },
+      {
+        "n": 11,
+        "path": "tables/entries/foreknowledge-power.md",
+        "grade": "direct",
+        "anchor": "Suppose an infallible knower already knows that an action will occur. Holding that exact knowledge fixed while requiring the opposite action creates a conflict. A rival account lets what is known vary with the act. It can grant power over possible actions while excluding contradictory combinations. Philosophers dispute the fixity of the past and what ability requires.",
+        "reason": "Whether earlier knowledge is fixed separates incompatible demands from an account where the belief tracks the act."
+      },
+      {
+        "n": 11,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/power-and-a-prediction.md",
+        "grade": "direct",
+        "anchor": "Omniscience and omnipotence can coexist on an account where knowledge tracks the truth and power ranges over logically possible acts. Trouble arises if we also demand the power to act otherwise while holding fixed an infallible belief that the original act occurs.",
+        "reason": "The contradiction depends on holding the true earlier belief fixed while requiring the opposite outcome. Allowing knowledge to vary supplies a competing account."
+      },
+      {
+        "n": 12,
+        "path": "tables/entries/slippery-slope.md",
+        "grade": "direct",
+        "anchor": "A causal slope predicts that one step makes later steps likely. A precedent argument says accepting the first weakens grounds for refusing the next. Ask what drives each transition and what brake could interrupt it. An alarming endpoint is insufficient evidence. A documented mechanism with weak safeguards can make a warning reasonable.",
+        "reason": "A chain needs supported transitions and evidence about safeguards. A frightening endpoint supplies neither by itself."
+      },
+      {
+        "n": 13,
+        "path": "tables/entries/material-conditional.md",
+        "grade": "direct",
+        "anchor": "In classical propositional logic the material conditional from P to Q excludes just the row where P is true and Q false. “P only if Q” has that direction. “P if Q” goes from Q to P. A false antecedent leaves no violation on the row. This convention alone establishes no connection of cause or relevance.",
+        "reason": "The condition rules out one row, gives the direction of only if and shows why reversing the implication fails."
+      },
+      {
+        "n": 13,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/one-way-ticket.md",
+        "grade": "direct",
+        "anchor": "“If P then Q” and “P only if Q” both say P implies Q. The one violation has P true and Q false. From P infer Q. From the absence of Q infer the absence of P. Knowing Q alone leaves P undecided.",
+        "reason": "The forbidden truth assignment fixes the direction of implication. The worked counterexample rules out inferring the converse."
+      },
+      {
+        "n": 14,
+        "path": "tables/entries/compatibilist-agency.md",
+        "grade": "direct",
+        "anchor": "A compatibilist can locate freedom in an action flowing from the agent’s own reasons-responsive process without compulsion. Deterministic causes can include deliberation. Ask how that process would respond to relevant differences in reasons. An incompatibilist can object that genuine alternatives with the very same past, or deeper authorship of the process, are indispensable.",
+        "reason": "Reasons can guide action in a deterministic setting. Treating responsiveness as freedom is the contested assumption."
+      },
+      {
+        "n": 15,
+        "path": "tables/entries/self-application-test.md",
+        "grade": "direct",
+        "anchor": "Apply a universal knowledge standard to the statement of that standard. If its advocate presents it as knowledge while it cannot qualify by its own terms, the position undermines that entitlement. A narrower recommendation to prefer empirical tests for empirical questions makes a different claim. Test the exact scope before alleging a contradiction.",
+        "reason": "A worked claim that only experimentally measured statements are knowable is tested against its own demand."
+      },
+      {
+        "n": 15,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/testing-the-test.md",
+        "grade": "direct",
+        "anchor": "A strong version of scientism says that only claims established by science qualify as knowledge. If its advocate claims to know that rule, ask what scientific inquiry established the rule itself. Without such a warrant the position defeats its own claim to knowledge on its stated test.",
+        "reason": "The rule must qualify under the knowledge standard it imposes. The account distinguishes that objection from a narrower research policy."
+      },
+      {
+        "n": 16,
+        "path": "tables/entries/distributed-representation.md",
+        "grade": "partial",
+        "anchor": "A local code assigns an item to a dedicated unit. A distributed code represents it through a pattern across units that may participate in several representations. In connectionist models, activation patterns and learned weights play different roles. A model can suggest hypotheses about neural coding without establishing a one-to-one correspondence between artificial units and neurons.",
+        "reason": "Distributed activity is related to models of representation, with a caution about equating units and neurons. The displayed explanation gives no named biological model with a source."
+      },
+      {
+        "n": 16,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/guessing-in-fog.md",
+        "grade": "partial",
+        "anchor": "A Bayesian model can say how strongly to weight an uncertain signal. A biological account must also specify how a population carries that uncertainty, how new evidence changes its activity and whether those operations fit the time and resources available. A good fit to choices alone leaves those questions open.",
+        "reason": "Connects uncertainty and updating to populations. It does not name a source for a model of knowledge storage."
+      },
+      {
+        "n": 16,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/two-learning-systems.md",
+        "grade": "direct",
+        "anchor": "McClelland, McNaughton and O’Reilly’s 1995 paper on complementary learning systems is a starting point for knowledge representation. It connects rapid learning of episodes in a hippocampal system with gradual change to distributed knowledge in neocortex. The proposed division of labor addresses interference when learning something new.",
+        "reason": "The named complementary-systems paper links rapid event encoding and slower learning of regularities to different neural systems."
+      },
+      {
+        "n": 17,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/need-for-sleep.md",
+        "grade": "direct",
+        "anchor": "Needing sleep is a normal biological requirement. Wanting more sleep after a short night, or feeling worse when sleep is cut short, does not establish an addiction to sleep. Repeatedly falling asleep in the daytime is a different observation. It may warrant assessment for excessive daytime sleepiness.",
+        "reason": "Ordinary sleep need, loss of control and excessive daytime sleepiness are distinguished. The comparison relies on a behavior-specific criterion."
+      },
+      {
+        "n": 18,
+        "path": "tables/entries/bayesian-cognition.md",
+        "grade": "direct",
+        "anchor": "A Bayesian model can describe how prior expectations and sensory evidence combine to support a judgment. Biological plausibility requires more. Specify how uncertainty is represented, what local operations approximate the update and whether their timing and resource demands fit the system. Compare a distinctive neural or behavioral prediction with a simpler competing rule.",
+        "reason": "The account requires a plausible code, update, timing and differential prediction rather than a fit to choices."
+      },
+      {
+        "n": 18,
+        "path": "tables/entries/levels-of-analysis.md",
+        "grade": "partial",
+        "anchor": "A computational account states the problem and why a solution makes sense. An algorithmic account specifies representations and operations. An implementation account asks how a physical system realizes those operations. The levels constrain one another, yet matching a final answer can leave several procedures and many realizations available.",
+        "reason": "Identifies the gap between a successful computation and its realization, with no Bayesian example."
+      },
+      {
+        "n": 18,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/guessing-in-fog.md",
+        "grade": "direct",
+        "anchor": "A Bayesian model can say how strongly to weight an uncertain signal. A biological account must also specify how a population carries that uncertainty, how new evidence changes its activity and whether those operations fit the time and resources available. A good fit to choices alone leaves those questions open.",
+        "reason": "Coding and update operations, timing and a discriminating comparison extend a behavioral fit into a possible biological account."
+      },
+      {
+        "n": 18,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/two-learning-systems.md",
+        "grade": "partial",
+        "anchor": "McClelland, McNaughton and O’Reilly’s 1995 paper on complementary learning systems is a starting point for knowledge representation. It connects rapid learning of episodes in a hippocampal system with gradual change to distributed knowledge in neocortex. The proposed division of labor addresses interference when learning something new.",
+        "reason": "Gives a model of fast and slow learning and a biological test. Its mechanism is not a Bayesian update."
+      },
+      {
+        "n": 19,
+        "path": "tables/entries/inner-speech-reading.md",
+        "grade": "direct",
+        "anchor": "Silent reading can involve sound-based coding without audible speech. This may support word recognition or keeping a sentence available for interpretation. A deliberate secondary task to suppress it can consume attention. For a personal comparison, try a short preview and read in meaningful phrases at a comfortable pace. Check the result against ordinary reading on matched unfamiliar passages.",
+        "reason": "Previewing and reading meaningful phrases with a comprehension check supplies a bounded technique."
+      },
+      {
+        "n": 19,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/reading-with-a-voice.md",
+        "grade": "direct",
+        "anchor": "If subvocalization feels slow, try previewing a paragraph and moving through meaningful phrases instead of deliberately pronouncing every word. Check what you can explain afterward. Trying to get rid of every trace of inner speech can divert attention and remove support for remembering a difficult sentence.",
+        "reason": "The reader can try phrase grouping and compare comprehension. Suppression may consume resources needed for interpretation."
+      },
+      {
+        "n": 20,
+        "path": "tables/entries/empirical-testability.md",
+        "grade": "partial",
+        "anchor": "State an observable outcome the proposal would count against itself, along with the background conditions and a way to observe it. Record the prediction before looking at the relevant outcome or test the revised account on independent evidence. Fitting known data can suggest a theory. It offers a different test from predicting new data.",
+        "reason": "Explains the requirements of a discriminating test but never applies them to information metabolism."
+      },
+      {
+        "n": 20,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/testing-a-metaphor.md",
+        "grade": "direct",
+        "anchor": "Kępiński’s information metabolism compares how people take in and organize information with processes of a living system. The analogy can organize observations. To test it as a scientific theory, specify what enters, what counts as a boundary or transformation, and which measurable response would contradict that account.",
+        "reason": "The passage identifies the analogy and explains how to test a prediction or an independently assigned typology."
+      },
+      {
+        "n": 21,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/boundaries-of-membership.md",
+        "grade": "direct",
+        "anchor": "The Russian Orthodox Church’s 2000 Basic Principles, section 1.16, identifies faith in Christ as God and Savior who became human as a mark Christians can share across divisions. It also mentions Scripture and sincere devotion. This gives a confessional criterion while leaving full communion a separate matter.",
+        "reason": "The Moscow Patriarchate’s statement gives a confessional criterion while distinguishing it from full communion and membership."
+      },
+      {
+        "n": 22,
+        "path": "tables/entries/divine-sonship.md",
+        "grade": "direct",
+        "anchor": "In Nicene Christian teaching, the Son is eternally begotten of the Father and shares the same divine being. Son names a relation to the Father. The Orthodox exposition cited here distinguishes eternal generation from the making of a creature. It places no biological event or beginning of the Son inside created time.",
+        "reason": "The Orthodox exposition interprets the title through eternal generation, shared divine being and a relationship to the Father."
+      },
+      {
+        "n": 22,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/language-of-sonship.md",
+        "grade": "direct",
+        "anchor": "In the Nicene understanding, calling Jesus Christ the Son of God expresses an eternal relation between the Son and the Father. The Son shares the divine nature and is begotten of the Father. This use of family language distinguishes persons without giving the Son a first moment of existence.",
+        "reason": "Eternal generation and shared divinity give a Nicene reading of the relation between Son and Father."
+      },
+      {
+        "n": 23,
+        "path": "tables/entries/communion-cup.md",
+        "grade": "direct",
+        "anchor": "Nineteenth-century American Methodist temperance advocates sought an unfermented option for the cup. Preserving juice made it possible to supply churches beyond the short season for fresh grapes. The Methodist history cited here connects the practice with this history. The Orthodox liturgical account cited here describes preparing bread and wine.",
+        "reason": "Methodist temperance and the availability of preserved juice explain a move to a different element in the cup."
+      },
+      {
+        "n": 23,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/a-cup-in-winter.md",
+        "grade": "direct",
+        "anchor": "Some American churches adopted unfermented grape juice for communion through the nineteenth-century temperance movement. A congregation committed to abstinence wanted a cup without alcohol. Preserving juice made that choice practical even when communion fell long after the grape harvest.",
+        "reason": "Temperance supplied a reason to avoid alcohol. Preservation made unfermented juice available beyond harvest."
+      },
+      {
+        "n": 24,
+        "path": "tables/entries/plague-narrative-scope.md",
+        "grade": "direct",
+        "anchor": "In Exodus 9 the warning in verse 3 specifies livestock out in the fields. Verse 6 describes a sweeping loss. One reading takes its “all” within the group just specified. Animals kept elsewhere could then figure in verses 19–21, where people can shelter livestock from hail. The reading reconciles the episodes by restricting the earlier group.",
+        "reason": "The restriction to livestock in the fields leaves animals that can be sheltered in the later episode."
+      },
+      {
+        "n": 24,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/the-second-herd.md",
+        "grade": "direct",
+        "anchor": "One way to read Exodus 9 is to take the earlier loss of all Egyptian livestock as referring to the animals out in the fields named in verse 3. Animals elsewhere can then be threatened by hail later in the chapter. This interpretation avoids making the same animals die twice.",
+        "reason": "Reading the first warning as setting the affected group leaves room for other livestock later in the narrative."
+      },
+      {
+        "n": 25,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/the-wood-gatherer.md",
+        "grade": "direct",
+        "anchor": "Numbers 15:32–36 tells of a man gathering wood on the Sabbath. In the narrative God directs the community to execute him for breaching the Sabbath rule. Exodus 31:12–17 treats keeping the day as a sign of the covenant and prescribes death for work on it. The amount of wood is beside the point of that rule.",
+        "reason": "The account places gathering wood under a covenant rule and distinguishes the stated penalty from speculation about intent."
+      },
+      {
+        "n": 26,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/a-meal-and-a-market.md",
+        "grade": "direct",
+        "anchor": "One defense of buying meat separates accepting an existing meal from ordering an animal killed. The objection is that purchases contribute to market demand and can bring about future killing. Even if a single sale seldom changes an order, it can sometimes trigger a whole new batch. The ethical dispute turns partly on how indirect contributions count.",
+        "reason": "A distinction between accepting food and commissioning a death is tested against the possibility of triggering a later order."
+      },
+      {
+        "n": 27,
+        "path": "tables/entries/awakening-comparison.md",
+        "grade": "direct",
+        "anchor": "One possible comparison is kenshō, seeing into one’s nature in some Zen accounts. Both descriptions can mark a significant realization followed by further practice. The Pali scheme specifies the abandonment of three fetters at stream entry, including identity view and doubt. A Zen account of insight need not classify an experience by that list.",
+        "reason": "Kenshō is identified as a possible parallel, with the abandonment of fetters limiting equivalence."
+      },
+      {
+        "n": 27,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/two-milestones.md",
+        "grade": "direct",
+        "anchor": "A possible Zen parallel to stream entry is kenshō, insight into one’s nature. Both can describe an important realization followed by continued training. The parallel concerns the place of insight in a path. It cannot by itself transfer the Pali criteria for stream entry to a Zen account.",
+        "reason": "The comparison identifies a Zen milestone and explains why the Pali list of abandoned fetters may have no equivalent in that account."
+      },
+      {
+        "n": 28,
+        "path": "tables/entries/householder-path.md",
+        "grade": "direct",
+        "anchor": "The Pali discourses describe lay followers who enter the stream. AN 5.179 associates household life with ethical training and confidence in the Buddha, teaching and community. The Questions of Milinda even discusses people with spouses and children realizing Nirvana. Specify the stage. Entry on the path and the completion of liberation make different demands.",
+        "reason": "The account distinguishes stages and associates household practice with ethics and confidence."
+      },
+      {
+        "n": 28,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/lay-progress.md",
+        "grade": "direct",
+        "anchor": "Marriage does not by itself exclude progress toward Nirvana in the Pali sources. AN 5.179 describes a householder’s training in ethical conduct and confidence in the Buddha, teaching and community. A married practitioner can begin there. Reaching a stage of the path and bringing attachment to an end are different claims.",
+        "reason": "Named Pali sources describe household training. Progress and completion have different conditions."
+      },
+      {
+        "n": 29,
+        "path": "tables/entries/previous-buddhas.md",
+        "grade": "direct",
+        "anchor": "The Pali discourse DN 14 places Gotama in a succession that includes Vipassī and Kassapa. It describes Vipassī awakening, teaching and gathering disciples. The narrative portrays an earlier Buddha teaching a way of liberation. It supplies no modern denominational label or independent record of institutions surviving to the present.",
+        "reason": "Named Buddhas in DN 14 gather and teach disciples. The passage limits retrospective labels."
+      },
+      {
+        "n": 29,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/before-gotama.md",
+        "grade": "direct",
+        "anchor": "In the Pali account in DN 14, previous Buddhas such as Vipassī awaken and teach a path of liberation. Calling them members of a present-day Buddhist denomination takes a later institutional label back into the story. The discourse presents earlier discoveries and communities of disciples.",
+        "reason": "DN 14 presents earlier awakened teachers and disciples. The account supplies no basis for assigning present denominational identities."
+      },
+      {
+        "n": 30,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/wanting-to-sit.md",
+        "grade": "direct",
+        "anchor": "When motivation to meditate is low, choose one small reason to sit and make the first step easy. After an ordinary daily cue, spend two minutes feeling a comfortable breath. A modest commitment lowers the cost of starting. Seeing what draws attention away gives the sitting a purpose even on a restless day.",
+        "reason": "A small, cued exercise reduces the initial cost and gives the practitioner a reason to return even without immediate calm."
+      },
+      {
+        "n": 31,
+        "path": "tables/entries/convex-function.md",
+        "grade": "partial",
+        "anchor": "On a convex domain a function is convex when its value at every weighted average of two inputs is at most the same weighted average of their values, using nonnegative weights summing to one. In one dimension this makes successive secant slopes nondecreasing. A cost model with increasing marginal costs can have this shape. Actual technologies need separate justification.",
+        "reason": "Identifies increasing marginal costs as a reason to model cost as convex and connects them with nondecreasing slopes. It does not give an economic mechanism for the increase."
+      },
+      {
+        "n": 31,
+        "path": "tables/entries/convex-production-cost.md",
+        "grade": "direct",
+        "anchor": "With a fixed workshop and one variable input at a constant price, additional hours can produce progressively less extra output. Equal additions to output then need increasing amounts of the input. This gives rising marginal cost. More generally a convex cost curve allows the marginal cost to stay level or rise over the modeled range.",
+        "reason": "With a fixed facility and a constant input price, diminishing additional output requires increasing input per unit and can produce rising marginal costs."
+      },
+      {
+        "n": 31,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/an-economics-first-book.md",
+        "grade": "direct",
+        "anchor": "One question in microeconomics is why cost functions are often assumed to be convex. Hold a workshop fixed and hire additional labor at a constant rate. Crowding can reduce the extra output from each hour, so another unit takes more paid time. Rising marginal cost gives a convex cost curve over that range. A larger workshop could change the pattern. Check whether the resources, prices and time horizon in a story justify that assumption.",
+        "reason": "With a fixed facility and a constant input price, diminishing additional output requires increasing input per unit and can produce rising marginal costs."
+      },
+      {
+        "n": 32,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/a-public-clock.md",
+        "grade": "direct",
+        "anchor": "The economics term is free rider. People can benefit from a shared good even when they contribute nothing to its cost. A street clock is visible to passersby whether they paid or not. When people expect the clock to appear anyway, the incentive to contribute can shrink.",
+        "reason": "The name is free riding. A street display illustrates the difficulty of withholding benefits from nonpayers."
+      },
+      {
+        "n": 33,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/an-economics-first-book.md",
+        "grade": "direct",
+        "anchor": "Thomas Sowell’s Basic Economics can suit a layperson who wants to reason through examples without first learning equations. Its publisher presents it as a general reader’s account of how economies work. A beginner who wants practice drawing curves or checking the size of an effect will benefit from a companion text.",
+        "reason": "The publisher’s account of an example-led book without equations is related to a beginner’s aims and need for graphical practice."
+      },
+      {
+        "n": 34,
+        "path": "tables/entries/wage-price-feedback.md",
+        "grade": "direct",
+        "anchor": "Higher prices can prompt workers to seek higher pay. If pay rises faster than productivity, labor cost per unit can rise. Firms may pass some of that increase into prices, prompting another wage claim. Productivity gains, narrower profit margins or weaker demand can absorb part of the pressure. A one-time recovery of lost purchasing power can end there.",
+        "reason": "Passing rising labor costs into prices can renew wage pressure. Productivity or margins can interrupt the loop."
+      },
+      {
+        "n": 35,
+        "path": "tables/entries/fiscal-feedback.md",
+        "grade": "direct",
+        "anchor": "A national government’s spending can change incomes across the economy and thereby its own tax base. In a downturn receipts can fall and benefit spending rise under existing rules. An individual household cutting an expense rarely changes its own income through a comparable economy-wide channel. A planned public cut can therefore save less than its face amount.",
+        "reason": "Feedback through incomes and tax revenues makes the public cut differ from a household saving."
+      },
+      {
+        "n": 35,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/public-and-private-budgets.md",
+        "grade": "direct",
+        "anchor": "A national budget can affect the incomes from which the government collects taxes. A household rarely changes its own income by cutting a purchase in the same way. That feedback means that a spending cut need not shrink the public deficit by its full announced amount.",
+        "reason": "Public spending can affect the tax base. The household analogy misses the resulting feedback in the deficit."
+      },
+      {
+        "n": 36,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/a-bill-on-the-desk.md",
+        "grade": "direct",
+        "anchor": "POTUS means President of the United States. One responsibility of the office is to act on bills passed by Congress. The president can sign a presented bill into law or veto it by returning it with objections to the chamber where it began.",
+        "reason": "The account follows a bill through signature, return with objections and the possibility of a congressional override."
+      },
+      {
+        "n": 37,
+        "path": "tables/entries/campaign-contact.md",
+        "grade": "direct",
+        "anchor": "In the Special Counsel’s account, an intermediary presented damaging information about Hillary Clinton as part of Russian government support for Donald Trump. Donald Trump Jr. welcomed the prospect and arranged the June 9 meeting. The prospect of a campaign accepting help described as coming from a foreign government raised an election-integrity question. The promised material and what actually changed hands are separate issues.",
+        "reason": "An offer of politically damaging material described as Russian government help explains the concern. Interest in an offer and actual delivery remain distinct."
+      },
+      {
+        "n": 38,
+        "path": "tables/entries/goods-border-controls.md",
+        "grade": "direct",
+        "anchor": "Differences in tariffs or customs treatment can require evidence about origin and duties. Differences in product rules can require regulatory checks even where no tariff is due. Where checks occur depends on the arrangement. For Ireland and Northern Ireland, special rules for goods and controls on certain movements into Northern Ireland help avoid physical checks at the land border.",
+        "reason": "Moving some controls away from the land border is a counterexample to inevitability."
+      },
+      {
+        "n": 38,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/a-border-in-a-supply-chain.md",
+        "grade": "direct",
+        "anchor": "Leaving the EU Single Market can create a need to show that goods meet different rules. A separate customs boundary raises questions about duties and origin. Neither fact by itself dictates a hard land border. The arrangements for Northern Ireland show how some controls can apply to goods entering it from Great Britain instead.",
+        "reason": "Regulatory and tariff checks have separate causes. The Northern Ireland arrangement illustrates a choice of where checks occur."
+      },
+      {
+        "n": 39,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/a-team-and-a-government.md",
+        "grade": "direct",
+        "anchor": "One public reason England took part in the 2018 World Cup in Russia was that withdrawal would penalize players and supporters. British Foreign Secretary Boris Johnson argued that the dispute after the Salisbury poisoning concerned the Russian government and that fans and players should still be able to take part.",
+        "reason": "A named British minister defended participation by appealing to costs for players and fans. The explanation has a defined scope."
+      },
+      {
+        "n": 40,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/a-release-as-leverage.md",
+        "grade": "direct",
+        "anchor": "Keeping opposition leaders alive in prison can offer a regime leverage. Detention limits a leader’s ability to organize, while the possibility of release gives a government something to offer in future negotiations. Killing a prisoner forecloses that option. This is one possible incentive, with no implication that the detention is legitimate.",
+        "reason": "Detention may restrict organizing while retaining release as a possible bargaining concession."
+      },
+      {
+        "n": 41,
+        "path": "tables/entries/hyphenated-title.md",
+        "grade": "direct",
+        "anchor": "In APA title case, capitalize both major parts of a hyphenated expression such as Long-Term. In sentence case an opening Long-term can keep a lowercase t. A proper name may keep its own capital. Determine whether this is a heading, a title mentioned in prose or a title being entered in a reference list.",
+        "reason": "APA title case and sentence case lead to different forms of the same hyphenated expression."
+      },
+      {
+        "n": 41,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/capitals-in-a-heading.md",
+        "grade": "direct",
+        "anchor": "In APA title case, capitalize both major elements of a hyphenated word. A heading can read Long-Term Planning. The same wording at the start of a sentence-case title can read Long-term planning. Choosing the convention determines what to do with the second element.",
+        "reason": "APA title case and sentence case lead to different forms of the same hyphenated expression."
+      },
+      {
+        "n": 42,
+        "path": "tables/entries/parenthetical-stop.md",
+        "grade": "direct",
+        "anchor": "Under the MLA guidance for English prose, put the full stop after the closing parenthesis when a parenthetical ends the surrounding sentence. If a whole separate sentence follows in parentheses, put its period inside. Check which sentence the period finishes.",
+        "reason": "The placement changes when the parenthesis belongs to the host sentence or contains an independent sentence."
+      },
+      {
+        "n": 42,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/nested-stops.md",
+        "grade": "direct",
+        "anchor": "In ordinary English prose under MLA guidance, put the period outside the closing parenthesis when an aside ends the host sentence. Put it inside when the parentheses enclose a complete separate sentence. Find the beginning of the sentence whose end you are marking.",
+        "reason": "The placement changes when the parenthesis belongs to the host sentence or contains an independent sentence."
+      },
+      {
+        "n": 43,
+        "path": "tables/entries/neither-agreement.md",
+        "grade": "direct",
+        "anchor": "In edited English, neither standing alone and neither of followed by a plural group commonly take a singular verb. Plural agreement with neither of also occurs in informal use. In a neither … nor coordination with mixed numbers, a common editing convention agrees with the nearer subject. Rephrase if it sounds strained.",
+        "reason": "The explanation distinguishes ordinary edited agreement, informal partitive use and coordinated subjects."
+      },
+      {
+        "n": 43,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/two-choices.md",
+        "grade": "direct",
+        "anchor": "In edited English, “neither is” is the usual choice when neither stands alone. “Neither of the keys is missing” follows that convention too. “Neither of the keys are missing” occurs in informal speech, where the nearby plural group can influence agreement.",
+        "reason": "The explanation distinguishes ordinary edited agreement, informal partitive use and coordinated subjects."
+      },
+      {
+        "n": 44,
+        "path": "tables/entries/expressive-clipping.md",
+        "grade": "direct",
+        "anchor": "Clipping can leave a short base to which speakers add a familiar ending. The English informal ending -o gives a way to read distro as distr plus o. Compare the shortening ammo from ammunition. A short form need not reproduce a continuous string of initial letters.",
+        "reason": "The analysis combines a shortened base with an informal ending. It gives an analogy without claiming to identify the inventor."
+      },
+      {
+        "n": 44,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/a-short-name.md",
+        "grade": "direct",
+        "anchor": "Distro can be understood as a clipping of distribution with the familiar informal ending -o. Keep distr and add o. This explains why the Linux term need not be distri, the first six letters of the longer word. Clipping can involve reshaping what remains.",
+        "reason": "The analysis combines a shortened base with an informal ending. It gives an analogy without claiming to identify the inventor."
+      },
+      {
+        "n": 45,
+        "path": "tables/entries/saying-attestation.md",
+        "grade": "direct",
+        "anchor": "Decide whether you mean the words or the joke. Quote Investigator documents a 1961 naval cartoon about withholding liberty and a 1964 variant about layoffs. The record includes a 1988 flogging version and a 1989 example with beatings. Each is evidence for a different degree of verbal resemblance.",
+        "reason": "Separate dates for the structure of the joke and later wording establish attestation while leaving first authorship open."
+      },
+      {
+        "n": 46,
+        "path": "tables/entries/word-class-distribution.md",
+        "grade": "direct",
+        "anchor": "Test the surrounding particles and phrase patterns before assigning a single fixed class to a base. In te reo Māori, mahi can occur in a nominal expression such as te mahi, the work, and in verbal use for working or doing. The distinction between uses can be clear while linguists debate how to classify the base itself.",
+        "reason": "The form mahi appears in nominal and verbal frames. This distinguishes uses while leaving classification of the base open."
+      },
+      {
+        "n": 46,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/a-base-and-its-frame.md",
+        "grade": "direct",
+        "anchor": "A grammar of Māori can begin by classifying uses in phrases while leaving some bases flexible. Compare te mahi, the work, with a verbal use of mahi for working or doing. The surrounding material gives evidence for a noun-like or verb-like use even when the form of the base stays the same.",
+        "reason": "The distribution of mahi illustrates how different grammatical frames can coexist with debate about the base."
+      },
+      {
+        "n": 47,
+        "path": "tables/entries/clitic-host.md",
+        "grade": "direct",
+        "anchor": "A clitic can depend on a neighboring host for pronunciation while its syntactic role ranges over a larger expression. Affixes typically select a particular kind of stem. Test whether the host can change category at a phrase edge and whether the form has independent stress. Particle is a broader grammatical label and may overlap with a clitic analysis.",
+        "reason": "Flexibility at the edge of a phrase, host selection and dependence for pronunciation provide tests beyond spelling."
+      },
+      {
+        "n": 47,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/at-the-phrase-edge.md",
+        "grade": "direct",
+        "anchor": "A useful diagnostic for a clitic is flexibility in its host. An affix typically selects a particular sort of stem. A clitic can lean on a word for pronunciation while attaching at the edge of a larger phrase, even when the word at the edge changes category. Particle names a grammatical role in many descriptions and can overlap with clitic.",
+        "reason": "Flexibility at the edge of a phrase, host selection and dependence for pronunciation provide tests beyond spelling."
+      },
+      {
+        "n": 48,
+        "path": "tables/entries/language-modality.md",
+        "grade": "direct",
+        "anchor": "People can acquire a spoken or signed first language through interaction without learning to read. Many languages lack a long written tradition. The priority given to speech in some accounts reflected this independence from literacy and the history of writing. Natural signed languages show why equating language itself with sound misses part of the evidence.",
+        "reason": "Spoken and signed language can be acquired without print. The examples show what writing selects or omits."
+      },
+      {
+        "n": 48,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/a-language-without-print.md",
+        "grade": "direct",
+        "anchor": "Linguistics has often given spoken language priority because children can acquire a first language in interaction before formal literacy, and many languages have little written documentation. Writing also selects which features to represent. Natural signed languages show that this argument for looking beyond print extends beyond speech.",
+        "reason": "Spoken and signed language can be acquired without print. The examples show what writing selects or omits."
+      },
+      {
+        "n": 49,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/a-first-concordance.md",
+        "grade": "direct",
+        "anchor": "A good starting reference for computational linguistics is Natural Language Processing with Python by Bird, Klein and Loper. Its online NLTK book introduces Python alongside real texts. The first chapter lets a beginner inspect words in context before building a statistical model.",
+        "reason": "A named introductory resource introduces Python alongside a first concordance task and explains how to interpret it."
+      },
+      {
+        "n": 50,
+        "path": "tables/entries/french-subject-expression.md",
+        "grade": "direct",
+        "anchor": "In Old French, certain contexts allowed a finite clause with no overt subject where modern standard French would usually express one. Patterns of discourse, clause type and word order mattered. Across the medieval and early modern periods overt subjects before the verb became more common. One historical series finds rates close to modern ones by the mid-sixteenth century.",
+        "reason": "Old French permitted more omissions in particular contexts. Increasing preverbal subjects and a dated series supply a historical account."
+      },
+      {
+        "n": 51,
+        "path": "tables/entries/variance-divisor.md",
+        "grade": "direct",
+        "anchor": "Variance squares the distances from a mean so opposite deviations cannot cancel. For a complete finite list, average those squares over all n values. For the usual unbiased estimator of population variance from independent identically distributed observations with finite variance, divide by n minus one. Estimating the mean from those data ties the deviations together.",
+        "reason": "The noncancellation of squared distances conveys the meaning of dispersion and clarifies the denominator."
+      },
+      {
+        "n": 51,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/spreading-out.md",
+        "grade": "direct",
+        "anchor": "Variance measures spread by averaging squared distances from the mean. A minute early and a minute late cannot cancel once squared. A trip that misses the mean by four minutes contributes sixteen times as much as one that misses by a single minute.",
+        "reason": "The trip example compares equal means and different squared distances. It also distinguishes estimating a population value from describing a list."
+      },
+      {
+        "n": 52,
+        "path": "tables/entries/online-anomaly-score.md",
+        "grade": "direct",
+        "anchor": "Build a forecast and uncertainty band from earlier observations. Compare the incoming value with the forecast for its own time and season. Log the discrepancy and decision before updating the learner. Replay a series by advancing the forecast origin one step at a time. A centered smoother may use future data.",
+        "reason": "The forecast, band, score and delayed update form an online rule using only information already received."
+      },
+      {
+        "n": 52,
+        "path": "tables/entries/standardized-residual.md",
+        "grade": "partial",
+        "anchor": "Subtract a stated center and divide by a positive spread measured in the same units. A classical z score uses a mean and standard deviation. A resistant rule can instead use a median and a suitably scaled MAD. The reference group, inclusion of the candidate and distributional shape affect interpretation. A score alone is not an error probability.",
+        "reason": "Gives a way to score large deviations, leaving the timing of the baseline under streaming data unspecified."
+      },
+      {
+        "n": 52,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/a-moving-baseline.md",
+        "grade": "direct",
+        "anchor": "A simple online detector compares each incoming value with a window of earlier values. For example, keep the last 31 observations, take their median and the median absolute deviation from it, and flag a distance greater than four times that deviation. Record the result before moving the window. The cutoff is a starting policy to test.",
+        "reason": "A lagged window, a robust scale, a threshold, a zero-scale policy and a specified update form a usable online procedure."
+      },
+      {
+        "n": 53,
+        "path": "tables/entries/test-error-direction.md",
+        "grade": "direct",
+        "anchor": "Write the null first. Type I rejects a true null, like a false alarm when the null says all is quiet. Type II fails to reject a false null, like a missed alarm under a particular signal. Power is the probability of rejection under a specified alternative. Failing to reject alone does not establish the null.",
+        "reason": "The quiet alarm and missed signal give a mnemonic for the two decisions under the stated null."
+      },
+      {
+        "n": 53,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/an-alarm-card.md",
+        "grade": "direct",
+        "anchor": "Write “no signal” at the top of an alarm card as the null hypothesis. Type I is a false alarm, rejecting a true null. Type II is a missed signal, failing to reject a false null. Remember the pair in order by saying “first I cry wolf, then I miss it.”",
+        "reason": "The alarm example associates a false alarm with Type I and a miss with Type II under an explicit null."
+      },
+      {
+        "n": 54,
+        "path": "tables/entries/beta-moment-fit.md",
+        "grade": "direct",
+        "anchor": "For an ordinary beta distribution on the unit interval let m be the mean and v the variance. The sum of the shapes, k, is m times (1 minus m) divided by v, minus one. Then alpha equals m times k and beta equals (1 minus m) times k. Both shapes must be positive.",
+        "reason": "The mean and variance fix the sum of shapes and then the two positive shape parameters."
+      },
+      {
+        "n": 54,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/recovering-two-shapes.md",
+        "grade": "direct",
+        "anchor": "For a Beta distribution with mean m and variance v on the unit interval, calculate k = m(1 − m)/v − 1. The shape parameters are α = mk and β = (1 − m)k. A finite pair of positive shapes requires 0 < m < 1 and 0 < v < m(1 − m).",
+        "reason": "The formula identifies both shape parameters, the range of feasible moments and a check by substitution."
+      },
+      {
+        "n": 55,
+        "path": "tables/entries/group-variance-partition.md",
+        "grade": "direct",
+        "anchor": "Compare the measured distributions within categories. For differences in means, split total squared deviations into variation within groups and group-size-weighted variation of the group means around the grand mean. In a one-way analysis the between share is eta squared when the total is positive. With two groups, a zero-one indicator also permits a point-biserial correlation. Arbitrary numbering of several groups imposes an order.",
+        "reason": "Group means and the between-group share avoid an arbitrary ordering, with point-biserial correlation for the binary case."
+      },
+      {
+        "n": 55,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/a-category-and-a-number.md",
+        "grade": "direct",
+        "anchor": "For a nominal variable with two groups and a continuous response, point-biserial correlation is ordinary correlation with a zero-one indicator. For several unordered groups, eta squared from a one-way analysis measures the share of variation due to differences in group means. It needs nonzero total variation.",
+        "reason": "A binary indicator and the between-group share give approaches for two and several categories. Arbitrary numbering can distort a linear correlation."
+      },
+      {
+        "n": 56,
+        "path": "tables/entries/quantum-alternatives.md",
+        "grade": "direct",
+        "anchor": "For coherent alternatives leading to the same final outcome without a distinguishing record, quantum mechanics adds complex probability amplitudes and takes the squared magnitude. Relative phase creates an interference term. For alternatives tagged by orthogonal records and summed over the unread tags, the cross term vanishes. The resulting probabilities for distinct recorded outcomes follow ordinary addition.",
+        "reason": "The coherent sum carries a phase term that ordinary addition of recorded alternatives omits."
+      },
+      {
+        "n": 56,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/two-paths.md",
+        "grade": "direct",
+        "anchor": "Quantum mechanics uses ordinary probability for recorded outcomes. The difference shows up in combining indistinguishable alternatives. For coherent paths to the same outcome, add the complex amplitudes and square the magnitude. Relative phase can produce interference. Adding the separate path probabilities would lose that term.",
+        "reason": "The coherent sum of amplitudes can cancel or reinforce. Path records recover ordinary addition for the stated measurement."
+      },
+      {
+        "n": 57,
+        "path": "tables/entries/landauer-erasure.md",
+        "grade": "direct",
+        "anchor": "For an ideal reset of an unbiased, uncorrelated bit in the usual symmetric memory model coupled to a bath at absolute temperature T, the limiting heat cost is Boltzmann’s constant times T times the natural logarithm of two. Count logically irreversible erasures under those assumptions. A reversible gate or an instruction of unspecified design need not erase one such bit.",
+        "reason": "The worked erasure model caps resets under a fixed temperature and the text limits its use for instructions."
+      },
+      {
+        "n": 57,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/counting-and-erasure.md",
+        "grade": "direct",
+        "anchor": "Even the energy of the Milky Way would not fix a computer’s last count. Specify the energy available for a particular operation, its cost, memory, time and what must happen to old information. A reversible increment on a fixed register can cycle through states. A permanent record of every value makes a very different demand.",
+        "reason": "A conditional reset bound and a separate register limit explain why the energy budget alone cannot set the final count."
+      },
+      {
+        "n": 58,
+        "path": "tables/entries/head-on-collision.md",
+        "grade": "direct",
+        "anchor": "For two equal masses in a one-dimensional elastic collision with negligible external impulse, conservation of momentum and kinetic energy imply exchanged velocities for a nontrivial collision. If the second ball starts at rest, the first comes to rest. A glancing hit, different masses, spin or energy loss changes the prediction.",
+        "reason": "The one-dimensional equal-mass elastic model predicts velocity exchange with a stationary second ball."
+      },
+      {
+        "n": 58,
+        "path": "tables/entries/mechanical-impulse.md",
+        "grade": "partial",
+        "anchor": "The impulse of the net force over a time interval equals the change in momentum. For one direction the signed area under the force-time graph gives that component of impulse. A lower average force over a longer time can deliver the same impulse. Peak force alone cannot settle the comparison.",
+        "reason": "An impulse can transfer momentum. The conditions for an exact velocity exchange are missing."
+      },
+      {
+        "n": 59,
+        "path": "tables/entries/controlled-descent.md",
+        "grade": "direct",
+        "anchor": "The person and Earth lose gravitational potential energy as height decreases. When the descent begins and ends at similar speeds, there is little net change in translational kinetic energy. Muscles can perform negative mechanical work while controlling motion. Energy spreads into internal energy, deformation and surroundings. Muscular activity can still require metabolic energy.",
+        "reason": "The descent converts gravitational energy to internal energy through braking and dissipative processes."
+      },
+      {
+        "n": 59,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/negative-work.md",
+        "grade": "direct",
+        "anchor": "Walking down stairs lowers the gravitational potential energy of the person and Earth. When you finish at the speed you started, that loss has not accumulated as forward motion. Muscles do negative mechanical work to brake the descent, and energy spreads into internal motion, deformation and ultimately heat in the body and surroundings.",
+        "reason": "The loss in gravitational energy is related to braking work and energy dispersed into the body and surroundings."
+      },
+      {
+        "n": 60,
+        "path": "tables/entries/heating-substitution.md",
+        "grade": "direct",
+        "anchor": "For the same light service, compare the electrical saving with any extra heating required. Count only heat that reaches the conditioned space while the heating system can respond. A resistance heater may replace a useful unit of lamp heat with roughly one unit of electricity. A heat pump can deliver that heat with less electricity by moving energy from outside.",
+        "reason": "Replacement by resistance heating and a heat pump can have different electricity costs."
+      },
+      {
+        "n": 60,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/a-lamp-in-winter.md",
+        "grade": "direct",
+        "anchor": "An efficient lamp still saves electricity while a house needs heat if the heating system can replace the lost lamp heat with less electricity. A resistance heater can erase the saving during hours when all the heat is useful. A heat pump can usually replace that heat with less electrical input.",
+        "reason": "Lamp heat can reduce heating demand. A heat pump example and seasonal limits explain when electricity savings remain."
+      },
+      {
+        "n": 61,
+        "path": "tables/entries/particle-settling.md",
+        "grade": "direct",
+        "anchor": "If a particle has reached a steady downward speed, divide the fall height by that speed. For an isolated small dense sphere at low Reynolds number in a continuum fluid, Stokes settling speed is proportional to diameter squared and the density difference and inversely proportional to dynamic viscosity. Air currents, shape and very small sizes can change the estimate.",
+        "reason": "Height divided by net fall speed gives an estimate. Size, airflow and shape can invalidate a universal time."
+      },
+      {
+        "n": 61,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/a-falling-speck.md",
+        "grade": "direct",
+        "anchor": "Estimate a dust particle’s settling time by dividing the height it must fall by its net downward speed. If the speed is 1 millimeter per second and the fall is 2 meters, the trip takes 2,000 seconds, about 33 minutes. Particle size and air motion make one time for all dust misleading.",
+        "reason": "Height divided by net fall speed gives an estimate. Size, airflow and shape can invalidate a universal time."
+      },
+      {
+        "n": 62,
+        "path": "tables/entries/echo-ranging.md",
+        "grade": "partial",
+        "anchor": "In a simple pulse-echo measurement the pulse travels out to a reflector and back. For a stationary single transducer and approximately uniform sound speed, one-way range equals speed times round-trip travel time divided by two. Check which surface produced the return and where the probe sits relative to the desired datum.",
+        "reason": "A round-trip echo can give range with an offset. Equipment cost is missing."
+      },
+      {
+        "n": 62,
+        "path": "tables/entries/hydrostatic-head.md",
+        "grade": "partial",
+        "anchor": "For a still liquid of approximately uniform density, the pressure difference from the surface equals density times gravitational acceleration times vertical depth. Subtract the surface pressure from an absolute reading. A vented gauge referenced to the same atmosphere can supply the difference directly for an open tank.",
+        "reason": "A pressure excess divided by density and gravity yields depth and the sensor datum matters. The cost of the installation is left open."
+      },
+      {
+        "n": 62,
+        "path": "tables/entries/level-transducer-datum.md",
+        "grade": "partial",
+        "anchor": "Mark a stable vertical reference and read a graduated staff when accessible. A submersible pressure sensor adds a continuous record. Convert pressure relative to the surface into height of liquid above the sensing port. Correct for port elevation, account for air pressure in an absolute sensor and compare against the staff at several levels.",
+        "reason": "A port-to-floor offset with a staff comparison addresses accuracy but does not identify the cost of a sensor."
+      },
+      {
+        "n": 62,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/water-below-a-mark.md",
+        "grade": "direct",
+        "anchor": "For a shallow accessible tank, measure the vertical distance from a fixed rim mark to the bottom once. Then subtract the gap from that mark to the water surface using a graduated rule. This inexpensive depth measurement is only as good as the bottom reference, the vertical alignment and the surface reading.",
+        "reason": "Two distances from a shared mark give depth, with a check on errors and a sensor offset example."
+      },
+      {
+        "n": 63,
+        "path": "tables/entries/electric-vehicle-sound.md",
+        "grade": "direct",
+        "anchor": "Electric drive components, gearing, tires and air can all produce sound. A vehicle may also generate an exterior warning at low speed to make its approach easier to hear when propulsion is quiet. A tone changing with speed could have either origin. Look for the vehicle’s documented sound system and a synchronized operating record.",
+        "reason": "Vehicle hardware and a deliberately generated low-speed warning are distinguished with operating conditions."
+      },
+      {
+        "n": 64,
+        "path": "tables/entries/batch-plot-override.md",
+        "grade": "direct",
+        "anchor": "Prepare a named page setup for the intended device, sheet size and plot style. In a compatible publish workflow add the sheets, import the setup from a reference drawing and assign it as an override to the matching sheets. Publish a separate test PDF without saving edits to the source drawings. Verify colors, lineweights and page bounds before running the batch.",
+        "reason": "A named override, the monochrome style boundary and the instruction to publish separately preserve the DWGs."
+      },
+      {
+        "n": 64,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/one-plot-policy.md",
+        "grade": "direct",
+        "anchor": "In AutoCAD’s Publish workflow, prepare a named page setup in a separate drawing. Add the source DWG sheets to the batch, import that setup and assign it as a page setup override on compatible sheets. Publish to a test PDF without saving edits to the source drawings.",
+        "reason": "A named setup can be assigned as a publish override without saving into the source DWGs. Color-mode limits are explicit."
+      },
+      {
+        "n": 65,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/a-spray-can.md",
+        "grade": "direct",
+        "anchor": "Some older aerosol cans used chlorofluorocarbons sold under names such as Freon. A useful propellant could be held partly as a liquid and partly as a vapor. As material left, more liquid evaporated and helped maintain the pressure driving the spray. Freon 11 is one historical example used in propellant formulations.",
+        "reason": "A liquefied propellant can supply vapor as the contents leave. A named CFC illustrates its historical application."
+      },
+      {
+        "n": 66,
+        "path": "tables/entries/culinary-mint.md",
+        "grade": "direct",
+        "anchor": "Mint can refer to several culinary plants in the genus Mentha. Peppermint, Mentha × piperita, is one of them. Spearmint is another familiar kitchen choice. Their aromas differ. Peppermint often gives a more forceful cooling impression. The wording can identify a category while the intended dish calls for a narrower flavor.",
+        "reason": "The genus and two familiar culinary species explain the relationship and limits of substitution."
+      },
+      {
+        "n": 66,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/the-mint-in-the-recipe.md",
+        "grade": "direct",
+        "anchor": "Peppermint is a kind of mint, Mentha × piperita. A recipe asking for mint can also mean spearmint or another culinary mint. Peppermint often has a stronger cooling character. The right substitution depends on what the leaves are doing in the dish.",
+        "reason": "Peppermint is a member of the broader mint group. The kitchen examples explain how aroma affects substitution."
+      },
+      {
+        "n": 67,
+        "path": "tables/entries/cleaning-surface-compatibility.md",
+        "grade": "direct",
+        "anchor": "Identify the exact product and finish. Unglazed porous stones can absorb liquid and detergent, so common care instructions exclude soap and soaking. A brief contact and a long soak need different assessments. Check the maker’s recovery guidance and set the stone aside if detergent residue or uncertainty remains. A plastic pan scraper with a thin firm edge can lift stuck food like a fingernail on compatible surfaces.",
+        "reason": "The surface and exposure history delimit possible recovery. A product-specific decision is required before reuse."
+      },
+      {
+        "n": 67,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/after-the-soap.md",
+        "grade": "direct",
+        "anchor": "Whether you can keep using a pizza stone after soap exposure depends on the surface and the cleaning instructions. Some glazed stones are designed for washing. Porous unglazed stones can absorb detergent. A brief accidental wash is insufficient evidence either that every stone is ruined or that the surface is ready for food.",
+        "reason": "A glazed product that permits washing differs from a porous one. The response depends on instructions and exposure."
+      },
+      {
+        "n": 68,
+        "path": "tables/entries/aromatic-sequence.md",
+        "grade": "direct",
+        "anchor": "Heating onions in fat first can soften them and develop a different flavor from simmering them in liquid from the start. Extended contact with a hot pan can brown them. Finely cut garlic can burn while a larger onion dice is still softening. Adding garlic later offers separate control of its aroma and color.",
+        "reason": "Softening and browning in the pan and separate control of garlic give a practical choice of order."
+      },
+      {
+        "n": 68,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/first-in-the-pan.md",
+        "grade": "direct",
+        "anchor": "Frying onions in fat before adding a wet sauce gives time to soften them and, if wanted, brown them. Minced garlic can turn bitter while the onions are still cooking. Add it later for a shorter time when you want its aroma without darkening the pieces.",
+        "reason": "Starting the onion first can change its flavor and allow separate control of faster-cooking minced garlic."
+      },
+      {
+        "n": 69,
+        "path": "tables/entries/freezer-burn.md",
+        "grade": "partial",
+        "anchor": "Moisture can leave the frozen surface and move into air or colder areas of the package. Loose wrapping and air exposure favor localized drying called freezer burn. Look for the spatial relation between the dry texture and exposed regions. Suitable moisture-resistant packaging limits this quality loss.",
+        "reason": "Surface drying identifies a quality loss in frozen storage without explaining what a printed date certifies."
+      },
+      {
+        "n": 69,
+        "path": "tables/entries/frozen-quality-date.md",
+        "grade": "direct",
+        "anchor": "A quality date can describe the period over which the producer expects a particular texture or flavor. US storage guidance distinguishes quality timelines from the safety of suitable food kept continuously frozen at 0 degrees Fahrenheit, about minus 18 degrees Celsius, or colder. Freezing cannot repair unsafe handling before storage. Read the precise label and product instructions.",
+        "reason": "Quality and safety depend on different evidence. The date remains informative about quality under continuous storage."
+      },
+      {
+        "n": 69,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/the-date-on-the-bag.md",
+        "grade": "direct",
+        "anchor": "A date on frozen food can tell you how long the producer expects good flavor or texture. Even in a freezer, exposed surfaces can lose water and quality can decline. Read the wording, storage instructions and local rules before interpreting an expiration date as a safety deadline.",
+        "reason": "A date can reflect expected texture and flavor under continuous freezing. Interrupted storage changes the question."
+      },
+      {
+        "n": 70,
+        "path": "tables/entries/cleaning-surface-compatibility.md",
+        "grade": "direct",
+        "anchor": "Identify the exact product and finish. Unglazed porous stones can absorb liquid and detergent, so common care instructions exclude soap and soaking. A brief contact and a long soak need different assessments. Check the maker’s recovery guidance and set the stone aside if detergent residue or uncertainty remains. A plastic pan scraper with a thin firm edge can lift stuck food like a fingernail on compatible surfaces.",
+        "reason": "A thin plastic pan scraper is identified and its lifting action compared with a nail on compatible surfaces."
+      },
+      {
+        "n": 70,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/a-thin-edge.md",
+        "grade": "direct",
+        "anchor": "A nylon pan scraper has a thin, firm edge that can catch under stuck food much like a fingernail. A rounded corner can follow a curved pan. Pick a scraper approved for the surface, let the cookware cool and start with light pressure.",
+        "reason": "A firm nylon edge lifts stuck food in the way a nail might, subject to the finish and care instructions."
+      },
+      {
+        "n": 71,
+        "path": "tables/entries/counterpoint-harmony.md",
+        "grade": "direct",
+        "anchor": "Counterpoint asks how distinct melodic lines move in relation to one another. Harmony asks what combinations of pitches sound together and how those combinations succeed one another. You can study a pair of parts both ways. Reducing the parts to chord labels can hide which voice moved, stayed still or crossed another.",
+        "reason": "Following voice motion and analyzing pitch combinations answer different questions about one passage."
+      },
+      {
+        "n": 71,
+        "path": "volumes/01-structure-quantity-choice/reader/music/follow-a-part.md",
+        "grade": "direct",
+        "anchor": "Counterpoint follows individual melodic lines and how they move against each other. Harmony describes the pitch combinations that sound together and how they function in succession. The same two voices can answer both questions.",
+        "reason": "Tracing independent voices and studying simultaneous sounds give two readings of a single musical passage."
+      },
+      {
+        "n": 72,
+        "path": "tables/entries/piano-soft-control.md",
+        "grade": "direct",
+        "anchor": "A slow hammer strike can produce a quiet tone. The action must let a player control that low speed and still sound the note reliably. On a grand the left pedal typically shifts the action so hammers strike a different part of the felt and often fewer strings. On many uprights the pedal moves the hammers closer to the strings, shortening their travel.",
+        "reason": "A controlled low hammer speed, regulation and a pedal comparison identify conditions for quiet playing."
+      },
+      {
+        "n": 72,
+        "path": "volumes/01-structure-quantity-choice/reader/music/a-quiet-attack.md",
+        "grade": "direct",
+        "anchor": "A well-regulated grand piano may make a quiet attack easier to repeat, especially if its action gives the player fine control at low hammer speeds. A responsive upright can outperform a poorly regulated grand. Compare how reliably a soft key press produces the intended sound on the two instruments.",
+        "reason": "The explanation connects quiet playing to hammer control and distinguishes action regulation from pedal design."
+      },
+      {
+        "n": 73,
+        "path": "volumes/01-structure-quantity-choice/reader/music/three-endings.md",
+        "grade": "direct",
+        "anchor": "To improve at composing, take a short original idea and write three possible endings. Aim for a clear stop, a sense that the phrase must continue and a turn that invites a reply. Holding the opening steady makes it easier to hear which decisions changed the listener’s expectation.",
+        "reason": "Rewriting an ending under constraints and testing listener expectations gives practice in closure and continuation."
+      },
+      {
+        "n": 74,
+        "path": "tables/entries/chromatic-solfege.md",
+        "grade": "direct",
+        "anchor": "In a common major-key movable-do system, di raises do by a semitone and ra lowers re by a semitone. Fi raises fa, while se lowers sol. With C as do, C sharp is di and D flat is ra. An equal-tempered keyboard can use one key for both spellings. The syllables preserve different scale-degree relationships.",
+        "reason": "The movable-do examples identify raised and lowered degrees and how two spellings can share a key."
+      },
+      {
+        "n": 74,
+        "path": "volumes/01-structure-quantity-choice/reader/music/the-black-keys.md",
+        "grade": "direct",
+        "anchor": "In a common major-key movable-do system the five raised syllables are di, ri, fi, si and li. They raise do, re, fa, sol and la by a semitone. The corresponding downward spellings ra, me, se, le and te lower re, mi, sol, la and ti. The name follows the written degree.",
+        "reason": "A stated movable-do system assigns different raised and lowered names to the gaps and relates them to pitch spelling."
+      },
+      {
+        "n": 75,
+        "path": "volumes/01-structure-quantity-choice/reader/music/a-look-across-the-band.md",
+        "grade": "direct",
+        "anchor": "Jazz musicians can communicate through eye contact, gestures and changes in what they play. Near the end of a solo, a player can look toward the next soloist and nod. The other player may acknowledge the cue and enter at the agreed point in the form. The timing and local agreement give the gesture its force.",
+        "reason": "An agreed gesture and the position in the form can coordinate a solo handover. The response tests the interpretation."
+      },
+      {
+        "n": 76,
+        "path": "tables/entries/independent-storage-copy.md",
+        "grade": "direct",
+        "anchor": "Inventory originals, edits and the information linking them. Keep copies on separately managed storage and at a separate location when loss of a site matters. Retain a recoverable earlier state against accidental deletion. Test that someone can retrieve and open a selection. Synchronization alone can propagate mistakes.",
+        "reason": "Independent, versioned copies and retrieval tests apply at this scale and explain why simple synchronization is fragile."
+      },
+      {
+        "n": 76,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/a-photo-archive.md",
+        "grade": "direct",
+        "anchor": "For a 400 GB digital photo collection, keep a working copy, a separate versioned backup and another independent copy off site. A pair of 1 TB drives alongside the working storage can be a starting point if growth and history fit. File size, access needs and recovery tests matter more than the brand.",
+        "reason": "Separate copies, version history and an actual retrieval check address loss and access at the stated scale."
+      },
+      {
+        "n": 77,
+        "path": "tables/entries/polarized-reflection.md",
+        "grade": "direct",
+        "anchor": "Light reflected at an oblique angle from a nonmetallic surface can be partly linearly polarized. A rotatable analyzer can attenuate that component when its transmission axis is suitably oriented. Near Brewster’s angle the ideal reflected beam from a clear dielectric is strongly polarized. Different surfaces and viewing directions need different settings.",
+        "reason": "The reflection angle, transmission axis and dielectric surfaces give a use and mechanism. The account leaves the circular filter construction implicit."
+      },
+      {
+        "n": 77,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/rotating-a-filter.md",
+        "grade": "direct",
+        "anchor": "A circular polarizing filter can reduce glare from water, leaves or glass and make detail beneath a reflection easier to see. Rotate it while watching the scene. The effect depends on angle and on how much of the reflected light is polarized. Metal reflections generally behave differently.",
+        "reason": "The account identifies useful reflections, relates rotation to polarization and gives angular limits."
+      },
+      {
+        "n": 78,
+        "path": "tables/entries/illuminant-estimation.md",
+        "grade": "direct",
+        "anchor": "A camera’s auto white balance estimates the color of the illumination from scene statistics, candidate neutral regions or other available cues. It can then adjust channel gains so an estimated neutral appears neutral. A scene dominated by one color can mislead the estimate. Mixed lighting can defeat a single global correction.",
+        "reason": "An estimate based on neutral regions informs gains. Mixed light and a dominant color supply failure cases."
+      },
+      {
+        "n": 78,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/neutral-under-which-light.md",
+        "grade": "direct",
+        "anchor": "Auto white balance estimates the color of the light using cues such as likely neutral objects or the distribution of colors in the scene. The camera adjusts the relative strengths of the color channels so an estimated neutral looks neutral. The estimate can work well with a clear reference and fail in a scene dominated by one color.",
+        "reason": "Estimating an illuminant and adjusting channels can fail in strongly colored scenes or mixed light."
+      },
+      {
+        "n": 79,
+        "path": "tables/entries/shutter-actuation.md",
+        "grade": "direct",
+        "anchor": "Count actual still exposures and identify the shutter mode. A mechanical capture moves shutter components and repeated actuations add cycles. A fully electronic capture can avoid those curtain movements. A time-lapse movie may contain many captures even when saved as one file. Check the model’s manual and operating mode.",
+        "reason": "Curtain cycles accumulate when capture is mechanical. The passage distinguishes fully electronic capture."
+      },
+      {
+        "n": 79,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/the-frame-count.md",
+        "grade": "direct",
+        "anchor": "Time-lapse photography can use a substantial number of a DSLR’s mechanical shutter cycles. Each mechanical exposure moves parts that wear. A fully electronic capture mode can avoid that curtain movement when the model supports it. Check the actual mode used by the interval feature.",
+        "reason": "A time-lapse can consume repeated mechanical cycles. The model and shutter mode determine whether the curtains move."
+      },
+      {
+        "n": 80,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/testing-a-camera-review.md",
+        "grade": "direct",
+        "anchor": "For an equipment review on a personal website such as Ken Rockwell’s or ByThom, check the specific claim. Look for original samples, settings, a repeatable comparison and disclosure of commercial relationships. A verdict about one copy of a lens can be accurate yet travel poorly to other copies.",
+        "reason": "Repeating a lens test, checking settings and looking for independent samples test a concrete review claim."
+      },
+      {
+        "n": 81,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/practicing-style.md",
+        "grade": "direct",
+        "anchor": "A non-native speaker can develop a strong writing style. Pick a genre you care about, notice how skilled writers guide a reader through it and practice those choices on your own material. Ask a reader what they heard in the voice and where the direction became hard to follow.",
+        "reason": "The exercise separates style from grammatical accuracy and gives a multilingual author a feedback method."
+      },
+      {
+        "n": 82,
+        "path": "tables/entries/draft-revision-order.md",
+        "grade": "direct",
+        "anchor": "Save the draft, then read for structure. Write one line per scene recording what changes, what the reader learns and what depends on it. Ask a fresh reader where a promise is forgotten or a turn feels unearned. Revise those connections before polishing paragraphs that may move or disappear.",
+        "reason": "The scene inventory identifies unmet promises and motivates structural revision before polishing."
+      },
+      {
+        "n": 82,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/after-the-last-page.md",
+        "grade": "direct",
+        "anchor": "Save a separate copy of the finished novel and read it as a whole before polishing individual sentences. Make a one-line record of what changes in each scene. This reverse outline makes it easier to find a promise left hanging, a repeated discovery or a decision that has no visible cause.",
+        "reason": "A reverse outline exposes structural gaps before sentence polishing. A fresh reader can then locate remaining confusion."
+      },
+      {
+        "n": 83,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/the-prized-idea.md",
+        "grade": "direct",
+        "anchor": "Using a prized idea early in a writing career gives you a reason to finish and teaches you which skills the idea demands. Saving it can make sense when access, research or a particular craft skill is missing. A trial scene lets you learn which obstacle is real while keeping the larger project open.",
+        "reason": "Writing now teaches a specific skill. Deferring can help when a resource is missing. A trial scene tests the choice."
+      },
+      {
+        "n": 84,
+        "path": "tables/entries/narrative-tense-shift.md",
+        "grade": "direct",
+        "anchor": "Readers often use a stable tense to locate the scene’s present. A sudden switch can suggest a memory, a new speaker or a move into a different time. If the intended relation is unclear, mark the entry and return with an event, a time phrase or a deliberate shift in tense. Test what a reader reconstructs.",
+        "reason": "An unsupported change of tense can move a reader into a memory unintentionally. The return cue addresses the difficulty."
+      },
+      {
+        "n": 84,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/a-tense-detour.md",
+        "grade": "direct",
+        "anchor": "A tense change can make readers move the story’s present to a different time. If a memory begins without a cue, or the narrative returns without marking the return, a reader may assign events to the wrong day. A consistent sequence of verbs can still confuse when the time reference is missing.",
+        "reason": "A return from memory can be hard to locate. A specific time cue lets readers reconstruct the timeline."
+      },
+      {
+        "n": 85,
+        "path": "tables/entries/character-discovery.md",
+        "grade": "direct",
+        "anchor": "Give the character a concrete want, an obstacle and a choice with a cost. Draft two incompatible responses without deciding which is official. An unexpected action can reveal a competing loyalty. Keep it if the reader can find a motive in the scene and the choice changes what happens next.",
+        "reason": "Incompatible choices expose competing motives. The later consequence supplies a criterion for revision."
+      },
+      {
+        "n": 85,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/two-bad-drafts.md",
+        "grade": "direct",
+        "anchor": "Exploratory writing can reveal an interesting character choice before the plot is settled. Give a character a goal and a price for reaching it. Draft two incompatible responses quickly. Keep the action that reveals a motive the reader can recognize and changes what can happen next.",
+        "reason": "Two opposed choices can reveal a motive. A later cost and supporting detail help decide whether to keep the discovery."
+      },
+      {
+        "n": 86,
+        "path": "tables/entries/calendar-reconciliation.md",
+        "grade": "direct",
+        "anchor": "A clock face repeats. A date depends on which cycle a record counts and which local calendar it uses. In Jules Verne’s account, Phileas Fogg travels east around the world. The daily advances of local solar time add to a day. Passepartout’s watch keeps London time but lacks a date display. Its hands cannot reveal the missed day adjustment.",
+        "reason": "The lack of a calendar resolves the premise and the eastward time changes account for a whole day."
+      },
+      {
+        "n": 86,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/the-missing-date.md",
+        "grade": "direct",
+        "anchor": "The premise about an exact date display is the catch. In chapter 37 of Around the World in Eighty Days, the watch kept on London time belongs to Passepartout and lacks a calendar. Its hands can give the right hour without saying which day it is. Phileas Fogg has counted one local day too many on his eastward journey.",
+        "reason": "The watch in the text lacks a date display. The accumulated eastward time change explains the one-day discrepancy."
+      },
+      {
+        "n": 87,
+        "path": "tables/entries/publishing-censorship.md",
+        "grade": "direct",
+        "anchor": "An institution with control over publication can press for changes in register, conduct or subject matter. Boris Strugatsky recalls detailed editorial objections to slang and depictions of behavior in Roadside Picnic, justified by expectations for young Soviet readers. Removing rough language could have softened the distinctive voice of Redrick, the novel’s stalker. Compare editions before attributing any particular final wording to the intervention.",
+        "reason": "The account connects editorial objections over slang to the distinctive voice of Redrick and limits claims about actual changes."
+      },
+      {
+        "n": 87,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/prose-under-pressure.md",
+        "grade": "direct",
+        "anchor": "In Roadside Picnic, Soviet publishing pressure reached the way characters spoke. Boris Strugatsky recalled editorial objections to slang and conduct considered unsuitable for young readers. Those demands put the rough register of Redrick, a working stalker, at risk. Smoothing that voice could change the reader’s sense of his world.",
+        "reason": "The authors’ account of editorial demands about speech is connected to the voice of a particular character in Roadside Picnic."
+      },
+      {
+        "n": 88,
+        "path": "tables/entries/representative-character.md",
+        "grade": "direct",
+        "anchor": "One reading sees Benjamin as a literate skeptic who understands more than he usually shares. His habitual detachment makes his intervention when Boxer is taken away especially painful. He reads the lettering on the vehicle and warns the others too late. The contrast can make his role a criticism of informed passivity.",
+        "reason": "Literacy, detachment and the late warning support the interpretation of a knowing but passive observer."
+      },
+      {
+        "n": 88,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/the-late-warning.md",
+        "grade": "direct",
+        "anchor": "Benjamin in Animal Farm can be read as a figure for the informed skeptic who understands the system and rarely acts on what he knows. His ability to read, his detachment and his desperate warning when Boxer is taken away make the cost of that position visible.",
+        "reason": "Benjamin’s exceptional warning about Boxer supports an interpretation of the earlier detachment of an informed observer."
+      },
+      {
+        "n": 89,
+        "path": "tables/entries/fictional-abridgment.md",
+        "grade": "direct",
+        "anchor": "William Goldman invents a prior author, S. Morgenstern, and a version of himself who selects the parts worth passing on. Remarks about what has been omitted turn the act of editing into another story. A reader can enjoy the adventure while noticing how a parent’s telling and an editor’s choices shape the tale remembered from childhood.",
+        "reason": "The imagined earlier work lets an editor tell a parallel story about selection and the remembered telling."
+      },
+      {
+        "n": 89,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/an-invented-editor.md",
+        "grade": "direct",
+        "anchor": "William Goldman presents The Princess Bride as an abridgement of an imagined work by S. Morgenstern. The device makes an editor’s choices part of the comedy. Readers enjoy the adventure and also watch a speaker construct the version he remembers loving as a child.",
+        "reason": "A fictive editor turns omissions into a second narrative about selection, memory and storytelling."
+      },
+      {
+        "n": 90,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/a-stain-in-a-novel.md",
+        "grade": "direct",
+        "anchor": "A Study in Scarlet appeared in 1887, when investigators already had chemical tests for possible bloodstains. Van Deen’s guaiacum test dates to 1862. Conan Doyle has Sherlock Holmes criticize an existing test and celebrate a fictional improvement. The passage shows engagement with a real forensic problem.",
+        "reason": "The novel mentions an existing nineteenth-century bloodstain test. The comparison stops short of proving a specific source or real-world performance."
+      },
+      {
+        "n": 91,
+        "path": "volumes/01-structure-quantity-choice/reader/history/looking-for-an-ideal.md",
+        "grade": "direct",
+        "anchor": "A fuller figure in a Baroque painting shows how a particular artist depicted one subject. To infer a shared ideal of beauty, compare portraits, mythological scenes and ordinary figures across artists and patrons. Look for contemporary praise of the same traits in letters, criticism or instructions to painters.",
+        "reason": "Contemporary testimony, independent workshops and comparisons across genres could separate an ideal from a studio convention."
+      },
+      {
+        "n": 92,
+        "path": "volumes/01-structure-quantity-choice/reader/history/the-president-and-the-creed.md",
+        "grade": "direct",
+        "anchor": "Thomas Jefferson gives a conditional yes if Christian is defined by assent to the Trinity and the divinity of Jesus. He rejected both teachings. He also described himself as a Christian in the sense of following Jesus’ moral teachings. By a test of self-identification alone, that example gives a different answer.",
+        "reason": "Thomas Jefferson’s religious self-description diverges from classification by a Trinitarian criterion."
+      },
+      {
+        "n": 93,
+        "path": "volumes/01-structure-quantity-choice/reader/history/a-cold-rivalry.md",
+        "grade": "direct",
+        "anchor": "The Sino-Soviet split can illustrate a cold war if the phrase means sustained ideological and strategic rivalry short of general war. China and the Soviet Union competed over influence and faced one another across a heavily armed border. Their direct fighting in 1969 makes the analogy fail under a stricter definition excluding all armed clashes.",
+        "reason": "The Sino-Soviet rivalry fits a broad definition. Armed clashes in 1969 challenge a stricter one."
+      },
+      {
+        "n": 94,
+        "path": "tables/entries/alphabet-recitation.md",
+        "grade": "direct",
+        "anchor": "Some nineteenth-century English-speaking pupils recited the sign after Z. The words “and per se and” helped distinguish the sign from the conjunction and gave rise to the name ampersand. Its absence from the usual modern twenty-six-letter recitation shows a change in convention. Neither end of this comparison fixes a single last year across schools.",
+        "reason": "The text documents use in nineteenth-century recitation and explains why it cannot yield a uniform end date."
+      },
+      {
+        "n": 94,
+        "path": "volumes/01-structure-quantity-choice/reader/history/after-the-last-letter.md",
+        "grade": "direct",
+        "anchor": "Some nineteenth-century schoolchildren recited the ampersand after Z. English primers and accounts of recitation document that practice. The familiar modern alphabet lesson ends with twenty-six letters. The evidence supports a change over time, with no common year in which every school stopped teaching the sign alongside them.",
+        "reason": "Nineteenth-century recitation and primer evidence give a period of use. School variation limits the inference about a final date."
+      },
+      {
+        "n": 95,
+        "path": "volumes/01-structure-quantity-choice/reader/history/equipment-and-assignment.md",
+        "grade": "direct",
+        "anchor": "German forces used both Enigma and Lorenz during the Second World War. Enigma equipment was widely distributed for military messages. Lorenz equipment served high-level teleprinter traffic. A field unit using portable equipment and a headquarters on a teleprinter link had different communications arrangements.",
+        "reason": "The equipment served field messaging and headquarters teleprinter services in different deployment settings."
+      },
+      {
+        "n": 96,
+        "path": "tables/entries/shared-arc-topology.md",
+        "grade": "partial",
+        "anchor": "GeoJSON rings carry coordinates. TopoJSON line and polygon geometries can refer to shared sequences called arcs. Build topology across the features together, split paths at junctions and reuse the arc reference in each ring, reversing direction where needed. Validate the reconstructed geometry and any precision change.",
+        "reason": "The arc representation and its reverse are explained. A full file conversion method is missing."
+      },
+      {
+        "n": 96,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/two-districts.md",
+        "grade": "direct",
+        "anchor": "With the topojson-server command-line tools installed, run geo2topo districts=districts.geojson -o districts.topojson in the input folder. This converts the GeoJSON features into a TopoJSON topology with an object named districts. Keep the input file and choose a new output name.",
+        "reason": "The two command examples name the input, topology object and output. The second lets the reader check preservation."
+      },
+      {
+        "n": 97,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/first-spatial-project.md",
+        "grade": "direct",
+        "anchor": "Start with Geocomputation with R, especially the chapter on geographic data. It introduces the sf package for vector features and shows how geometry and ordinary attributes coexist. A useful first project is to read a small layer, identify its coordinate system and map one attribute.",
+        "reason": "A named R text and a small sf project illustrate reading features and inspecting a coordinate transformation."
+      },
+      {
+        "n": 98,
+        "path": "tables/entries/planar-noding.md",
+        "grade": "partial",
+        "anchor": "Two segments can cross in their interiors without recording the intersection as an endpoint. Fully noded linework splits participating lines at intersections so they meet at endpoints. For a planar network, inspect validity, coordinate precision and adjacent inputs, node the combined lines and check the resulting segments. Preserve any needed attributes separately.",
+        "reason": "Shows how combining and splitting linework handles a planar crossing. The specific PostGIS diagnostic or operation is absent."
+      },
+      {
+        "n": 98,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/a-crossing-without-a-node.md",
+        "grade": "direct",
+        "anchor": "For a PostGIS non-noded intersection error, isolate a failing pair of features and check each geometry with ST_IsValidReason(geom) . An invalid polygon may need ST_MakeValid on a copy. For linework that must be split where lines cross, ST_Node on the combined linework creates endpoints at intersections. These operations solve different problems.",
+        "reason": "The checks distinguish polygon validity from a missing node in combined lines and explain why the feature set matters."
+      },
+      {
+        "n": 99,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/carrying-the-fields.md",
+        "grade": "direct",
+        "anchor": "Choose a file geodatabase (.gdb) for an ArcGIS Pro working collection that needs long field names, null values or multiple feature classes. A personal geodatabase (.mdb) is a legacy Access-based choice that requires conversion for native editing in Pro. A shapefile is useful for simple exchange when the receiver accepts its field and geometry limits.",
+        "reason": "The working format, legacy editing limit and exchange losses supply a reason to choose among the three formats."
+      },
+      {
+        "n": 100,
+        "path": "tables/entries/point-polygon-test.md",
+        "grade": "partial",
+        "anchor": "For valid planar geometry, a point strictly in a polygon’s interior is within it. A point on its boundary is covered by the polygon but fails the strict point-within test. For a single point and a polygon, intersects includes the boundary too. Use the point layer as the selection target and test a known edge point.",
+        "reason": "Defines the containment decision for already existing points. No point generation procedure is supplied."
+      },
+      {
+        "n": 100,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/sampling-districts.md",
+        "grade": "direct",
+        "anchor": "In the QGIS Processing Toolbox, open Random points in polygons. Choose the polygon layer and set the number of points for each feature. Include the polygon attributes, choose an output and run the tool. To repeat a sample on the same setup, record the seed, layer and settings.",
+        "reason": "The QGIS tool, input, count and attribute checks are explicit. The example distinguishes density from counts per feature."
+      }
+    ]
+  }
+}

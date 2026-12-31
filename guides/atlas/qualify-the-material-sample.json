@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "qualify-the-material-sample",
+    "title": "Can a test piece stand in for the material at this location?",
+    "reader": "A manufacturing reviewer deciding whether a reported property belongs to the part in question.",
+    "method": "Trace the specimen to the material and manufacturing history under review. Match the location or direction in the test to the property claim. Limit any transfer to the conditions the record establishes.",
+    "limit": "A matching specimen supports a comparison for the stated property. It does not qualify a component for service or supply a process specification.",
+    "checks": [
+      {
+        "id": "history",
+        "operation": "covers",
+        "observed": "Processing details established",
+        "criterion": "History needed for comparison",
+        "senses": [
+          "sense:build-direction/build-history",
+          "sense:tempered-steel-state/temper-history",
+          "sense:heat-affected-zone/thermal-excursion",
+          "sense:material-object-artifact-tool-manufacturing-process/material"
+        ]
+      },
+      {
+        "id": "location",
+        "operation": "same",
+        "observed": "Region or orientation represented",
+        "criterion": "Region or orientation in the claim",
+        "senses": [
+          "sense:build-direction/loading-axis",
+          "sense:tempered-steel-state/hardness-location",
+          "sense:heat-affected-zone/zone-identification",
+          "sense:surface-roughness/profile-direction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "upright-coupon",
+      "question": "Does the coupon directly represent loading across the layers?",
+      "observations": "Coupon and part share material, build settings and final treatment. The drawing calls for evidence with tension across layer planes. The test report gives a load parallel to them.",
+      "proposal": "This test represents the stated direction.",
+      "rival": "The property was measured on a different axis.",
+      "inputs": {
+        "history": {
+          "sense": "sense:build-direction/build-history",
+          "observed": [
+            "same material",
+            "same build",
+            "same treatment"
+          ],
+          "criterion": [
+            "same material",
+            "same build",
+            "same treatment"
+          ],
+          "reason": "The process history is common to the intended comparison."
+        },
+        "location": {
+          "sense": "sense:build-direction/loading-axis",
+          "observed": "along layers",
+          "criterion": "across layers",
+          "reason": "The loading direction is the discriminating condition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:yield-and-ultimate-strength/yield-strength",
+          "reason": "The reported yield response belongs to the tested specimen and loading convention."
+        }
+      ],
+      "judgment": "The history fits, but the orientation does not.",
+      "revision": {
+        "check": "location",
+        "field": "observed",
+        "value": "across layers",
+        "evidence": "A second coupon log documents a test normal to the layers from the same build and treatment.",
+        "judgment": "That test directly addresses the claimed direction, within its own specimen limits."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shaft-interior",
+      "question": "Does this hardness result represent the tempered core?",
+      "observations": "The section map places the indentation in the core. The only treatment record mentions hardening. The project asks for hardness after the specified temper.",
+      "proposal": "This is a documented core result for the final condition.",
+      "rival": "The record has yet to establish the final treatment.",
+      "inputs": {
+        "history": {
+          "sense": "sense:tempered-steel-state/temper-history",
+          "observed": [
+            "hardening"
+          ],
+          "criterion": [
+            "hardening",
+            "temper"
+          ],
+          "reason": "A hardened result alone could precede the later change of state."
+        },
+        "location": {
+          "sense": "sense:tempered-steel-state/hardness-location",
+          "observed": "core",
+          "criterion": "core",
+          "reason": "The hardness claim concerns the interior of this specimen."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ductility-and-toughness/tensile-toughness",
+          "reason": "A separate test would be required for any claim about tensile toughness."
+        }
+      ],
+      "judgment": "The location fits but the final condition is unverified.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "hardening",
+          "temper"
+        ],
+        "evidence": "An indexed treatment log shows tempering before the recorded indentation on this section.",
+        "judgment": "The result now belongs to the requested region and processing state."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "joint-section",
+      "question": "Is the low reading from the heat-affected zone?",
+      "observations": "The section shows a welding thermal cycle that altered the adjacent parent material. The reported indentation location is hidden by a damaged scale.",
+      "proposal": "The indent is in altered unmelted parent material.",
+      "rival": "The indent lies in the fusion zone.",
+      "inputs": {
+        "history": {
+          "sense": "sense:heat-affected-zone/thermal-excursion",
+          "observed": [
+            "weld cycle",
+            "altered parent nearby"
+          ],
+          "criterion": [
+            "weld cycle",
+            "altered parent nearby"
+          ],
+          "reason": "The joint history supports the presence of a heat-affected region."
+        },
+        "location": {
+          "sense": "sense:heat-affected-zone/zone-identification",
+          "observed": null,
+          "criterion": "altered unmelted parent",
+          "reason": "The actual sample must lie in that region, outside the melt boundary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/manufacturing-process",
+          "reason": "A manufacturing process can affect regions beyond the material it directly deposits."
+        }
+      ],
+      "judgment": "The zone is present. The sample’s membership is unresolved.",
+      "revision": {
+        "check": "location",
+        "field": "observed",
+        "value": "fusion zone",
+        "evidence": "A retained micrograph locates the indentation inside the melted and resolidified region.",
+        "judgment": "This reading belongs to the fusion zone. It cannot directly describe the neighboring solid-state change."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "surface-strip",
+      "question": "Can the roughness trace represent the strip along the rolling direction?",
+      "observations": "The strip and sample have the same material lot and surface finish. The drawing requests a profile along the rolling direction. The technician ran the probe across the strip.",
+      "proposal": "The trace answers the directional request.",
+      "rival": "The profile samples a different direction.",
+      "inputs": {
+        "history": {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/material",
+          "observed": [
+            "same material lot",
+            "same finish"
+          ],
+          "criterion": [
+            "same material lot",
+            "same finish"
+          ],
+          "reason": "The material and processing record delimit what can be compared."
+        },
+        "location": {
+          "sense": "sense:surface-roughness/profile-direction",
+          "observed": "across rolling",
+          "criterion": "along rolling",
+          "reason": "Profile direction can change a result on a textured surface."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:build-direction/coupon-orientation",
+          "reason": "Specimen orientation matters even when the manufacturing lot matches."
+        }
+      ],
+      "judgment": "The finish matches, but the trace runs the wrong way.",
+      "revision": {
+        "check": "location",
+        "field": "observed",
+        "value": "along rolling",
+        "evidence": "A repeat follows the recorded rolling axis on the same prepared area.",
+        "judgment": "The repeat supplies the requested orientation for this location."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

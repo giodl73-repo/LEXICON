@@ -1,0 +1,256 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "rebuild-the-spread",
+    "title": "What does this report mean by variation?",
+    "reader": "An analyst trying to reproduce a spread comparison from a few original values.",
+    "method": "Name the quantity being estimated. Rebuild the deviations from the stated center and check the grouping, divisor or scaling rule. Use a tiny sample whose answer differs under rival conventions.",
+    "limit": "A correctly reproduced summary does not establish that the sample represents a population or that a group variable causes the differences.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Quantity the calculation addresses",
+        "criterion": "Quantity requested",
+        "senses": [
+          "sense:variance-divisor/variance-estimand",
+          "sense:median-absolute-deviation/distance-median",
+          "sense:group-variance-partition/nominal-partition",
+          "sense:statistical-summary-interval/weighted-mean"
+        ]
+      },
+      {
+        "id": "ingredients",
+        "operation": "covers",
+        "observed": "Operations documented",
+        "criterion": "Steps needed under that convention",
+        "senses": [
+          "sense:variance-divisor/degrees-of-freedom",
+          "sense:median-absolute-deviation/mad-multiplier",
+          "sense:group-variance-partition/between-group-squares",
+          "sense:stratification-aggregation/mixture-weight"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "three-timings",
+      "question": "Does the worksheet compute the requested sample variance?",
+      "observations": "The analyst treats 2, 4 and 6 seconds as independent draws from one process. The goal is the usual unbiased estimate of its variance. The worksheet centers on 4, sums the squared distances to 8 and divides by 3.",
+      "proposal": "The worksheet implements the requested estimator.",
+      "rival": "It computes the finite-list description.",
+      "inputs": {
+        "target": {
+          "sense": "sense:variance-divisor/variance-estimand",
+          "observed": "population variance",
+          "criterion": "population variance",
+          "reason": "The question concerns the generating process."
+        },
+        "ingredients": {
+          "sense": "sense:variance-divisor/degrees-of-freedom",
+          "observed": [
+            "fitted mean",
+            "squares",
+            "divide by three"
+          ],
+          "criterion": [
+            "fitted mean",
+            "squares",
+            "divide by two"
+          ],
+          "reason": "Fitting one mean leaves two independent choices of deviation in this list."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/variance",
+          "reason": "Variance uses squared seconds. The denominator decides which variance is reported."
+        }
+      ],
+      "judgment": "Eight thirds describes the three observations. It misses the requested correction.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "fitted mean",
+          "squares",
+          "divide by two"
+        ],
+        "evidence": "The worksheet uses the two residual degrees of freedom and reports four squared seconds.",
+        "judgment": "The corrected value matches the specified estimator."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "resistant-report",
+      "question": "Did the sensor report print the raw MAD?",
+      "observations": "The analyst asks for the middle absolute distance from the median. The instrument finds a middle distance of one and prints 1.4826.",
+      "proposal": "The output uses the raw convention.",
+      "rival": "It applies a normal-reference adjustment.",
+      "inputs": {
+        "target": {
+          "sense": "sense:median-absolute-deviation/distance-median",
+          "observed": "middle absolute distance",
+          "criterion": "middle absolute distance",
+          "reason": "Both procedures start from the same resistant quantity."
+        },
+        "ingredients": {
+          "sense": "sense:median-absolute-deviation/mad-multiplier",
+          "observed": [
+            "median distances",
+            "normal scaling"
+          ],
+          "criterion": [
+            "median distances",
+            "unit multiplier"
+          ],
+          "reason": "Reporting the raw value requires a multiplier of one."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:distribution-shape-skewness-tail-outlier-extreme-value/extreme-value",
+          "reason": "An extreme reading can remain in the data without determining the middle distance."
+        }
+      ],
+      "judgment": "The reported number includes the adjustment.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "median distances",
+          "unit multiplier"
+        ],
+        "evidence": "The export now sets the multiplier to one and returns one.",
+        "judgment": "The output is the requested raw MAD for this list."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "color-groups",
+      "question": "Does this comparison respect the three unordered paint colors?",
+      "observations": "Drying time is measured for red, blue and green paints under one test. The report promises a comparison by category. It lists each group mean but lacks its calculation sheet.",
+      "proposal": "The comparison uses the correct between-group sum.",
+      "rival": "The calculation omits group sizes.",
+      "inputs": {
+        "target": {
+          "sense": "sense:group-variance-partition/nominal-partition",
+          "observed": "unordered paint groups",
+          "criterion": "unordered paint groups",
+          "reason": "The analysis uses group membership without treating paint names as numbers."
+        },
+        "ingredients": {
+          "sense": "sense:group-variance-partition/between-group-squares",
+          "observed": null,
+          "criterion": [
+            "grand mean",
+            "squared differences",
+            "group sizes"
+          ],
+          "reason": "Each group’s contribution needs its own number of readings."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/mixture-weight",
+          "reason": "Unequal mixture weights change the contribution of the group means."
+        }
+      ],
+      "judgment": "The grouping fits. The weighting cannot be checked yet.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "grand mean",
+          "squared differences",
+          "group sizes"
+        ],
+        "evidence": "The sheet sums each squared gap from the grand mean multiplied by its group count.",
+        "judgment": "The between term is built correctly. The within-group term is needed for a proportion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "district-average",
+      "question": "Does the region’s average give each pupil equal weight?",
+      "observations": "A district supplies each school’s mean on the same test and its pupil count. The regional summary averages school means equally despite unequal enrollments.",
+      "proposal": "The regional result weights each pupil equally.",
+      "rival": "It gives each school equal weight.",
+      "inputs": {
+        "target": {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "observed": "pupil mean",
+          "criterion": "pupil mean",
+          "reason": "The requested quantity averages across individual pupils in the district."
+        },
+        "ingredients": {
+          "sense": "sense:stratification-aggregation/mixture-weight",
+          "observed": [
+            "school means",
+            "equal school weights"
+          ],
+          "criterion": [
+            "school means",
+            "enrollment weights"
+          ],
+          "reason": "A school mean must contribute once for each pupil it represents."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:group-variance-partition/between-group-squares",
+          "reason": "The between-group term also weights each mean by the group’s size."
+        }
+      ],
+      "judgment": "A pupil at a small school receives more weight than one at a large school.",
+      "revision": {
+        "check": "ingredients",
+        "field": "observed",
+        "value": [
+          "school means",
+          "enrollment weights"
+        ],
+        "evidence": "The analyst multiplies each mean by its enrollment and divides the sum by total enrollment.",
+        "judgment": "The weighted result now reconstructs the overall pupil mean under complete participation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

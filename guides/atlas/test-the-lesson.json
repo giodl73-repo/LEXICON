@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-lesson",
+    "title": "How much can a small story establish?",
+    "reader": "A teacher comparing a proposed lesson with the story used to teach it.",
+    "method": "Identify the claim the story is supposed to support. Locate the feature that connects events to that claim, then check whether the proposed use exceeds what an example can show.",
+    "limit": "The checks distinguish an illustration, an attributed teaching and an inference. They cannot decide whether a reader should accept the teaching.",
+    "checks": [
+      {
+        "id": "connection",
+        "operation": "includes",
+        "observed": "Links supplied by the passage",
+        "criterion": "Connection needed by the claim",
+        "senses": [
+          "sense:parable-comparison/parable-bridge",
+          "sense:fable-moral/moral-voice",
+          "sense:rhetorical-exemplum/exemplum-link",
+          "sense:validity-soundness-proof-demonstration-refutation/refutation"
+        ]
+      },
+      {
+        "id": "reach",
+        "operation": "same",
+        "observed": "Use made of the example",
+        "criterion": "Use warranted here",
+        "senses": [
+          "sense:parable-comparison/parable-application",
+          "sense:fable-moral/moral-scope",
+          "sense:rhetorical-exemplum/exemplum-function",
+          "sense:inference-deduction-induction-abduction-analogy/deduction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "borrowed-lantern",
+      "question": "Does the student's use of the lantern story fit its evidence?",
+      "observations": "A traveler lends a lantern and is helped home the following week. The speaker explicitly compares the exchanged help with a neighbor's favor. A student cites it as proof that favors always come back.",
+      "proposal": "The student's claim stays within the comparison.",
+      "rival": "The student generalizes beyond the story.",
+      "inputs": {
+        "connection": {
+          "sense": "sense:parable-comparison/parable-bridge",
+          "observed": [
+            "returned help",
+            "neighbors"
+          ],
+          "criterion": "returned help",
+          "reason": "The exchange is the point that can carry across."
+        },
+        "reach": {
+          "sense": "sense:parable-comparison/parable-application",
+          "observed": "universal guarantee",
+          "criterion": "illustration",
+          "reason": "One narrated return can illustrate reciprocity without guaranteeing it."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:argument-by-analogy/relevance-bridge",
+          "reason": "A relevant similarity supports only the feature being compared."
+        }
+      ],
+      "judgment": "The connection is explicit. The guarantee outruns a single story.",
+      "revision": {
+        "check": "reach",
+        "field": "observed",
+        "value": "illustration",
+        "evidence": "The student recasts the claim as an illustration of one way neighbors can return help.",
+        "judgment": "The narrower reading fits the story. A general obligation would still need argument."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "margin-fox",
+      "question": "May the class call thrift the narrator's explicit lesson?",
+      "observations": "A fox stores grain and survives a storm. An unsigned note in the margin praises thrift. The class wants to identify an explicit teaching in the narrator's voice.",
+      "proposal": "The wording can be attributed to the narrator.",
+      "rival": "The margin leaves the teaching's source open.",
+      "inputs": {
+        "connection": {
+          "sense": "sense:fable-moral/moral-voice",
+          "observed": [
+            "margin"
+          ],
+          "criterion": "narrator attribution",
+          "reason": "The lesson needs an attributable speaker."
+        },
+        "reach": {
+          "sense": "sense:fable-moral/moral-scope",
+          "observed": "stated lesson",
+          "criterion": "stated lesson",
+          "reason": "The class is asking about an expressed teaching."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:literary-paratext/framing-attribution",
+          "reason": "The author of a framing addition can differ from the author of the story."
+        }
+      ],
+      "judgment": "The plot suggests thrift. The margin alone cannot identify a narrator's statement.",
+      "revision": {
+        "check": "connection",
+        "field": "observed",
+        "value": [
+          "margin",
+          "narrator attribution"
+        ],
+        "evidence": "The first printing introduces the same words as the storyteller's concluding comment.",
+        "judgment": "The attribution now supports the stated lesson in that version. Other readings remain possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "gate-story",
+      "question": "Does the speaker use the broken gate as a warning?",
+      "observations": "A speech links a neglected hinge to a broken gate and ends by urging prompt upkeep. The speaker introduces the failure as something to avoid.",
+      "proposal": "The example functions as a warning.",
+      "rival": "The example is offered for imitation.",
+      "inputs": {
+        "connection": {
+          "sense": "sense:rhetorical-exemplum/exemplum-link",
+          "observed": [
+            "closing appeal",
+            "neglected hinge"
+          ],
+          "criterion": "closing appeal",
+          "reason": "The return to the audience links the story to the appeal."
+        },
+        "reach": {
+          "sense": "sense:rhetorical-exemplum/exemplum-function",
+          "observed": "warning",
+          "criterion": "warning",
+          "reason": "The use concerns what listeners should avoid."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:inference-deduction-induction-abduction-analogy/induction",
+          "reason": "A lesson can be illustrated without estimating frequency from a sample."
+        }
+      ],
+      "judgment": "The closing appeal turns the incident into a warning.",
+      "revision": {
+        "check": "reach",
+        "field": "observed",
+        "value": "model",
+        "evidence": "A fuller text identifies the example to follow as the apprentice's prompt repair after the break.",
+        "judgment": "The episode is now framed as a model of response. Neglect still explains the damage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "single-square",
+      "question": "Can one odd example refute the claim that every listed size is even?",
+      "observations": "A chart claims every size in a registry is even. A critic offers a verified odd size from another registry and claims it proves most sizes here are odd.",
+      "proposal": "The challenge supplies a valid counterexample with a justified conclusion.",
+      "rival": "The challenge overreaches.",
+      "inputs": {
+        "connection": {
+          "sense": "sense:validity-soundness-proof-demonstration-refutation/refutation",
+          "observed": [
+            "odd value"
+          ],
+          "criterion": "member of this registry",
+          "reason": "A refutation must meet the conditions of the original claim."
+        },
+        "reach": {
+          "sense": "sense:inference-deduction-induction-abduction-analogy/deduction",
+          "observed": "majority odd",
+          "criterion": "universal defeated",
+          "reason": "One counterexample defeats a universal without establishing a majority."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:parable-comparison/parable-application",
+          "reason": "The scope of an application can be narrower than a proposed lesson."
+        }
+      ],
+      "judgment": "The example is outside the registry and the conclusion also goes too far.",
+      "revision": {
+        "check": "connection",
+        "field": "observed",
+        "value": [
+          "odd value",
+          "member of this registry"
+        ],
+        "evidence": "A matched registration number confirms the odd size also occurs in this registry.",
+        "judgment": "The universal is refuted. The majority claim still lacks a count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

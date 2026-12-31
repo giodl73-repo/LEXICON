@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "change-the-optical-geometry",
+    "title": "Would this optical explanation survive a change of view?",
+    "reader": "A photographer or demonstrator checking why light reaches a screen or disappears from it.",
+    "method": "Reconstruct the light path and the relevant setting. Use a change of angle, position or aperture that makes the proposed effect predict a particular observation. Hold competing changes such as automatic exposure in check.",
+    "limit": "An optical prediction depends on idealizations about surfaces, media and instruments. A visual resemblance alone need not identify the process.",
+    "checks": [
+      {
+        "id": "geometry",
+        "operation": "covers",
+        "observed": "Verified optical conditions",
+        "criterion": "Conditions for the prediction",
+        "senses": [
+          "sense:polarized-reflection/analyzer-axis",
+          "sense:real-virtual-image/object-position",
+          "sense:diffraction-resolution/clear-aperture",
+          "sense:critical-angle/index-step"
+        ]
+      },
+      {
+        "id": "response",
+        "operation": "same",
+        "observed": "Change measured",
+        "criterion": "Change predicted by the account",
+        "senses": [
+          "sense:polarized-reflection/glare-contrast",
+          "sense:real-virtual-image/screen-test",
+          "sense:diffraction-resolution/angular-resolution",
+          "sense:critical-angle/internal-reflection"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "pond-filter",
+      "question": "Did rotating the filter selectively reduce the reflection?",
+      "observations": "The camera views a pond obliquely. With exposure locked, the photographer rotates the filter. Both the reflection and a reference patch dim by the same proportion.",
+      "proposal": "The test shows selective glare reduction.",
+      "rival": "The test records only common dimming.",
+      "inputs": {
+        "geometry": {
+          "sense": "sense:polarized-reflection/analyzer-axis",
+          "observed": [
+            "rotated axis",
+            "fixed exposure"
+          ],
+          "criterion": [
+            "rotated axis",
+            "fixed exposure"
+          ],
+          "reason": "A controlled turn changes the selected polarization while keeping the camera settings stable."
+        },
+        "response": {
+          "sense": "sense:polarized-reflection/glare-contrast",
+          "observed": "equal dimming",
+          "criterion": "reflection dims more",
+          "reason": "The comparison requires a changed ratio of reflected to reference brightness."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:camera-exposure/capture-level",
+          "reason": "Recorded capture level can move with exposure independently of the optical effect."
+        }
+      ],
+      "judgment": "The common loss gives no selective evidence.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "reflection dims more",
+        "evidence": "A second controlled orientation reduces the reflection by half while the reference patch changes very little.",
+        "judgment": "The differential change supports selective attenuation under this geometry."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "screen-focus",
+      "question": "Should this lens project the object onto the screen?",
+      "observations": "A ten-centimeter converging lens views a real object twenty centimeters in front. A screen twenty centimeters beyond shows an inverted sharp image.",
+      "proposal": "The projection agrees with the thin-lens model.",
+      "rival": "The screen claim conflicts with the specified setup.",
+      "inputs": {
+        "geometry": {
+          "sense": "sense:real-virtual-image/object-position",
+          "observed": [
+            "converging lens",
+            "twice focal distance"
+          ],
+          "criterion": [
+            "converging lens",
+            "twice focal distance"
+          ],
+          "reason": "The object lies at twice the focal distance of this lens."
+        },
+        "response": {
+          "sense": "sense:real-virtual-image/screen-test",
+          "observed": "sharp inverted image",
+          "criterion": "sharp inverted image",
+          "reason": "Symmetry in the thin-lens relation puts a real inverted image at the same distance beyond."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:depth-of-field/focus-distance",
+          "reason": "Object distance and the plane set for sharp focus must be distinguished."
+        }
+      ],
+      "judgment": "The observed image matches the stated geometry.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "upright sharp image",
+        "evidence": "A corrected photograph shows an upright projection with the same single lens, object and screen labels.",
+        "judgment": "The reported orientation needs another optical element or a correction to the setup."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "aperture-pair",
+      "question": "Does doubling the aperture give the predicted change in angular separation?",
+      "observations": "A simulation uses a circular diffraction-limited aperture at fixed wavelength. The diameter doubles. The recorded Rayleigh separation drops from 6.1 to 3.05 microradians.",
+      "proposal": "The response agrees with aperture-limited resolution.",
+      "rival": "The response does not have the expected scaling.",
+      "inputs": {
+        "geometry": {
+          "sense": "sense:diffraction-resolution/clear-aperture",
+          "observed": [
+            "circular",
+            "diameter doubled",
+            "fixed wavelength"
+          ],
+          "criterion": [
+            "circular",
+            "diameter doubled",
+            "fixed wavelength"
+          ],
+          "reason": "Only the denominator of the Rayleigh estimate doubles."
+        },
+        "response": {
+          "sense": "sense:diffraction-resolution/angular-resolution",
+          "observed": "halved",
+          "criterion": "halved",
+          "reason": "At fixed wavelength the threshold varies inversely with diameter."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/wavelength",
+          "reason": "Wavelength and diameter must first be expressed in compatible length units."
+        }
+      ],
+      "judgment": "The measured ratio fits the diffraction model.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "unchanged",
+        "evidence": "An amended readout keeps the separation at 6.1 microradians after doubling the aperture.",
+        "judgment": "Look for a display or sampling limit, or a mislabeled quantity. The simple prediction fails for this readout."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "glass-boundary",
+      "question": "Does the simulation show the predicted internal reflection?",
+      "observations": "Light travels from glass of index 1.5 into air at 50 degrees from the normal. The interface is smooth and ideal. The output pane is obscured.",
+      "proposal": "The simulation displays the expected regime.",
+      "rival": "The pane shows a transmitted traveling beam contrary to the model.",
+      "inputs": {
+        "geometry": {
+          "sense": "sense:critical-angle/index-step",
+          "observed": [
+            "higher to lower",
+            "above critical",
+            "ideal interface"
+          ],
+          "criterion": [
+            "higher to lower",
+            "above critical",
+            "ideal interface"
+          ],
+          "reason": "The light starts in the denser optical medium and exceeds the critical angle."
+        },
+        "response": {
+          "sense": "sense:critical-angle/internal-reflection",
+          "observed": null,
+          "criterion": "no transmitted beam",
+          "reason": "The predicted change is disappearance of a propagating transmitted beam."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/angle",
+          "reason": "The angle convention places zero incidence along the normal."
+        }
+      ],
+      "judgment": "The physical prediction is clear. The actual output remains unseen.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "no transmitted beam",
+        "evidence": "The saved display shows a reflected ray and no transmitted traveling beam.",
+        "judgment": "The displayed result agrees with the ideal model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

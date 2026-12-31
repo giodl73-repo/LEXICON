@@ -1,0 +1,175 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "credit-the-right-role",
+    "title": "Who deserves this particular credit?",
+    "reader": "A cataloger separating artistic decisions from payment, making and supervision.",
+    "method": "Name the contribution at issue. Trace a named person to the relevant object or project stage. Look for work-specific evidence of the claimed role, then keep a separate credit line for each distinct contribution.",
+    "limit": "This is a description of contributions. Ownership, contractual rights, artistic quality and recognition by a wider field need their own evidence.",
+    "checks": [
+      {
+        "id": "work",
+        "operation": "same",
+        "observed": "Work identified in the record",
+        "criterion": "Work being credited",
+        "senses": [
+          "sense:art-attribution/documentary-pedigree",
+          "sense:art-attribution/object-identification",
+          "sense:art-commission/artistic-brief"
+        ]
+      },
+      {
+        "id": "role",
+        "operation": "includes",
+        "observed": "Roles evidenced",
+        "criterion": "Credit requested",
+        "senses": [
+          "sense:participatory-arts/creative-control",
+          "sense:workshop-production/workshop-execution"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mural-invoice",
+      "question": "Does the invoice establish that the workshop head painted the mural?",
+      "observations": "A payment names the workshop head and the courtyard mural. A studio book gives her the design and supervision. Assistants received wages for the same week.",
+      "proposal": "The head applied paint to part of the mural.",
+      "rival": "The head’s role may have stopped at design and supervision.",
+      "inputs": {
+        "work": {
+          "sense": "sense:art-attribution/object-identification",
+          "observed": "courtyard mural",
+          "criterion": "courtyard mural",
+          "reason": "The location ties the invoice to the project."
+        },
+        "role": {
+          "sense": "sense:workshop-production/workshop-execution",
+          "observed": [
+            "design",
+            "supervision"
+          ],
+          "criterion": "paint application",
+          "reason": "A financial payee can supervise the brushwork of others."
+        }
+      },
+      "judgment": "Credit design and supervision. Look for a task record before crediting execution.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": [
+          "design",
+          "supervision",
+          "paint application"
+        ],
+        "evidence": "A daily log identifies the head as painting the two upper figures.",
+        "judgment": "Add execution of the upper figures. The new line leaves the hands responsible for the rest of the wall open."
+      },
+      "context": [
+        {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/authorship",
+          "reason": "The name attached to a design need not identify every person who applied paint."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "community-banner",
+      "question": "Did residents choose the imagery on the neighborhood banner?",
+      "observations": "Residents sewed a banner under a paid coordinator. The brief assigns image selection to the workshop. A photograph of a voting wall lacks its project caption.",
+      "proposal": "The community selected the imagery.",
+      "rival": "Residents assembled a design chosen elsewhere.",
+      "inputs": {
+        "work": {
+          "sense": "sense:art-commission/artistic-brief",
+          "observed": null,
+          "criterion": "neighborhood banner",
+          "reason": "The voting wall must belong to this commission."
+        },
+        "role": {
+          "sense": "sense:participatory-arts/creative-control",
+          "observed": [
+            "image selection"
+          ],
+          "criterion": "image selection",
+          "reason": "The photograph records a resident vote that controlled the design on its project."
+        }
+      },
+      "judgment": "Credit participation in assembly. Locate the caption or minutes connecting the vote to this banner.",
+      "revision": {
+        "check": "work",
+        "field": "observed",
+        "value": "neighborhood banner",
+        "evidence": "The dated contact sheet identifies this banner and the binding workshop vote.",
+        "judgment": "Add shared control of image selection. The paid coordinator’s presence does not settle who controlled other decisions."
+      },
+      "context": [
+        {
+          "sense": "sense:coordinated-work/task",
+          "reason": "Sewing together and choosing the design allocate different parts of the work."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "model-and-cast",
+      "question": "Should the sculptor’s shop receive the casting credit on this bronze?",
+      "observations": "The sculptor’s shop ledger labels a pour as a small study. The gallery catalog is for a larger outdoor bronze made from the same model.",
+      "proposal": "The sculptor’s shop cast the outdoor bronze.",
+      "rival": "The large pour may have been carried out by a separate foundry.",
+      "inputs": {
+        "work": {
+          "sense": "sense:art-attribution/documentary-pedigree",
+          "observed": "small study",
+          "criterion": "outdoor bronze",
+          "reason": "Production evidence must follow the specific bronze."
+        },
+        "role": {
+          "sense": "sense:workshop-production/workshop-execution",
+          "observed": [
+            "casting"
+          ],
+          "criterion": "casting",
+          "reason": "The ledger describes the pour rather than merely a design."
+        }
+      },
+      "judgment": "Preserve the casting credit for the identified study only. Compare foundry order numbers before transferring it.",
+      "revision": {
+        "check": "work",
+        "field": "observed",
+        "value": "outdoor bronze",
+        "evidence": "An order number crosswalk identifies the ledger line as the outdoor bronze despite the abbreviated title.",
+        "judgment": "Correct the object identification and credit the sculptor’s shop on the outdoor pour. Do not count the same ledger line again for the study."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

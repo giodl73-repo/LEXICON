@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "align-two-places",
+    "title": "Who moved between these two places?",
+    "reader": "A researcher explaining a table of residential movement.",
+    "method": "State whether a row counts people, trips or events. Fix the observation dates and the meaning of each location. Check which directional comparison the source actually supports.",
+    "limit": "Two endpoints can conceal moves in between. A change of area need not identify a person's reason for moving or a change in their political status.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit in the table",
+        "criterion": "Unit asked for",
+        "senses": [
+          "sense:migration-matrix/flow-unit",
+          "sense:migration-interval/resident-unit",
+          "sense:stock-flow-balance/flow",
+          "sense:citizenship-nationality-residency-membership-political-status/residency"
+        ]
+      },
+      {
+        "id": "pair",
+        "operation": "covers",
+        "observed": "Location and time fields",
+        "criterion": "Fields needed for comparison",
+        "senses": [
+          "sense:migration-matrix/origin-axis",
+          "sense:migration-interval/residence-window",
+          "sense:temporal-organization/time-interval",
+          "sense:person-individual-social-actor-group-community-society/social-group"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mill-to-grove",
+      "question": "Does the table establish that forty people moved from Mill to Grove?",
+      "observations": "A cell reads 40 in row Mill and column Grove. The caption counts people. The row heading identifies origins but the destination key for the column has been lost.",
+      "proposal": "The cell documents forty arrivals from Mill.",
+      "rival": "The destination still needs verification.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:migration-matrix/flow-unit",
+          "observed": "people",
+          "criterion": "people",
+          "reason": "A count of trips could include repeated travelers."
+        },
+        "pair": {
+          "sense": "sense:migration-matrix/origin-axis",
+          "observed": [
+            "row origin"
+          ],
+          "criterion": [
+            "row origin",
+            "column destination"
+          ],
+          "reason": "The direction depends on both labels."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "Movement during a period differs from a stock observed on one date."
+        }
+      ],
+      "judgment": "The unit and origin fit. The remaining column could describe another attribute.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "row origin",
+          "column destination"
+        ],
+        "evidence": "A surviving key confirms the columns identify the later place of residence.",
+        "judgment": "The cell supports forty people with these endpoints. It cannot count intermediate stops."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "winter-rooms",
+      "question": "Can the label say the same person lived in West at both winter dates?",
+      "observations": "A panel lists one resident with West at both winter checks. The table has the two dates and a stable person key.",
+      "proposal": "The two endpoints are supported for one person.",
+      "rival": "The register follows a room.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:migration-interval/resident-unit",
+          "observed": "person",
+          "criterion": "person",
+          "reason": "An occupant can change while a room remains in West."
+        },
+        "pair": {
+          "sense": "sense:migration-interval/residence-window",
+          "observed": [
+            "first winter",
+            "second winter"
+          ],
+          "criterion": [
+            "first winter",
+            "second winter"
+          ],
+          "reason": "The comparison concerns two stated dates."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mobility-displacement/circular-mobility",
+          "reason": "A return can give the same area at both ends of an interval."
+        }
+      ],
+      "judgment": "The endpoint statement holds. Summer travel remains unknown.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "room",
+        "evidence": "A technical correction identifies the key as a room code reused for successive tenants.",
+        "judgment": "The table establishes two observations of a room. It cannot link the same person across winter checks."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "monthly-supply",
+      "question": "Can the depot report net deliveries between the two branches this month?",
+      "observations": "The dashboard counts crates carried in each direction. North sends 18 south and South sends 12 north. The two records cover the same calendar month.",
+      "proposal": "The balance is six crates toward South.",
+      "rival": "The counts cover different periods.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:stock-flow-balance/flow",
+          "observed": "crates moved",
+          "criterion": "crates moved",
+          "reason": "The comparison needs quantities crossing the branch boundary."
+        },
+        "pair": {
+          "sense": "sense:temporal-organization/time-interval",
+          "observed": [
+            "outbound month",
+            "return month"
+          ],
+          "criterion": [
+            "outbound month",
+            "return month"
+          ],
+          "reason": "The two directional totals must cover the full matching interval."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:migration-matrix/net-interchange",
+          "reason": "The balance is the difference between the opposing flows."
+        }
+      ],
+      "judgment": "The directional counts give six net crates toward South and thirty gross transfers.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "outbound month"
+        ],
+        "evidence": "A report note identifies the return total as a weekly figure. The monthly return field is absent.",
+        "judgment": "A weekly return cannot be subtracted from the monthly outbound total for this claim."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "change-of-club",
+      "question": "Can a change of club address establish a member's change of residence?",
+      "observations": "A directory follows club headquarters from North to South using dates for the association. It lists no member's home. The claim concerns a resident moving between the same places.",
+      "proposal": "The directory establishes a residential move.",
+      "rival": "The association and the member are different units.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:citizenship-nationality-residency-membership-political-status/residency",
+          "observed": "headquarters",
+          "criterion": "usual home",
+          "reason": "Residence concerns where the member lives under this study's definition."
+        },
+        "pair": {
+          "sense": "sense:person-individual-social-actor-group-community-society/social-group",
+          "observed": [
+            "club dates"
+          ],
+          "criterion": [
+            "club dates",
+            "member link"
+          ],
+          "reason": "The dates track a group. Its members need their own links."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:migration-interval/residence-definition",
+          "reason": "A location label must specify which address qualifies as residence."
+        }
+      ],
+      "judgment": "The entry describes headquarters only. There is no link to one member's addresses.",
+      "revision": {
+        "check": "pair",
+        "field": "observed",
+        "value": [
+          "club dates",
+          "member link"
+        ],
+        "evidence": "A roster confirms one member remained with the club over both dates. The addresses are still the headquarters.",
+        "judgment": "Membership is now linked through time. The member's home remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-disclosure",
+    "title": "When does the story answer its own question?",
+    "reader": "A reading group tracing a shift in what the audience can know.",
+    "method": "Name the question and whose knowledge matters. Put the relevant events in narrated order. Check for the detail that establishes the claimed change, distinguishing a possibility from a confirmed answer.",
+    "limit": "An ending can resolve one uncertainty while preserving another. This comparison says little about how satisfying an ending feels.",
+    "checks": [
+      {
+        "id": "order",
+        "operation": "same",
+        "observed": "Order given by the account",
+        "criterion": "Order the reading needs",
+        "senses": [
+          "sense:narrative-closure/terminal-position",
+          "sense:narrative-recognition/prior-ignorance",
+          "sense:foreshadowing/early-placement",
+          "sense:state-event-transition-process-lifecycle/transition"
+        ]
+      },
+      {
+        "id": "turn",
+        "operation": "includes",
+        "observed": "Details in the passage",
+        "criterion": "Evidence of the proposed change",
+        "senses": [
+          "sense:narrative-closure/settlement-cue",
+          "sense:narrative-recognition/identity-discovery",
+          "sense:foreshadowing/forecast-link",
+          "sense:plot-function/narrative-disclosure"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "last-envelope",
+      "question": "Does the ending settle whether the appeal arrived?",
+      "observations": "The appeal leaves the village before the final chapter. The last page describes a sealed envelope on the clerk's desk. The reader needs a link to this appeal.",
+      "proposal": "The ending confirms arrival.",
+      "rival": "Another envelope could fit.",
+      "inputs": {
+        "order": {
+          "sense": "sense:narrative-closure/terminal-position",
+          "observed": "after dispatch",
+          "criterion": "after dispatch",
+          "reason": "The desk scene must follow the dispatch."
+        },
+        "turn": {
+          "sense": "sense:narrative-closure/settlement-cue",
+          "observed": [
+            "sealed envelope"
+          ],
+          "criterion": "appeal number",
+          "reason": "A matching identifier separates the appeal from ordinary mail."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:plot-function/narrative-disclosure",
+          "reason": "A final disclosure can settle only one thread."
+        }
+      ],
+      "judgment": "The timing fits. The unmarked envelope leaves the question open.",
+      "revision": {
+        "check": "turn",
+        "field": "observed",
+        "value": [
+          "sealed envelope",
+          "appeal number"
+        ],
+        "evidence": "A detail in the final illustration shows the matching appeal number.",
+        "judgment": "Arrival is settled. The clerk's decision remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "scar-and-name",
+      "question": "Does the captain recognize her brother at the quay?",
+      "observations": "She treats the visitor as a stranger before the landing. At the quay she calls him her brother and mentions a shared memory.",
+      "proposal": "The quay scene establishes recognition.",
+      "rival": "The captain knew his identity earlier.",
+      "inputs": {
+        "order": {
+          "sense": "sense:narrative-recognition/prior-ignorance",
+          "observed": "ignorance before landing",
+          "criterion": "ignorance before landing",
+          "reason": "Recognition at the quay needs an earlier gap."
+        },
+        "turn": {
+          "sense": "sense:narrative-recognition/identity-discovery",
+          "observed": [
+            "kinship address",
+            "shared memory"
+          ],
+          "criterion": "kinship address",
+          "reason": "The acknowledgment establishes her understanding by this scene."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:characterization/character-continuity",
+          "reason": "The identification links the visitor to a person in an earlier episode."
+        }
+      ],
+      "judgment": "The shift from stranger to brother supports recognition by the quay scene.",
+      "revision": {
+        "check": "order",
+        "field": "observed",
+        "value": "knowledge before landing",
+        "evidence": "A restored private note shows that she identified him at sea and planned the greeting.",
+        "judgment": "The quay now stages an acknowledgment of something she already knew."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "torn-ticket",
+      "question": "Can the torn corner foreshadow the failed inspection in this edition?",
+      "observations": "The ticket fails inspection in chapter four. A scene showing the torn corner occurs earlier in story time but appears in chapter five. The rule rejecting torn tickets is printed at the opening.",
+      "proposal": "The damage is disclosed in time to serve as a clue.",
+      "rival": "The damage is revealed retrospectively.",
+      "inputs": {
+        "order": {
+          "sense": "sense:foreshadowing/early-placement",
+          "observed": "after inspection",
+          "criterion": "before inspection",
+          "reason": "The relevant order is the order of reading."
+        },
+        "turn": {
+          "sense": "sense:foreshadowing/forecast-link",
+          "observed": [
+            "torn corner",
+            "posted rule"
+          ],
+          "criterion": "torn corner",
+          "reason": "The posted rule connects the specific damage to a possible refusal."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hindsight-bias/foresight-record",
+          "reason": "A later outcome can change estimates of what was foreseeable."
+        }
+      ],
+      "judgment": "The rule is available, but the damage only appears afterward.",
+      "revision": {
+        "check": "order",
+        "field": "observed",
+        "value": "before inspection",
+        "evidence": "A different edition places the damage scene in chapter two without changing its content.",
+        "judgment": "Readers of this edition can anticipate trouble at inspection. They need not predict it with certainty."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "quiet-alarm",
+      "question": "Does the report tell the listener when the pump actually stopped?",
+      "observations": "An account announces an alarm and then describes the stop. It records a transition before the alarm but gives no details of what changed. A reader requires an explicit loss of rotation before the alarm.",
+      "proposal": "The account identifies that stop.",
+      "rival": "The transition may belong to another part of the system.",
+      "inputs": {
+        "order": {
+          "sense": "sense:state-event-transition-process-lifecycle/transition",
+          "observed": "before alarm",
+          "criterion": "before alarm",
+          "reason": "The claim places the physical change before the signal."
+        },
+        "turn": {
+          "sense": "sense:plot-function/narrative-disclosure",
+          "observed": [
+            "state change"
+          ],
+          "criterion": "rotation stopped",
+          "reason": "A later disclosure needs to identify which state changed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:narrative-recognition/identity-discovery",
+          "reason": "A cue can prompt a discovery without specifying its content."
+        }
+      ],
+      "judgment": "The time order is given. The transition is still unnamed.",
+      "revision": {
+        "check": "turn",
+        "field": "observed",
+        "value": [
+          "state change",
+          "rotation stopped"
+        ],
+        "evidence": "The reporter identifies the earlier change as the end of rotation.",
+        "judgment": "The account now places the stop before the alarm even though the listener hears about the alarm first."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

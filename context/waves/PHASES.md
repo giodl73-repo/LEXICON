@@ -4,7 +4,10 @@ Work is organized into small waves and pulses.
 
 ## Active wave
 
-- `2026-08-21-funded-domain-gap-roadmap`
+- `2026-08-21-funded-domain-gap-roadmap` includes the
+  [Collection Wave 5 result](2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+  for `sim-82` and the [paired lookup comparison](../../fixtures/lexicon-destination/README.md).
+  The earlier roadmap's external reader round remains open.
 
 ## Auxiliary implementation and qualification
 

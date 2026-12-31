@@ -1,0 +1,196 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-a-service-improvement",
+    "title": "What can the service claim improved?",
+    "reader": "A team preparing a public account of a service change from its internal dashboard.",
+    "method": "Trace the headline to a specific measure, then ask what else could move the recorded number. Check for collection changes, hidden values and effects elsewhere in the service. Limit each sentence to what survives those checks.",
+    "limit": "An observed improvement in a measure does not establish the cause. A publication review must also respect the applicable disclosure rules.",
+    "checks": [
+      {
+        "id": "evidence",
+        "operation": "includes",
+        "observed": "Evidence present in the dashboard",
+        "criterion": "Evidence needed for this sentence",
+        "senses": [
+          "sense:balancing-measure/balancing-measure",
+          "sense:incident-reporting-rate/reporting-denominator",
+          "sense:health-table-suppression/display-legend"
+        ]
+      },
+      {
+        "id": "interference",
+        "operation": "disjoint",
+        "observed": "Known alternative explanations or gaps",
+        "criterion": "Gaps that would defeat this reading",
+        "senses": [
+          "sense:balancing-measure/measurement-family",
+          "sense:incident-reporting-rate/report-submission",
+          "sense:health-table-suppression/primary-cell-suppression"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "faster-desk",
+      "question": "Does the dashboard support shorter visits without extra work at checkout?",
+      "observations": "Total visit time falls for the tracked cohort. The report includes registration and arrival-to-departure times. Checkout staff have supplied no workload series. The visit definitions are unchanged.",
+      "proposal": "The dashboard supports both shorter visits and no recorded workload increase.",
+      "rival": "Checkout work remains unexamined.",
+      "inputs": {
+        "evidence": {
+          "sense": "sense:balancing-measure/balancing-measure",
+          "observed": [
+            "registration",
+            "total visit"
+          ],
+          "criterion": "checkout workload",
+          "reason": "The second half of the claim needs a measure of the possible shift in work."
+        },
+        "interference": {
+          "sense": "sense:balancing-measure/measurement-family",
+          "observed": [],
+          "criterion": [
+            "changed cohort",
+            "changed clock"
+          ],
+          "reason": "The series share the same definition and eligibility."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:control-monitoring-response/outcome",
+          "reason": "The end-to-end outcome addresses a different question from the registration step."
+        }
+      ],
+      "judgment": "The shorter recorded visits are supported. The claim about checkout workload needs its own series.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "registration",
+          "total visit",
+          "checkout workload"
+        ],
+        "evidence": "A matched series of checkout minutes per visit shows no increase over the reporting interval.",
+        "judgment": "The evidence supports both recorded changes for this cohort. It cannot exclude every other burden or establish causation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "new-report-button",
+      "question": "Can the two months be compared as reports under a stable submission process?",
+      "observations": "The register shows fewer distinct reported events per thousand encounters in May. Both months initially list the same form and eligible reporters. Duplicates were consolidated under one rule.",
+      "proposal": "The rates describe a decline under comparable reporting conditions.",
+      "rival": "A reporting change may affect the recorded decline.",
+      "inputs": {
+        "evidence": {
+          "sense": "sense:incident-reporting-rate/reporting-denominator",
+          "observed": [
+            "encounter totals",
+            "distinct reports"
+          ],
+          "criterion": "encounter totals",
+          "reason": "The report rate is scaled to comparable activity."
+        },
+        "interference": {
+          "sense": "sense:incident-reporting-rate/report-submission",
+          "observed": [],
+          "criterion": [
+            "reporter change",
+            "submission change"
+          ],
+          "reason": "A stable submission process is explicit in the proposed sentence."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:proxy-construct-validity/operational-indicator",
+          "reason": "Recorded reports are an indicator shaped by how events reach the file."
+        }
+      ],
+      "judgment": "The recorded rate declined under the stated conditions. The underlying event rate is a separate claim.",
+      "revision": {
+        "check": "interference",
+        "field": "observed",
+        "value": [
+          "reporter change"
+        ],
+        "evidence": "The audit finds that one staff group lost submission access at the start of May.",
+        "judgment": "The descriptive rate still fell. The assertion of a stable reporting process no longer holds."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "blank-quarter",
+      "question": "Can the committee describe a fall to zero in a district's public report?",
+      "observations": "The prior quarter displays an event count. The latest district row shows a dash and its legend is absent. The reporting office has not confirmed what the symbol means.",
+      "proposal": "The published row establishes zero events in the latest quarter.",
+      "rival": "The dash could indicate a withheld count.",
+      "inputs": {
+        "evidence": {
+          "sense": "sense:health-table-suppression/display-legend",
+          "observed": [
+            "dash"
+          ],
+          "criterion": "explicit zero",
+          "reason": "A zero claim requires explicit evidence of zero in the release."
+        },
+        "interference": {
+          "sense": "sense:health-table-suppression/primary-cell-suppression",
+          "observed": null,
+          "criterion": [
+            "withheld value",
+            "missing submission"
+          ],
+          "reason": "The committee needs the publication status before interpreting the symbol."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/missing-value-convention",
+          "reason": "A missing or masked value requires a documented convention."
+        }
+      ],
+      "judgment": "A dash alone cannot support the zero claim. Its specific meaning is unresolved.",
+      "revision": {
+        "check": "interference",
+        "field": "observed",
+        "value": [
+          "withheld value"
+        ],
+        "evidence": "The publisher supplies the approved legend identifying this mark as a withheld value.",
+        "judgment": "Report the count as withheld. A district change to zero cannot be established from this release."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

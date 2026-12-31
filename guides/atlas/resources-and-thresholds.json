@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "resources-and-thresholds",
+    "title": "Does this household meet the stated comparison threshold?",
+    "reader": "A reader reconstructing a household indicator in a fictional social survey.",
+    "method": "Identify whose resources or score the rule uses. Verify the calculation basis, then compare the recorded number with the stated inclusive floor in that scale's units. Keep the source amount, household adjustment and threshold separate.",
+    "limit": "The floors in these exercises serve only the specified comparisons. A result cannot establish benefit eligibility, living conditions or an individual's well-being beyond the stated measure.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis of reported value",
+        "criterion": "Basis required by the rule",
+        "senses": [
+          "sense:household-disposable-income/disposable-balance",
+          "sense:equivalised-income/equivalence-scale",
+          "sense:poverty-threshold/poverty-resource-measure",
+          "sense:health-disease-disorder-condition-well-being/health-related-well-being"
+        ]
+      },
+      {
+        "id": "minimum",
+        "operation": "at-least",
+        "observed": "Reported value",
+        "criterion": "Inclusive comparison floor",
+        "senses": [
+          "sense:household-disposable-income/income-deductions",
+          "sense:equivalised-income/equivalised-amount",
+          "sense:poverty-threshold/relative-poverty-line",
+          "sense:good-benefit-welfare-harm-flourishing/welfare"
+        ],
+        "unit": "scale units"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "shared-kitchen",
+      "question": "Does this household reach a disposable income floor of 100 units?",
+      "observations": "The study adds earnings and cash transfers and subtracts specified deductions. The household reports 90 earnings, 20 transfers and 15 deductions in the month.",
+      "proposal": "The household reaches the floor.",
+      "rival": "The disposable balance falls short.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:household-disposable-income/disposable-balance",
+          "observed": "household disposable",
+          "criterion": "household disposable",
+          "reason": "This rule concerns all included flows for the group."
+        },
+        "minimum": {
+          "sense": "sense:household-disposable-income/income-deductions",
+          "observed": 95,
+          "criterion": 100,
+          "reason": "The balance after the fifteen-unit deduction is ninety-five."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:household-dwelling/housekeeping-unit",
+          "reason": "The study defines the two people sharing expenses as one unit."
+        }
+      ],
+      "judgment": "The household is five units short on the reported balance.",
+      "revision": {
+        "check": "minimum",
+        "field": "observed",
+        "value": 105,
+        "evidence": "A correction reduces the deduction to five and raises the balance to 105.",
+        "judgment": "The corrected amount reaches the floor. The balance gives no breakdown of spending within the household."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "second-adult",
+      "question": "Does the two-adult household reach 90 on the course scale?",
+      "observations": "The exercise assigns the first adult a weight of 1 and the second a weight of 0.5. The analyst divides the household's 150 units by their sum of 1.5 and reports 100.",
+      "proposal": "The household meets the course floor.",
+      "rival": "The current comparison may require another scale.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:equivalised-income/equivalence-scale",
+          "observed": "course weights",
+          "criterion": "course weights",
+          "reason": "The stated divisor belongs to the required scale."
+        },
+        "minimum": {
+          "sense": "sense:equivalised-income/equivalised-amount",
+          "observed": 100,
+          "criterion": 90,
+          "reason": "Dividing 150 by 1.5 yields 100."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/ratio",
+          "reason": "The result is a ratio of income to equivalent size."
+        }
+      ],
+      "judgment": "The household is above the inclusive floor under this scale.",
+      "revision": {
+        "check": "basis",
+        "field": "criterion",
+        "value": "headcount",
+        "evidence": "The comparison is changed to a per-person floor of 90 while the analyst's reported value remains on the original basis.",
+        "judgment": "The original 100 cannot be used for the new comparison. Recomputing per person gives 75, below 90."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "moving-line",
+      "question": "Is a resource value of 100 on or above this year's line?",
+      "observations": "This fictional indicator sets the line at half the current median. The report gives the correct resource measure and a median of 200. Values equal to the line count as reaching it.",
+      "proposal": "The household reaches the line.",
+      "rival": "The revised line may exceed the household's resources.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:poverty-threshold/poverty-resource-measure",
+          "observed": "survey resource value",
+          "criterion": "survey resource value",
+          "reason": "The same resource definition supplies the household result and the median."
+        },
+        "minimum": {
+          "sense": "sense:poverty-threshold/relative-poverty-line",
+          "observed": 100,
+          "criterion": 100,
+          "reason": "Half the median equals the household value."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/median",
+          "reason": "The reference is the middle of the current distribution."
+        }
+      ],
+      "judgment": "The value is exactly on the line under the stated convention.",
+      "revision": {
+        "check": "minimum",
+        "field": "criterion",
+        "value": 110,
+        "evidence": "A corrected median of 220 raises the line to 110. The household's recorded value is unchanged.",
+        "judgment": "The household falls below the corrected line by ten. Its recorded resources did not fall."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "wellbeing-scale",
+      "question": "Does the published result meet the study's floor for self-reported well-being?",
+      "observations": "The exercise requires a self-report about health-related well-being and a score of at least 60. The table gives 74 on an index of shared household resources.",
+      "proposal": "The reported indicator meets the study's well-being criterion.",
+      "rival": "The result measures resources on another scale.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:health-disease-disorder-condition-well-being/health-related-well-being",
+          "observed": "resource index",
+          "criterion": "self reported well being",
+          "reason": "The requested outcome is the participant's own account."
+        },
+        "minimum": {
+          "sense": "sense:good-benefit-welfare-harm-flourishing/welfare",
+          "observed": 74,
+          "criterion": 60,
+          "reason": "The numeric floor has meaning only for the stipulated welfare indicator."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:equivalised-income/income-attribution-unit",
+          "reason": "A household value assigned to each member still describes household resources."
+        }
+      ],
+      "judgment": "The number exceeds sixty on a different scale. Withhold the well-being classification.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "self reported well being",
+        "evidence": "The original survey row supplies the participant's well-being score. It also happens to be 74.",
+        "judgment": "The score meets the study's reporting floor. It supplies no clinical assessment or causal link to resources."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "retrace-the-journey",
+    "title": "Which leg of the journey can the source establish?",
+    "reader": "A researcher annotating a historical travel account.",
+    "method": "Fix the place and episode being claimed. Identify the kind of trace that would document it. Check whether the record supplies that trace or only a reference to a possible destination.",
+    "limit": "A recorded visit supports presence at a point. It cannot by itself supply an exact intervening path, the purpose of travel or the views of local residents.",
+    "checks": [
+      {
+        "id": "episode",
+        "operation": "same",
+        "observed": "Place or episode documented",
+        "criterion": "Place or episode claimed",
+        "senses": [
+          "sense:travel-testimony/encounter-location",
+          "sense:expedition-log/log-interval",
+          "sense:historical-itinerary/stage-endpoints",
+          "sense:historical-toponymy/named-feature"
+        ]
+      },
+      {
+        "id": "trace",
+        "operation": "includes",
+        "observed": "Traces available",
+        "criterion": "Trace needed for the claim",
+        "senses": [
+          "sense:travel-testimony/traveler-presence",
+          "sense:expedition-log/field-record",
+          "sense:historical-itinerary/route-witness",
+          "sense:spatial-operating-context/route"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "quay-flags",
+      "question": "Did the visitor personally see the flags rise on the quay?",
+      "observations": "The diary places the visitor at the quay that afternoon. It reports a guide's account of the flag raising without giving the visitor's own view.",
+      "proposal": "The source documents direct observation.",
+      "rival": "The source supplies a report through the guide.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:travel-testimony/encounter-location",
+          "observed": "quay afternoon",
+          "criterion": "quay afternoon",
+          "reason": "The event and traveler must coincide at the relevant stop."
+        },
+        "trace": {
+          "sense": "sense:travel-testimony/traveler-presence",
+          "observed": [
+            "guide account"
+          ],
+          "criterion": "personal observation",
+          "reason": "A reported explanation cannot stand in for a first-person sighting."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:testimony-dependence/firsthand-report",
+          "reason": "A firsthand report concerns the event a witness actually experienced."
+        }
+      ],
+      "judgment": "The visitor was nearby. The passage gives the guide as its source.",
+      "revision": {
+        "check": "trace",
+        "field": "observed",
+        "value": [
+          "guide account",
+          "personal observation"
+        ],
+        "evidence": "A facing page adds a first-person description of the flags rising at that stop.",
+        "judgment": "The diarist reports seeing the event. The guide remains the source of its stated meaning."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ice-log",
+      "question": "Is the sighting recorded in a surviving field entry for the north leg?",
+      "observations": "The index identifies a north-leg sighting and points to a dated field leaf as well as a printed report.",
+      "proposal": "The original entry survives for the leg in question.",
+      "rival": "The file contains only later reporting of that sighting.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:expedition-log/log-interval",
+          "observed": "north leg",
+          "criterion": "north leg",
+          "reason": "A separate southern leg has its own log."
+        },
+        "trace": {
+          "sense": "sense:expedition-log/field-record",
+          "observed": [
+            "field leaf",
+            "report"
+          ],
+          "criterion": "field leaf",
+          "reason": "The historical claim needs an inscription from the journey."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:diary-inscription/inscription-occasion",
+          "reason": "The occasion of writing can differ from the date of the event."
+        }
+      ],
+      "judgment": "The index supports the claim through the dated field leaf.",
+      "revision": {
+        "check": "trace",
+        "field": "observed",
+        "value": [
+          "report"
+        ],
+        "evidence": "A correction identifies the alleged field leaf as a page copied for the published report.",
+        "judgment": "The sighting survives in the report. Its original field entry is still unlocated."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "ferry-docket",
+      "question": "Does the docket place the party on the ferry route between Elm and Bay?",
+      "observations": "A journey account joins Elm to Bay. A torn docket names a ferry but the surviving heading refers to another leg. The project needs a crossing receipt tied to this trip.",
+      "proposal": "The record locates the party on the Elm to Bay ferry.",
+      "rival": "The route remains conjectural.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:historical-itinerary/stage-endpoints",
+          "observed": "Bay to Ridge",
+          "criterion": "Elm to Bay",
+          "reason": "A common ferry name can occur on different stages."
+        },
+        "trace": {
+          "sense": "sense:historical-itinerary/route-witness",
+          "observed": [
+            "ferry name"
+          ],
+          "criterion": "crossing receipt",
+          "reason": "A receipt tied to the party would distinguish the crossing from a proposed stop."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-map/survey-vintage",
+          "reason": "A map of the right period can show which crossings existed."
+        }
+      ],
+      "judgment": "The heading and the missing receipt both weaken the route claim.",
+      "revision": {
+        "check": "episode",
+        "field": "observed",
+        "value": "Elm to Bay",
+        "evidence": "A join to the preceding page establishes that the ferry name belongs to the Elm to Bay leg.",
+        "judgment": "The heading is resolved. Naming a ferry still falls short of recording a crossing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-marshes",
+      "question": "Does the old name Reed End put the runner on the marsh trail?",
+      "observations": "A route card signed by the runner names Reed End at an eastern marsh trail checkpoint. Two places have used the name. The historical gazetteer identifies the eastern marsh. A western meadow is the alternative.",
+      "proposal": "Both sources point to the eastern marsh trail.",
+      "rival": "The period name points to the western meadow despite the trail record.",
+      "inputs": {
+        "episode": {
+          "sense": "sense:historical-toponymy/named-feature",
+          "observed": "eastern marsh",
+          "criterion": "eastern marsh",
+          "reason": "The name needs a particular geographic referent."
+        },
+        "trace": {
+          "sense": "sense:spatial-operating-context/route",
+          "observed": [
+            "marsh",
+            "trail checkpoint"
+          ],
+          "criterion": "trail checkpoint",
+          "reason": "The signed checkpoint ties the route to a traveler."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-itinerary/stage-endpoints",
+          "reason": "An itinerary can be reconstructed only after resolving its named stops."
+        }
+      ],
+      "judgment": "The feature and trail evidence agree for the eastern site.",
+      "revision": {
+        "check": "episode",
+        "field": "observed",
+        "value": "western meadow",
+        "evidence": "A dated gazetteer correction assigns Reed End in this period to the western meadow.",
+        "judgment": "The checkpoint remains evidence for the trail. The name now points elsewhere, so reconcile the two records before assigning a route."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

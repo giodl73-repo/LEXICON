@@ -1,0 +1,297 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-hours",
+    "title": "Which time belongs in the working-hours total?",
+    "reader": "A researcher reconciling a weekly diary with a pay report.",
+    "method": "Name the person, week and jobs covered. Match the time category on the source to the measure. Check for exclusions such as leave, repeated intervals or a change of reference week before adding the hours.",
+    "limit": "Each measure uses the boundary stated in the example. Payroll treatment and statistical working time can differ. Neither determines what a person is legally owed.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Basis of source entry",
+        "criterion": "Basis of the requested total",
+        "senses": [
+          "sense:hours-actually-worked/related-working-time",
+          "sense:usual-hours/usual-job-scope",
+          "sense:paid-leave/leave-pay",
+          "sense:multiple-jobholding/simultaneous-holding",
+          "sense:number-numeral-quantity-magnitude-measurement/quantity"
+        ]
+      },
+      {
+        "id": "exceptions",
+        "operation": "disjoint",
+        "observed": "Conditions on the entry",
+        "criterion": "Reasons to exclude it",
+        "senses": [
+          "sense:hours-actually-worked/nonwork-interval",
+          "sense:usual-hours/temporary-departure",
+          "sense:paid-leave/leave-taken",
+          "sense:multiple-jobholding/job-distinction",
+          "sense:human-action-error-and-recovery/error-recovery"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "setup-hour",
+      "question": "Can the analyst count the early hour as work this week?",
+      "observations": "The local diary counts preparation for the assigned task, excludes travel from home and accepts each interval once. A worker logs an hour of setup at the site before opening.",
+      "proposal": "Include the hour in actual work.",
+      "rival": "The separate entry may count an hour already included.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:hours-actually-worked/related-working-time",
+          "observed": "assigned preparation",
+          "criterion": "assigned preparation",
+          "reason": "Setup is included by the activity rule."
+        },
+        "exceptions": {
+          "sense": "sense:hours-actually-worked/nonwork-interval",
+          "observed": [
+            "on site"
+          ],
+          "criterion": [
+            "home commute",
+            "duplicate interval"
+          ],
+          "reason": "The recorded hour appears to describe work at the site."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/duration",
+          "reason": "Only one hour is at stake in this entry."
+        }
+      ],
+      "judgment": "Include the documented setup hour.",
+      "revision": {
+        "check": "exceptions",
+        "field": "observed",
+        "value": [
+          "duplicate interval"
+        ],
+        "evidence": "The recorder finds the same hour in the opening shift total under another label.",
+        "judgment": "Retain the work once and exclude this additional entry. The task remains eligible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "festival-week",
+      "question": "May the interviewer record forty as usual main-job hours?",
+      "observations": "The respondent worked forty hours on the main job during a festival. The survey accepts only the ordinary pattern and excludes one-off overtime. The extra ten hours were festival cover.",
+      "proposal": "Forty is the usual weekly figure.",
+      "rival": "Forty describes an exceptional week.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:usual-hours/usual-job-scope",
+          "observed": "main job",
+          "criterion": "main job",
+          "reason": "Both the question and response concern one job."
+        },
+        "exceptions": {
+          "sense": "sense:usual-hours/temporary-departure",
+          "observed": [
+            "one time overtime"
+          ],
+          "criterion": [
+            "one time overtime",
+            "temporary reduction"
+          ],
+          "reason": "The special shift changes actual time for this week."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:labor-status-quality/employment-relationship",
+          "reason": "The respondent separates the main job from other work relationships."
+        }
+      ],
+      "judgment": "Keep forty as the week's report and seek the ordinary figure.",
+      "revision": {
+        "check": "exceptions",
+        "field": "observed",
+        "value": [
+          "regular weekly pattern"
+        ],
+        "evidence": "The corrected diary shows that festival staffing began a permanent ten-hour weekly increase, confirmed as the new normal.",
+        "judgment": "Forty now fits the respondent's ordinary schedule under this rule. Keep the date of the change."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "four-hours",
+      "question": "Do these four credited hours count as paid leave used in May?",
+      "observations": "The measure counts compensated absences in May and excludes unused accrual. A four-hour payroll entry carries a paid leave code. The detail field lists it as a balance credit only.",
+      "proposal": "The entry records four hours used.",
+      "rival": "The worker earned leave for later use.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:paid-leave/leave-pay",
+          "observed": "paid leave",
+          "criterion": "paid leave",
+          "reason": "The payroll category identifies the benefit."
+        },
+        "exceptions": {
+          "sense": "sense:paid-leave/leave-taken",
+          "observed": [
+            "unused accrual"
+          ],
+          "criterion": [
+            "unused accrual",
+            "outside May"
+          ],
+          "reason": "A balance increase alone supplies no dated use."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-permission",
+          "reason": "Access to a benefit differs from exercising permission to be away."
+        }
+      ],
+      "judgment": "Keep the four hours out of the use total.",
+      "revision": {
+        "check": "exceptions",
+        "field": "observed",
+        "value": [
+          "absence in May"
+        ],
+        "evidence": "A corrected detail code and signed diary identify four hours away with pay during May.",
+        "judgment": "Count four hours of paid leave used. Keep them outside actual work under the diary rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "evening-stall",
+      "question": "Does the second shift count as a second job?",
+      "observations": "The study counts distinct employers during a common week. The market roster shows an evening stall shift and a morning shop shift for the same person. The employer file is unavailable.",
+      "proposal": "The person has two jobs in the study.",
+      "rival": "Both shifts could belong to one employer.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:multiple-jobholding/simultaneous-holding",
+          "observed": "same reference week",
+          "criterion": "same reference week",
+          "reason": "Both shifts occur during the observation period."
+        },
+        "exceptions": {
+          "sense": "sense:multiple-jobholding/job-distinction",
+          "observed": null,
+          "criterion": [
+            "same employer"
+          ],
+          "reason": "The employer boundary determines whether a second job exists here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "reason": "Two rows are insufficient evidence for two distinct jobs."
+        }
+      ],
+      "judgment": "Leave the job count open pending the employer file.",
+      "revision": {
+        "check": "exceptions",
+        "field": "observed",
+        "value": [
+          "different employers"
+        ],
+        "evidence": "The contracts identify separate employers for the shop and stall.",
+        "judgment": "Count one multiple jobholder and two jobs under this rule. A main job designation needs further data."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "clock-repair",
+      "question": "Can the timekeeper retain the corrected duration in the total?",
+      "observations": "The return needs elapsed working hours for a single shift. A clerk repaired a reversed start and finish. The replacement gives six hours and the original was marked removed.",
+      "proposal": "Include the corrected six hours once.",
+      "rival": "An unresolved duplicate could inflate the total.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:number-numeral-quantity-magnitude-measurement/quantity",
+          "observed": "elapsed work hours",
+          "criterion": "elapsed work hours",
+          "reason": "The corrected figure is an amount of time for this shift."
+        },
+        "exceptions": {
+          "sense": "sense:human-action-error-and-recovery/error-recovery",
+          "observed": [
+            "original removed"
+          ],
+          "criterion": [
+            "original still counted",
+            "repair unverified"
+          ],
+          "reason": "Recovery must replace the erroneous contribution in the total."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hours-actually-worked/actual-hours-total",
+          "reason": "Summing eligible intervals requires one contribution per interval."
+        }
+      ],
+      "judgment": "Use the replacement in the reconciled total.",
+      "revision": {
+        "check": "exceptions",
+        "field": "observed",
+        "value": [
+          "original still counted"
+        ],
+        "evidence": "An export retains both the original row and its replacement.",
+        "judgment": "Hold the unreconciled total. The six-hour correction itself can stand while the duplicate is removed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

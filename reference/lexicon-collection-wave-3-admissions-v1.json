@@ -1,0 +1,1059 @@
+{
+  "contract": "lexicon-collection-wave-3-admissions-v1",
+  "date": "2026-12-29",
+  "maturity": "candidate",
+  "admission_review": "signals/roles/check/lexicon-collection-wave-3-content-review.md",
+  "literature_review": "signals/discover/literature/lexicon-collection-wave-3-sources.md",
+  "entries": [
+    {
+      "id": "administrative-data-purpose",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "4820f8c529b4be212d4b4106e61a798a34cb772c26b2b6a331d3697e5edd7cfb"
+    },
+    {
+      "id": "data-access-tier",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "b35e04b9058877fd66abcbe74bd59c48d283460c7a1e5adfbbb345d9cda8e3b9"
+    },
+    {
+      "id": "data-minimization",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "b124ebf58ff7d165187d0b661a7b0995bbbd08980bee0c223aa557d58f244319"
+    },
+    {
+      "id": "data-validation-rule",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "67f0954c4e95e35f0486f48aaec0f1186c7469e3657a3a0c671d95ffaeec805b"
+    },
+    {
+      "id": "data-version-citation",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "ccb252693a872325b92db8140b893cc33f55eb278ada4b42839be025b4be5187"
+    },
+    {
+      "id": "record-deduplication",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "a62ef63b60a6ed3adf9b8d5378c284db1c1b2e7419ff6570722e400e3711e35c"
+    },
+    {
+      "id": "statistical-disclosure-control",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "2cff3b5ec23d13c8061eec05c55c1c38fd2ca309f84cf999123126bbd638acb5"
+    },
+    {
+      "id": "archival-access-restriction",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "93a220fff901844858c7b6b8310c63a76210f63cc81ed863d8c78c36656bfc68"
+    },
+    {
+      "id": "metadata-crosswalk",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "26f683c9dfd7bc2558a33af0a773170e45451dbfc3201942782c173a472a9d2a"
+    },
+    {
+      "id": "persistent-identifier",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "d2f7c2218d020231072605ffc9d37cd7a5b262a34140ecd4ddf503f33674dd0e"
+    },
+    {
+      "id": "rights-metadata",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "32cdebb9593dee0b078f248b1c0e43d7687c13f35e91178e4f5e0b971821d87d"
+    },
+    {
+      "id": "source-confidentiality",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "d005c3be9073d4dcda08c95b891b25fa4891b5f7b6bfe7a0562d8742d07f6bfe"
+    },
+    {
+      "id": "peer-disagreement",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "594c3b5df3cd061c03b0b1501480a30d2d7c8a649754b75ac8ef7183caf27bde"
+    },
+    {
+      "id": "attribution-bias",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "abb88136e0b677b9ffc98c8be7f4b8fced3f89249f83d16324496b85c5452bd3"
+    },
+    {
+      "id": "availability-heuristic",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "b2318cd4a16ade1f2fa78acbc1f90fc6e4320ce0410b3c0b9d3c2e3a45755115"
+    },
+    {
+      "id": "base-rate-neglect",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "941a11a659d6bd2c2b632b99f157a35e01bcbb3724eafe22eadcba2bf1337b73"
+    },
+    {
+      "id": "bystander-effect",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "0041ca44b89efe77af920d5a1cf9761cd527af9aab1850b55a16eb4329af06ce"
+    },
+    {
+      "id": "change-blindness",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "2653f6fe2c2f5c31996795b76876ec6fbe70336dd8cccde27cfa8ec4b860bd7f"
+    },
+    {
+      "id": "classical-conditioning",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "b363fbe8c2649749e1ed2a01dee452476845ec13a9aecb5e497f9f01972a33f2"
+    },
+    {
+      "id": "conformity",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "6205a3e005ddef7944aac5a051fafb722520cd7502bb462ef6d193714982f043"
+    },
+    {
+      "id": "distributed-practice",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "01b1a415206bbd6b8cfdced010e395a41ebf2088df397bccb3433ca0a49b68f5"
+    },
+    {
+      "id": "divided-attention",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "57ca8e0f256aecfa97fe3cc5d44e2f7e3d3959f530bb0d62f386b826986c5c5a"
+    },
+    {
+      "id": "emotion-regulation",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "38e72a7d45fc8f6449dc02726869f7e67f2178e5c54c6213cb4b17f550561f47"
+    },
+    {
+      "id": "framing-effect",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "bf92b5bbaa7c148dd312a1053afd8ae2a439a291d27757874b0632a1a0f1e962"
+    },
+    {
+      "id": "hindsight-bias",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "9825a48c9a589129345d8f77b4320f71ed8988652bba3a4862a640447c8d9dae"
+    },
+    {
+      "id": "interleaved-practice",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "8c591561338d95bab9ccf6767b57ad4491a2a14416d1319e4a5293e92edf55d3"
+    },
+    {
+      "id": "intrinsic-extrinsic-motivation",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "28b48ccc24822542d4819e05a7a30afdfe3c5cce6cc42f770551ab13430361af"
+    },
+    {
+      "id": "learning-transfer",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "059369cb84329de3f26b538761bac7a805f9bae09e1f91c83542cf18f0dfcf8e"
+    },
+    {
+      "id": "observational-learning",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "33c492c8f47de33da7cc05b7a6b25d2c16cf6aa3811921e24e6f3e916f66bab2"
+    },
+    {
+      "id": "operant-conditioning",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "aa2958479b3ae76c0f0109c2f9ec31dda39503e60f227fd46c6eac1ea3d91468"
+    },
+    {
+      "id": "overconfidence",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "3fc9af735217dde5ec9efb721b45e132868fa3f24a6c41fa1a2ad26f8835547b"
+    },
+    {
+      "id": "proactive-retroactive-interference",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "ff1bb78fcf7d406ae3e0c141fb609a382db116aaf3bbd7aa437a2016f501b22f"
+    },
+    {
+      "id": "recognition-recall",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "d84baf17ff878a71e03e1990e00e51195d318b2e0cf1b9905f77f9b5baa79bd3"
+    },
+    {
+      "id": "retrieval-practice",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "dd4da0656652abec672fc19c09db104ad61fe517a5c70fdc6dea0de8b64f35e1"
+    },
+    {
+      "id": "selective-attention",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "08758593a7090214000cfebe16e2d79835c32cac3f4dabc3d4fa24b36d700f93"
+    },
+    {
+      "id": "self-efficacy",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "d02c80b5be320ecf16adda47bd4f9ae4c415c98c34aece851c524a9acc612d1c"
+    },
+    {
+      "id": "social-loafing",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "6351dfb3d65e140e9955461b3c0d02b9a259514aa742072149a2658f5a5fb8de"
+    },
+    {
+      "id": "source-memory",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "f6e71c8361c73022813871740cd812cc89b68f159d1aa056d00abf14c40e31aa"
+    },
+    {
+      "id": "stimulus-generalization",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "0a7025d02a2d5c3e63ff0a9906cf6dbd5dbcffebcf69f384e65d64ca140b1eb7"
+    },
+    {
+      "id": "working-memory",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "df26f0618f16d54b11c10d16dfb2cea6f5d6dae78d457d9fdd6b010a6a653d11"
+    },
+    {
+      "id": "argument-by-analogy",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "c1ca7ebc3c62dbbc23024bf42f11982351527aa9f8093134a6fc2505e5659910"
+    },
+    {
+      "id": "circular-reasoning",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "e8f47e7023cbb5fc133902796454133bbc5f9583947fa07bf838da125e87ba0e"
+    },
+    {
+      "id": "false-dilemma",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "4339a50e56a09b162bed4213b11c9ddbe00e32ca7d0b278e15088e06b6d56ef6"
+    },
+    {
+      "id": "necessary-sufficient-condition",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "251aa3ad92033bd0c160a66b76bd889c6299b33454478a5dd596ec20fd1151f7"
+    },
+    {
+      "id": "deliberative-sampling",
+      "domain": "social",
+      "division": "300",
+      "source_sha256": "a9f66f0adbaa6872153b4843d8cc4166a79f5b99dbee9aa51ac2075c3dbd10ee"
+    },
+    {
+      "id": "social-capital",
+      "domain": "social",
+      "division": "300",
+      "source_sha256": "1e229eba48df7c40a0ebe2762a1dfabb9e68f54c447b8c40c3f8ea4142d83107"
+    },
+    {
+      "id": "ballot-validity",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "405d2f317c3005385776d85ca535ceaf02e92b5e16b4502d1d3547dd4d23923c"
+    },
+    {
+      "id": "bicameral-agreement",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "2d8a62f73d365f1f0a9c69176b1a72ed9a13c0795c4db341cad3e909daffcee1"
+    },
+    {
+      "id": "descriptive-representation",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "ed2507c22a927888bb16be1f61cb2396bae8210c270286db8e099ac7a7bfeb00"
+    },
+    {
+      "id": "district-magnitude",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "e66b763fe3823e247008ac5e86efb074413298ebb9c15e04b71b25aeab4d93b2"
+    },
+    {
+      "id": "electoral-threshold",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "de2a261f69eeac16820e27ba0bd7c03972a26bab7cefa2d58c6ee284e5407f41"
+    },
+    {
+      "id": "legislative-amendment",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "13cee2dbc9a8f451c78bcff7a930cd77615e6ef851655cab4e61bfe08090c257"
+    },
+    {
+      "id": "legislative-sunset",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "9b90cf3692b3c6870a2c7dbeccd75cea210dbc911db5453c8be2354ce4a3b11d"
+    },
+    {
+      "id": "recall-procedure",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "3683368ad84f41705f6f4bfae426c53f7169fa3a19fdaf4dde7302637810df1f"
+    },
+    {
+      "id": "referendum-question",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "ea9b55aacebd2f120f9248aca75b4427123cd00b5300331ba2dd9672e02f501c"
+    },
+    {
+      "id": "voter-turnout",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "ce71a5d5f15a05db9964687fd755911456e2b3297a32f9e8a7a2e1fae6b2fede"
+    },
+    {
+      "id": "collective-bargaining-coverage",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "c117211f507478eb44d74815982041be13436b6198a071bc2d95a030389b901a"
+    },
+    {
+      "id": "common-pool-resource",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "15a12d3ddd012b4ee5a836f85cd335c79b0d3737a935b5ccddb6166690a47cd7"
+    },
+    {
+      "id": "comparative-advantage",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "2cbd3befd1d123a1e6bc0ac7afd17f00a3c78be7d8fd613d9cabcd69413afbbb"
+    },
+    {
+      "id": "consumer-price-basket",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "8f335870c2d3b06a61f4f03843547c7061ecb7901dd7cef81c73f563d3871212"
+    },
+    {
+      "id": "demand-shift",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "6cc667adb1d30de5c468d628727eaf78da7fee46baa087a1c4654f99de13c3cf"
+    },
+    {
+      "id": "entry-barrier",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "cb18d8924ce1ce32ee014b2a96427eec4b84a3c58318b6e6f019c95d65f18643"
+    },
+    {
+      "id": "equivalised-income",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "2500243b3996df79d237b72e2d9212d87354c9bcb1112726fcaa9388676178d6"
+    },
+    {
+      "id": "gross-domestic-product",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "e54909aee15d5abb0eebc256966f1d649c8c69301b066d19fa7eb642f32bb1f2"
+    },
+    {
+      "id": "gross-net-earnings",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "849b5ca3e3f200fbcfefe6d95d7822b9b27e1e059a4e355144e4fc297dfbbb1d"
+    },
+    {
+      "id": "hourly-earnings",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "3b4ad148579968361fa412d226be3b925829d24eb97b3c109929b072e13d5f5a"
+    },
+    {
+      "id": "hours-actually-worked",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "ea7f6d3404d51e11f413a59c452b3f0b182b588811473c3f2fcb03c7783a9ef3"
+    },
+    {
+      "id": "household-disposable-income",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "fcba12bdb1d7ec284e3806c5ecdffe5c62e901334b42060007853b64ed3e33aa"
+    },
+    {
+      "id": "intermediate-consumption",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "daf6d5e84810f40a0c76ce641cf4b530b33342bd321fd090d583aa6daf2f4f94"
+    },
+    {
+      "id": "job-vacancy",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "936990b146f86aa3808cb0580bd4e0aadf1e0f5c89a9a9fff581ca0e9b83f598"
+    },
+    {
+      "id": "labor-force-participation",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "e81945630a779339ca36a27b53f954eb780664a04fe40f33b7da916cc9a8610d"
+    },
+    {
+      "id": "labor-underutilization",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "8f5f898cfdcd559418ab381193299aed42f6206f9127e491ef6607d1d4b1ab38"
+    },
+    {
+      "id": "marginal-cost",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "c62c950ad085d850fdbcb998afc77223e96e1dce68246f1a90c31f3b11f59945"
+    },
+    {
+      "id": "market-concentration",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "26928cc4ec45c5c37267095119dc671edc6d3b2c0b2b3cdec9d93266c8f79eee"
+    },
+    {
+      "id": "market-equilibrium",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "bc9d5bc0806c67555c1c92159dcf05a834bf1af306eef17ad7048d690da51341"
+    },
+    {
+      "id": "multiple-jobholding",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "37ff1ee63d565f2c46399bbc9b03c478232d23850ad88c403fa7a6252795bca5"
+    },
+    {
+      "id": "output-per-hour",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "a01836f29c9327d8dd29af97ba969ad2ca153f384e33e0a4e10a184dcc30f06a"
+    },
+    {
+      "id": "paid-leave",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "e5ed8fd8763c2be851d2433f318409b84bbddbe05c1438d411a34746869d9d65"
+    },
+    {
+      "id": "pay-gap",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "d02a084aa141687de30c58b60ff764c3122daae4bad360e29ed744047836c846"
+    },
+    {
+      "id": "poverty-threshold",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "55254100145606e2a513554522bfdd5a03b91be4dfd18b4f094c2bdf0ef14158"
+    },
+    {
+      "id": "price-elasticity",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "c30a327dc8e35ccf2b4cf0f63e94e501974c50c18f29f99ee518b37e23e69c6d"
+    },
+    {
+      "id": "product-substitution",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "bf8862df3aa624cf7a338ec4969477b2e462c5e939110bf6afe57899c825a986"
+    },
+    {
+      "id": "public-good",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "b9eeccf17d97810df9f907bec693549ac1fc9775dafe6449101504749be4738a"
+    },
+    {
+      "id": "purchasing-power-parity",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "da580e972a92474ea2764f1d6589c272e1a79e38d4af868165a37b41860e207f"
+    },
+    {
+      "id": "real-nominal-value",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "22f0fdb3f4570650e52d8590d786d09464bfbdb196adee03739eac5aedc6dc4f"
+    },
+    {
+      "id": "sunk-cost",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "9f4f3ee101f7e46f6ea7abc5eaaa99d7f3c42cbec1c348e3d90fea1416943120"
+    },
+    {
+      "id": "supply-shift",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "281b628d9668baa52f09ca9a3e3072e6edbe39fef2dfa74efb807fe1bd629b41"
+    },
+    {
+      "id": "unemployment-classification",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "502f266c8d1b64cbfaf16b230b24edfb4f6c74f0a9e3bb306c480389ad123534"
+    },
+    {
+      "id": "union-density",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "f7af6b128516a0cb2be67b4cf47e1cdba547a5ff25be3f7b4550a6707ee0bf35"
+    },
+    {
+      "id": "usual-hours",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "5d0e7a11504997fa68f295d31040ff8f478cb974741018596f0406f4621f60c9"
+    },
+    {
+      "id": "value-added",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "423dda2ffa9f5d214de56c35defa7e7fb47135e646210b4bca7e19419abb15dd"
+    },
+    {
+      "id": "work-stoppage",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "a5522d08684c4ef8bee38f1bdd0cb636b08170db686e144d8d4ef30e6f17c830"
+    },
+    {
+      "id": "appeal-record",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "a345c968a4094fba7d906e58e7426f0a520914e3a30c92bc4c012ec3cf928631"
+    },
+    {
+      "id": "assignment-delegation",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "f90fd68b90e74a0365ec69ed2124b55b269a6ae553c88132f0d4a91b0f82a5cc"
+    },
+    {
+      "id": "claim-preclusion",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "9dbe50532cdf44d512f4b025fd534410b3846ac720c36050af4fb7fe10c93996"
+    },
+    {
+      "id": "compensatory-damages",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "39e49cff868ea3caf1bb47fe110f64f461cc8200f14a7f67964262de60840016"
+    },
+    {
+      "id": "contract-formation",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "b32a905935484d70995f191c2146a231e6c00df1a276d30216e51df4ebae0cc4"
+    },
+    {
+      "id": "contractual-condition",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "0bc62230447caa4594b3992f1c79f8b27dbab5c9eeb6953e31e1bfc2024d6e7a"
+    },
+    {
+      "id": "copyright-license",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "7a57362f4b822f184ee32e9a1a297a02a7d1b30c1bb7367107fb4edd1884f301"
+    },
+    {
+      "id": "creative-commons-attribution",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "c8e0189ae72e125678718775afd5d8c587465e1ff95ad55b1fe231dde9d4cf93"
+    },
+    {
+      "id": "dispute-resolution-process",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "7e7763528b308dbf69b322e0cb9dbb0ac43756b56deff828b828a7c182bd6c8d"
+    },
+    {
+      "id": "effective-date",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "99ec3d2841089bbe036b898e1e1ea181a7257cb9a7ade6046568d1df0ffada9a"
+    },
+    {
+      "id": "evidentiary-standard",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "5397310f8fd4ea9216700a48c7798c1098d8c37ba77df06d124877df3c3a6ff4"
+    },
+    {
+      "id": "holding-and-dictum",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "7e6610a05d7542c3170076422ea237a764a781e450bd51b18191760a649faa52"
+    },
+    {
+      "id": "interim-relief",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "d8108b4c3535dd2c577b3b5fe7f0b4ce44a17bb2a19ee008c5cc67f0a1eeec74"
+    },
+    {
+      "id": "legal-hierarchy",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "fbc6fc27cd2399b2faa46c89d8119a0b51bfd2e78b664f3d6733b6eba4dc707b"
+    },
+    {
+      "id": "legal-standing",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "4623045883e9cffdd253399270aeb585be526ccc6e6a5c0854b7e40494f71de7"
+    },
+    {
+      "id": "proof-burden",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "2ec2a4912cb8d91db6023023a5bc884742e284ef4444b3489935323871e70dc1"
+    },
+    {
+      "id": "rebuttable-presumption",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "b52d5a6d67ccffa9b90f5e8a75a6c185eb76732adae9ff12c4be2f344a38de57"
+    },
+    {
+      "id": "standard-of-review",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "a8c1f267b3c41d0c6addb788977a3cb38aaceccedbad9dc7c505e373616775e9"
+    },
+    {
+      "id": "statutory-definition",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "8a564823ea20570826b4b0f5f1cc5b5282e71cef9225abc2e9e8566ff8092c8f"
+    },
+    {
+      "id": "administrative-burden",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "1b9414a340b12e52be51e255b10f1035ae735f0dc1ba6f5cb33ffbbdeed9d73a"
+    },
+    {
+      "id": "administrative-clock",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "3e44914e2abe432879e4a05404244abf4f627b71bd3754744f2d0b6924954b40"
+    },
+    {
+      "id": "case-backlog",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "430a8069504f3ea13b83a04c188b4d890a03322bae702714161a06f248f1fd74"
+    },
+    {
+      "id": "procurement-competition",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "4908b3395c31a40d3bfa7f4b308ce64ff920afe0e80480ed660bb92fb8dbc4f8"
+    },
+    {
+      "id": "service-standard",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "3f796b06295b6fd9376fb92b47e23fea30a8e2028dfad365f66157d95a53680c"
+    },
+    {
+      "id": "tender-award-criteria",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "4c9d8e3e5d56a0cfdd458a6ec8899d26b7a59492bffaf8894390d5fe36ccf9be"
+    },
+    {
+      "id": "attendance-rate",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "9328f9a7f7dfe76f2c7191489851acbcb4434bb1d3a0977b8a0d341cfd4ed36f"
+    },
+    {
+      "id": "classroom-participation",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "79207690f6bebb88edec6f1082fc464e54726e48d843a81fe994d3cc6a0c7534"
+    },
+    {
+      "id": "cohort-graduation",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "33ccaa9986b269d97650391ef7baac431a6acb0e9c5582b1082622e84c5c072d"
+    },
+    {
+      "id": "curriculum-alignment",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "0c34c7477aac99c1432d90270d1518d2aeba99c2f608665276f35af04fb33ae6"
+    },
+    {
+      "id": "cut-score",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "0e400d94c8d48c338a14c877de3139efdb9384ac82ebbcfc36be1c00318863a5"
+    },
+    {
+      "id": "differential-item-functioning",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "e03e4d82ed89c3ce7a9a689c849c82a4075b077e03724f75826fbb94d45c9d4d"
+    },
+    {
+      "id": "distractor-analysis",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "8d78a84521082cb9e0b7fa3c90f115b389e0aeae8383fd814ddc8b649cc01c55"
+    },
+    {
+      "id": "formative-assessment",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "ab941cb0593b25f8df7e09dbceef76d5b50a0e29096b99a878395b1ab35956b9"
+    },
+    {
+      "id": "instructional-scaffolding",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "5a250e0c7100e7dfa0c7626137f35484fb0cc60f73a69d0ec75bfac741f00d91"
+    },
+    {
+      "id": "instructional-time",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "f4d2a492b9705c8fcb8f776290493d0f9e2b7a7be05303b053753a92de021b46"
+    },
+    {
+      "id": "item-difficulty",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "fc89edfd6c4fb0d4f2ee4cc5bd432065fc541ff7f49fe58bb6e325f75c106034"
+    },
+    {
+      "id": "norm-criterion-interpretation",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "adf2714db002c01ea8823ce1232ed54bca9c2558687db3a95d91d7df62e0d5d4"
+    },
+    {
+      "id": "opportunity-to-learn",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "cd6ff5409ee145efd9c2c3e7d4bc1f41875b3c4d55c3e7e896eaa56719426322"
+    },
+    {
+      "id": "prior-learning-recognition",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "5b0ab30ce3a68819fd17a1493cbb5ffcf46977526a260b922368f9d37cc77ef5"
+    },
+    {
+      "id": "school-dropout",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "64d138e48eb87c5fd8250c89caf257cd15e77b0cf7d2f4d5e426c669c6bc8edf"
+    },
+    {
+      "id": "school-enrollment",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "c38da17672bfc3a30a3dc7db2b098e396ce7f2f429228422cd1eb3eff2062f48"
+    },
+    {
+      "id": "score-equating",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "63d596c61ab36b6942e774389fd98a604b4dede9e8150feb2d79d5aa8b309336"
+    },
+    {
+      "id": "score-moderation",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "fbb2e1667a7a6687b5b64159f1ad6eb8edb597124c520043e56f214777e8fc4a"
+    },
+    {
+      "id": "scoring-rubric",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "fc79021a475c6feff31073f2be2ee4ac7e618f204fb150e57fc1eea0f489b5bf"
+    },
+    {
+      "id": "trade-balance",
+      "domain": "social",
+      "division": "380",
+      "source_sha256": "5e91604e16d4f0b0cff5cc5f647958ab100db6a3ed016b24e121b64aadcf7e1e"
+    },
+    {
+      "id": "adjacency-pair",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "2bbe9359bf2a34ca1d98105f2e81019fe51f4ea3d6081c584121c8c244dd264a"
+    },
+    {
+      "id": "allomorphy",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "82592bcf518740c145c7095a7812f38f11085ee6da8f76ffa5b69060f3254538"
+    },
+    {
+      "id": "allophony",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "5517bba92ff78aa986de1bd86f3edf7ee7d167c54a98d355d2ee941d50029171"
+    },
+    {
+      "id": "anaphora",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "fdfed5493d56756f83c5b88a4e6fe3d661a5094a5c78a1abc0cd2152abfd8269"
+    },
+    {
+      "id": "argument-structure",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "77c2cc5f759483b20f301e260a7b9bd53bbf586f83e343141ec502c343d61d09"
+    },
+    {
+      "id": "collocation",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "5a3dce8eba687910b3fa9d9d2c1c5811a35280a71135f9a85b8199ff84122ff2"
+    },
+    {
+      "id": "concordance",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "5f199d27d53221fe4bb473de7b557bbab84984d0ebd5a73ec6ade6e4efd4252e"
+    },
+    {
+      "id": "corpus-frequency",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "08424597669e0013f8ade0ec1c39ba4b5f394b9d4c4ee4910c946e4354dd6381"
+    },
+    {
+      "id": "diglossia",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "6e804e208a8d8cc697caee4c7328ad6b33903e12a1886ad991d7c8bfe238247f"
+    },
+    {
+      "id": "fingerspelling",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "872cbcf029baba6f752975eda036f17655fe36150f9b9ff11b12b4a183fc3ab8"
+    },
+    {
+      "id": "heritage-language",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "f6fe32c3ed107007cc9743297349fbeef20e9021d29661398a55ab6310f38dca"
+    },
+    {
+      "id": "interpreting-mode",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "dd3bab2ce3a3c9ef51aee9e3058ea280bf26623cea4cba0f06fdd22bcde4f81c"
+    },
+    {
+      "id": "language-dominance",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "76acf3a0eddb90248630a435099eb5676f7570163750c072cefab1c0cd5ef845"
+    },
+    {
+      "id": "minimal-pair",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "9f777714b1d5f811fd2b16e65c053ffab30a030545a90519c8553ccb511567bb"
+    },
+    {
+      "id": "repair-in-conversation",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "b3a939d6d1c87076bf839ddef08d7c7d7803e69fc8b7c7842f36b154fc4f038a"
+    },
+    {
+      "id": "sign-language-classifier",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "5f140c3184425243e0d98fb3696bb1768f6f0d160a1f039cfcd0dcdb7ab9a3cd"
+    },
+    {
+      "id": "syllable-structure",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "3d6783bcf190177e0756066aee05a928853c11cc1f8b5f09305c91f5c218897e"
+    },
+    {
+      "id": "syntactic-constituency",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "b3305d8ce43a230555edff1b0f6d7409459e31cbde8892adfece569e20020600"
+    },
+    {
+      "id": "tense-aspect",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "d2f94c5192d7f867c7750f0c185d23b318a48f15962e6ed152fc0797a3861707"
+    },
+    {
+      "id": "translanguaging",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "83271dec2e8108d2097f8b1e4ef3c89a7ca37813c765e029803136cf62164807"
+    },
+    {
+      "id": "turn-taking",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "c87d0d26a350a81b030937c4d748e4ad3ed47f2d5cfd9e92dd67e78a9e1e8648"
+    },
+    {
+      "id": "english-stress-shift",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "c7c967be9584a356853fa5e03bac51267a3e30543b3af03c07e15cf09ca49c63"
+    },
+    {
+      "id": "french-elision",
+      "domain": "language",
+      "division": "440",
+      "source_sha256": "192bc23b40b4a0ab04175249ca7a04500d751b75751450859aaa454b14595d57"
+    },
+    {
+      "id": "spanish-adjective-agreement",
+      "domain": "language",
+      "division": "460",
+      "source_sha256": "32aaaf175b9662fd3c5531308dea2cbe64457fadedcd900a7209de70c2803235"
+    },
+    {
+      "id": "interrater-agreement",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "36e6a3a0db008db4f153bc62add34f2a1055fc4fa783a96ea2b913210e27c1bc"
+    },
+    {
+      "id": "percentile-rank",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "6a4f1efc74eaa8a6ceef88604434396b6df184d0c934448cd1d674d06b4b7a58"
+    },
+    {
+      "id": "reliability-diagram",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "87e7ef71492b3991c90903ebd54b2148e4b1f010ce8688dfc0f33e9ae23f4e60"
+    },
+    {
+      "id": "employee-turnover",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "8d50a17cd2f6c77cfb0d7763b5e00c70440e26d2f2fbccb3a917c8bd0d92645b"
+    },
+    {
+      "id": "employee-voice",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "a9b03e69536979dda55d6ca42875fd3595929523192f4774dd5b6d062dee7997"
+    },
+    {
+      "id": "internal-mobility",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "c43f844a7c852b1c7318e2d7d3e5bd0cb6b4c3b8907384a8f5504d75465e6fd1"
+    },
+    {
+      "id": "job-analysis",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "5461b87d115db62a2bd8b1e93a7534b119ea49b8e61d8c4b0ac1daf7c930fc98"
+    },
+    {
+      "id": "job-rotation",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "203bf7cdeebb01e2aec4276d9551c20314aa733757842f871f6d3a221c086659"
+    },
+    {
+      "id": "operational-handoff",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "a11778108f0ce68d497092d8c2fb2c98107f8a71ddaa2c7924b8658b2bd196fe"
+    },
+    {
+      "id": "process-conformance",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "3a7c6dfe4b09e807205edd1efdb9ecf17f822fc5bc79fadfe093c06a6cb31b6a"
+    },
+    {
+      "id": "service-recovery",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "20ddc22c6e5b637b01452404dbf79fea368fe62433e834429d4de90fe166e62c"
+    },
+    {
+      "id": "span-of-control",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "dc2d5233704f4421e6f91a8401f379684c3e5e887c1bbdc01927647af9a0004a"
+    },
+    {
+      "id": "whole-life-cost",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "93293b37168fd79c6b04fb202fefb9658ce1fee9c8025e01199e2298a6bf7bf6"
+    },
+    {
+      "id": "work-design-autonomy",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "a0e9cc41a8ac481055dd4e1624219ef4fd084ab9ca7ef268684504855bd69f58"
+    }
+  ]
+}

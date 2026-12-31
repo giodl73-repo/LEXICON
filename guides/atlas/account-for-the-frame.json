@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "account-for-the-frame",
+    "title": "What did the photographic record leave out?",
+    "reader": "A picture editor tracing a published image to its source.",
+    "method": "Name the generation under inspection. Compare the surviving frame evidence with what a claim of completeness requires. Locate omissions at the earliest stage the records support.",
+    "limit": "A complete record at one stage cannot establish what stood outside the camera's field of view.",
+    "checks": [
+      {
+        "id": "stage",
+        "operation": "same",
+        "observed": "Inspected record",
+        "criterion": "Record needed by the claim",
+        "senses": [
+          "sense:contact-sheet/contact-generation",
+          "sense:photographic-crop/camera-frame",
+          "sense:photographic-polarity/polarity-carrier",
+          "sense:information-data-signal-noise/record"
+        ]
+      },
+      {
+        "id": "extent",
+        "operation": "covers",
+        "observed": "Details that survive",
+        "criterion": "Details needed for comparison",
+        "senses": [
+          "sense:contact-sheet/frame-run",
+          "sense:photographic-crop/crop-anchor",
+          "sense:photographic-polarity/tonal-anchor",
+          "sense:collection-identity-membership-arrangement-completeness/collection-completeness"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "missing-leap",
+      "question": "Does the contact sheet show all three attempts at the leap?",
+      "observations": "The camera log lists frames 16, 17 and 18. The editor has the sheet used for selection. A folded edge hides the last position.",
+      "proposal": "All three positions can be inspected.",
+      "rival": "Only the first two can be checked.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:contact-sheet/contact-generation",
+          "observed": "selection sheet",
+          "criterion": "selection sheet",
+          "reason": "A later exhibition print cannot show the original set of choices."
+        },
+        "extent": {
+          "sense": "sense:contact-sheet/frame-run",
+          "observed": [
+            "16",
+            "17"
+          ],
+          "criterion": [
+            "16",
+            "17",
+            "18"
+          ],
+          "reason": "The log specifies three distinct frames."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:collection-identity-membership-arrangement-completeness/collection-completeness",
+          "reason": "Completeness depends on which items belong to the expected group."
+        }
+      ],
+      "judgment": "Only two frames are visible. The fold may hide the third.",
+      "revision": {
+        "check": "extent",
+        "field": "observed",
+        "value": [
+          "16",
+          "17",
+          "18"
+        ],
+        "evidence": "A complete scan of the same sheet shows frame 18 inside the folded margin.",
+        "judgment": "The sheet supplies all three attempts in the log. Which one the editor preferred is a separate question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "vanished-drummer",
+      "question": "Can the editor place the drummer outside the printed crop?",
+      "observations": "The book image and a source image share a cracked step and lamp. The drummer appears beyond the book edge. The source is cataloged as a full scan of the same negative.",
+      "proposal": "The printing boundary removed the drummer.",
+      "rival": "The comparison uses a different exposure.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:photographic-crop/camera-frame",
+          "observed": "same negative",
+          "criterion": "same negative",
+          "reason": "A different moment could move the drummer."
+        },
+        "extent": {
+          "sense": "sense:photographic-crop/crop-anchor",
+          "observed": [
+            "step",
+            "lamp"
+          ],
+          "criterion": [
+            "step",
+            "lamp"
+          ],
+          "reason": "Two shared marks let the editor place the book edge."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-viewpoint/picture-plane",
+          "reason": "The image plane fixes the space in which two borders can be compared."
+        }
+      ],
+      "judgment": "The scan shows the drummer just outside the printed rectangle.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "next negative",
+        "evidence": "An edge number identifies the source as the next frame, taken seconds later.",
+        "judgment": "The landmarks align the scene. The second exposure cannot locate the drummer in the first."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "snow-card",
+      "question": "Does the archive have enough evidence to label the film as a negative?",
+      "observations": "A white card looks dark beside a black glove that appears pale. The archivist has a viewing copy with no processing notes. Both reference objects are identified.",
+      "proposal": "The records establish reversed tones on the film.",
+      "rival": "Only the viewing copy is known to be inverted.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:photographic-polarity/polarity-carrier",
+          "observed": "viewing copy",
+          "criterion": "direct film inspection",
+          "reason": "The label concerns the physical negative."
+        },
+        "extent": {
+          "sense": "sense:photographic-polarity/tonal-anchor",
+          "observed": [
+            "white card",
+            "black glove"
+          ],
+          "criterion": [
+            "white card",
+            "black glove"
+          ],
+          "reason": "The pair supplies a known order in the scene."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:preservation-surrogate/access-derivative",
+          "reason": "An access copy may change polarity for convenient viewing."
+        }
+      ],
+      "judgment": "The screen shows reversed tones. The film itself remains unchecked.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "direct film inspection",
+        "evidence": "A light box inspection finds the same order on the film.",
+        "judgment": "The identified patches establish negative polarity on the film as well."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "torn-envelope",
+      "question": "Can a scan prove that the correspondence file has every enclosure?",
+      "observations": "A donor lists a letter, a sketch and a map. An online record shows the letter and sketch only. The cataloger needs the intake record to judge completeness at donation.",
+      "proposal": "The accession evidence accounts for the entire gift.",
+      "rival": "An enclosure remains unaccounted for in the evidence.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:information-data-signal-noise/record",
+          "observed": "public record",
+          "criterion": "intake record",
+          "reason": "The public record can omit items at the display stage."
+        },
+        "extent": {
+          "sense": "sense:collection-identity-membership-arrangement-completeness/collection-completeness",
+          "observed": [
+            "letter",
+            "sketch"
+          ],
+          "criterion": [
+            "letter",
+            "sketch",
+            "map"
+          ],
+          "reason": "The expected set comes from the donor's list."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:contact-sheet/contact-omission",
+          "reason": "A gap in a copy can be introduced when the copy is assembled."
+        }
+      ],
+      "judgment": "The display omits the map and cannot settle what arrived.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "intake record",
+        "evidence": "The original intake record is located. It lists exactly the same two objects.",
+        "judgment": "There is now a documented discrepancy at intake. Whether the map was sent remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

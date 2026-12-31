@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "decision-before-and-after",
+    "title": "Which difference could explain the changed judgment?",
+    "reader": "A seminar leader comparing two versions of a decision exercise.",
+    "method": "Identify the feature that changed and the judgment being compared. Verify the contrast, then check for differences in relevant facts, opportunities or incentives that would supply a rival explanation.",
+    "limit": "A qualifying contrast makes an explanation worth testing. It does not establish which mental process an individual used.",
+    "checks": [
+      {
+        "id": "contrast",
+        "operation": "same",
+        "observed": "Difference recorded",
+        "criterion": "Difference under study",
+        "senses": [
+          "sense:framing-effect/outcome-frame",
+          "sense:availability-heuristic/retrieval-fluency",
+          "sense:hindsight-bias/reconstructed-forecast",
+          "sense:incentive-alignment-externality-moral-hazard-adverse-selection/incentive"
+        ]
+      },
+      {
+        "id": "rivals",
+        "operation": "disjoint",
+        "observed": "Other differences present",
+        "criterion": "Differences invalidating this comparison",
+        "senses": [
+          "sense:framing-effect/extensionally-equivalent-choice",
+          "sense:availability-heuristic/frequency-benchmark",
+          "sense:hindsight-bias/hindsight-comparison",
+          "sense:path-dependence-lock-in-switching-cost-increasing-returns-critical-juncture-reactive-sequence/switching-cost"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "ten-trees",
+      "question": "Is the park survey a usable comparison of retained and lost wording?",
+      "observations": "Two matched groups evaluate a plan for ten trees. One sheet says eight remain and the other says two are lost. Both sheets carry the same cost and alternative.",
+      "proposal": "The versions isolate the intended wording contrast.",
+      "rival": "The options may differ in their consequences.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:framing-effect/outcome-frame",
+          "observed": "retained versus lost",
+          "criterion": "retained versus lost",
+          "reason": "The versions highlight opposite sides of the same total."
+        },
+        "rivals": {
+          "sense": "sense:framing-effect/extensionally-equivalent-choice",
+          "observed": [
+            "same total",
+            "same cost"
+          ],
+          "criterion": [
+            "different total",
+            "different cost"
+          ],
+          "reason": "Eight retained and two lost coincide on a base of ten."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "reason": "The alternative offered to each group also needs to remain fixed."
+        }
+      ],
+      "judgment": "The comparison is eligible. Response data would be needed to show an effect.",
+      "revision": {
+        "check": "rivals",
+        "field": "observed",
+        "value": [
+          "different total",
+          "same cost"
+        ],
+        "evidence": "The second print run describes losing two out of twelve.",
+        "judgment": "The second outcome leaves ten trees. The two sheets no longer present equivalent plans."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "delay-posters",
+      "question": "Can the class compare estimates after making the same delays easier to recall?",
+      "observations": "Two groups are meant to see the same trip record. One group gets a vivid reminder of three delays. A recall check shows easier retrieval in that group. Its sheet also records extra delayed trips.",
+      "proposal": "The exercise isolates a change in accessibility.",
+      "rival": "The groups saw different event frequencies.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:availability-heuristic/retrieval-fluency",
+          "observed": "easier recall",
+          "criterion": "easier recall",
+          "reason": "The recall check documents a difference in ease."
+        },
+        "rivals": {
+          "sense": "sense:availability-heuristic/frequency-benchmark",
+          "observed": [
+            "extra events"
+          ],
+          "criterion": [
+            "extra events",
+            "different period"
+          ],
+          "reason": "The record must supply the same frequency to both groups."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/event-probability",
+          "reason": "The target judgment concerns the chance of a delayed trip."
+        }
+      ],
+      "judgment": "The reported event difference compromises the comparison.",
+      "revision": {
+        "check": "rivals",
+        "field": "observed",
+        "value": [
+          "same events"
+        ],
+        "evidence": "An audit confirms the extra rows are repeats in the annotation file. The displayed trip records were identical.",
+        "judgment": "The accessibility comparison is usable. Check the estimates to see whether judgments differed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "poster-prize",
+      "question": "Does the interview give a retrospective estimate of the same contest?",
+      "observations": "The archived forecast gives a team a low chance in spring. After it wins, the judge describes near certainty. The interviewer labels that statement a forecast for next spring.",
+      "proposal": "The contrast is eligible for a hindsight comparison.",
+      "rival": "The interview contains a new forecast.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:hindsight-bias/reconstructed-forecast",
+          "observed": "new prediction",
+          "criterion": "remembered prediction",
+          "reason": "A recollection of the prior judgment is needed."
+        },
+        "rivals": {
+          "sense": "sense:hindsight-bias/hindsight-comparison",
+          "observed": [
+            "different contest"
+          ],
+          "criterion": [
+            "different contest",
+            "no earlier record"
+          ],
+          "reason": "The spring editions are distinct events."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/forecast",
+          "reason": "The forecast is tied to the contest and date it concerns."
+        }
+      ],
+      "judgment": "The reported comparison fails on both the task and the target event.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": "remembered prediction",
+        "evidence": "The uncut interview asks for an earlier prediction, but about a separate autumn contest.",
+        "judgment": "This is a recollection. It still cannot be compared with the archived spring forecast."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "switching-credit",
+      "question": "Are the switching offers equivalent enough to compare their wording?",
+      "observations": "The same switching allowance is described as a credit in one notice and a reduction of the bill in another. Both notices refer to the same nominal amount. Only the second supplier waives a transfer charge.",
+      "proposal": "The decision compares equivalent incentives.",
+      "rival": "The costs of switching differ.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:incentive-alignment-externality-moral-hazard-adverse-selection/incentive",
+          "observed": "credit versus reduction",
+          "criterion": "credit versus reduction",
+          "reason": "The two descriptions concern the same promised incentive."
+        },
+        "rivals": {
+          "sense": "sense:path-dependence-lock-in-switching-cost-increasing-returns-critical-juncture-reactive-sequence/switching-cost",
+          "observed": [
+            "different switching cost"
+          ],
+          "criterion": [
+            "different switching cost",
+            "different contract length"
+          ],
+          "reason": "Waiving a fee changes the cost of changing supplier."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:framing-effect/extensionally-equivalent-choice",
+          "reason": "Equivalent language requires equivalent net outcomes for this comparison."
+        }
+      ],
+      "judgment": "The decision also changes the amount the workshop would have to pay.",
+      "revision": {
+        "check": "rivals",
+        "field": "observed",
+        "value": [
+          "same switching cost"
+        ],
+        "evidence": "The first agreement includes an identical waiver and both contracts have the same term.",
+        "judgment": "The incentive descriptions now form an eligible comparison. Evidence of a choice change and its cause is still needed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

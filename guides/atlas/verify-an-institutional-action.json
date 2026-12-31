@@ -1,0 +1,261 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "verify-an-institutional-action",
+    "title": "Which record shows that an institution acted?",
+    "reader": "A secretary reconciling a committee's account with the decision record kept by another office.",
+    "method": "Identify the act claimed, its scope and the procedure in force at the time. Find evidence for the act itself and for the conditions that give it effect. Record which office can resolve any remaining question.",
+    "limit": "The rules in these examples belong to fictional organizations. A real decision requires the institution's own instruments, records and review process.",
+    "checks": [
+      {
+        "id": "act",
+        "operation": "includes",
+        "observed": "Actions or statuses evidenced in the record",
+        "criterion": "Act or status the claim requires",
+        "senses": [
+          "sense:meeting-quorum/motion-result",
+          "sense:reserved-decisions/reserved-matter",
+          "sense:conflict-of-interest-management/interest-disclosure",
+          "sense:records-disposition/disposition-evidence"
+        ]
+      },
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Conditions established for this item",
+        "criterion": "Conditions in the stated procedure",
+        "senses": [
+          "sense:meeting-quorum/quorum-threshold",
+          "sense:reserved-decisions/delegated-approval",
+          "sense:conflict-of-interest-management/recusal-scope",
+          "sense:records-disposition/retention-trigger"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "garden-vote",
+      "question": "Can the society record adoption of the garden motion?",
+      "observations": "The charter requires five present and a majority of votes cast. The meeting opened with six. The tally is three yes and one no. The clerk verifies the chair's presence but has no item-time quorum entry.",
+      "proposal": "The record establishes adoption under the charter.",
+      "rival": "The tally alone does not establish a quorum at the vote.",
+      "inputs": {
+        "act": {
+          "sense": "sense:meeting-quorum/motion-result",
+          "observed": [
+            "majority"
+          ],
+          "criterion": "majority",
+          "reason": "Three of the four recorded votes support the motion."
+        },
+        "conditions": {
+          "sense": "sense:meeting-quorum/quorum-threshold",
+          "observed": [
+            "chair"
+          ],
+          "criterion": [
+            "chair",
+            "quorum"
+          ],
+          "reason": "The procedure requires the chair and five eligible members present when voting."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/constitutive-norm",
+          "reason": "The local rule specifies when a tally counts as a collective act."
+        }
+      ],
+      "judgment": "The votes favor the motion. The attendance condition remains unverified.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "chair",
+          "quorum"
+        ],
+        "evidence": "The clerk finds an item-time roll showing five eligible members including the chair, with one abstention.",
+        "judgment": "The roll and tally together satisfy the society's stated adoption rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "gallery-program",
+      "question": "Does the file establish approval of a new gallery program?",
+      "observations": "The standing schedule reserves new programs to the board. A committee recommends the program and the office prepares bookings. The minute book and schedule are current and refer to the same program year.",
+      "proposal": "The new program has board approval.",
+      "rival": "The file shows preparation and recommendation only.",
+      "inputs": {
+        "act": {
+          "sense": "sense:reserved-decisions/reserved-matter",
+          "observed": [
+            "recommendation",
+            "preparation"
+          ],
+          "criterion": "board approval",
+          "reason": "The reserved program needs a recorded act of the board."
+        },
+        "conditions": {
+          "sense": "sense:reserved-decisions/delegated-approval",
+          "observed": [
+            "current schedule",
+            "program year"
+          ],
+          "criterion": [
+            "current schedule",
+            "program year"
+          ],
+          "reason": "The schedule and period fix which powers apply."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/delegation",
+          "reason": "Delegated tasks can cover implementation alone."
+        }
+      ],
+      "judgment": "The committee record does not supply the reserved approval.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": [
+          "recommendation",
+          "preparation",
+          "board approval"
+        ],
+        "evidence": "The signed board resolution is located under the matching program identifier.",
+        "judgment": "The file now documents the board's approval. The booking mandate remains limited to implementation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "prize-panel",
+      "question": "Does the record meet this panel's conflict procedure?",
+      "observations": "A reviewer declared an affiliation before a prize item. The panel requires the declaration and absence from both discussion and vote. The first minute records absence throughout the item.",
+      "proposal": "All three procedural conditions are documented.",
+      "rival": "The reviewer may have remained for one stage.",
+      "inputs": {
+        "act": {
+          "sense": "sense:conflict-of-interest-management/interest-disclosure",
+          "observed": [
+            "declared"
+          ],
+          "criterion": "declared",
+          "reason": "The register confirms disclosure of the affiliation."
+        },
+        "conditions": {
+          "sense": "sense:conflict-of-interest-management/recusal-scope",
+          "observed": [
+            "left discussion",
+            "left vote"
+          ],
+          "criterion": [
+            "left discussion",
+            "left vote"
+          ],
+          "reason": "The panel requires absence during both phases."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:governance-obligation-compliance/compliance",
+          "reason": "The conclusion concerns compliance with the stated procedure."
+        }
+      ],
+      "judgment": "The first minute and declaration satisfy the panel's documentation rule.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "left vote"
+        ],
+        "evidence": "An approved correction shows that the reviewer stayed for discussion and left only for voting.",
+        "judgment": "The declaration stands. Participation in discussion falls outside this procedure, without establishing how any vote was influenced."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "archive-shelf",
+      "question": "Does the calendar entry establish that the archive accepted the project series?",
+      "observations": "The calendar says transfer scheduled. A series identifier is present but the closure record is missing. The registry requires a matched series, closure evidence and an archive receipt.",
+      "proposal": "The calendar establishes completed acceptance.",
+      "rival": "The schedule and transfer evidence are incomplete.",
+      "inputs": {
+        "act": {
+          "sense": "sense:records-disposition/disposition-evidence",
+          "observed": [
+            "scheduled"
+          ],
+          "criterion": "received",
+          "reason": "A planned action is distinct from acceptance by the archive."
+        },
+        "conditions": {
+          "sense": "sense:records-disposition/retention-trigger",
+          "observed": [
+            "series"
+          ],
+          "criterion": [
+            "series",
+            "closure"
+          ],
+          "reason": "Closure determines which transfer cycle the calendar describes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-provenance/chain-of-custody",
+          "reason": "A receipt documents the change in custody that the claim asserts."
+        }
+      ],
+      "judgment": "Neither closure nor receipt is established by the calendar entry.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "series",
+          "closure"
+        ],
+        "evidence": "A project register confirms the closure date for the same series. It contains no receiving acknowledgment.",
+        "judgment": "The scheduled cycle can now be checked. The transfer itself remains unconfirmed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

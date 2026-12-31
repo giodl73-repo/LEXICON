@@ -1,0 +1,305 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-count",
+    "title": "Which count belongs in the election result?",
+    "reader": "An editor checking a result before publishing a comparison.",
+    "method": "Name the unit the rule counts and identify the records needed to establish it. Verify scope before doing the arithmetic. Keep excluded marks, seats and other units visible in the reconciliation.",
+    "limit": "This checks the supplied counting convention. Evaluating representation or deciding a disputed ballot requires its own basis.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit in the return",
+        "criterion": "Unit requested in the report",
+        "senses": [
+          "sense:voter-turnout/turnout-numerator",
+          "sense:ballot-validity/contest-adjudication",
+          "sense:district-magnitude/joint-seat-count",
+          "sense:electoral-threshold/threshold-constituency",
+          "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Available records",
+        "criterion": "Required records",
+        "senses": [
+          "sense:voter-turnout/registration-base",
+          "sense:ballot-validity/overvote",
+          "sense:district-magnitude/staggered-renewal",
+          "sense:electoral-threshold/qualifying-vote-base",
+          "sense:mathematical-set-collection-membership-relation-function-structure/set-membership"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "smaller-roll",
+      "question": "Did registered turnout rise even though fewer people voted?",
+      "observations": "The first return lists 720 voters on a roll of 900. The second lists 680 voters. A chart gives 800 residents of voting age and the office has yet to supply the second roll.",
+      "proposal": "The published comparison already establishes an increase.",
+      "rival": "The second base is still missing.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:voter-turnout/turnout-numerator",
+          "observed": "voters",
+          "criterion": "voters",
+          "reason": "Both totals record people who voted in the specified round."
+        },
+        "support": {
+          "sense": "sense:voter-turnout/registration-base",
+          "observed": [
+            "first roll"
+          ],
+          "criterion": [
+            "first roll",
+            "second roll"
+          ],
+          "reason": "The requested percentage uses the roll for each election."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/percentage-point-difference",
+          "reason": "A difference in participation rates is expressed in percentage points."
+        }
+      ],
+      "judgment": "The first rate is 80 percent. The population chart cannot supply the second registered rate.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "first roll",
+          "second roll"
+        ],
+        "evidence": "The office confirms 800 names on the second roll at the close of registration.",
+        "judgment": "Registered turnout rose to 85 percent, a gain of five percentage points. Forty fewer people voted."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "treasurer-mark",
+      "question": "May the treasurer vote survive two selections for chair?",
+      "observations": "The association accepts a paper with two chair marks and one clear treasurer mark. The printed rule excludes only the contest with excess marks. The clerk logs the paper as an indivisible unit.",
+      "proposal": "The clerk has applied the exclusion at the right level.",
+      "rival": "The ledger discards a valid treasurer choice.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:ballot-validity/contest-adjudication",
+          "observed": "whole paper",
+          "criterion": "individual contest",
+          "reason": "The instruction operates on the separate contests."
+        },
+        "support": {
+          "sense": "sense:ballot-validity/overvote",
+          "observed": [
+            "chair limit",
+            "chair marks",
+            "treasurer marks"
+          ],
+          "criterion": [
+            "chair limit",
+            "chair marks",
+            "treasurer marks"
+          ],
+          "reason": "The count identifies which selection limit was exceeded."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:policy-rule-constraint-decision-exception/rule",
+          "reason": "The association specifies a local consequence for the excess."
+        }
+      ],
+      "judgment": "The clerk excluded too much. The treasurer mark remains eligible under this rule.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "individual contest",
+        "evidence": "A recount sheet separates the two contests and excludes only the chair marks.",
+        "judgment": "The revised sheet preserves the treasurer choice and omits the chair selections as required."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "rotating-council",
+      "question": "Does the harbor election fill all six positions at once?",
+      "observations": "A council has six seats for the harbor ward. Its calendar names six incumbents and shows that three terms expire this spring. The election register totals all six standing positions.",
+      "proposal": "The sheet reports this spring's magnitude correctly.",
+      "rival": "It includes seats with unexpired terms.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:district-magnitude/joint-seat-count",
+          "observed": "all standing seats",
+          "criterion": "seats up this spring",
+          "reason": "Only seats in the current allocation count toward magnitude."
+        },
+        "support": {
+          "sense": "sense:district-magnitude/staggered-renewal",
+          "observed": [
+            "term calendar",
+            "ward list"
+          ],
+          "criterion": [
+            "term calendar",
+            "ward list"
+          ],
+          "reason": "The calendar separates the two groups of terms."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:political-representation-constituency-mandate-delegation-election/constituency",
+          "reason": "The harbor ward is the relevant constituency in both records."
+        }
+      ],
+      "judgment": "The register counts the delegation. The calendar identifies three seats for this spring.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "seats up this spring",
+        "evidence": "The allocation sheet is corrected to list only the three expiring terms.",
+        "judgment": "Use three for the spring allocation. The full ward delegation still has six members."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "exactly-five",
+      "question": "Can the list enter the regional allocation with 50 of 1,000 votes?",
+      "observations": "The rule requires at least five percent of valid regional votes. The count lists 50 votes for Amber among 1,000. The source heading says regional, but the file lacks a validity breakdown.",
+      "proposal": "The count establishes that Amber qualifies.",
+      "rival": "The denominator still needs confirmation.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:electoral-threshold/threshold-constituency",
+          "observed": "regional tally",
+          "criterion": "regional tally",
+          "reason": "The rule applies across the region."
+        },
+        "support": {
+          "sense": "sense:electoral-threshold/qualifying-vote-base",
+          "observed": [
+            "regional total",
+            "Amber count"
+          ],
+          "criterion": [
+            "regional total",
+            "Amber count",
+            "validity statement"
+          ],
+          "reason": "A total of submitted ballots may include records outside the required pool."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/percentage",
+          "reason": "Fifty divided by one thousand is exactly five percent."
+        }
+      ],
+      "judgment": "Confirm that the published denominator counts the right votes before applying equality.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "regional total",
+          "Amber count",
+          "validity statement"
+        ],
+        "evidence": "The returning team certifies all 1,000 votes as valid, including the 50 for Amber.",
+        "judgment": "Amber qualifies at equality. The allocation itself remains a separate calculation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "club-register",
+      "question": "Do the two chapter rolls establish forty distinct members?",
+      "observations": "Two chapters each send twenty names. The federation counts unique people. A volunteer adds the rows. A cross-chapter identity key has yet to arrive.",
+      "proposal": "The sum gives the required membership count.",
+      "rival": "A shared member could contribute twice.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "observed": "chapter rows",
+          "criterion": "distinct people",
+          "reason": "The requested cardinality counts people once."
+        },
+        "support": {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "observed": [
+            "north roll",
+            "south roll"
+          ],
+          "criterion": [
+            "north roll",
+            "south roll",
+            "matching key"
+          ],
+          "reason": "The federation needs a way to tell whether a person belongs to both sets."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:voter-turnout/registration-base",
+          "reason": "A defensible electoral roll likewise needs a rule for which names belong to the base."
+        }
+      ],
+      "judgment": "The total is forty chapter memberships. The distinct head count remains open.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "distinct people",
+        "evidence": "The volunteer switches the worksheet to count a union of people, leaving identity matching pending.",
+        "judgment": "The unit is correct. The size of the intersection still matters, so forty remains an upper bound."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

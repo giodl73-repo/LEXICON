@@ -1,0 +1,171 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "bound-an-episode",
+    "title": "Which dates still fit the evidence?",
+    "reader": "A historian testing a proposed date against two independent limits.",
+    "method": "Define the event being dated. Put the candidate and both limits on a single year scale. Find the earliest and latest possible years from evidence about that event. Test both ends inclusively and mark any missing bound.",
+    "limit": "A surviving interval can hold many dates. A candidate inside it is possible, and a boundary for one institution may occur well before the same change reaches another.",
+    "checks": [
+      {
+        "id": "lower",
+        "operation": "at-least",
+        "observed": "Proposed year",
+        "criterion": "Earliest permissible year",
+        "unit": "calendar year",
+        "senses": [
+          "sense:contested-dating/earliest-possible-date",
+          "sense:historical-episode/episode-onset",
+          "sense:historical-periodization/uneven-transition"
+        ]
+      },
+      {
+        "id": "upper",
+        "operation": "at-most",
+        "observed": "Proposed year",
+        "criterion": "Latest permissible year",
+        "unit": "calendar year",
+        "senses": [
+          "sense:contested-dating/latest-possible-date",
+          "sense:continuity-rupture/rupture-criterion",
+          "sense:historical-episode/episode-closure"
+        ]
+      }
+    ],
+    "sharedObservation": [
+      "lower",
+      "upper"
+    ]
+  },
+  "cases": [
+    {
+      "id": "warehouse-fire",
+      "question": "Could the warehouse fire belong to the winter of 1872?",
+      "observations": "A company letter mentions the warehouse fire in 1875. The warehouse first appears in a tax register in 1873. A researcher treats that appearance as the earliest possible construction year.",
+      "proposal": "Under the proposed bounds, 1872 is excluded.",
+      "rival": "Registration may have lagged behind construction.",
+      "inputs": {
+        "lower": {
+          "sense": "sense:contested-dating/earliest-possible-date",
+          "observed": 1872,
+          "criterion": 1873,
+          "reason": "This bound depends on a construction assumption."
+        },
+        "upper": {
+          "sense": "sense:contested-dating/latest-possible-date",
+          "observed": 1872,
+          "criterion": 1875,
+          "reason": "The letter establishes that the event had occurred by 1875."
+        }
+      },
+      "judgment": "The candidate fails under the register assumption. Test whether first assessment really dates construction.",
+      "revision": {
+        "check": "lower",
+        "field": "criterion",
+        "value": 1870,
+        "evidence": "An opening notice establishes that the warehouse was standing in 1870.",
+        "judgment": "The new lower bound admits 1872 alongside other years. Seek a contemporary loss account to narrow the interval."
+      },
+      "context": [
+        {
+          "sense": "sense:scenario-assumption-condition-case/assumption",
+          "reason": "First assessment is documented. The date construction began is an assumption to test."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "end-of-strike",
+      "question": "Does the march of 1913 belong to the first strike episode?",
+      "observations": "The stoppage began in 1912. A chronology initially treats the 1914 contract as its end. The relevant episode is defined by continuous suspension of work.",
+      "proposal": "The march was part of a continuing strike.",
+      "rival": "The march occurred after continuous work had resumed.",
+      "inputs": {
+        "lower": {
+          "sense": "sense:historical-episode/episode-onset",
+          "observed": 1913,
+          "criterion": 1912,
+          "reason": "The march follows the known onset."
+        },
+        "upper": {
+          "sense": "sense:historical-episode/episode-closure",
+          "observed": 1913,
+          "criterion": 1914,
+          "reason": "Closure depends on the chosen definition of the episode."
+        }
+      },
+      "judgment": "The march fits the provisional dates. Check the return to work because the definition turns on stoppage. Settlement is a separate event.",
+      "revision": {
+        "check": "upper",
+        "field": "criterion",
+        "value": 1912,
+        "evidence": "Payroll and return notices show continuous work resumed in December 1912.",
+        "judgment": "The march falls after the first episode by the stated rule. It can still belong to a broader campaign."
+      },
+      "context": [
+        {
+          "sense": "sense:state-event-transition-process-lifecycle/process",
+          "reason": "The wider organizing process can continue after a particular stoppage ends."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "paper-to-register",
+      "question": "Could the provincial transition to bound registers have occurred in 1840?",
+      "observations": "The binding office opened in 1838. A national decree proclaimed the new period in 1840. The province’s first complete bound register has lost its title leaf. The question concerns local adoption.",
+      "proposal": "The proclamation dates the provincial change.",
+      "rival": "Local recording practices followed their own timetable.",
+      "inputs": {
+        "lower": {
+          "sense": "sense:historical-periodization/uneven-transition",
+          "observed": 1840,
+          "criterion": 1838,
+          "reason": "The provincial office constrains the first possible use of this system."
+        },
+        "upper": {
+          "sense": "sense:continuity-rupture/rupture-criterion",
+          "observed": 1840,
+          "criterion": null,
+          "reason": "A provincial record is needed to bound adoption from above."
+        }
+      },
+      "judgment": "National and provincial dates could coincide. With no latest local bound, a decree cannot establish the transition.",
+      "revision": {
+        "check": "upper",
+        "field": "criterion",
+        "value": 1839,
+        "evidence": "An attached return reports the full provincial system operating throughout 1839.",
+        "judgment": "Local adoption predates 1840. Retain the decree as a boundary for the national rule and record the earlier provincial practice."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

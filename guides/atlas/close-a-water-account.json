@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "close-a-water-account",
+    "title": "Which boundary explains the missing water?",
+    "reader": "A utility reader comparing aggregate records for demand, supply and return flows.",
+    "method": "State the place, period and flow the account describes. Trace authorized uses and transfers across the boundary. Require a matching time scale and label unresolved amounts before describing a loss.",
+    "limit": "A reconciliation can identify unsupported attributions. The cases use fictional aggregate accounts and cannot establish actual infrastructure condition or a safe operating plan.",
+    "checks": [
+      {
+        "id": "scope",
+        "operation": "same",
+        "observed": "Reference boundary used in the account",
+        "criterion": "Boundary required by the question",
+        "senses": [
+          "sense:water-utility-losses/system-water-input",
+          "sense:water-demand-peak/peak-hour-demand",
+          "sense:water-withdrawal-consumption/water-return",
+          "sense:interbasin-water-transfer/basin-service-overlap"
+        ]
+      },
+      {
+        "id": "streams",
+        "operation": "covers",
+        "observed": "Terms measured or reconciled",
+        "criterion": "Terms the proposed account needs",
+        "senses": [
+          "sense:water-utility-losses/authorized-unbilled-use",
+          "sense:water-demand-peak/demand-window",
+          "sense:water-withdrawal-consumption/water-storage-change",
+          "sense:interbasin-water-transfer/interbasin-transfer"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "public-fountains",
+      "question": "Can the utility assign the remaining balance to estimated real losses?",
+      "observations": "The annual system ledger reconciles input, billed uses and apparent losses on the same boundary. Storage is unchanged. A public fountain program has no invoices and its authorized consumption is missing.",
+      "proposal": "The residual already represents estimated real losses.",
+      "rival": "An unbilled authorized use remains inside the residual.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:water-utility-losses/system-water-input",
+          "observed": "annual system",
+          "criterion": "annual system",
+          "reason": "The input and use totals share a period and service area."
+        },
+        "streams": {
+          "sense": "sense:water-utility-losses/authorized-unbilled-use",
+          "observed": [
+            "billed",
+            "apparent"
+          ],
+          "criterion": [
+            "billed",
+            "apparent",
+            "unbilled"
+          ],
+          "reason": "A permitted unbilled use must be removed before attributing the residual to physical loss."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/balance",
+          "reason": "Transfers and consumption must be included on the same balance."
+        }
+      ],
+      "judgment": "The residual still includes the public fountain program.",
+      "revision": {
+        "check": "streams",
+        "field": "observed",
+        "value": [
+          "billed",
+          "apparent",
+          "unbilled"
+        ],
+        "evidence": "The city supplies a metered annual fountain total covering all authorized unbilled use in this exercise.",
+        "judgment": "Subtract that total before reporting the residual as an estimate of real loss. Retain the measurement caveat."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "town-maximum",
+      "question": "Does the reported maximum answer the question about the busiest clock hour?",
+      "observations": "The town has complete hourly logs for all seven days. The report selects the highest daily average expressed per hour. The question asks for the largest single clock-hour rate.",
+      "proposal": "The reported number is the requested peak.",
+      "rival": "The number smooths demand across a day.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:water-demand-peak/peak-hour-demand",
+          "observed": "daily average",
+          "criterion": "clock hour",
+          "reason": "The interval used for selection defines the peak."
+        },
+        "streams": {
+          "sense": "sense:water-demand-peak/demand-window",
+          "observed": [
+            "weekdays",
+            "weekend"
+          ],
+          "criterion": [
+            "weekdays",
+            "weekend"
+          ],
+          "reason": "The logs cover the full comparison week."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-interval",
+          "reason": "A common hourly unit can conceal different averaging intervals."
+        }
+      ],
+      "judgment": "The records are sufficient, but the chosen summary selects a daily average.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "clock hour",
+        "evidence": "The analyst selects the largest of the 168 individual hourly rates.",
+        "judgment": "The corrected statistic answers the clock-hour question for that week. A rolling-hour maximum would require its own rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "seasonal-store",
+      "question": "Can the reader estimate seasonal consumption from the published balance?",
+      "observations": "The same service area reports withdrawals, returns and zero storage change for the season. The exercise excludes transfers. The reader needs all three terms.",
+      "proposal": "The account supports a residual consumption estimate.",
+      "rival": "Unreported storage could distort the residual.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:water-withdrawal-consumption/water-return",
+          "observed": "same area",
+          "criterion": "same area",
+          "reason": "Only water returning to the stated system is credited in this account."
+        },
+        "streams": {
+          "sense": "sense:water-withdrawal-consumption/water-storage-change",
+          "observed": [
+            "withdrawal",
+            "return",
+            "storage"
+          ],
+          "criterion": [
+            "withdrawal",
+            "return",
+            "storage"
+          ],
+          "reason": "The estimate depends on the difference in stored quantity as well as the flows."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/accumulation",
+          "reason": "An increase in inventory absorbs some of the difference between flows."
+        }
+      ],
+      "judgment": "The published account supports the estimate assuming the reported zero change is measured.",
+      "revision": {
+        "check": "streams",
+        "field": "observed",
+        "value": [
+          "withdrawal",
+          "return"
+        ],
+        "evidence": "A footnote confirms that zero was a placeholder and neither endpoint inventory was available.",
+        "judgment": "Withdrawals and returns still support a flow difference. Consumption is unresolved without the storage term."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "ridge-town",
+      "question": "Does the town account identify surface contributions and transfers for the east outlet?",
+      "observations": "The account uses a municipal boundary across the ridge. It lists local runoff but omits a documented import from the west. Review asks for the east drainage area plus recorded transfers.",
+      "proposal": "The municipal account covers the east basin requirement.",
+      "rival": "The spatial boundary and transfer account both need revision.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:interbasin-water-transfer/basin-service-overlap",
+          "observed": "municipality",
+          "criterion": "east drainage area",
+          "reason": "The requested land area is selected by drainage to the east outlet."
+        },
+        "streams": {
+          "sense": "sense:interbasin-water-transfer/interbasin-transfer",
+          "observed": [
+            "runoff"
+          ],
+          "criterion": [
+            "runoff",
+            "transfer"
+          ],
+          "reason": "The import reaches the account by a path outside surface flow."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:regionalization/regional-delineation",
+          "reason": "A regional boundary must follow the defining relation for this question."
+        }
+      ],
+      "judgment": "The account crosses the divide and misses an import.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "east drainage area",
+        "evidence": "The runoff layer is redrawn for the land draining to the east outlet without revising the flow ledger.",
+        "judgment": "The mapped area now matches. Include the cross-basin transfer before closing the water account."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

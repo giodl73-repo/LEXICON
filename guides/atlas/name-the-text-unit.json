@@ -1,0 +1,241 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "name-the-text-unit",
+    "title": "Will two tools agree about this piece of text?",
+    "reader": "An editor checking a count, comparison or cut across applications.",
+    "method": "Specify the unit that can be counted or compared. Then verify the conversion, normalization or boundary rules both tools use before interpreting their output.",
+    "limit": "Two rules can agree on plain English letters and disagree on other text. Include a distinguishing example before extending the result.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit actually used",
+        "criterion": "Unit promised to the reader",
+        "senses": [
+          "sense:unicode-encoding-length/encoded-length",
+          "sense:unicode-normalization/canonical-equivalence",
+          "sense:grapheme-boundary/cluster-extent",
+          "sense:name-authority-control/variant-access-point"
+        ]
+      },
+      {
+        "id": "policy",
+        "operation": "covers",
+        "observed": "Documented behavior",
+        "criterion": "Required handling",
+        "senses": [
+          "sense:unicode-encoding-length/encoding-form",
+          "sense:unicode-normalization/comparison-inputs",
+          "sense:grapheme-boundary/grapheme-rule",
+          "sense:metadata-crosswalk/value-transformation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "caption-budget",
+      "question": "Does this caption meter enforce the payload limit?",
+      "observations": "A server limits raw caption text to four UTF-8 bytes with no wrapper. The editor counts UTF-16 units although it can encode the text for upload.",
+      "proposal": "The meter applies the server limit correctly.",
+      "rival": "The meter can approve a payload that is too long.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:unicode-encoding-length/encoded-length",
+          "observed": "UTF-16 units",
+          "criterion": "bytes",
+          "reason": "The test string with A and a musical clef uses three units but five bytes."
+        },
+        "policy": {
+          "sense": "sense:unicode-encoding-length/encoding-form",
+          "observed": [
+            "UTF-8 upload"
+          ],
+          "criterion": [
+            "UTF-8 upload"
+          ],
+          "reason": "The bytes must come from the same transformation used for the upload."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantity-value-unit-conversion/measurement-unit",
+          "reason": "The number four is meaningful only with its unit."
+        }
+      ],
+      "judgment": "The editor would approve the five-byte caption.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "bytes",
+        "evidence": "The counter now uses the length of the encoded upload buffer.",
+        "judgment": "The meter rejects this caption and measures the same unframed payload as the server."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "name-accent",
+      "question": "Can this comparison equate the two encodings of é?",
+      "observations": "A directory promises canonical comparison of name strings. Stored names are in NFC. The input path may bypass normalization. The final test compares code-point sequences exactly.",
+      "proposal": "The directory reliably equates the two spellings.",
+      "rival": "One path can leave equivalent strings unequal.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:unicode-normalization/canonical-equivalence",
+          "observed": "canonical text",
+          "criterion": "canonical text",
+          "reason": "The two sequences differ only in canonical representation."
+        },
+        "policy": {
+          "sense": "sense:unicode-normalization/comparison-inputs",
+          "observed": null,
+          "criterion": [
+            "index NFC",
+            "input NFC"
+          ],
+          "reason": "An exact sequence comparison requires the same normalization on each path here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ocr-accuracy/ocr-normalization",
+          "reason": "The normalization convention determines what an apparent transcription difference means."
+        }
+      ],
+      "judgment": "The input transform remains unverified.",
+      "revision": {
+        "check": "policy",
+        "field": "observed",
+        "value": [
+          "index NFC"
+        ],
+        "evidence": "A trace shows a decomposed query going straight into the comparator.",
+        "judgment": "The precomposed record can be missed even though its accent agrees."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "cursor-step",
+      "question": "Does one movement pass the whole accented letter?",
+      "observations": "The editor promises default extended clusters. Its movement routine uses cluster offsets and groups the acute with its base.",
+      "proposal": "One step moves over the accented unit.",
+      "rival": "The routine can leave the cursor inside the unit.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:grapheme-boundary/cluster-extent",
+          "observed": "extended cluster",
+          "criterion": "extended cluster",
+          "reason": "The requested action consumes one editing unit."
+        },
+        "policy": {
+          "sense": "sense:grapheme-boundary/grapheme-rule",
+          "observed": [
+            "attach acute"
+          ],
+          "criterion": [
+            "attach acute"
+          ],
+          "reason": "The base and combining mark belong to this cluster together."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:indexing-retrieval-unit/passage-window",
+          "reason": "A short window must include the adjoining base to interpret the accent."
+        }
+      ],
+      "judgment": "The movement passes the base and its accent together.",
+      "revision": {
+        "check": "policy",
+        "field": "observed",
+        "value": [
+          "split before acute"
+        ],
+        "evidence": "An override inserts a break at every combining mark.",
+        "judgment": "That exception creates an internal stop and defeats the advertised behavior."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "index-names",
+      "question": "Will a second spelling of a family name reach the same catalog entry?",
+      "observations": "The exporter promises to include variant names. It sends them as alternate headings but strips accents. The destination requires the supplied accents and a link back to the main heading.",
+      "proposal": "The alternate heading survives in the form the destination needs.",
+      "rival": "The transfer loses a required distinction.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:name-authority-control/variant-access-point",
+          "observed": "variant heading",
+          "criterion": "variant heading",
+          "reason": "The alternate spelling is the access point being tested."
+        },
+        "policy": {
+          "sense": "sense:metadata-crosswalk/value-transformation",
+          "observed": [
+            "main link"
+          ],
+          "criterion": [
+            "main link",
+            "accents"
+          ],
+          "reason": "Linking and retaining the diacritics are separate duties of the transform."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:unicode-normalization/comparison-inputs",
+          "reason": "Both sides of a string comparison depend on how text is prepared."
+        }
+      ],
+      "judgment": "The heading points to the right record but its accent has disappeared.",
+      "revision": {
+        "check": "policy",
+        "field": "observed",
+        "value": [
+          "main link",
+          "accents"
+        ],
+        "evidence": "The revised export preserves accents along with the main-heading link.",
+        "judgment": "The recipient can index the supplied spelling and reach the main entry."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

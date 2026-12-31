@@ -1,0 +1,192 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reconcile-the-stockroom",
+    "title": "Which inventory number can this decision use?",
+    "reader": "An operations manager reconciling procurement, shipment and stock records.",
+    "method": "Define the unit the decision acts on. Bring the relevant costs, shipments or movements onto that basis and verify the time convention before using a reported figure.",
+    "limit": "A good reconciliation supports a local quantity. Future shortages, reliability and customer experience call for further evidence.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Basis in the report",
+        "criterion": "Basis required by the decision",
+        "senses": [
+          "sense:economic-order-quantity/holding-charge",
+          "sense:order-fill-rate/complete-order",
+          "sense:inventory-cutoff/count-scope"
+        ]
+      },
+      {
+        "id": "ledger",
+        "operation": "covers",
+        "observed": "Items reconciled",
+        "criterion": "Items the decision needs",
+        "senses": [
+          "sense:economic-order-quantity/annual-demand",
+          "sense:order-fill-rate/promise-event",
+          "sense:inventory-cutoff/intervening-movement"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lot-cost",
+      "question": "Can these rates enter the annual lot-size formula directly?",
+      "observations": "The buyer lists steady annual demand and fixed cost per order. The carrying charge is given per unit per month. The model assumes instant replenishment and no shortages.",
+      "proposal": "The sheet uses compatible annual inputs.",
+      "rival": "The carrying charge needs a time conversion.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:economic-order-quantity/holding-charge",
+          "observed": "per unit per month",
+          "criterion": "per unit per year",
+          "reason": "The holding charge needs the same time horizon as demand."
+        },
+        "ledger": {
+          "sense": "sense:economic-order-quantity/annual-demand",
+          "observed": [
+            "steady annual demand",
+            "fixed order cost"
+          ],
+          "criterion": [
+            "steady annual demand",
+            "fixed order cost"
+          ],
+          "reason": "The other inputs establish the stated order-cost term."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/accounting-basis",
+          "reason": "A cost figure needs the convention under which it was accrued."
+        }
+      ],
+      "judgment": "The monthly charge cannot enter the annual comparison unchanged.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "per unit per year",
+        "evidence": "The finance team provides the annual carrying charge on the same per-unit basis.",
+        "judgment": "The inputs now have compatible units for the simple lot-size calculation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "complete-order-rate",
+      "question": "Can this rate certify complete orders shipped on time?",
+      "observations": "The report counts whole orders and checks every line. It compares the promised ship date with the warehouse release date. The carrier handoff required by the contract occurs later.",
+      "proposal": "The rate implements the contracted shipping measure.",
+      "rival": "The report uses the wrong event for timeliness.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:order-fill-rate/complete-order",
+          "observed": "whole orders",
+          "criterion": "whole orders",
+          "reason": "A count of units alone would not implement the all-lines rule."
+        },
+        "ledger": {
+          "sense": "sense:order-fill-rate/promise-event",
+          "observed": [
+            "every line",
+            "release date"
+          ],
+          "criterion": [
+            "every line",
+            "carrier handoff"
+          ],
+          "reason": "The promised shipping event is the carrier’s receipt."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:service-standard/standard-endpoint",
+          "reason": "A service endpoint specifies the moment that ends the clock."
+        }
+      ],
+      "judgment": "The order test is correct. Release may precede actual shipment.",
+      "revision": {
+        "check": "ledger",
+        "field": "observed",
+        "value": [
+          "every line",
+          "carrier handoff"
+        ],
+        "evidence": "The analyst joins each order to its carrier receipt and recomputes timeliness.",
+        "judgment": "The recomputed measure now uses both the contract’s unit and endpoint."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "carton-receipt",
+      "question": "Can we reconcile the count without posting a manual gain?",
+      "observations": "The noon book lists 40 cartons of one item in bin B. At one the same bin holds 45. A five-carton receipt is documented but its physical movement time is missing.",
+      "proposal": "The receipt explains the entire difference.",
+      "rival": "The receipt falls outside the reconciliation window.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:inventory-cutoff/count-scope",
+          "observed": "cartons in B",
+          "criterion": "cartons in B",
+          "reason": "The same item and location must appear in both records."
+        },
+        "ledger": {
+          "sense": "sense:inventory-cutoff/intervening-movement",
+          "observed": null,
+          "criterion": [
+            "five received",
+            "inside window"
+          ],
+          "reason": "The receipt must have entered the bin after the snapshot and before counting."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:timestamp-semantics/ingest-timestamp",
+          "reason": "An ingest time on a ticket can lag behind actual shelf movement."
+        }
+      ],
+      "judgment": "The quantity matches. The time of movement remains uncertain.",
+      "revision": {
+        "check": "ledger",
+        "field": "observed",
+        "value": [
+          "five received",
+          "inside window"
+        ],
+        "evidence": "A receiving log places the five cartons in bin B at twelve thirty.",
+        "judgment": "The timing accounts for the difference. Posting the original receipt once is sufficient."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

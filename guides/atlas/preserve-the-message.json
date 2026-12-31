@@ -1,0 +1,247 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "preserve-the-message",
+    "title": "Does the annotation preserve what this part of the exchange conveys?",
+    "reader": "A tutor checking a transcript against a signed or interpreted recording.",
+    "method": "Locate the segment by speaker or signer and establish the kind of contribution. Compare the details the annotation retains with those needed for the intended reading. Use the recording to check timing and spatial information when words alone are insufficient.",
+    "limit": "The checks concern a particular documented exchange. Conventions vary across signed languages. A gloss is a guide to a recording and cannot fully replace it.",
+    "checks": [
+      {
+        "id": "kind",
+        "operation": "same",
+        "observed": "Kind of contribution documented",
+        "criterion": "Kind proposed in the annotation",
+        "senses": [
+          "sense:sign-language-classifier/classifier-handshape",
+          "sense:fingerspelling/manual-alphabet",
+          "sense:interpreting-mode/simultaneous-delivery",
+          "sense:metaphor-metonymy-symbol-allegory-allusion/symbol"
+        ]
+      },
+      {
+        "id": "details",
+        "operation": "covers",
+        "observed": "Details retained",
+        "criterion": "Details needed for this reading",
+        "senses": [
+          "sense:sign-language-classifier/depicted-path",
+          "sense:fingerspelling/transcription-uncertainty",
+          "sense:interpreting-mode/interpretation-lag",
+          "sense:phone-phoneme-grapheme-orthography-pronunciation/orthography"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "around-the-post",
+      "question": "Does the annotation preserve the vehicle's route around the post?",
+      "observations": "The language instructor identifies a depicting construction in a recorded segment. The annotation names a vehicle and a post. The task requires the referent, landmark and path.",
+      "proposal": "The annotation preserves the route.",
+      "rival": "The transcript names the objects but loses the movement.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:sign-language-classifier/classifier-handshape",
+          "observed": "depicting construction",
+          "criterion": "depicting construction",
+          "reason": "The instructor identifies the handshape as part of this construction."
+        },
+        "details": {
+          "sense": "sense:sign-language-classifier/depicted-path",
+          "observed": [
+            "vehicle",
+            "post"
+          ],
+          "criterion": [
+            "vehicle",
+            "post",
+            "path around"
+          ],
+          "reason": "The trajectory distinguishes going around from stopping beside the post."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:signed-language-simultaneity/linear-gloss",
+          "reason": "A short linear gloss can omit spatial information."
+        }
+      ],
+      "judgment": "Retain the object labels and add an account of the movement.",
+      "revision": {
+        "check": "details",
+        "field": "observed",
+        "value": [
+          "vehicle",
+          "post",
+          "path around"
+        ],
+        "evidence": "The signer reviews the clip and confirms a path around the post in the revised annotation.",
+        "judgment": "The route is represented for this task. Preserve the video reference for the exact motion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "surname-index",
+      "question": "Can the editor enter the surname Lane on the evidence of this clip?",
+      "observations": "The signer is fingerspelling a surname. Indexing requires the full letter order and a confirmed final letter. The reviewer can identify L, A and N. The end of the clip is missing.",
+      "proposal": "The clip establishes Lane.",
+      "rival": "Another ending remains possible.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:fingerspelling/manual-alphabet",
+          "observed": "fingerspelling",
+          "criterion": "fingerspelling",
+          "reason": "The annotation labels a sequence of letters in the documented alphabet."
+        },
+        "details": {
+          "sense": "sense:fingerspelling/transcription-uncertainty",
+          "observed": null,
+          "criterion": [
+            "order L A N E",
+            "final E confirmed"
+          ],
+          "reason": "The final letter cannot be checked from this excerpt."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/grapheme",
+          "reason": "The registry needs a verified written sequence."
+        }
+      ],
+      "judgment": "Mark the surname incomplete and retain the three recognized letters.",
+      "revision": {
+        "check": "details",
+        "field": "observed",
+        "value": [
+          "order L A N E",
+          "final E confirmed"
+        ],
+        "evidence": "The full recording and signer review confirm the letter order and final E.",
+        "judgment": "Enter Lane for this person. The video supplies no general spelling rule for similar names."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "overlapping-address",
+      "question": "Does the log support simultaneous delivery of the address?",
+      "observations": "The source track continues during interpretation of the corresponding passage. A timing note records a short lag and the tracks identify the same passage. The exercise requires both a match and timing evidence.",
+      "proposal": "The passage is interpreted simultaneously.",
+      "rival": "The interpretation could follow a completed stretch.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:interpreting-mode/simultaneous-delivery",
+          "observed": "delivery during source",
+          "criterion": "delivery during source",
+          "reason": "The source remains active while the rendering proceeds."
+        },
+        "details": {
+          "sense": "sense:interpreting-mode/interpretation-lag",
+          "observed": [
+            "passage match",
+            "timing note"
+          ],
+          "criterion": [
+            "passage match",
+            "timing note"
+          ],
+          "reason": "Lag can be measured against corresponding material."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interpreting-translation/live-interpreting",
+          "reason": "The interpretation occurs during the event."
+        }
+      ],
+      "judgment": "Use the simultaneous label for this passage.",
+      "revision": {
+        "check": "kind",
+        "field": "observed",
+        "value": "delivery after pause",
+        "evidence": "The editor restores the common time origin. The interpreter begins after the speaker stops for interpretation.",
+        "judgment": "Use the consecutive label for this passage. The audience's language and modality have not changed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "star-or-word",
+      "question": "Can the caption describe the mark as a written word?",
+      "observations": "The exhibit distinguishes a word in an orthography from a symbolic emblem. The label identifies the mark as a word and gives the reading and conventional spelling.",
+      "proposal": "The caption can treat the mark as a word.",
+      "rival": "The mark might be a nonverbal emblem.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:metaphor-metonymy-symbol-allegory-allusion/symbol",
+          "observed": "word sign",
+          "criterion": "word sign",
+          "reason": "The catalog distinguishes the sign's function in the exhibit."
+        },
+        "details": {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/orthography",
+          "observed": [
+            "reading",
+            "conventional spelling"
+          ],
+          "criterion": [
+            "reading",
+            "conventional spelling"
+          ],
+          "reason": "The proposed word needs evidence in the writing system."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:fingerspelling/spelled-sequence",
+          "reason": "An actual letter sequence can distinguish a spelling from a descriptive label."
+        }
+      ],
+      "judgment": "The caption has the evidence required for a word under this convention.",
+      "revision": {
+        "check": "kind",
+        "field": "observed",
+        "value": "club emblem",
+        "evidence": "The collection note identifies the star as the club emblem. The listed reading and spelling belong to its spoken nickname.",
+        "judgment": "Describe the emblem and its nickname separately. The emblem itself does not encode that spelling here."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

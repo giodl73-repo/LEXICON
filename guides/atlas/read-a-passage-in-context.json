@@ -1,0 +1,249 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-passage-in-context",
+    "title": "Does the passage have the same force in its new setting?",
+    "reader": "An editor comparing a reading, instruction or quotation across communities and dates.",
+    "method": "Locate the passage within its source and within the document that presents it. Determine what role the words play in each setting. Check which features of the source survive a move across speakers, periods or traditions.",
+    "limit": "A textual comparison can establish wording, selection and use within a documented setting. It cannot settle authority across traditions or supply the speaker's intentions.",
+    "checks": [
+      {
+        "id": "role",
+        "operation": "same",
+        "observed": "Function of the cited passage",
+        "criterion": "Function assumed in the interpretation",
+        "senses": [
+          "sense:lectionary-selection/appointed-reading",
+          "sense:liturgical-rubric/liturgical-direction",
+          "sense:reported-speech/direct-quotation",
+          "sense:semantic-change/diachronic-comparison"
+        ]
+      },
+      {
+        "id": "context",
+        "operation": "covers",
+        "observed": "Context documented by the editor",
+        "criterion": "Context needed to sustain the reading",
+        "senses": [
+          "sense:lectionary-selection/lectionary-cycle",
+          "sense:liturgical-rubric/ritual-speaker-assignment",
+          "sense:reported-speech/reporting-clause",
+          "sense:semantic-change/earlier-sense-range"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "autumn-reading",
+      "question": "Does the archive establish which reading was assigned to the autumn gathering?",
+      "observations": "The booklet names an appointed selection and gives the date and paragraph limits. Two cycles use that date with different readings. The cycle label is absent.",
+      "proposal": "The booklet identifies the assignment for the specified cycle.",
+      "rival": "It may come from the other cycle.",
+      "inputs": {
+        "role": {
+          "sense": "sense:lectionary-selection/appointed-reading",
+          "observed": "appointed selection",
+          "criterion": "appointed selection",
+          "reason": "The booklet records an assignment rather than a later recollection."
+        },
+        "context": {
+          "sense": "sense:lectionary-selection/lectionary-cycle",
+          "observed": [
+            "date",
+            "limits"
+          ],
+          "criterion": [
+            "date",
+            "limits",
+            "cycle"
+          ],
+          "reason": "The date alone does not distinguish the two schedules."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-calendar/sacred-cycle",
+          "reason": "The cycle governs the position of the reading in this community's calendar."
+        }
+      ],
+      "judgment": "The selection is clear within the booklet. Its relationship to the requested cycle remains unresolved.",
+      "revision": {
+        "check": "context",
+        "field": "observed",
+        "value": [
+          "date",
+          "limits",
+          "cycle"
+        ],
+        "evidence": "The matching cover identifies the booklet as belonging to the requested cycle.",
+        "judgment": "The assignment is supported for that date and cycle. Actual performance would need a service record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "italic-line",
+      "question": "Should the italic line appear in the script as a spoken response?",
+      "observations": "The edition key identifies italics as directions. The page labels the following line as the assembly's response. The transcription question concerns the italic line alone.",
+      "proposal": "The italic line belongs to the spoken response.",
+      "rival": "It directs an action under the printed key.",
+      "inputs": {
+        "role": {
+          "sense": "sense:liturgical-rubric/liturgical-direction",
+          "observed": "direction",
+          "criterion": "spoken response",
+          "reason": "The line's role determines how it enters the script."
+        },
+        "context": {
+          "sense": "sense:liturgical-rubric/ritual-speaker-assignment",
+          "observed": [
+            "edition key",
+            "speaker labels"
+          ],
+          "criterion": [
+            "edition key",
+            "speaker labels"
+          ],
+          "reason": "Both the typographic convention and the assigned speaker are documented."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/ritual",
+          "reason": "A ritual can include actions as well as words."
+        }
+      ],
+      "judgment": "Keep the italic direction outside the attributed speech.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "spoken response",
+        "evidence": "An errata sheet for this edition identifies that one line as a misprinted continuation of the assembly response.",
+        "judgment": "The corrected line belongs to the spoken response in the edited script. This says nothing about whether everyone said it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "town-minutes",
+      "question": "May the sentence be printed as the chair's exact words?",
+      "observations": "The minutes identify the speaker and occasion. The first catalog note labels the sentence a checked verbatim transcript. The editor needs the chair's exact wording for a caption.",
+      "proposal": "The cited sentence has the required quotation status.",
+      "rival": "It may be the recorder's indirect summary.",
+      "inputs": {
+        "role": {
+          "sense": "sense:reported-speech/direct-quotation",
+          "observed": "verbatim",
+          "criterion": "verbatim",
+          "reason": "A caption using quotation marks commits to the wording."
+        },
+        "context": {
+          "sense": "sense:reported-speech/reporting-clause",
+          "observed": [
+            "speaker",
+            "occasion"
+          ],
+          "criterion": [
+            "speaker",
+            "occasion"
+          ],
+          "reason": "Attribution and context are established for this sentence."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deixis/deictic-center",
+          "reason": "The speaker and occasion determine the original point of reference."
+        }
+      ],
+      "judgment": "The initial description supports using the verified sentence as a quotation with its attribution.",
+      "revision": {
+        "check": "role",
+        "field": "observed",
+        "value": "indirect report",
+        "evidence": "The minute taker identifies the sentence as a condensed indirect report and supplies the corrected catalog note.",
+        "judgment": "Use it as attributed content in a paraphrase. Recover a primary wording record before printing a direct quotation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "harbor-word",
+      "question": "Does the paired archive show that the term broadened within the same genre?",
+      "observations": "Earlier shipping notices document the specialist meaning. Later novels document the wider use. The novels lack reliable dates. The claim requires dated material from a common genre.",
+      "proposal": "The contrast documents a within-genre change.",
+      "rival": "Genre and timing both remain unresolved.",
+      "inputs": {
+        "role": {
+          "sense": "sense:semantic-change/diachronic-comparison",
+          "observed": "cross genre",
+          "criterion": "same genre",
+          "reason": "The comparison must separate genre differences from temporal ones."
+        },
+        "context": {
+          "sense": "sense:semantic-change/earlier-sense-range",
+          "observed": [
+            "earlier dates"
+          ],
+          "criterion": [
+            "earlier dates",
+            "later dates"
+          ],
+          "reason": "Both sets need period evidence to support a historical contrast."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meaning-reference-interpretation-use/use-context",
+          "reason": "A change of use context can affect which sense appears."
+        }
+      ],
+      "judgment": "The current contrast combines genre and uncertain dating.",
+      "revision": {
+        "check": "context",
+        "field": "observed",
+        "value": [
+          "earlier dates",
+          "later dates"
+        ],
+        "evidence": "Publication records establish the later dates of the novels. Their genre remains distinct.",
+        "judgment": "The sequence is clearer. A matched series of notices or novels is still needed for the narrower claim."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

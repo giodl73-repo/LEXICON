@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "isolate-the-moral-difference",
+    "title": "Which change matters to this moral assessment?",
+    "reader": "A reader comparing two accounts of the same troublesome choice.",
+    "method": "State the basis of the proposed judgment. Hold the relevant background fixed, identify what actually differs, and ask whether that difference is the one invoked by the argument.",
+    "limit": "A matched comparison isolates a consideration. A verdict about what someone ought to do may depend on other duties, costs and disputed principles.",
+    "checks": [
+      {
+        "id": "constant",
+        "operation": "covers",
+        "observed": "Conditions shared in the comparison",
+        "criterion": "Conditions that must be held fixed",
+        "senses": [
+          "sense:intended-side-effect/intended-end",
+          "sense:moral-luck/choice-parity",
+          "sense:beyond-duty/positive-worth",
+          "sense:causal-reasoning/causal-mechanism"
+        ]
+      },
+      {
+        "id": "difference",
+        "operation": "same",
+        "observed": "Change established by the record",
+        "criterion": "Change the argument relies on",
+        "senses": [
+          "sense:intended-side-effect/means-test",
+          "sense:moral-luck/uncontrolled-outcome",
+          "sense:beyond-duty/omission-permission",
+          "sense:counterfactual-dependence/counterfactual-consequent"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "noisy-cart",
+      "question": "Is the noise a means of clearing the foyer in the second plan?",
+      "observations": "Both crews intend to clear the foyer and expect the same noise. The first relies on ushers. The second plan says the crowd will follow the ushers even if the cart is silent.",
+      "proposal": "The second plan changes noise from a side effect to a means.",
+      "rival": "Both plans can operate without the noise.",
+      "inputs": {
+        "constant": {
+          "sense": "sense:intended-side-effect/intended-end",
+          "observed": [
+            "clear foyer",
+            "noise expected"
+          ],
+          "criterion": [
+            "clear foyer",
+            "noise expected"
+          ],
+          "reason": "Keep the goal and expectation fixed while comparing the plans."
+        },
+        "difference": {
+          "sense": "sense:intended-side-effect/means-test",
+          "observed": "incidental",
+          "criterion": "used to move crowd",
+          "reason": "Only reliance on the sound distinguishes its intended role."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motive-desire-intention-rationale/intention-in-action",
+          "reason": "Intention in action concerns the plan the crew actually pursues."
+        }
+      ],
+      "judgment": "The second plan can succeed without sound just as the first can.",
+      "revision": {
+        "check": "difference",
+        "field": "observed",
+        "value": "used to move crowd",
+        "evidence": "A revised plan withdraws the ushers and directs the crew to use the noise to make the crowd move.",
+        "judgment": "Noise now performs work in the intended route. The plan’s permissibility still needs assessment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "missed-proof",
+      "question": "Does the comparison isolate luck in the outcome?",
+      "observations": "Both editors have the same information and omit the same review. One inherited file has a damaging typo. Only that editor is blamed more severely.",
+      "proposal": "The contrast isolates an outcome beyond their control.",
+      "rival": "The comparison differs in a relevant feature of their conduct.",
+      "inputs": {
+        "constant": {
+          "sense": "sense:moral-luck/choice-parity",
+          "observed": [
+            "equal care",
+            "equal information"
+          ],
+          "criterion": [
+            "equal care",
+            "equal information"
+          ],
+          "reason": "The proposed argument requires matching what each editor knew and did."
+        },
+        "difference": {
+          "sense": "sense:moral-luck/uncontrolled-outcome",
+          "observed": "inherited error",
+          "criterion": "inherited error",
+          "reason": "An unseen pre-existing error differs independently of the identical omissions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:attribution-bias/situational-constraint",
+          "reason": "Situational constraints can make outwardly similar conduct unequal."
+        }
+      ],
+      "judgment": "The example poses the question of resultant luck without settling the right level of blame.",
+      "revision": {
+        "check": "constant",
+        "field": "observed",
+        "value": [
+          "equal information"
+        ],
+        "evidence": "A log shows one editor performed a partial review while the other skipped it entirely.",
+        "judgment": "Different care now competes with luck as an explanation of the judgment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "extra-tour",
+      "question": "Does the extra tour go beyond duty on this club’s account?",
+      "observations": "The club values the extra help. It treats every personal promise as binding and otherwise permits leaving after the first tour. The guide’s booking message is missing.",
+      "proposal": "The extra tour is good and optional.",
+      "rival": "A promise already makes it required.",
+      "inputs": {
+        "constant": {
+          "sense": "sense:beyond-duty/positive-worth",
+          "observed": [
+            "helps visitors",
+            "approved purpose"
+          ],
+          "criterion": [
+            "helps visitors",
+            "approved purpose"
+          ],
+          "reason": "Both interpretations grant that the delayed visitors benefit."
+        },
+        "difference": {
+          "sense": "sense:beyond-duty/omission-permission",
+          "observed": null,
+          "criterion": "may decline",
+          "reason": "A promise would remove permission to decline on this account."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-permission",
+          "reason": "Permission to perform an act differs from permission to omit it."
+        }
+      ],
+      "judgment": "Whether there was a promise remains decisive.",
+      "revision": {
+        "check": "difference",
+        "field": "observed",
+        "value": "must repeat",
+        "evidence": "The booking message explicitly promises a second tour to the delayed group.",
+        "judgment": "The tour fulfills a duty under the stipulated account even though the help is valuable."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "fair-comparison",
+      "question": "Does the audit isolate the effect of a different lottery result?",
+      "observations": "Two clubs use the same draw procedure with identical ticket counts and prizes. The auditor claims that a chance difference in who won explains different turnout at the celebration.",
+      "proposal": "The records show the proposed difference in winners under a common mechanism.",
+      "rival": "The records lack that contrast.",
+      "inputs": {
+        "constant": {
+          "sense": "sense:causal-reasoning/causal-mechanism",
+          "observed": [
+            "same draw",
+            "same ticket count",
+            "same prizes"
+          ],
+          "criterion": [
+            "same draw",
+            "same ticket count",
+            "same prizes"
+          ],
+          "reason": "The mechanism of assignment must stay comparable across the clubs."
+        },
+        "difference": {
+          "sense": "sense:counterfactual-dependence/counterfactual-consequent",
+          "observed": "different winners",
+          "criterion": "different winners",
+          "reason": "The counterfactual story turns on replacing one winner with another."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:moral-luck/uncontrolled-outcome",
+          "reason": "A chance result can change later events while the selection rule stays fixed."
+        }
+      ],
+      "judgment": "The proposed contrast exists. A causal effect on turnout would need more evidence.",
+      "revision": {
+        "check": "difference",
+        "field": "observed",
+        "value": "same winner",
+        "evidence": "The winner lists resolve two different nicknames to one person.",
+        "judgment": "There is no change of winner to support the proposed explanation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,297 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-probability-model",
+    "title": "Does this calculation describe the experiment we actually ran?",
+    "reader": "A reader deciding whether a familiar probability formula applies.",
+    "method": "List the admissible values or events and the sampling conditions. Test a numerical implication of the proposed model under those assumptions, using a reference calculation that can be checked by hand.",
+    "limit": "Matching one implication can rule out a specific mistake. Several models may still fit the same moments or a single observation.",
+    "checks": [
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Assumptions verified",
+        "criterion": "Assumptions the calculation needs",
+        "senses": [
+          "sense:beta-moment-fit/admissible-beta-variance",
+          "sense:independent-versus-disjoint/outcome-space",
+          "sense:bayes-reversal/evidence-total",
+          "sense:replacement-sampling/replacement-rule",
+          "sense:reliability-diagram/bin-support"
+        ]
+      },
+      {
+        "id": "consequence",
+        "operation": "same",
+        "observed": "Result implied by the proposed calculation",
+        "criterion": "Reference result for the stated experiment",
+        "senses": [
+          "sense:beta-moment-fit/beta-moment-check",
+          "sense:independent-versus-disjoint/marginal-product",
+          "sense:bayes-reversal/posterior-share",
+          "sense:replacement-sampling/conditional-composition",
+          "sense:probability-risk-uncertainty/conditional-probability"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "prior-shapes",
+      "question": "Do shapes two and three meet the proposed beta moments?",
+      "observations": "The model is on the unit interval. The requested mean is 0.4 and the requested variance is 0.04. An analyst proposes alpha two and beta three.",
+      "proposal": "The pair has the requested moments.",
+      "rival": "The proposed concentration produces the wrong variance.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:beta-moment-fit/admissible-beta-variance",
+          "observed": [
+            "interior mean",
+            "positive variance",
+            "variance below 0.24"
+          ],
+          "criterion": [
+            "interior mean",
+            "positive variance",
+            "variance below 0.24"
+          ],
+          "reason": "The moments admit two positive shape parameters."
+        },
+        "consequence": {
+          "sense": "sense:beta-moment-fit/beta-moment-check",
+          "observed": "mean 0.4 variance 0.04",
+          "criterion": "mean 0.4 variance 0.04",
+          "reason": "The pair has sum five, so divide the mean product 0.24 by six."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/variance",
+          "reason": "Variance is a squared deviation measure. Its square root here is 0.2."
+        }
+      ],
+      "judgment": "The proposed pair returns both requested moments.",
+      "revision": {
+        "check": "consequence",
+        "field": "observed",
+        "value": "mean 0.4 variance 0.015",
+        "evidence": "A replacement pair uses shapes six and nine. The mean stays fixed but the sum rises to fifteen.",
+        "judgment": "The variance falls to 0.015. Preserving the mean did not preserve the prior spread."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "die-events",
+      "question": "Can the two event probabilities be multiplied for their intersection?",
+      "observations": "The events are an even result and an odd result on one fair eight-sided die. Each has probability one half. The proposed independence calculation gives one quarter for both.",
+      "proposal": "The product gives the correct joint chance.",
+      "rival": "The shared throw makes these two labels incompatible.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:independent-versus-disjoint/outcome-space",
+          "observed": [
+            "one fair throw",
+            "positive marginals"
+          ],
+          "criterion": [
+            "one fair throw",
+            "positive marginals"
+          ],
+          "reason": "Both events use the same outcome and each has positive mass."
+        },
+        "consequence": {
+          "sense": "sense:independent-versus-disjoint/marginal-product",
+          "observed": "one quarter",
+          "criterion": "zero",
+          "reason": "The product must equal the joint mass for independence to hold."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/set-membership",
+          "reason": "No face belongs to both sets."
+        }
+      ],
+      "judgment": "The product fails because the intersection is empty.",
+      "revision": {
+        "check": "consequence",
+        "field": "criterion",
+        "value": "one quarter",
+        "evidence": "The second event becomes a result from one to four on the same single throw. Two of eight faces qualify for both.",
+        "judgment": "The product remains one quarter and now matches the intersection. Independence holds for the revised pair."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tile-drawer",
+      "question": "Is a red tile more likely marked than unmarked?",
+      "observations": "The draw is uniform. Red tiles include eight marked ones and twelve unmarked ones. A note puts the chance of marked given red at 0.8.",
+      "proposal": "The note gives the correct conditional probability.",
+      "rival": "The note uses the wrong fraction and reverses the majority.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:bayes-reversal/evidence-total",
+          "observed": [
+            "all red groups",
+            "uniform draw"
+          ],
+          "criterion": [
+            "all red groups",
+            "uniform draw"
+          ],
+          "reason": "The denominator includes all ways to draw a red tile."
+        },
+        "consequence": {
+          "sense": "sense:bayes-reversal/posterior-share",
+          "observed": "0.8",
+          "criterion": "0.4",
+          "reason": "Eight marked among twenty red gives 0.4, below half."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:base-rate-neglect/background-prevalence",
+          "reason": "The small number of marked tiles in the full drawer limits their contribution."
+        }
+      ],
+      "judgment": "The red subset has an unmarked majority.",
+      "revision": {
+        "check": "consequence",
+        "field": "observed",
+        "value": "0.4",
+        "evidence": "The note is corrected to divide the eight marked red tiles by all twenty red tiles.",
+        "judgment": "The note now gives 0.4. The answer to the majority question is still no."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "counter-urn",
+      "question": "Is the second red probability one quarter after the first red?",
+      "observations": "Two red and three blue counters start in the bag. The first is red. The rule keeps it out. Each remaining counter has an equal chance.",
+      "proposal": "One quarter is the correct conditional chance.",
+      "rival": "The proposed fraction starts from the wrong remaining pool.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:replacement-sampling/replacement-rule",
+          "observed": [
+            "uniform draw",
+            "kept out"
+          ],
+          "criterion": [
+            "uniform draw",
+            "kept out"
+          ],
+          "reason": "The history specifies which counters may be selected."
+        },
+        "consequence": {
+          "sense": "sense:replacement-sampling/conditional-composition",
+          "observed": "one quarter",
+          "criterion": "one quarter",
+          "reason": "One red among four remaining gives the stated fraction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/sample",
+          "reason": "The observed sample changes the available population when pieces stay out."
+        }
+      ],
+      "judgment": "One quarter follows from the updated composition.",
+      "revision": {
+        "check": "consequence",
+        "field": "observed",
+        "value": "two fifths",
+        "evidence": "The calculation is replaced by the original two-fifths proportion even though the first red remains out.",
+        "judgment": "The replacement calculation counts an unavailable counter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "station-forecast",
+      "question": "Does this forecast report estimate rain among alerted hours?",
+      "observations": "There were 25 alerts, of which ten coincided with rain. The archive holds 40 rainy hours in all. The analyst reports ten out of forty.",
+      "proposal": "The report gives the rain fraction among alerts.",
+      "rival": "It gives the alert fraction among rainy hours.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:reliability-diagram/bin-support",
+          "observed": [
+            "alerts identified",
+            "rain joined"
+          ],
+          "criterion": [
+            "alerts identified",
+            "rain joined"
+          ],
+          "reason": "The matched records establish how many alerted hours had rain."
+        },
+        "consequence": {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "observed": "ten of forty",
+          "criterion": "ten of twenty-five",
+          "reason": "Conditioning on an alert fixes a denominator of 25."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:bayes-reversal/posterior-share",
+          "reason": "Reversing the conditional changes the comparison set while preserving the joint count."
+        }
+      ],
+      "judgment": "The fraction addresses the reverse question.",
+      "revision": {
+        "check": "consequence",
+        "field": "observed",
+        "value": "ten of twenty-five",
+        "evidence": "The analyst uses all 25 alert hours and counts ten with rain.",
+        "judgment": "The report now gives the desired fraction of 0.4."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

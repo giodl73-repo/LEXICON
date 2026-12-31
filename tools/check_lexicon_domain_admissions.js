@@ -62,11 +62,11 @@ for (const entry of manifest.entries) {
 }
 
 assert.equal(admittedSenses, 56);
-assert.equal((reference.match(/^entry /gm) || []).length, 133);
-assert.equal((reference.match(/^sense /gm) || []).length, 846);
-assert.equal((reference.match(/^factor /gm) || []).length, 1419);
+assert.equal((reference.match(/^entry /gm) || []).length, 1000);
+assert.equal((reference.match(/^sense /gm) || []).length, 5181);
+assert.equal((reference.match(/^factor /gm) || []).length, 5754);
 assert.equal((reference.match(/^view /gm) || []).length, 100);
-assert.equal((assurance.match(/^review /gm) || []).length, 244);
+assert.equal((assurance.match(/^review /gm) || []).length, 1111);
 
 const siteManifest = JSON.parse(
   read("target/proof-set-sim-75/manifest.json"),
@@ -77,5 +77,5 @@ assert.equal(siteManifest.site_checks.pointer_entry_pages, 270);
 assert.equal(siteManifest.site_checks.missing_local_targets, 0);
 
 console.log(
-  `OK domain_admissions=10 senses=56 entries=133 total_senses=846 factors=1419 views=100 assurance=244`,
+  `OK domain_admissions=10 senses=56 entries=1000 total_senses=5181 factors=5754 views=100 assurance=1111`,
 );

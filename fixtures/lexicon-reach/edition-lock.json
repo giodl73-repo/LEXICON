@@ -1,0 +1,58 @@
+{
+  "protocol": "Original questions are development material. Fresh selection opens only after this edition lock.",
+  "plan_sha256": "faa0e753031e5109eb3bb1368e4a574333d1a2c0d5c347c8a8ac350365913d40",
+  "pools_sha256": "ab0772e66ebf960560bac0f482bf6587f27a6793071098aba0139bdf8df9240c",
+  "queue_sha256": "e8a414a8fc23ef76b7ac0e85201a90901c2c17607f32e80fa1fb09ce9eec0510",
+  "questions_sha256": "c0cfe4974580ae760e3d9a6bb32168059b00b6fca270d9ad6a53382e91e8ddf3",
+  "original_review_sha256": "c5cfc90758d88e210ee56979933703f10057272cb89c96542722fd2fc5ca50d1",
+  "prior_routes_sha256": "8d15a83d28df39da31715684720b94884c7df5ebb1d07e5972c9fb55e2e50d14",
+  "previous": {
+    "edition": "sim-79",
+    "commit": "93b1ce506b64182ddf6216427e732344fc97e9ce",
+    "identity": "3b6cebe27e7aaf371b1caabe70f4bd46ba1873143f4e59141d9dbfbd20d04121",
+    "records": 1123,
+    "groups": 1023,
+    "files": {
+      "manifest.json": "6b82af0e756235dea687864a25a1b176cf5237c7cda24d7d4f47a44ebc7374ce",
+      "assets/site-data.js": "296f17fff4da5f51a34ee189ae33c6e08d46c18afc07c962acaa38031fa865f5",
+      "assets/search.js": "6de428c5a23ddfa51c814d75faebd920ab320364fc3bcdbfb8e2f92bc94a4b60",
+      "assets/site.css": "d3d71f71f25b0ff401c2c92f16dfff9e5f9c103c8a11fde493c6d41b6e510297",
+      "search-index.json": "fe2d73769e5774739564d367ae26371c5d0629eaac96e98fa54173ad9ee6079a",
+      "index.html": "d52d55fbf8b5d0b371973598b326ad54a230ad0b8102f941f3ad4f01d8cb6d28"
+    }
+  },
+  "combined": {
+    "edition": "sim-80",
+    "commit": "cd882b3ebb39452b173ba406365b0b6e105a8a50",
+    "identity": "523c895e1920d40789c4f381e60af285f7a755323083c0362bfdf7d7d71f6df0",
+    "records": 1303,
+    "groups": 1203,
+    "files": {
+      "manifest.json": "cbb19e4300527c1ed95e65c71e9e61e6555305734c759aaf1093279352cfb94d",
+      "assets/site-data.js": "a6514bc11f29204a3623059b26d1a3fa4c38fb9f1ec9fd18dd4a4855b1857b4e",
+      "assets/search.js": "cd4018f7c1e1f0fb5932f77c23c1eee4b17b6d1077c3f4a90abe8c5d60df2e66",
+      "assets/site.css": "37e1a7c1148b66952c2464eac8acfe4120f82492682b36fe732f2f9c2e6e187b",
+      "search-index.json": "6630ec4eb90378c267bcf029e53d77b7ff1cc51a35b9ef0b37a40aa977bab015",
+      "index.html": "ecc6638ba9f9c9856a5d448fae1ae026b27669f770485c43c9a2ff07e44cdb83"
+    }
+  },
+  "methods": [
+    "previous",
+    "ranking",
+    "readings",
+    "combined",
+    "bm25"
+  ],
+  "budget": {
+    "group_first": 20,
+    "read_first": 5,
+    "queries": 2
+  },
+  "original_results": {
+    "original-routes.json": "b04f13c2b2d2551bda36f008dd75cae73d72d3b6ea9c59fdf67d4c936cae5203",
+    "original-browser.json": "41a7f7e604bd123c40f2cdf26aafa4b35cb4d51bb176db1fcb6396f591de46aa",
+    "catalog.json": "997cf20e3e688b9efca32f849e0c2af3cfc3ca219f202dcca5b4019d8477689f",
+    "original-review.json": "e636090145b83de2a040cc52ddc2b1bb28ef71316a1b3b38800a68206476809a"
+  },
+  "run_sha256": "69893650206f1868fdcf677ac6d883cbd77fb199ffc46c0b51b0da98e1fac2ba"
+}

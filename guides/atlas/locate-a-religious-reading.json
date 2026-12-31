@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-a-religious-reading",
+    "title": "Which claim is warranted by this text or practice?",
+    "reader": "A reader comparing a teaching, a historical practice and an interpretation of a passage.",
+    "method": "Name the witness and what sort of authority it has. Check the language or practice in its own setting. Require separate support for a stronger claim about another community, the whole history or the only possible reading.",
+    "limit": "An institutional explanation tells us how a body teaches or prescribes something. An interpretation that makes sense of a passage can coexist with other accounts of the text.",
+    "checks": [
+      {
+        "id": "witness",
+        "operation": "same",
+        "observed": "Setting of the evidence",
+        "criterion": "Setting of the stated conclusion",
+        "senses": [
+          "sense:divine-sonship/creed-community",
+          "sense:communion-cup/cup-tradition",
+          "sense:plague-narrative-scope/warning-group",
+          "sense:liturgical-rubric/local-service-practice"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "covers",
+        "observed": "Features supported by the witness",
+        "criterion": "Features the proposed reading needs",
+        "senses": [
+          "sense:divine-sonship/eternal-generation",
+          "sense:communion-cup/temperance-aim",
+          "sense:plague-narrative-scope/later-threat",
+          "sense:lived-religion/institutional-account"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "creed-timeline",
+      "question": "Does this classroom note express eternal generation in the cited exposition?",
+      "observations": "The note identifies the Orthodox exposition of the Nicene Creed. It describes the Son’s relation to the Father as timeless and marks the human birth separately.",
+      "proposal": "The note preserves the distinction in this account.",
+      "rival": "The note puts the Son’s first existence inside the human timeline.",
+      "inputs": {
+        "witness": {
+          "sense": "sense:divine-sonship/creed-community",
+          "observed": "Orthodox Nicene exposition",
+          "criterion": "Orthodox Nicene exposition",
+          "reason": "The exercise explicitly identifies the teaching to be explained."
+        },
+        "basis": {
+          "sense": "sense:divine-sonship/eternal-generation",
+          "observed": [
+            "no temporal beginning",
+            "human birth distinguished"
+          ],
+          "criterion": [
+            "no temporal beginning",
+            "human birth distinguished"
+          ],
+          "reason": "Both features are present in the note."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:profession-of-faith/creedal-text",
+          "reason": "Check the explanation against the particular creed being studied."
+        }
+      ],
+      "judgment": "Keep the note as a description of this teaching.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "first existence at birth",
+          "human birth distinguished"
+        ],
+        "evidence": "A revised chart now labels the birth as the first moment of the Son’s existence.",
+        "judgment": "Correct the chart. In this exposition the birth and the eternal relation answer different questions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "communion-display",
+      "question": "Can the display give temperance as one reason for the change?",
+      "observations": "The case follows nineteenth-century American Methodism. It pairs a recommendation from a temperance committee with a record of preserved juice becoming available.",
+      "proposal": "The documentation supports a temperance motive.",
+      "rival": "The materials document a supply method alone.",
+      "inputs": {
+        "witness": {
+          "sense": "sense:communion-cup/cup-tradition",
+          "observed": "American Methodist history",
+          "criterion": "American Methodist history",
+          "reason": "The display limits the claim to the setting of the evidence."
+        },
+        "basis": {
+          "sense": "sense:communion-cup/temperance-aim",
+          "observed": [
+            "committee concern",
+            "juice recommendation",
+            "storage method"
+          ],
+          "criterion": [
+            "committee concern",
+            "juice recommendation"
+          ],
+          "reason": "The committee’s position links a reform concern to the proposed element."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-reform-revival/religious-reform",
+          "reason": "A reform movement gives context to the choice of an alternative."
+        }
+      ],
+      "judgment": "The committee material supports a motive and the preservation record illustrates feasibility.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "storage method"
+        ],
+        "evidence": "The display loan ends and the file now contains only the technical account of juice storage.",
+        "judgment": "The remaining evidence shows feasibility. Restore a historical source for the motive."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "livestock-domain",
+      "question": "Can the handout explain the later livestock by referring to the earlier warning?",
+      "observations": "The handout reproduces the warning about animals in the fields, the report of loss and the later order to shelter livestock. It presents a restricted reading as one possibility.",
+      "proposal": "The handout supplies the basis for the proposed reading.",
+      "rival": "The handout omits the limiting phrase on which the reading rests.",
+      "inputs": {
+        "witness": {
+          "sense": "sense:plague-narrative-scope/warning-group",
+          "observed": "field livestock",
+          "criterion": "field livestock",
+          "reason": "The first warning identifies a smaller possible group."
+        },
+        "basis": {
+          "sense": "sense:plague-narrative-scope/later-threat",
+          "observed": [
+            "loss report",
+            "later shelter instruction"
+          ],
+          "criterion": [
+            "loss report",
+            "later shelter instruction"
+          ],
+          "reason": "The reader can compare the reported loss with a later threat."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantifier-scope/quantifier-domain",
+          "reason": "The range of a quantifier can be supplied by nearby discourse."
+        }
+      ],
+      "judgment": "The comparison supports a possible reading while leaving the fate of individual animals open.",
+      "revision": {
+        "check": "witness",
+        "field": "observed",
+        "value": "unrestricted livestock",
+        "evidence": "The opening line is replaced by a paraphrase that drops all mention of the fields.",
+        "judgment": "The abbreviated handout no longer supplies the restriction. Restore the earlier wording to show the argument."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "parish-practice",
+      "question": "Can a service guide establish what this parish actually did?",
+      "observations": "The denominational guide specifies one practice. A parish register and a dated observer’s report also record its performance at the service in question.",
+      "proposal": "There is evidence of local performance.",
+      "rival": "There is evidence of a prescription alone.",
+      "inputs": {
+        "witness": {
+          "sense": "sense:liturgical-rubric/local-service-practice",
+          "observed": "particular service",
+          "criterion": "particular service",
+          "reason": "The register and observer identify this service."
+        },
+        "basis": {
+          "sense": "sense:lived-religion/institutional-account",
+          "observed": [
+            "official direction"
+          ],
+          "criterion": [
+            "official direction"
+          ],
+          "reason": "The guide identifies which prescribed practice is at issue."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:communion-cup/congregational-report",
+          "reason": "An observed use of a ritual element is a different question from its authorization."
+        }
+      ],
+      "judgment": "Report the local evidence and the official direction separately.",
+      "revision": {
+        "check": "witness",
+        "field": "observed",
+        "value": "general instruction alone",
+        "evidence": "The register and observer material prove to be from a different parish. The guide is the only applicable source.",
+        "judgment": "Describe the instruction and leave actual performance open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

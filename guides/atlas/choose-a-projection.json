@@ -1,0 +1,305 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-a-projection",
+    "title": "Which property can the map preserve for this comparison?",
+    "reader": "A geography teacher choosing between maps of the same places.",
+    "method": "Name the quantity the comparison requires. Identify the spatial reference or convention used and check that its conditions hold across the area of interest. Keep local properties distinct from global ones.",
+    "limit": "A map can preserve one relationship at the expense of another. These tests explain map reading under named assumptions and give no navigation instructions.",
+    "checks": [
+      {
+        "id": "quantity",
+        "operation": "same",
+        "observed": "Quantity supported by the source",
+        "criterion": "Quantity being compared",
+        "senses": [
+          "sense:equal-area-projection/area-invariant",
+          "sense:conformal-projection/angle-invariant",
+          "sense:rhumb-line/path-objective",
+          "sense:geometric-reference-structure/reference-frame",
+          "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/weather"
+        ]
+      },
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Conditions established",
+        "criterion": "Conditions needed",
+        "senses": [
+          "sense:equal-area-projection/map-scale-match",
+          "sense:conformal-projection/regular-point",
+          "sense:rhumb-line/surface-model",
+          "sense:motion-measure/displacement",
+          "sense:thermal-quantity/temperature"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "larger-island",
+      "question": "Can the atlas compare the islands by counting shaded squares?",
+      "observations": "Both panels use an equal-area projection with the correct boundaries. One inset was enlarged independently. The atlas compares raw counts on the printed grid.",
+      "proposal": "The grid counts are directly comparable.",
+      "rival": "Independent resizing changes the area ratio.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:equal-area-projection/area-invariant",
+          "observed": "area ratio",
+          "criterion": "area ratio",
+          "reason": "The map is designed to preserve relative area."
+        },
+        "conditions": {
+          "sense": "sense:equal-area-projection/map-scale-match",
+          "observed": [
+            "outlines"
+          ],
+          "criterion": [
+            "outlines",
+            "common scale"
+          ],
+          "reason": "A separate enlargement changes the number of squares covering one island."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/area",
+          "reason": "The measured area depends on which surface carries the grid."
+        }
+      ],
+      "judgment": "The projection is appropriate. The final panels lack a common scale.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "outlines",
+          "common scale"
+        ],
+        "evidence": "A new layout uses the same reproduction factor and grid for both panels.",
+        "judgment": "The square counts can now compare the represented areas at the precision of the grid."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "square-junction",
+      "question": "Can the map support a right angle at this junction?",
+      "observations": "The legend specifies a conformal projection. The crossing is at a regular point. The two mapped directions are local tangents and the sheet has uniform resizing.",
+      "proposal": "The mapped angle can be compared directly.",
+      "rival": "A layout change distorts the directions.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:conformal-projection/angle-invariant",
+          "observed": "local angle",
+          "criterion": "local angle",
+          "reason": "The question concerns one meeting point."
+        },
+        "conditions": {
+          "sense": "sense:conformal-projection/regular-point",
+          "observed": [
+            "regular point",
+            "uniform resize"
+          ],
+          "criterion": [
+            "regular point",
+            "uniform resize"
+          ],
+          "reason": "Stretching only one axis can alter an oblique crossing."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/angle",
+          "reason": "An angle requires two directions sharing an origin."
+        }
+      ],
+      "judgment": "The local comparison holds under the stated transformation.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "regular point"
+        ],
+        "evidence": "A layout check reveals that the oblique junction was stretched horizontally after projection.",
+        "judgment": "The projection property still holds in the source. Recheck the angle before relying on the stretched copy."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "polar-curve",
+      "question": "Does the straight line satisfy a brief for the shortest route between the ports?",
+      "observations": "Two ports on the same northern parallel have longitudes 60 degrees apart. A straight line on a normal Mercator map joins them at constant bearing. The inset specifies a sphere and the same endpoints for both route tests.",
+      "proposal": "This line has the property requested by the route brief.",
+      "rival": "The line demonstrates constant bearing alone.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:rhumb-line/path-objective",
+          "observed": "constant bearing",
+          "criterion": "minimum length",
+          "reason": "The claim asks for a distance minimum."
+        },
+        "conditions": {
+          "sense": "sense:rhumb-line/surface-model",
+          "observed": [
+            "sphere",
+            "endpoints"
+          ],
+          "criterion": [
+            "sphere",
+            "endpoints"
+          ],
+          "reason": "Both candidate paths must use the same surface and points."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/distance-traveled",
+          "reason": "Distance traveled follows a path and can exceed another path between the same endpoints."
+        }
+      ],
+      "judgment": "The straight line shows constant bearing. It supplies no shortest-path result here.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "minimum length",
+        "evidence": "A recalculated layer shows the shorter great-circle arc between those ports.",
+        "judgment": "The new arc gives the shortest route on this sphere. The original east-west line followed a parallel other than the equator."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "track-loop",
+      "question": "Can two position readings establish a return to the starting point?",
+      "observations": "The runner's start and finish have identical displayed coordinates. The finish grid has a different origin. Both positions are time stamped and both axes use meters.",
+      "proposal": "The records support zero displacement as displayed.",
+      "rival": "The origins differ.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "observed": "different origins",
+          "criterion": "common frame",
+          "reason": "Identical numbers refer to different positions when the origin moves."
+        },
+        "conditions": {
+          "sense": "sense:motion-measure/displacement",
+          "observed": [
+            "start",
+            "finish",
+            "meters"
+          ],
+          "criterion": [
+            "start",
+            "finish",
+            "meters"
+          ],
+          "reason": "Displacement uses the two endpoint positions in compatible units."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:equal-area-projection/map-scale-match",
+          "reason": "A common reproduction scale also needs a consistent reference for the quantity being compared."
+        }
+      ],
+      "judgment": "The endpoint values agree numerically but the coordinate bases differ.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "common frame",
+        "evidence": "A correction establishes that both readings already used the same origin and axes.",
+        "judgment": "The measurements support zero displacement at their resolution. The runner could have traveled a long distance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shade-panel",
+      "question": "Can the town compare the two air temperatures as simultaneous weather observations?",
+      "observations": "A report shows the same weather variable for two plazas. The time labels match. One sensor's unit and the observation height are undocumented.",
+      "proposal": "The record supports a direct comparison.",
+      "rival": "The observations still lack a common basis.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:geographic-place-environment-weather-climate-earth-system-environmental-change/weather",
+          "observed": "air temperature",
+          "criterion": "air temperature",
+          "reason": "A surface temperature would describe a different weather observation."
+        },
+        "conditions": {
+          "sense": "sense:thermal-quantity/temperature",
+          "observed": [
+            "same time"
+          ],
+          "criterion": [
+            "same time",
+            "common units",
+            "matched height"
+          ],
+          "reason": "The two temperature readings need compatible units and exposure conventions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conformal-projection/finite-extent",
+          "reason": "A property measured at one point does not automatically describe a larger region."
+        }
+      ],
+      "judgment": "Time is matched. The temperature convention and height are open.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "same time",
+          "common units",
+          "matched height"
+        ],
+        "evidence": "A mounting record confirms identical heights and both instruments report degrees Celsius.",
+        "judgment": "The records now support the specified point comparison. They leave neighborhood averages open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

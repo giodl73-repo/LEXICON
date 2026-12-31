@@ -1,0 +1,230 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-index",
+    "title": "Which comparison does this index or reference value permit?",
+    "reader": "An editor checking a numerical comparison before publication.",
+    "method": "Identify the scale, place and reference period that give the number meaning. Match the basis of the proposed comparison to the source and look for the specific conversion or documentation it requires.",
+    "limit": "An index summarizes a defined collection. It cannot establish the cost faced by every buyer or determine a suitable conversion for a different purpose.",
+    "checks": [
+      {
+        "id": "base",
+        "operation": "same",
+        "observed": "Basis supplied",
+        "criterion": "Basis required",
+        "senses": [
+          "sense:consumer-price-basket/consumer-coverage",
+          "sense:real-nominal-value/constant-price-basis",
+          "sense:purchasing-power-parity/parity-aggregate",
+          "sense:number-numeral-quantity-magnitude-measurement/quantitative-measurement-route"
+        ]
+      },
+      {
+        "id": "conversion",
+        "operation": "includes",
+        "observed": "Supporting information",
+        "criterion": "Required link",
+        "senses": [
+          "sense:consumer-price-basket/basket-weight",
+          "sense:real-nominal-value/deflation-calculation",
+          "sense:purchasing-power-parity/parity-quotation",
+          "sense:physical-constant/recommended-value"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "food-share",
+      "question": "Does the four percent figure describe the town's teaching basket?",
+      "observations": "Food rises ten percent and other prices stay fixed. The file claims a town basket with a food weight of four tenths. This simple calculation requires the town weight.",
+      "proposal": "The example supports a four percent town increase.",
+      "rival": "The weight could come from a different population.",
+      "inputs": {
+        "base": {
+          "sense": "sense:consumer-price-basket/consumer-coverage",
+          "observed": "town basket",
+          "criterion": "town basket",
+          "reason": "The proposed summary concerns the whole town basket."
+        },
+        "conversion": {
+          "sense": "sense:consumer-price-basket/basket-weight",
+          "observed": [
+            "food weight 0.4"
+          ],
+          "criterion": "food weight 0.4",
+          "reason": "The contribution is four percentage points under the fixed weights."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "reason": "The category changes are combined using expenditure shares."
+        }
+      ],
+      "judgment": "Four percent follows from the stated basket.",
+      "revision": {
+        "check": "base",
+        "field": "observed",
+        "value": "one family basket",
+        "evidence": "The source identifies the weights as one family's spending pattern and supplies no town weights.",
+        "judgment": "Keep four percent as a family example. The town calculation requires town weights."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "flat-grant",
+      "question": "Can the editor say the grant is unchanged in first-year prices?",
+      "observations": "The grant rises from 100 to 110. The relevant index rises from 100 to 110. The editor converts the second amount to first-year prices by multiplying by 110 divided by 100.",
+      "proposal": "The worksheet demonstrates no real change.",
+      "rival": "The worksheet applies the price ratio backward.",
+      "inputs": {
+        "base": {
+          "sense": "sense:real-nominal-value/constant-price-basis",
+          "observed": "first year prices",
+          "criterion": "first year prices",
+          "reason": "The requested basis is the first year."
+        },
+        "conversion": {
+          "sense": "sense:real-nominal-value/deflation-calculation",
+          "observed": [
+            "current over reference"
+          ],
+          "criterion": "reference over current",
+          "reason": "Converting back needs 100 divided by 110."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/relative-change",
+          "reason": "Relative price change determines how the amount is restated."
+        }
+      ],
+      "judgment": "The conclusion may be correct but this worksheet cannot support it.",
+      "revision": {
+        "check": "conversion",
+        "field": "observed",
+        "value": [
+          "reference over current"
+        ],
+        "evidence": "The corrected cell multiplies 110 by 100 divided by 110.",
+        "judgment": "Both amounts are 100 in first-year prices. The corrected calculation supports no change on this measure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "basket-abroad",
+      "question": "Does the conversion support a household consumption volume of 150 common units?",
+      "observations": "Expenditure is 300 local units. The table quotes two local units per common unit. The exercise requires a household consumption parity, but the heading says whole economy.",
+      "proposal": "The quotient 150 has the requested consumption meaning.",
+      "rival": "The conversion uses an aggregate with wider scope.",
+      "inputs": {
+        "base": {
+          "sense": "sense:purchasing-power-parity/parity-aggregate",
+          "observed": "whole economy",
+          "criterion": "household consumption",
+          "reason": "The parity's basket must match the intended comparison."
+        },
+        "conversion": {
+          "sense": "sense:purchasing-power-parity/parity-quotation",
+          "observed": [
+            "two local per common"
+          ],
+          "criterion": "two local per common",
+          "reason": "The orientation would support division by two."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantity-value-unit-conversion/conversion-factor",
+          "reason": "A numerical conversion factor is meaningful only with its direction and scope."
+        }
+      ],
+      "judgment": "The quotient is arithmetic on the wrong series for this exercise.",
+      "revision": {
+        "check": "base",
+        "field": "observed",
+        "value": "household consumption",
+        "evidence": "The published consumption table supplies the same quoted value for the required period.",
+        "judgment": "Use 150 common units for this comparison. Coincidence of the two rates does not make their aggregates interchangeable."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "constant-edition",
+      "question": "Can the editor print this number as a recommended physical constant from the specified edition?",
+      "observations": "The handbook asks for a versioned recommended value in a named measurement unit. The table records the correct unit but identifies its number as a rounded design convention.",
+      "proposal": "The table supports the recommended-value label.",
+      "rival": "The number may be a nominal convenience.",
+      "inputs": {
+        "base": {
+          "sense": "sense:number-numeral-quantity-magnitude-measurement/quantitative-measurement-route",
+          "observed": "specified measurement unit",
+          "criterion": "specified measurement unit",
+          "reason": "The numerical magnitude is meaningful on this unit basis."
+        },
+        "conversion": {
+          "sense": "sense:physical-constant/recommended-value",
+          "observed": [
+            "nominal design value"
+          ],
+          "criterion": "evaluated recommendation",
+          "reason": "The label requires evidence of a recommendation in the named edition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:purchasing-power-parity/parity-quotation",
+          "reason": "As with a quoted conversion, the number must carry its reference and meaning."
+        }
+      ],
+      "judgment": "Use the nominal label and leave the recommendation open.",
+      "revision": {
+        "check": "conversion",
+        "field": "observed",
+        "value": [
+          "evaluated recommendation"
+        ],
+        "evidence": "The editor consults the named edition and replaces the nominal value with its documented evaluated recommendation.",
+        "judgment": "Print the revised number with the unit and edition. Preserve the distinction between a recommendation and an exact definition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

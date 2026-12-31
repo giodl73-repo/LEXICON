@@ -1,0 +1,895 @@
+{
+  "label": "Post-score editorial leads only. No change to the books, grades or ordering.",
+  "scope": "One case-insensitive regular expression per title across the visible text of 1,687 destinations, excluding the Atlas contents, the Table source footer and previously pooled pages. Candidate counts are search leads, not judgments. Additional records preserve selected useful passages. A null result cannot establish absence.",
+  "work": {
+    "review": "Check the direct answer independently",
+    "route": "Surface an existing direct passage",
+    "extend": "Build on a partial answer",
+    "document": "Start from a specific source or specialist review",
+    "commission": "Commission a reusable explanation or example"
+  },
+  "items": [
+    {
+      "n": 1,
+      "probe": "dynamic graph|dynamic shortest|updat.{1,22}path|shortest path|Dijkstra",
+      "candidates": 1,
+      "additional": [],
+      "priority": "extend",
+      "next": "Show a shortest route broken by a cost update, then compare recomputation with a justified local repair."
+    },
+    {
+      "n": 2,
+      "probe": "quadratic (growth|in|bound|time)|linear (growth|in both|in each|in one)|O\\(m|O\\(n|Θ\\(mn|two input sizes|m × n|m by n",
+      "candidates": 1,
+      "additional": [],
+      "priority": "extend",
+      "next": "Name both dimensions in a rectangular loop. Compare fixed width, a square and a bound in total input length."
+    },
+    {
+      "n": 3,
+      "probe": "regular language|regular expression|finite automa|transition matrix|number of (paths|strings|words)",
+      "candidates": 4,
+      "additional": [],
+      "priority": "commission",
+      "next": "Work through a small accepting-state count by length and show which transitions determine growth."
+    },
+    {
+      "n": 4,
+      "probe": "discrete (states|steps|values|symbols)|binary (code|system|digit|number|state|represent|computer)|two (stable|voltage|state|bands|levels)|voltage (range|level)|digital logic",
+      "candidates": 13,
+      "additional": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/stored-samples.md",
+          "grade": "partial",
+          "anchor": "A digital computer treats a range of physical signals as one symbol so small fluctuations can leave the stored data unchanged.",
+          "reason": "An engineering reason for discreteness, with numerical examples. The specific choice of two levels over other discrete codes is still open."
+        }
+      ],
+      "priority": "extend",
+      "next": "Compare two-state and multilevel storage under the same noise margin. Connect the choice to a number representation."
+    },
+    {
+      "n": 5,
+      "probe": "subsequence|longest common|dynamic programming",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Work one short repeated-subsequence problem with distinct indices. Include a different answer under a stricter overlap convention."
+    },
+    {
+      "n": 6,
+      "probe": "ResearchGate|academic network|academic social",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare discovery, time cost and duplication across two ways of sharing a paper. Date any platform-specific claims."
+    },
+    {
+      "n": 7,
+      "probe": "grading (mistake|error|dispute|appeal)|grade appeal|regrad|scoring error|incorrect grade|exam (paper|score)|moderation of assessment",
+      "candidates": 2,
+      "additional": [
+        {
+          "path": "tables/entries/score-moderation.md",
+          "grade": "partial",
+          "anchor": "Preserve the initial judgment, the reason for review and any authorized replacement.",
+          "reason": "Shows what must be documented against a standard. A student still needs steps for seeking a second review."
+        }
+      ],
+      "priority": "extend",
+      "next": "Start with a marked script and a criterion. Show how to document an error and where the local review rule takes over."
+    },
+    {
+      "n": 8,
+      "probe": "salary|career talk|career advice|salary disclosure",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Contrast a single speaker’s pay with a dated distribution and discuss which context helps a student judge an offer."
+    },
+    {
+      "n": 9,
+      "probe": "exam grade|scor(e|ing) (review|appeal)|moderation of assessment|grade change|grading rules|unearned|correcting (a |the )?grade",
+      "candidates": 3,
+      "additional": [
+        {
+          "path": "tables/entries/score-moderation.md",
+          "grade": "partial",
+          "anchor": "Moderation brings samples of work, criteria and judgments together to examine consistency with a standard.",
+          "reason": "Explains a controlled basis for adjusting marks. It concerns moderation of samples and leaves the status of an instructor’s personal suspicion implicit."
+        }
+      ],
+      "priority": "extend",
+      "next": "Connect an exam concern to moderation, documented grounds and institutional rules for changing an individual mark."
+    },
+    {
+      "n": 10,
+      "probe": "referee service|reviewing for|curriculum vitae|\\bCV\\b|academic service|peer-review(er|ed)? recognition",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Give a service-section example that acknowledges reviewing without disclosing confidential manuscripts."
+    },
+    {
+      "n": 11,
+      "probe": "compatibili(s|t)|chess program|free will|reasons.responsiv",
+      "candidates": 27,
+      "additional": [],
+      "priority": "extend",
+      "next": "Test one reasons-responsive criterion on a machine and a person. Show what the philosophical premise leaves open."
+    },
+    {
+      "n": 12,
+      "probe": "sentien|consciousness|awareness of|phenomenal experience",
+      "candidates": 1,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare uses of three consciousness terms with one contrasting case and a named philosophical convention."
+    },
+    {
+      "n": 13,
+      "probe": "provab|semantic consequence|proof relation|soundness and completeness|true but|incompleteness",
+      "candidates": 2,
+      "additional": [
+        {
+          "path": "tables/entries/validity-soundness-proof-demonstration-refutation.md",
+          "grade": "partial",
+          "anchor": "soundness of a calculus says derivability preserves semantic validity. A proof is a checkable derivation under declared axioms and rules.",
+          "reason": "Supplies a semantic test and a derivation criterion. The direction of priority or a case of divergence still needs explanation."
+        },
+        {
+          "path": "tables/entries/consistency-contradiction-satisfiability-completeness.md",
+          "grade": "partial",
+          "anchor": "Semantic completeness vs. soundness both compare proof and semantics all valid consequences derivable vs. all derivations valid",
+          "reason": "Distinguishes two directions of comparison. Truth in one interpretation and priority are still to be connected."
+        }
+      ],
+      "priority": "extend",
+      "next": "Pair a truth condition with a derivation and a counterexample to an unqualified claim about their correspondence."
+    },
+    {
+      "n": 14,
+      "probe": "trilemma|infinite regress|foundationalis|coherentis|regress of|justificatory regress|circular reasoning",
+      "candidates": 5,
+      "additional": [
+        {
+          "path": "tables/entries/circular-reasoning.md",
+          "grade": "partial",
+          "anchor": "A circular argument depends on the conclusion it is offered to establish, directly or through a chain of reasons.",
+          "reason": "Explains the circular branch and its cost. Two branches and the trilemma as a whole remain missing."
+        }
+      ],
+      "priority": "extend",
+      "next": "Link the circular-argument entry to the other two options for stopping or continuing a chain of reasons."
+    },
+    {
+      "n": 15,
+      "probe": "philosophy is|against philosophy|philosophy of science|opposed to philosophy|critique of philosophy|Hawking|anti.philos",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare an attributed criticism of philosophy with rejection of a particular method, using an original source."
+    },
+    {
+      "n": 16,
+      "probe": "Candy Crush|mobile games?|in.game|gaming disorder|microtransactions|variable ratio|schedule of reinforcement",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Separate voluntary purchases, player differences and impairment. Require evidence about spending before attributing motives."
+    },
+    {
+      "n": 17,
+      "probe": "self.destruct|self.harm|evolutionary (theory|explanation|hypoth)|inclusive fitness|kin selection",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Ask a subject reviewer to distinguish an evolutionary hypothesis, its test and its limits. Avoid applying it to an individual."
+    },
+    {
+      "n": 18,
+      "probe": "autis(m|tic)|neurodevelop|hereditary",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Commission specialist review of developmental evidence, genetic contribution and timing of recognition before drafting."
+    },
+    {
+      "n": 19,
+      "probe": "adaptive staircase|constant stimuli|psychophysics|psychometric (curve|function)|detection threshold|staircase method",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare two threshold experiments against a common target, trial budget, precision and response model."
+    },
+    {
+      "n": 20,
+      "probe": "loneli|social isolat|addiction risk",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Require specialist review of longitudinal evidence and confounding before interpreting a comparison of addiction risk."
+    },
+    {
+      "n": 21,
+      "probe": "Luther\\b|tavern tune|folk tune|\\bhymns?\\b",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Audit a tune attribution through dated witnesses. Distinguish a musical form, a documented source and a later retelling."
+    },
+    {
+      "n": 22,
+      "probe": "Messia(h|nic)|suffering servant",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare dated passages and interpretive communities. Avoid attributing one expectation to an entire population."
+    },
+    {
+      "n": 23,
+      "probe": "Mormon|Moroni|Latter.day Saints",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Present an attributed account of a devotional knowledge claim separately from its external verification."
+    },
+    {
+      "n": 24,
+      "probe": "universalism|universal salvation|apokatastasis|restoration of all",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare an Orthodox doctrinal text with a theological opinion about hope and salvation."
+    },
+    {
+      "n": 25,
+      "probe": "sin no more|sinless|woman taken|adulter(y|ous)|John 8",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Place the command in its passage and compare the implications of two attributed readings."
+    },
+    {
+      "n": 26,
+      "probe": "N[āa]g[āa]rjuna|M[ūu]lamadhya|Madhyamaka",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Identify an accessible attributed work, an edition and a passage that illustrates the two-truths distinction."
+    },
+    {
+      "n": 27,
+      "probe": "chakra|cakra\\b|subtle body",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Trace a named practice through dated textual layers and distinguish related terms before inferring early attestation."
+    },
+    {
+      "n": 28,
+      "probe": "Buddha.{1,50}(practice|meditat)|meditat(ion|e)|mindfulness of breathing",
+      "candidates": 5,
+      "additional": [],
+      "priority": "extend",
+      "next": "Add a specific discourse, speaker and instruction to the existing breathing exercise. Record the limits of the attribution."
+    },
+    {
+      "n": 29,
+      "probe": "Stoicis|Stoic\\b|Greco.Buddhi|Indo.Greek",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Contrast transmission evidence with a similar philosophical claim in two traditions."
+    },
+    {
+      "n": 30,
+      "probe": "Buddhi.{1,60}India|India.{1,60}Buddhi|spread of Buddh|decline of Buddh",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Explain change in a tradition’s geography with a dated map, evidence for spread and evidence for local decline."
+    },
+    {
+      "n": 31,
+      "probe": "inflation|deflation|price index falls|negative rate|negative (growth|price)|price level",
+      "candidates": 7,
+      "additional": [],
+      "priority": "extend",
+      "next": "Extend the price-index example through a fall. Print the signed rate alongside the level and the earlier positive rate."
+    },
+    {
+      "n": 32,
+      "probe": "tax(ing|ation|es)? (on )?(savings|capital)|capital (gains |income )?tax|Ramsey tax|zero tax",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare the assumptions and tax base in two models before presenting their contrasting optima."
+    },
+    {
+      "n": 33,
+      "probe": "shoe event|shoe (shop|store|market)|retail concentration",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Define the proposed economic feedback loop and test a real market against its conditions."
+    },
+    {
+      "n": 34,
+      "probe": "revelation principle|mechanism design|truthful report|incentive compatib",
+      "candidates": 1,
+      "additional": [],
+      "priority": "commission",
+      "next": "Show the truth-telling construction in one mechanism and then change an assumption it needs."
+    },
+    {
+      "n": 35,
+      "probe": "Basel (I|A|C|B)|Bretton|bank(ing)? (supervis|regulat|capital)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Use a dated banking rule to connect the two milestones. Identify its jurisdiction and supervisory scope."
+    },
+    {
+      "n": 36,
+      "probe": "mail.in|postal vot|Biden|absentee ballot|vot(e|ing) by mail",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare voting methods within an identified electorate and separate who used each method from what the method changed."
+    },
+    {
+      "n": 37,
+      "probe": "democracy index|flawed democracy|Economist Intelligence",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Read one named edition of the index against its scoring threshold and the country’s component scores."
+    },
+    {
+      "n": 38,
+      "probe": "constituent (letter|mail|casework)|congressional (staff|office)|letters? to (the |a )?(member|senator)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Trace a constituent letter through a documented office process. Separate receipt, coding, briefing and personal reading."
+    },
+    {
+      "n": 39,
+      "probe": "mandatory vot|compulsory vot|obligatory vot|voting (rule|requirement)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Test participation gains and possible costs against a concrete compulsory-voting rule, with an enforcement condition."
+    },
+    {
+      "n": 40,
+      "probe": "burk[ah]|burqa|headscarf|veil(ing)?\\b|religious (dress|garment)|covering.{1,8}face",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare two garments against one dated, published rule and document its jurisdiction and implementation."
+    },
+    {
+      "n": 41,
+      "probe": "\\bonus\\b|burden of proof",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Add a collocation example to an account of bearing and meeting a burden of proof."
+    },
+    {
+      "n": 42,
+      "probe": "generic man|gender.neutral|\\bman\\b.{1,22}(means?|gender|human|women)|Old English|mankind",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Pair dated dictionary and corpus evidence. Separate generic reference from an unambiguously male referent."
+    },
+    {
+      "n": 43,
+      "probe": "\\btowards\\b|toward or",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Use comparable regional samples and a house-style example to compare the variants."
+    },
+    {
+      "n": 44,
+      "probe": "present perfect|perfect auxiliary|have had|auxiliary have",
+      "candidates": 3,
+      "additional": [],
+      "priority": "commission",
+      "next": "Contrast a perfect auxiliary with the main verb in one grounded time sequence."
+    },
+    {
+      "n": 45,
+      "probe": "do you for|do for you|inverted idiom",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare both word orders in the same service encounter and identify the change of register."
+    },
+    {
+      "n": 46,
+      "probe": "vowel invent|vowel phoneme|two vowels|three vowels|phoneme invent|vowel system|/a/|/i/",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare two documented phoneme inventories and explicitly separate phonemes, surface realizations and letters."
+    },
+    {
+      "n": 47,
+      "probe": "feminine|unmarked (form|gender|noun)|markedness",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "State one diagnostic of markedness and apply it to an attested gender system with counterevidence."
+    },
+    {
+      "n": 48,
+      "probe": "grammatical gender|gender (assignment|system|agreement|marking)|noun class|gender changed",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Trace related nouns over time while separating a change in assignment from a change in agreement."
+    },
+    {
+      "n": 49,
+      "probe": "ναι|Proto.Indo.European|Greek affirmative",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Check the proposed origin against an etymological source before trying to explain a reversal of meaning."
+    },
+    {
+      "n": 50,
+      "probe": "。、|。|、|Chinese punctuation|Chinese (period|comma)|full stop",
+      "candidates": 1,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare dated samples of punctuation and the line of transmission behind any borrowing claim."
+    },
+    {
+      "n": 51,
+      "probe": "open (questions?|problems?) in|statistical challenges|problems in statistics|unsolved",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Distinguish an open statistical problem from a difficult applied task. Map two examples to an explicit obstacle."
+    },
+    {
+      "n": 52,
+      "probe": "canonical correlation|principal component|cross.covariance|canonical variate",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Draw two related clouds and compare maximal spread within one with maximal association between two projections."
+    },
+    {
+      "n": 53,
+      "probe": "PCA\\b|EFA\\b|factor analysis|latent factor",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Give PCA and a common-factor model the same data and compare what each retained component or factor represents."
+    },
+    {
+      "n": 54,
+      "probe": "rules? of thumb|heuristics? for|statistical practice|statistical advice|statistical (modeling|guidance|inference|target)|before interpreting a (count|model|trend)",
+      "candidates": 1,
+      "additional": [],
+      "priority": "review",
+      "next": "Have a second reader judge whether the administrative-data checks meet this broad request for practical advice."
+    },
+    {
+      "n": 55,
+      "probe": "k.means|cluster (analysis|assignment|plot)|centroid.{1,15}cluster|scatter ?plot",
+      "candidates": 2,
+      "additional": [],
+      "priority": "extend",
+      "next": "Recover the displaced plotting explanation, then add a fitted-cluster example with explicit point encodings and a projection caveat."
+    },
+    {
+      "n": 56,
+      "probe": "Higgs|boson|particle mass|mass generation",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Separate field, excitation and contribution to mass in a reviewed example with an explicit boundary on the slogan."
+    },
+    {
+      "n": 57,
+      "probe": "Avogadro|dimension of amount|mole (scale|is|as)|amount of substance|base quantit(y|ies)",
+      "candidates": 3,
+      "additional": [],
+      "priority": "review",
+      "next": "Test whether a reader can recover the convention and convert an entity count from this Table without a second source."
+    },
+    {
+      "n": 58,
+      "probe": "Maxwell.s equations|Feynman|commutation relation",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Anchor the interpretation to a stated version of the derivation, its assumptions and which equations follow."
+    },
+    {
+      "n": 59,
+      "probe": "(wet|dry) (cloth|fabric|fiber)|transparen(t|cy)|refractive (index|indices)|light scatter",
+      "candidates": 8,
+      "additional": [],
+      "priority": "extend",
+      "next": "Extend the wet-cloth example from reflected brightness to transmission and image contrast behind the cloth."
+    },
+    {
+      "n": 60,
+      "probe": "spacetime|space.time curv|general relativ|Einstein equation|curvature of space",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare the source of curvature with what freely falling observers experience in a specified model."
+    },
+    {
+      "n": 61,
+      "probe": "condensate|exhaust water|waste heat|air.condition(ers?|ing)|dehumidifi|heat capacity",
+      "candidates": 5,
+      "additional": [],
+      "priority": "commission",
+      "next": "Make a heat and mass budget for a hypothetical appliance. Show how a changed flow limits the comparison."
+    },
+    {
+      "n": 62,
+      "probe": "Wi.?Fi|antenna|directional gain|alumi(n|ni)um (can|reflect)|radio signal",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Demonstrate redistribution of a signal with a directional pattern and a fixed power budget."
+    },
+    {
+      "n": 63,
+      "probe": "zero torque|moment (about|of a force)|force couple|line of action|reaction force|moment arm|hinged",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Lead to the pivot example, then add a free-body diagram separating zero moment from force balance."
+    },
+    {
+      "n": 64,
+      "probe": "diagonal brac|triangulated|racking load|truss(es)?\\b|load path|welded (gate|frame)",
+      "candidates": 5,
+      "additional": [],
+      "priority": "commission",
+      "next": "Contrast two ideal frames under the same lateral load. Keep model behavior separate from certification of a real gate."
+    },
+    {
+      "n": 65,
+      "probe": "gear (ratio|train|stage|reduction)|planetary gear|compound gear",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Show how stages or shared axes change a speed ratio and the space required in a simple gear train."
+    },
+    {
+      "n": 66,
+      "probe": "fish.{1,35}cheese|cheese.{1,35}fish|seafood|fish dish",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare two documented regional preparations and the culinary reason behind the proposed prohibition."
+    },
+    {
+      "n": 67,
+      "probe": "(un)?salted butter|salt content|salt per|sodium content|salt equivalent",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Add a substitution example using label units, butter mass and an explicit difference in salt."
+    },
+    {
+      "n": 68,
+      "probe": "\\b(liver|offal)\\b|soak.{1,15}milk",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare a culinary claim about soaking with an observation that would distinguish two proposed mechanisms."
+    },
+    {
+      "n": 69,
+      "probe": "\\blimes?\\b|\\blemons?\\b|titratable acidity|citr(us|ic)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare a pair of fruit samples using a named acidity measure and show what variation prevents a universal ranking."
+    },
+    {
+      "n": 70,
+      "probe": "cutting board|slice vegetables|chopping|vegetable pieces|knife (stroke|angle|technique)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Show a low-risk preparation example in which shape and cutting motion change how far small pieces move."
+    },
+    {
+      "n": 71,
+      "probe": "fret(board)?\\b|guitar strings?|guitar neck",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Add a note-location exercise with a repeated check on a second string and another position."
+    },
+    {
+      "n": 72,
+      "probe": "learn.{1,18}sing\\b|singing|vocal (practice|exercise|range|training)|pitch match",
+      "candidates": 2,
+      "additional": [],
+      "priority": "commission",
+      "next": "Give one beginner pitch-matching exercise and a simple way to check the result without overreaching into vocal health."
+    },
+    {
+      "n": 73,
+      "probe": "accidentals?\\b|key signature|sharp signs?",
+      "candidates": 9,
+      "additional": [],
+      "priority": "extend",
+      "next": "Label the signs belonging to the signature and contrast their scope with an alteration inside a measure."
+    },
+    {
+      "n": 74,
+      "probe": "Dorian|mode (of|on) C|flat third",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Transfer the existing Dorian example to a new center and show which scale degrees change."
+    },
+    {
+      "n": 75,
+      "probe": "musical (ability|train)|singing|tone.deaf|learning to sing|sing in tune",
+      "candidates": 2,
+      "additional": [],
+      "priority": "document",
+      "next": "Separate specific trainable skills from the stronger claim about every learner and cite appropriate evidence."
+    },
+    {
+      "n": 76,
+      "probe": "Lightroom|Photoshop|photo (management|editing)|Adobe (Camera|Bridge)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Compare catalog, batch and single-image editing workflows in specified versions of all three products."
+    },
+    {
+      "n": 77,
+      "probe": "digitiz(e|ing|ation)|photo (scan|collect)|batch scan|scanner|scan resolution|flatbed",
+      "candidates": 4,
+      "additional": [],
+      "priority": "extend",
+      "next": "Put scan-mode selection into a batch workflow with a small pilot, naming rule and a quality sample."
+    },
+    {
+      "n": 78,
+      "probe": "manual (mode|exposure|setting)|exposure lock|shutter time|shutter speed|exposure time|metering mode",
+      "candidates": 5,
+      "additional": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/exposure-controls.md",
+          "grade": "partial",
+          "anchor": "Halving the exposure time from 1/250 s to 1/500 s reduces motion blur and admits one stop less light.",
+          "reason": "A shutter and aperture trade helps explain deliberate control. The reason to choose manual over another mode is left to the photographer."
+        }
+      ],
+      "priority": "extend",
+      "next": "Introduce a deliberate exposure change and compare it with an automatic exposure across two differently framed views."
+    },
+    {
+      "n": 79,
+      "probe": "depth of field|hyperfocal|circle of confusion|near and far",
+      "candidates": 6,
+      "additional": [],
+      "priority": "extend",
+      "next": "Provide a conditional field estimate and test two subject distances against the proposed near and far limits."
+    },
+    {
+      "n": 80,
+      "probe": "camera.{1,40}(eye|observer|human)|human vision|camera (capture|white balance)|dynamic range|perceived color|color constancy|binocular disparity|tone mapping",
+      "candidates": 4,
+      "additional": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/attention/depth-from-two-eyes.md",
+          "grade": "partial",
+          "anchor": "The picture can supply perspective, overlap and shading. That observation alone supplies no evidence of a comparison between two eyes.",
+          "reason": "Separates a photograph’s depth cues from stereopsis. It stops before explaining how to choose a capture setting or viewpoint."
+        }
+      ],
+      "priority": "extend",
+      "next": "Connect the two-eye and color examples to concrete choices about viewpoint, lighting or camera rendering."
+    },
+    {
+      "n": 81,
+      "probe": "unreliable narrat|narrator.{1,65}(prejudice|judgment|values|mistak)|narrator.{1,45}undermine|implied author|narratorial reliability",
+      "candidates": 5,
+      "additional": [],
+      "priority": "route",
+      "next": "Make the contrasting-scenes technique discoverable from a writer’s full question. Check its application to prejudice with another reader."
+    },
+    {
+      "n": 82,
+      "probe": "writ(e|ing|er).{1,32}(motiv|routine|habit|schedule|finish|stuck)|writing career|trial scene|practice cue|habit.{1,30}cue",
+      "candidates": 6,
+      "additional": [],
+      "priority": "review",
+      "next": "Check whether a reader facing a different obstacle at home finds the trial-scene exercise useful."
+    },
+    {
+      "n": 83,
+      "probe": "become a writer|writing career|writing practice|novelist|coding.{1,25}(story|writing)|first novel|finish a novel",
+      "candidates": 4,
+      "additional": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/the-prized-idea.md",
+          "grade": "partial",
+          "anchor": "A trial scene lets you learn which obstacle is real while keeping the larger project open.",
+          "reason": "Offers novel-writing practice and a way to locate a missing skill, without connecting that exercise to technical work or a longer plan."
+        }
+      ],
+      "priority": "extend",
+      "next": "Extend the trial-scene exercise to a sequence for a technical writer learning narration, revision and sustained drafting."
+    },
+    {
+      "n": 84,
+      "probe": "plot (line|thread)|parallel (plot|story|scene)|story (line|thread|order)|multiple (plot|narrat)|time ?line|subplot",
+      "candidates": 36,
+      "additional": [
+        {
+          "path": "guides/atlas/order-of-events.md",
+          "grade": "partial",
+          "anchor": "Define a single clock for the events under comparison. Confirm both marks belong to it.",
+          "reason": "A concrete sequence check that can detect continuity errors. The example lacks parallel story lines."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/story-and-plot.md",
+          "grade": "partial",
+          "anchor": "In one, put events in the order they happened and mark the causal links. In the other, put the disclosures in reading order.",
+          "reason": "A two-list technique for tracking chronology and disclosure. Extending it to simultaneous strands takes another step."
+        }
+      ],
+      "priority": "extend",
+      "next": "Extend the two-list exercise to parallel strands with shared events and a continuity check at their intersection."
+    },
+    {
+      "n": 85,
+      "probe": "appear(ance)?.{1,45}(character|mirror|narrator)|character.{1,40}(appearance|look|description)|describe.{1,25}(character|face|hair)|point.of.view character",
+      "candidates": 6,
+      "additional": [],
+      "priority": "commission",
+      "next": "Demonstrate an outward detail revealed through action or another speaker while preserving viewpoint access."
+    },
+    {
+      "n": 86,
+      "probe": "Romeo|Juliet|bawdy pun|Shakespeare",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Identify the words at issue in an early text and compare a dated lexical gloss with a competing reading."
+    },
+    {
+      "n": 87,
+      "probe": "Le.?Fay|Magician.s Nephew|Narnia|Digory",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Link a character identification to an edition and an event that distinguishes similarly named people."
+    },
+    {
+      "n": 88,
+      "probe": "Chernobyl|Chornobyl|Alexievich",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Compare testimony with independent, dated evidence from the same care setting before discussing generalization."
+    },
+    {
+      "n": 89,
+      "probe": "Gulliver|Jonathan Swift|Cicero",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Check a proposed precursor against the passage and separate a shared sentiment from identifiable verbal borrowing."
+    },
+    {
+      "n": 90,
+      "probe": "Danish Girl|Ebershoff|book ban|challenged book|banned book",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Track the particular title, medium, authority, date and implementation of a restriction. Distinguish a request from a decision."
+    },
+    {
+      "n": 91,
+      "probe": "violent death|non.natural death|causes? of death|cause.specific|mortality rate|share of deaths|death toll|death rate",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Specify the denominator, cause categories and completeness of records before comparing two candidate years."
+    },
+    {
+      "n": 92,
+      "probe": "Nuremberg|holocaust|military tribunal",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Consult the trial record and procedural rules to distinguish what a defendant could contest from what was established."
+    },
+    {
+      "n": 93,
+      "probe": "Titanic|sinking ship|shipwreck",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Audit reported images against capture time, provenance and later reconstruction."
+    },
+    {
+      "n": 94,
+      "probe": "thirteenth.century|13th.century|medieval England|Greek myth",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Trace an identifiable classical narrative through an intermediary available in medieval England."
+    },
+    {
+      "n": 95,
+      "probe": "peaceful (transition|revolution)|nonviolent (removal|regime|protest)|overthr|abdicat|bloodless|deposed",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Evaluate a documented transfer of power with an explicit criterion for removal and a boundary for political violence."
+    },
+    {
+      "n": 96,
+      "probe": "zip ?codes?|postal code|ZCTA|postal (district|boundar)",
+      "candidates": 0,
+      "additional": [],
+      "priority": "commission",
+      "next": "Compare a postal crosswalk with a polygon overlay, counting distinct place identifiers for each code."
+    },
+    {
+      "n": 97,
+      "probe": "QGIS|atlas_(feature|geometry)|layer filter|filter the second layer",
+      "candidates": 0,
+      "additional": [],
+      "priority": "extend",
+      "next": "Restore the map-layer explanation and follow it with a tested Atlas filter driven by the current feature."
+    },
+    {
+      "n": 98,
+      "probe": "\\bOGR\\b|OpenGIS|GDAL|simple features reference",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Verify the historical expansion against project documentation and distinguish it from present software terminology."
+    },
+    {
+      "n": 99,
+      "probe": "QgsMap|QgsProject|QGIS 3|PyQGIS",
+      "candidates": 0,
+      "additional": [],
+      "priority": "document",
+      "next": "Document one version-specific migration with an old call, a replacement and a small layer lookup check."
+    },
+    {
+      "n": 100,
+      "probe": "GIS programming|spatial (join|database|queries)|GeoJSON|sf package|PostGIS|GeoPandas|QGIS|st_(transform|point|read|intersect|as)|geospatial (task|data|analysis|program)",
+      "candidates": 13,
+      "additional": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/first-spatial-project.md",
+          "grade": "direct",
+          "anchor": "A useful first project is to read a small layer, identify its coordinate system and map one attribute.",
+          "reason": "Gives a starting resource, a working R exercise with sf, concrete transformations and checks on coordinates and feature counts."
+        }
+      ],
+      "priority": "route",
+      "next": "Route ordinary learning requests to the spatial project in R and test transfer with a different tool and dataset."
+    }
+  ]
+}

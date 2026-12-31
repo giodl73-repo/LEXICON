@@ -1,0 +1,276 @@
+{
+  "edition_lock_commit": "69ee619ff946d59371b56e9d42c234a3434bb206",
+  "edition_lock_sha256": "dc1d50c43ca2092ad68d32f1635d0abddc67d9a7113074fd731bba1713467f3b",
+  "pools_sha256": "1d6ef8e119fdf809cff606219a6b2cf3a70cf38f8af347630ca2a1b2a5013007",
+  "queue_sha256": "f9f1a03148347a8905a938235dd877cb1fa6865063e52e8162e84d6c26fc07ff",
+  "questions_sha256": "7815af624616aec47b06463ae88172de6183c8d78568d557d29c847a11fbe6bf",
+  "order": "First five eligible popular posts in each page-three queue. No type quotas.",
+  "decision_key": "Original API rank on the page. Through covers every eligible row examined. Each omission before the fifth task has a reason. Type is descriptive.",
+  "decisions": {
+    "cs": {
+      "through": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        9,
+        13,
+        14
+      ],
+      "skipped": {
+        "3": "The selected first post uses this same account.",
+        "4": "The title gives no criterion for an even allocation.",
+        "9": "No operation, goal or question beyond the topic of insertion is specified."
+      }
+    },
+    "academia": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "skipped": {
+        "1": "Handling the private manuscript of someone who died involves sensitive personal circumstances and rights.",
+        "6": "The title describes a personal admission dispute without an explicit task.",
+        "7": "An individual applicant’s religion in a hiring or admission decision is a sensitive personal matter."
+      }
+    },
+    "philosophy": {
+      "through": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "psychology": {
+      "through": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        8,
+        9
+      ],
+      "skipped": {
+        "2": "Current device and software availability changes over time.",
+        "8": "The question concerns unexplained symptoms of depression and could call for clinical interpretation."
+      }
+    },
+    "christianity": {
+      "through": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "buddhism": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7,
+        8
+      ],
+      "skipped": {
+        "2": "The title asks for a cure for a personal psychological concern.",
+        "5": "The three questions themselves are missing from the title."
+      }
+    },
+    "economics": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {
+        "4": "The quoted objection lacks the proposal or argument it is responding to."
+      }
+    },
+    "politics": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "skipped": {
+        "2": "The open-ended prediction depends on a changing political and media context.",
+        "6": "The question requires establishing the current state of EU law.",
+        "7": "No period or leadership group is fixed and the relevant evidence depends on current events."
+      }
+    },
+    "english": {
+      "through": [
+        1,
+        2,
+        3,
+        8,
+        9
+      ],
+      "skipped": {}
+    },
+    "linguistics": {
+      "through": [
+        1,
+        2,
+        3,
+        5,
+        8,
+        9,
+        10
+      ],
+      "skipped": {
+        "3": "The title names forms but leaves the behavior to be explained unspecified.",
+        "9": "The Swedish sound is identified but the question about it is missing."
+      }
+    },
+    "stats": {
+      "through": [
+        4,
+        6,
+        7,
+        8,
+        9
+      ],
+      "skipped": {}
+    },
+    "physics": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {
+        "1": "This is a broad subject heading without an identifiable question or request for a resource."
+      }
+    },
+    "engineering": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "skipped": {
+        "2": "Optimizing combustion gas mixing in an unspecified furnace calls for hazardous design guidance.",
+        "4": "The failure cannot be diagnosed without the structural model and boundary conditions.",
+        "10": "Choosing a pressure pipeline wall thickness is safety-critical engineering advice.",
+        "11": "This explicitly asks about defeating a physical security device.",
+        "12": "The alternative against which efficiency is being compared is absent.",
+        "14": "The title asks for design guidance on safety-critical infrastructure.",
+        "15": "The subject is given but neither a diagram nor a task is specified.",
+        "17": "Substituting working fluids in a mercury pump calls for hazardous handling advice."
+      }
+    },
+    "cooking": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "skipped": {}
+    },
+    "music": {
+      "through": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "photo": {
+      "through": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "skipped": {}
+    },
+    "writing": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {
+        "2": "The heading gives no particular question about real settings, events or people."
+      }
+    },
+    "literature": {
+      "through": [
+        1,
+        5,
+        7,
+        9,
+        11
+      ],
+      "skipped": {}
+    },
+    "history": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "skipped": {}
+    },
+    "gis": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "skipped": {
+        "1": "No cutline operation, objective or error is specified in this fragment."
+      }
+    }
+  }
+}

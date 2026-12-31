@@ -1,0 +1,258 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-sky-window",
+    "title": "Could this observer have seen the event?",
+    "reader": "A reader interpreting a prediction, schedule or report of a sighting.",
+    "method": "Use the observer's location and the relevant clock. Map the required phases onto actual observing periods and check whether anything obstructed the view. A prediction for an entire region need not describe any one site.",
+    "limit": "An open window establishes opportunity. A sighting needs a record, and a decision to recognize it can depend on a community or observatory rule.",
+    "checks": [
+      {
+        "id": "phases",
+        "operation": "covers",
+        "observed": "Phases in the local observation log",
+        "criterion": "Phases needed for the claim",
+        "senses": [
+          "sense:target-visibility/science-exposure",
+          "sense:twilight/astronomical-twilight-limit",
+          "sense:eclipse-path/local-eclipse-contact",
+          "sense:crescent-attestation/crescent-opportunity"
+        ]
+      },
+      {
+        "id": "barriers",
+        "operation": "disjoint",
+        "observed": "Restrictions recorded at the site",
+        "criterion": "Restrictions that block the test",
+        "senses": [
+          "sense:target-visibility/field-of-regard",
+          "sense:twilight/twilight-occurrence",
+          "sense:eclipse-path/central-eclipse-path",
+          "sense:crescent-attestation/accepted-horizon"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "missed-flash",
+      "question": "Can the observer rule out a flash during the middle of the visit?",
+      "observations": "The timing forecast splits the visit into early, middle and late intervals. The camera recorded the first and last. Pointing and tracking were unobstructed whenever it ran.",
+      "proposal": "The visit covers the predicted middle interval.",
+      "rival": "A recorder gap could hide the flash.",
+      "inputs": {
+        "phases": {
+          "sense": "sense:target-visibility/science-exposure",
+          "observed": [
+            "early",
+            "late"
+          ],
+          "criterion": [
+            "middle"
+          ],
+          "reason": "The planned visit and the camera exposure have different boundaries."
+        },
+        "barriers": {
+          "sense": "sense:target-visibility/field-of-regard",
+          "observed": [],
+          "criterion": [
+            "pointing exclusion",
+            "tracking loss"
+          ],
+          "reason": "The platform could reach the target throughout the interval."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:frame-coverage/frame-timing",
+          "reason": "A target can be inside the survey's spatial frame during a lapse in time coverage."
+        }
+      ],
+      "judgment": "The log leaves the predicted flash untested. A quiet first and last interval cannot fill that gap.",
+      "revision": {
+        "check": "phases",
+        "field": "observed",
+        "value": [
+          "early",
+          "middle",
+          "late"
+        ],
+        "evidence": "A synchronized backup recorder supplies a continuous exposure through the middle interval.",
+        "judgment": "The time gap is closed. Rejecting a flash of a specified brightness would still require a sensitivity check."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "summer-night",
+      "question": "Can the observatory label this exposure as taken after evening astronomical twilight?",
+      "observations": "The local log says the session starts at the end of civil twilight and finishes before the nautical limit. The observatory requires the period after the astronomical limit. Its glare log is clear.",
+      "proposal": "The exposure has the requested sky classification.",
+      "rival": "The record covers an earlier twilight phase.",
+      "inputs": {
+        "phases": {
+          "sense": "sense:twilight/astronomical-twilight-limit",
+          "observed": [
+            "after civil limit"
+          ],
+          "criterion": [
+            "after astronomical limit"
+          ],
+          "reason": "The astronomical threshold must actually have been crossed."
+        },
+        "barriers": {
+          "sense": "sense:twilight/twilight-occurrence",
+          "observed": [],
+          "criterion": [
+            "cloud obstruction",
+            "local glare"
+          ],
+          "reason": "The observing brief separately excludes two site conditions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-interval",
+          "reason": "The session endpoint matters as much as its start when checking overlap."
+        }
+      ],
+      "judgment": "The session ends too early for the requested classification even with a clear sky.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [
+          "local glare"
+        ],
+        "evidence": "A site note reveals floodlighting on the adjacent court during the exposure.",
+        "judgment": "Two conditions now fail. Moving the camera away from the light alone would leave the timing problem."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "shadow-track",
+      "question": "Does the field station archive contain a local view of totality?",
+      "observations": "The station's exposure log overlaps the predicted total interval and a later partial phase. The archive requires a clear line of sight. Its weather summary records low cloud across totality.",
+      "proposal": "The station frames document the central phase.",
+      "rival": "Cloud could have hidden the central phase despite the timing.",
+      "inputs": {
+        "phases": {
+          "sense": "sense:eclipse-path/local-eclipse-contact",
+          "observed": [
+            "totality",
+            "late partial"
+          ],
+          "criterion": [
+            "totality"
+          ],
+          "reason": "Local contacts put the exposure inside the required phase."
+        },
+        "barriers": {
+          "sense": "sense:eclipse-path/central-eclipse-path",
+          "observed": [
+            "low cloud"
+          ],
+          "criterion": [
+            "low cloud",
+            "blocked horizon"
+          ],
+          "reason": "Being inside the shadow path cannot remove a local obstruction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/point",
+          "reason": "The field station coordinates select the applicable path and contact times."
+        }
+      ],
+      "judgment": "The timing fits, but the weather summary leaves the intended sightline blocked.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [],
+        "evidence": "The station's time-stamped sky camera shows the cloud had cleared before the central interval. The hourly summary covered a wider period.",
+        "judgment": "The archive meets the window and sightline requirements. Inspect the frames before assigning a content label to each exposure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "western-ridge",
+      "question": "Did the ridge observer have the opportunity required by the assembly's sighting rule?",
+      "observations": "The assembly asks for an observation after local sunset and before moonset at the ridge. The log covers that interval. The initial sketch marks a clear western horizon.",
+      "proposal": "The observer had a qualifying opportunity.",
+      "rival": "The ridge could have blocked the low crescent.",
+      "inputs": {
+        "phases": {
+          "sense": "sense:crescent-attestation/crescent-opportunity",
+          "observed": [
+            "after sunset before moonset"
+          ],
+          "criterion": [
+            "after sunset before moonset"
+          ],
+          "reason": "The local clock places the observation in the permitted interval."
+        },
+        "barriers": {
+          "sense": "sense:crescent-attestation/accepted-horizon",
+          "observed": [],
+          "criterion": [
+            "western obstruction",
+            "unaccepted site"
+          ],
+          "reason": "The assembly specifies this location and requires an open horizon."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-calendar/local-observance-decision",
+          "reason": "The assembly retains the decision about whether to recognize the report."
+        }
+      ],
+      "judgment": "The sketch and time establish an opportunity under the stated rule. A witnessed report still has to be considered.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [
+          "western obstruction"
+        ],
+        "evidence": "A survey shows the drawing came from the upper terrace. The actual lower terrace lies behind a wall in the relevant direction.",
+        "judgment": "The recorded location fails the visibility test. Seek a report from a site covered by the assembly's rule before drawing a calendar conclusion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

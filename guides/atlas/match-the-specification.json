@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "match-the-specification",
+    "title": "Does a workshop result address the specification?",
+    "reader": "A model maker comparing a measurement with the limits for a mock-up.",
+    "method": "Name the exact characteristic on the inspection sheet. Express its reported value in micrometers. Compare only with a maximum for that same characteristic.",
+    "limit": "This screen compares reported values. It leaves measurement uncertainty, function, lower limits and any formal acceptance decision to the project's own rules.",
+    "checks": [
+      {
+        "id": "characteristic",
+        "operation": "same",
+        "observed": "Reported characteristic",
+        "criterion": "Characteristic in the limit",
+        "senses": [
+          "sense:clearance-fit/mating-surfaces",
+          "sense:surface-roughness/roughness-parameter",
+          "sense:dimensional-tolerance/upper-deviation",
+          "sense:measurement-quality/instrument-resolution"
+        ]
+      },
+      {
+        "id": "value",
+        "operation": "at-most",
+        "observed": "Reported value",
+        "criterion": "Maximum for this exercise",
+        "unit": "micrometers",
+        "senses": [
+          "sense:clearance-fit/loosest-pair",
+          "sense:surface-roughness/roughness-value",
+          "sense:dimensional-tolerance/tolerance-width",
+          "sense:evaluation-measure-scale-criterion/tolerance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "loose-hinge",
+      "question": "Does the hinge study bound the largest possible clearance?",
+      "observations": "The mock-up limit is 60 micrometers of diametral clearance. A report lists 48 for a test pair. The editor needs the largest difference over all permitted pairs.",
+      "proposal": "The result supports the upper bound on the whole set.",
+      "rival": "The result describes only a trial pair.",
+      "inputs": {
+        "characteristic": {
+          "sense": "sense:clearance-fit/mating-surfaces",
+          "observed": "trial pair",
+          "criterion": "extreme pair",
+          "reason": "The report needs the largest allowed hole paired with the smallest allowed pin."
+        },
+        "value": {
+          "sense": "sense:clearance-fit/loosest-pair",
+          "observed": 48,
+          "criterion": 60,
+          "reason": "The number must describe the largest possible difference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:design-prototype/design-trial",
+          "reason": "A trial establishes something about the parts actually assembled."
+        }
+      ],
+      "judgment": "The sample is below sixty. The largest possible gap remains open.",
+      "revision": {
+        "check": "characteristic",
+        "field": "observed",
+        "value": "extreme pair",
+        "evidence": "An attached limit table identifies 48 as the largest allowed hole minus the smallest allowed pin as well.",
+        "judgment": "The upper bound holds for the specified sizes. The tightest pair still needs a separate check."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "matte-rim",
+      "question": "Does the rim pass the workshop's arithmetic roughness screen?",
+      "observations": "The drawing caps arithmetic mean roughness at 3 micrometers. The inspection sheet reports 2 for that parameter with the requested trace settings.",
+      "proposal": "The reported number meets the stated screen.",
+      "rival": "The inspector reported another statistic.",
+      "inputs": {
+        "characteristic": {
+          "sense": "sense:surface-roughness/roughness-parameter",
+          "observed": "arithmetic mean",
+          "criterion": "arithmetic mean",
+          "reason": "The limit concerns the mean of absolute profile deviations."
+        },
+        "value": {
+          "sense": "sense:surface-roughness/roughness-value",
+          "observed": 2,
+          "criterion": 3,
+          "reason": "A value of two lies below the specified three."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/instrument-resolution",
+          "reason": "Resolution still matters when two summaries are close."
+        }
+      ],
+      "judgment": "The report fits both the named parameter and the limit.",
+      "revision": {
+        "check": "characteristic",
+        "field": "observed",
+        "value": "root mean square",
+        "evidence": "A correction identifies the value as root mean square roughness.",
+        "judgment": "The sheet no longer provides the statistic requested. Obtain the arithmetic result for the record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "unequal-slot",
+      "question": "Does the slot drawing keep its entire tolerance within a 70 micrometer budget?",
+      "observations": "The budget applies to total width. A slot permits 20 micrometers below nominal and 60 above. The drafter reports the full interval as 80.",
+      "proposal": "The width fits the budget.",
+      "rival": "The interval is wider than allowed.",
+      "inputs": {
+        "characteristic": {
+          "sense": "sense:dimensional-tolerance/upper-deviation",
+          "observed": "full interval",
+          "criterion": "full interval",
+          "reason": "Both offsets enter the width even when they differ."
+        },
+        "value": {
+          "sense": "sense:dimensional-tolerance/tolerance-width",
+          "observed": 80,
+          "criterion": 70,
+          "reason": "The span between the two limits is eighty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/requirement",
+          "reason": "The design requirement concerns variation across permitted parts."
+        }
+      ],
+      "judgment": "The proposed interval exceeds the budget by ten.",
+      "revision": {
+        "check": "value",
+        "field": "observed",
+        "value": 70,
+        "evidence": "The drawing reduces the upper offset to 50 micrometers and keeps the lower offset unchanged.",
+        "judgment": "The total is now seventy, exactly the allowed width."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "scale-division",
+      "question": "Is the microscope scale fine enough for the demonstration?",
+      "observations": "A teacher asks for a display step of at most 5 micrometers. A brochure reports accuracy of 3 micrometers. The screen advances in unmarked steps.",
+      "proposal": "The brochure supplies the required resolution.",
+      "rival": "The cited figure describes a different characteristic.",
+      "inputs": {
+        "characteristic": {
+          "sense": "sense:measurement-quality/instrument-resolution",
+          "observed": "accuracy",
+          "criterion": "display step",
+          "reason": "The smallest display increment and accuracy describe different properties."
+        },
+        "value": {
+          "sense": "sense:evaluation-measure-scale-criterion/tolerance",
+          "observed": 3,
+          "criterion": 5,
+          "reason": "The teacher's tolerance applies to the step size."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dimensional-tolerance/tolerance-width",
+          "reason": "The allowed interval on a part also has to be distinguished from an instrument property."
+        }
+      ],
+      "judgment": "Three is small enough as a number. Its label does not answer the teacher's question.",
+      "revision": {
+        "check": "characteristic",
+        "field": "observed",
+        "value": "display step",
+        "evidence": "A separate display specification gives a step of 3 micrometers.",
+        "judgment": "The display meets the classroom criterion. Its accuracy still has a separate basis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "recover-the-kitchen-instruction",
+    "title": "Which part of this kitchen instruction matters?",
+    "reader": "A cook deciding whether an apparently similar ingredient, step or tool can do the requested job.",
+    "method": "Identify the ingredient or surface by its properties. Name the intended effect, then check whether the proposed choice can deliver it without a disqualifying change of flavor, treatment or material.",
+    "limit": "A recipe can tolerate variation. Preferences are legitimate. A claim about how to care for a particular surface should follow its maker’s instructions.",
+    "checks": [
+      {
+        "id": "fit",
+        "operation": "covers",
+        "observed": "Properties supplied by the choice",
+        "criterion": "Properties the stated task needs",
+        "senses": [
+          "sense:culinary-mint/fresh-herb-form",
+          "sense:aromatic-sequence/softening-stage",
+          "sense:cleaning-surface-compatibility/lifting-edge"
+        ]
+      },
+      {
+        "id": "conflict",
+        "operation": "disjoint",
+        "observed": "Other effects or treatments present",
+        "criterion": "Effects excluded by this task",
+        "senses": [
+          "sense:culinary-mint/cooling-character",
+          "sense:aromatic-sequence/browning-target",
+          "sense:cleaning-surface-compatibility/care-permission"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mint-leaves",
+      "question": "Does the peppermint satisfy the salad brief as tested?",
+      "observations": "The recipe accepts fresh culinary mint but asks for a mild finish. A comparison portion made with the available peppermint leaves has a dominant cooling taste.",
+      "proposal": "This portion meets both parts of the brief.",
+      "rival": "The herb qualifies by category but overwhelms this salad.",
+      "inputs": {
+        "fit": {
+          "sense": "sense:culinary-mint/fresh-herb-form",
+          "observed": [
+            "fresh leaves",
+            "culinary mint"
+          ],
+          "criterion": [
+            "fresh leaves",
+            "culinary mint"
+          ],
+          "reason": "Peppermint is a culinary mint in the required leaf form."
+        },
+        "conflict": {
+          "sense": "sense:culinary-mint/cooling-character",
+          "observed": [
+            "dominant cooling"
+          ],
+          "criterion": [
+            "dominant cooling"
+          ],
+          "reason": "The tasting brief explicitly excludes a dominant cooling finish."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:similarity-difference-analogy-equivalence-match/substitutability",
+          "reason": "Substitutability depends on the role in the dish as well as the plant name."
+        }
+      ],
+      "judgment": "The leaves are mint. This portion misses the requested flavor balance.",
+      "revision": {
+        "check": "conflict",
+        "field": "observed",
+        "value": [
+          "gentle cooling"
+        ],
+        "evidence": "A second portion uses less of the same leaf and the tasters report a mild finish.",
+        "judgment": "The adjusted portion meets the stated sensory brief."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pale-base",
+      "question": "Does the base meet the brief for a pale, gentle sauce?",
+      "observations": "The onions are tender and the garlic is fragrant. Both remain pale. The recipe calls for soft onion and no dark garlic.",
+      "proposal": "The base meets this brief.",
+      "rival": "The garlic has passed the intended color.",
+      "inputs": {
+        "fit": {
+          "sense": "sense:aromatic-sequence/softening-stage",
+          "observed": [
+            "soft onion",
+            "fragrant garlic"
+          ],
+          "criterion": [
+            "soft onion",
+            "fragrant garlic"
+          ],
+          "reason": "The two ingredients have different sensory endpoints."
+        },
+        "conflict": {
+          "sense": "sense:aromatic-sequence/browning-target",
+          "observed": [
+            "pale"
+          ],
+          "criterion": [
+            "dark garlic"
+          ],
+          "reason": "The brief excludes deep garlic browning even after the onion softens."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:coordinated-work/workflow",
+          "reason": "The workflow can sequence steps so their endpoints coincide."
+        }
+      ],
+      "judgment": "The observed texture and color fit the intended sauce.",
+      "revision": {
+        "check": "conflict",
+        "field": "observed",
+        "value": [
+          "dark garlic"
+        ],
+        "evidence": "The next batch holds both ingredients in the pan longer and the garlic turns dark.",
+        "judgment": "Soft onions alone cannot meet this brief. Shorten the garlic’s time in the pan."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "scraper-edge",
+      "question": "Does this scraper meet the maker’s instruction for loose baked-on dough?",
+      "observations": "The cooled surface permits a thin plastic edge and excludes metal blades and detergent. The proposed tool has a thin rigid edge with a metal insert.",
+      "proposal": "The tool meets the surface rule.",
+      "rival": "The edge construction violates the maker’s restriction.",
+      "inputs": {
+        "fit": {
+          "sense": "sense:cleaning-surface-compatibility/lifting-edge",
+          "observed": [
+            "thin",
+            "rigid"
+          ],
+          "criterion": [
+            "thin",
+            "rigid"
+          ],
+          "reason": "A thin, firm edge can slip under the deposit like a fingernail."
+        },
+        "conflict": {
+          "sense": "sense:cleaning-surface-compatibility/care-permission",
+          "observed": [
+            "metal blade"
+          ],
+          "criterion": [
+            "metal blade",
+            "detergent"
+          ],
+          "reason": "Material compatibility is required in addition to the useful shape."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/tool",
+          "reason": "A tool’s geometry and the material that contacts the object both matter."
+        }
+      ],
+      "judgment": "The shape fits the lifting task but the metal contact is excluded.",
+      "revision": {
+        "check": "conflict",
+        "field": "observed",
+        "value": [
+          "plastic edge"
+        ],
+        "evidence": "The cook substitutes the approved one-piece plastic scraper of the same shape.",
+        "judgment": "The scraper fits the dry removal task. It offers no evidence about absorbed detergent."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "which-public",
+    "title": "Whose reception does the record show?",
+    "reader": "A literary historian moving from surviving traces to a claim about a readership.",
+    "method": "List the audiences named by the claim, then the audiences who made the traces. Ask which activity each trace records. Distinguish selection, availability, reading and evaluation before naming a public.",
+    "limit": "Coverage of groups does not imply agreement within them. Institutions, reviewers and speakers of a language should not be treated as a single readership.",
+    "checks": [
+      {
+        "id": "readers",
+        "operation": "covers",
+        "observed": "Groups represented in the evidence",
+        "criterion": "Groups in the claim",
+        "senses": [
+          "sense:literary-canon/curricular-transmission",
+          "sense:literary-period-movement/retrospective-grouping",
+          "sense:literary-translation-reception/receiving-readership"
+        ]
+      },
+      {
+        "id": "act",
+        "operation": "same",
+        "observed": "Activity recorded",
+        "criterion": "Activity being claimed",
+        "senses": [
+          "sense:literary-criticism/literary-evaluation",
+          "sense:literary-period-movement/declared-affiliation",
+          "sense:literary-translation-reception/reception-evidence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "school-classic",
+      "question": "Did the anthology make the poem a favorite among pupils?",
+      "observations": "The poem appears on ten class lists. Pupils signed a register acknowledging receipt. A publisher calls it the pupils’ favorite.",
+      "proposal": "The records include direct evidence that pupils preferred the poem.",
+      "rival": "The records show receipt and selection only.",
+      "inputs": {
+        "readers": {
+          "sense": "sense:literary-canon/curricular-transmission",
+          "observed": [
+            "pupils"
+          ],
+          "criterion": [
+            "pupils"
+          ],
+          "reason": "The signatures tell us something about pupils beyond the teachers’ recommendation."
+        },
+        "act": {
+          "sense": "sense:literary-criticism/literary-evaluation",
+          "observed": "receipt",
+          "criterion": "preference ranking",
+          "reason": "Preference requires an evaluative response."
+        }
+      },
+      "judgment": "Report assignment and receipt. Ask pupils to choose among the poems before using a preference claim.",
+      "revision": {
+        "check": "act",
+        "field": "observed",
+        "value": "preference ranking",
+        "evidence": "A pupil ballot comparing the anthology’s poems places this poem first among respondents.",
+        "judgment": "Report first place among the respondents. The ballot cannot by itself show whether the anthology caused that preference."
+      },
+      "context": [
+        {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/reception",
+          "reason": "Reader preference is a reception question that a distribution record alone cannot answer."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "movement-label",
+      "question": "Did writers on both sides of the bay adopt the movement’s name?",
+      "observations": "An inland critic groups writers from both shores. Three eastern writers signed a manifesto using the name. No western signatures are in the file.",
+      "proposal": "The label was a shared self-description.",
+      "rival": "Writers on the western shore may have been included only by a later critic.",
+      "inputs": {
+        "readers": {
+          "sense": "sense:literary-period-movement/retrospective-grouping",
+          "observed": [
+            "east"
+          ],
+          "criterion": [
+            "east",
+            "west"
+          ],
+          "reason": "The critic’s grouping includes writers who did not sign the surviving copy."
+        },
+        "act": {
+          "sense": "sense:literary-period-movement/declared-affiliation",
+          "observed": "self-description",
+          "criterion": "self-description",
+          "reason": "A signed declaration supplies the relevant kind of evidence."
+        }
+      },
+      "judgment": "Distinguish the eastern declaration from the later grouping. Look for a western declaration or correspondence.",
+      "revision": {
+        "check": "readers",
+        "field": "observed",
+        "value": [
+          "east",
+          "west"
+        ],
+        "evidence": "A western circular signed by two writers explicitly adopts the same name.",
+        "judgment": "The name has documented adherents on both shores. Membership still needs to be established writer by writer."
+      },
+      "context": [
+        {
+          "sense": "sense:person-individual-social-actor-group-community-society/social-group",
+          "reason": "A critic’s grouping can have wider boundaries than a self-identified group."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "heritage-reader",
+      "question": "Did the new translation reach younger readers in the home-language group?",
+      "observations": "Booksellers list the translation and a reading club logged discussions in the language. Its age register was lost. Organizers describe a revival among younger readers.",
+      "proposal": "The translation is entering the younger group’s reading life.",
+      "rival": "The discussions may have involved established older readers alone.",
+      "inputs": {
+        "readers": {
+          "sense": "sense:literary-translation-reception/receiving-readership",
+          "observed": null,
+          "criterion": [
+            "younger home-language readers"
+          ],
+          "reason": "The audience needs age and language evidence together."
+        },
+        "act": {
+          "sense": "sense:literary-translation-reception/reception-evidence",
+          "observed": "discussion of the translation",
+          "criterion": "discussion of the translation",
+          "reason": "A club discussion is a stronger trace of use than stock on a shelf."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:language-vitality/intergenerational-transmission",
+          "reason": "Cross-age attendance at one event cannot establish acquisition in the next generation."
+        }
+      ],
+      "judgment": "Document the club response. Seek an age breakdown before extending it to the younger group.",
+      "revision": {
+        "check": "readers",
+        "field": "observed",
+        "value": [
+          "younger home-language readers",
+          "older readers"
+        ],
+        "evidence": "An anonymized club tally records both groups discussing passages in the translation.",
+        "judgment": "The tally supports some younger readership in this club. It does not measure transmission to the next generation across households."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

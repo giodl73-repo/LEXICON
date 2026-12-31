@@ -1,0 +1,247 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-literature-search",
+    "title": "What could this search have missed?",
+    "reader": "A researcher documenting how a set of papers was found or compared.",
+    "method": "Write down the population of records and the path by which they can enter the result. Check the direction or basis of the search and inventory its coverage conditions.",
+    "limit": "A reproducible search need not be exhaustive. Access, database coverage, indexing delays and unpublished work can still limit the claim.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Search or comparison basis used",
+        "criterion": "Basis required",
+        "senses": [
+          "sense:citation-chasing/forward-chain",
+          "sense:citation-window/accrual-window",
+          "sense:database-search-translation/block-logic",
+          "sense:sampling-generalization/sampling-frame"
+        ]
+      },
+      {
+        "id": "coverage",
+        "operation": "covers",
+        "observed": "Sources or restrictions accounted for",
+        "criterion": "Coverage conditions in the plan",
+        "senses": [
+          "sense:citation-chasing/chain-coverage",
+          "sense:citation-window/comparison-cohort",
+          "sense:database-search-translation/concept-block",
+          "sense:data-version-citation/subset-specification"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "find-replications",
+      "question": "Could this search find later papers citing either version?",
+      "observations": "The team seeks later work citing a published article or its preprint. It follows cited-by links from the published record only. The index keeps the versions separate.",
+      "proposal": "The search implements the two-version plan.",
+      "rival": "One route for finding responses remains unsearched.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:citation-chasing/forward-chain",
+          "observed": "incoming links",
+          "criterion": "incoming links",
+          "reason": "Later papers supply references to either seed."
+        },
+        "coverage": {
+          "sense": "sense:citation-chasing/chain-coverage",
+          "observed": [
+            "published"
+          ],
+          "criterion": [
+            "published",
+            "preprint"
+          ],
+          "reason": "Separate citation records require starting at both versions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:testimony-dependence/transmission-chain",
+          "reason": "Some claims travel through an intermediate version without mentioning the final one."
+        }
+      ],
+      "judgment": "Preprint-only responses could escape this search.",
+      "revision": {
+        "check": "coverage",
+        "field": "observed",
+        "value": [
+          "published",
+          "preprint"
+        ],
+        "evidence": "The researchers query the preprint record too and combine the results.",
+        "judgment": "Both planned routes are covered. Read the hits before calling them replications."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "first-two-years",
+      "question": "Can the editor compare these as two-year citation counts?",
+      "observations": "The source indexes reviews in one field and one publication year. One report gives lifetime citations and the other uses the first two years.",
+      "proposal": "The pair follows the two-year comparison plan.",
+      "rival": "The observation windows differ.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:citation-window/accrual-window",
+          "observed": "mixed windows",
+          "criterion": "two years each",
+          "reason": "Each article needs the same accrual period for this comparison."
+        },
+        "coverage": {
+          "sense": "sense:citation-window/comparison-cohort",
+          "observed": [
+            "reviews",
+            "same field",
+            "same year"
+          ],
+          "criterion": [
+            "reviews",
+            "same field",
+            "same year"
+          ],
+          "reason": "The peer set was chosen to hold field, cohort and document type fixed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/rate",
+          "reason": "The interval over which events accrue affects how counts can be compared."
+        }
+      ],
+      "judgment": "The peer set fits, but the older window definition counts later attention.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "two years each",
+        "evidence": "Both exports are restricted to each paper’s first two years.",
+        "judgment": "The counts are now comparable under the plan. They still record attention."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shoreline-scan",
+      "question": "Does the imported query still require both study topics?",
+      "observations": "A two-topic plan lists coast and shoreline as alternatives plus monitoring. The second service reads the punctuation as a single list of alternatives.",
+      "proposal": "Both concepts are still mandatory.",
+      "rival": "The translation accepts a study about either topic alone.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:database-search-translation/block-logic",
+          "observed": "one list",
+          "criterion": "two required blocks",
+          "reason": "The review requires a monitoring block as well as a coastal term."
+        },
+        "coverage": {
+          "sense": "sense:database-search-translation/concept-block",
+          "observed": [
+            "coast",
+            "shoreline",
+            "monitoring"
+          ],
+          "criterion": [
+            "coast",
+            "shoreline",
+            "monitoring"
+          ],
+          "reason": "All three planned expressions are present in the translated query."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:search-relevance/information-need",
+          "reason": "The review’s information need determines which combinations qualify."
+        }
+      ],
+      "judgment": "The vocabulary survived but the logic changed.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "two required blocks",
+        "evidence": "The analyst groups the two coastal alternatives and joins that block to monitoring with AND.",
+        "judgment": "The translated expression matches the planned logic. Database coverage may still differ."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "archive-scope",
+      "question": "Did the bibliography survey include both branches of the archive?",
+      "observations": "The plan asks for catalogued correspondence from the north and south branches. The export is limited to catalogued correspondence. The branch selection page is missing.",
+      "proposal": "Both branches entered the search frame.",
+      "rival": "The export was restricted to one branch.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:sampling-generalization/sampling-frame",
+          "observed": "catalogued correspondence",
+          "criterion": "catalogued correspondence",
+          "reason": "The frame excludes uncatalogued material by design."
+        },
+        "coverage": {
+          "sense": "sense:data-version-citation/subset-specification",
+          "observed": null,
+          "criterion": [
+            "north",
+            "south"
+          ],
+          "reason": "The requested subset spans two branches."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:citation-chasing/chain-coverage",
+          "reason": "A search cannot expose links from a collection it never reaches."
+        }
+      ],
+      "judgment": "The type of material fits. The branch scope remains unknown.",
+      "revision": {
+        "check": "coverage",
+        "field": "observed",
+        "value": [
+          "north"
+        ],
+        "evidence": "An archived parameter file shows a filter for north alone.",
+        "judgment": "South is missing. Rerun the export before claiming both branches."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

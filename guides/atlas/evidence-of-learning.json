@@ -1,0 +1,306 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "evidence-of-learning",
+    "title": "What can this performance demonstrate in a new setting?",
+    "reader": "An instructor reviewing evidence for the next learning decision.",
+    "method": "Specify the capability and the decision the evidence will serve. Match the work actually done to that capability. Verify the relevant conditions of performance, feedback or recognition before carrying the result into a different setting.",
+    "limit": "One successful performance is evidence under stated conditions. General competence across contexts needs a wider sample.",
+    "checks": [
+      {
+        "id": "work",
+        "operation": "same",
+        "observed": "Work actually demonstrated",
+        "criterion": "Work needed for the inference",
+        "senses": [
+          "sense:learning-transfer/shared-principle",
+          "sense:formative-assessment/gap-interpretation",
+          "sense:instructional-scaffolding/independent-attempt",
+          "sense:prior-learning-recognition/outcome-mapping",
+          "sense:chemical-reaction-stoichiometry-equilibrium/product"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Evidence accompanying the work",
+        "criterion": "Evidence required by this decision",
+        "senses": [
+          "sense:learning-transfer/transfer-cue",
+          "sense:formative-assessment/instructional-response",
+          "sense:instructional-scaffolding/fading-assistance",
+          "sense:prior-learning-recognition/recognition-judgment",
+          "sense:chemical-substance-classification/classification-criterion"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "stage-drawing",
+      "question": "Does the drawing show unaided transfer of proportional scaling?",
+      "observations": "Students practiced map scaling. A learner correctly scales a stage drawing. The protocol requires a new representation and a solution without a method hint. The worksheet names the method.",
+      "proposal": "The work shows unaided transfer.",
+      "rival": "The work shows application after a cue.",
+      "inputs": {
+        "work": {
+          "sense": "sense:learning-transfer/shared-principle",
+          "observed": "scale proportionally",
+          "criterion": "scale proportionally",
+          "reason": "The learner applies the relation shared with the map."
+        },
+        "evidence": {
+          "sense": "sense:learning-transfer/transfer-cue",
+          "observed": [
+            "new representation",
+            "method hint"
+          ],
+          "criterion": [
+            "new representation",
+            "no hint"
+          ],
+          "reason": "The cue changes the inference about independent selection."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/skill",
+          "reason": "Successful scaling demonstrates a skill under the observed conditions."
+        }
+      ],
+      "judgment": "Record cued application and reserve the claim of unaided transfer.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "new representation",
+          "no hint"
+        ],
+        "evidence": "A blank version and classroom log show that the method label was added during marking.",
+        "judgment": "The performance meets both conditions for this transfer claim. Wider generalization still needs other tasks."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "reverse-scale",
+      "question": "Was the exit slip used to adjust the next lesson?",
+      "observations": "Learners reversed the scale on their slips. The log connects that evidence to a new comparison exercise and a second attempt. The school requires both a linked change and a retry.",
+      "proposal": "The teacher used the slip formatively.",
+      "rival": "The exercise may have been scheduled independently.",
+      "inputs": {
+        "work": {
+          "sense": "sense:formative-assessment/gap-interpretation",
+          "observed": "identify reversed scale",
+          "criterion": "identify reversed scale",
+          "reason": "The response identifies the difficulty being addressed."
+        },
+        "evidence": {
+          "sense": "sense:formative-assessment/instructional-response",
+          "observed": [
+            "linked change",
+            "retry"
+          ],
+          "criterion": [
+            "linked change",
+            "retry"
+          ],
+          "reason": "The journal connects the evidence to a subsequent action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/evidential-inference",
+          "reason": "The teacher interprets a pattern of responses as evidence of a particular difficulty."
+        }
+      ],
+      "judgment": "The recorded chain supports formative use under the school rule.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "retry",
+          "unchanged plan"
+        ],
+        "evidence": "The dated plan shows the exercise was already fixed. The teacher confirms the slips were filed without review until later.",
+        "judgment": "The retry remains. The claimed adjustment based on the slips is unsupported."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "equation-card",
+      "question": "Can Sol now choose an equation without the teacher's cue?",
+      "observations": "The task requires choosing an equation, with a diagram available and the operation card withdrawn. Sol writes a correct equation. The diagram is available but the card remains visible.",
+      "proposal": "Sol made the choice independently.",
+      "rival": "A cue still supplied the operation.",
+      "inputs": {
+        "work": {
+          "sense": "sense:instructional-scaffolding/independent-attempt",
+          "observed": "choose equation",
+          "criterion": "choose equation",
+          "reason": "Sol produces the target work rather than copying a complete answer."
+        },
+        "evidence": {
+          "sense": "sense:instructional-scaffolding/fading-assistance",
+          "observed": [
+            "diagram available",
+            "card visible"
+          ],
+          "criterion": [
+            "diagram available",
+            "card withdrawn"
+          ],
+          "reason": "The card supplies one part of the choice being tested."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/stakeholder-need",
+          "reason": "The diagram is a resource the learner needs for access to the task."
+        }
+      ],
+      "judgment": "Keep the correct response as supported performance.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "diagram available",
+          "card withdrawn"
+        ],
+        "evidence": "The camera angle is clarified. The card faced the teacher and was unavailable to Sol.",
+        "judgment": "Record one independent choice under the stated conditions. Further examples would test consistency."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "festival-credit",
+      "question": "Can the registrar post credit for resolving schedule conflicts?",
+      "observations": "The program requires a matching work sample, a panel decision and recorded authority. An experienced organizer submits an attendance list. A panel decision is on file with no authority entry.",
+      "proposal": "The registrar can post credit now.",
+      "rival": "The portfolio and approval trail need work.",
+      "inputs": {
+        "work": {
+          "sense": "sense:prior-learning-recognition/outcome-mapping",
+          "observed": "list attendees",
+          "criterion": "resolve conflicts",
+          "reason": "The work sample addresses a different outcome."
+        },
+        "evidence": {
+          "sense": "sense:prior-learning-recognition/recognition-judgment",
+          "observed": [
+            "panel decision"
+          ],
+          "criterion": [
+            "panel decision",
+            "recorded authority"
+          ],
+          "reason": "The approval route is incomplete."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "reason": "Only the designated panel can authorize recognition."
+        }
+      ],
+      "judgment": "Neither the performance evidence nor the authorization record suffices.",
+      "revision": {
+        "check": "work",
+        "field": "observed",
+        "value": "resolve conflicts",
+        "evidence": "The organizer adds a timetable with documented resolutions of two clashes.",
+        "judgment": "The portfolio now addresses the outcome. Obtain the panel's authority record before posting credit."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "symbol-cards",
+      "question": "Do the learner's labels show that a diagram skill traveled to a new notation?",
+      "observations": "The exercise uses a printed reaction diagram. A learner identifies the product side and sorts its symbols by the supplied compound criterion. The protocol asks for the product side, a new notation and a stated sorting criterion.",
+      "proposal": "The response meets the transfer rubric.",
+      "rival": "The learner may be repeating a familiar layout.",
+      "inputs": {
+        "work": {
+          "sense": "sense:chemical-reaction-stoichiometry-equilibrium/product",
+          "observed": "identify product side",
+          "criterion": "identify product side",
+          "reason": "The requested side names the products in the diagram."
+        },
+        "evidence": {
+          "sense": "sense:chemical-substance-classification/classification-criterion",
+          "observed": [
+            "new notation",
+            "criterion stated"
+          ],
+          "criterion": [
+            "new notation",
+            "criterion stated"
+          ],
+          "reason": "The classification rule is made explicit in the learner's labels."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-transfer/target-task",
+          "reason": "The changed notation is the intended difference from the source task."
+        }
+      ],
+      "judgment": "Credit one example of classification in the new notation.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "familiar notation",
+          "criterion stated"
+        ],
+        "evidence": "The practice folder contains an earlier sheet in the same notation and layout.",
+        "judgment": "Retain the correct labels. This sheet cannot show transfer across notations."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

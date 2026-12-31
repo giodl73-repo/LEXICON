@@ -1,0 +1,241 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-a-transfer",
+    "title": "Did the practice travel by this route?",
+    "reader": "A historian tracing a proposed line of transmission.",
+    "method": "State the feature precisely. Require an encounter earlier than the first local instance and a record connecting that encounter to uptake. Decide in advance what would distinguish this route from parallel change.",
+    "limit": "Dates are years in an invented chronology. Earlier contact only opens a route. The proposed test supports that route for the named feature and leaves other possible influences alive.",
+    "checks": [
+      {
+        "id": "order",
+        "operation": "before",
+        "observed": "Documented contact",
+        "criterion": "First local example",
+        "unit": "year",
+        "senses": [
+          "sense:civil-religion/civil-observance",
+          "sense:language-contact/borrowing-direction",
+          "sense:religious-borrowing/religious-contact",
+          "sense:religious-reform-revival/restoration-claim"
+        ]
+      },
+      {
+        "id": "link",
+        "operation": "covers",
+        "observed": "Traces in hand",
+        "criterion": "Links needed for this route",
+        "senses": [
+          "sense:language-contact/lexical-loan",
+          "sense:religious-borrowing/borrowed-practice",
+          "sense:religious-reform-revival/movement-reception",
+          "sense:secularization/institutional-differentiation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "lantern-procession",
+      "question": "Did the river community borrow its lantern circuit from the port?",
+      "observations": "Two communities walk with lanterns. A river delegate visited the port in 1911. A river register first mentions the circuit in 1914. Only the delegate’s name survives in the visitor book.",
+      "proposal": "The visitor introduced the port circuit.",
+      "rival": "Both groups independently adapted a widespread use of lanterns.",
+      "inputs": {
+        "order": {
+          "sense": "sense:religious-borrowing/religious-contact",
+          "observed": 1911,
+          "criterion": 1914,
+          "reason": "The visit could precede local adoption."
+        },
+        "link": {
+          "sense": "sense:religious-borrowing/borrowed-practice",
+          "observed": [
+            "visit"
+          ],
+          "criterion": [
+            "visit",
+            "teaching of the circuit"
+          ],
+          "reason": "A visit needs a link to this particular route and action."
+        }
+      },
+      "judgment": "Chronology permits borrowing. Seek evidence for what the visitor did on returning.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "visit",
+          "teaching of the circuit"
+        ],
+        "evidence": "A signed 1912 program says the delegate taught the port’s three-stop circuit to river organizers.",
+        "judgment": "Teaching the distinctive sequence supports transmission. It leaves open whether local participants gave the stops the same meaning."
+      },
+      "context": [
+        {
+          "sense": "sense:culture-subculture-heritage-tradition-cultural-practice/cultural-practice",
+          "reason": "The order of stops could distinguish a taught circuit from separate uses of a widely available object."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "return-to-silence",
+      "question": "Did a visiting reformer bring silent meetings back to the valley?",
+      "observations": "The reformer arrived in 1889. A meeting minute dated 1887 already records silence. The reformer’s notes name the valley group and describe coaching it in the method.",
+      "proposal": "The visitor restored the practice.",
+      "rival": "The practice could already have resumed before the visit.",
+      "inputs": {
+        "order": {
+          "sense": "sense:religious-reform-revival/restoration-claim",
+          "observed": 1889,
+          "criterion": 1887,
+          "reason": "A restoration attributed to the visitor must follow the visit."
+        },
+        "link": {
+          "sense": "sense:religious-reform-revival/movement-reception",
+          "observed": [
+            "coaching",
+            "named recipients"
+          ],
+          "criterion": [
+            "coaching",
+            "named recipients"
+          ],
+          "reason": "The notes link the visitor to these participants."
+        }
+      },
+      "judgment": "The earlier minute defeats the proposed starting date. It is consistent with later reinforcement.",
+      "revision": {
+        "check": "order",
+        "field": "criterion",
+        "value": 1897,
+        "evidence": "A binder correction places the earliest minute in 1897.",
+        "judgment": "The new order and coaching record support the proposed route. Evidence of an older practice and a break is still needed for the word restored."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "dock-loan",
+      "question": "Did a sailors’ term enter the inland vocabulary through the canal crews?",
+      "observations": "An inland glossary dates the local form to 1860. A letter describes the first canal meeting, with crews teaching that term to merchants, but the year of the meeting is missing.",
+      "proposal": "The documented meeting introduced the term inland.",
+      "rival": "The crews learned an established inland expression and later taught it to outsiders.",
+      "inputs": {
+        "order": {
+          "sense": "sense:language-contact/borrowing-direction",
+          "observed": null,
+          "criterion": 1860,
+          "reason": "Direction depends on a dated encounter."
+        },
+        "link": {
+          "sense": "sense:language-contact/lexical-loan",
+          "observed": [
+            "form match",
+            "named transmission"
+          ],
+          "criterion": [
+            "form match",
+            "named transmission"
+          ],
+          "reason": "The letter preserves both the word and the act of teaching."
+        }
+      },
+      "judgment": "Keep the teaching episode separate from the claim of introduction until its year is known.",
+      "revision": {
+        "check": "order",
+        "field": "observed",
+        "value": 1872,
+        "evidence": "The dated reverse of the letter places that first canal meeting in 1872.",
+        "judgment": "The inland form predates that route. Investigate earlier contact before asserting the opposite direction."
+      },
+      "context": [
+        {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/lexeme",
+          "reason": "Check that the inland form denotes the same occupational concept before inferring transmission."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "festival-campaign",
+      "question": "Did the city’s civic festival replace a school’s religious observance?",
+      "observations": "The campaign began in 1930. The school calendar first shows the civic event in 1932. The city circular reached the school, but household attendance reports also show a generational change.",
+      "proposal": "An administrative transfer displaced the earlier observance.",
+      "rival": "Participation was already changing across cohorts, and the events might have coexisted.",
+      "inputs": {
+        "order": {
+          "sense": "sense:civil-religion/civil-observance",
+          "observed": 1930,
+          "criterion": 1932,
+          "reason": "The campaign precedes the first calendar listing."
+        },
+        "link": {
+          "sense": "sense:secularization/institutional-differentiation",
+          "observed": [
+            "school receipt"
+          ],
+          "criterion": [
+            "school receipt",
+            "replacement directive"
+          ],
+          "reason": "Institutional substitution needs a decision about the earlier event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:secularization/cohort-replacement",
+          "reason": "New cohorts can alter participation even when individuals retain their practices."
+        }
+      ],
+      "judgment": "The circular establishes contact. Compare the two timetables and find the school’s decision.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "school receipt",
+          "replacement directive"
+        ],
+        "evidence": "A head teacher’s order assigns the civic event to the period vacated by cancelling the observance.",
+        "judgment": "The order supports replacement in the school calendar. It cannot measure private belief or explain the household trend."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

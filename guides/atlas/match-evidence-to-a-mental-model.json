@@ -1,0 +1,300 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "match-evidence-to-a-mental-model",
+    "title": "Does this result reveal how the mind does it?",
+    "reader": "A student moving from a successful prediction to an account of cognition.",
+    "method": "Locate the level of explanation that the data directly address. Look for an observation that distinguishes the proposed organization from at least one rival that can reproduce the same headline result.",
+    "limit": "A discriminating observation can support one model relative to another. Claims about the entire mind, or the only possible implementation, go further.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Evidence available at this level",
+        "criterion": "Level invoked by the claim",
+        "senses": [
+          "sense:levels-of-analysis/mental-procedure",
+          "sense:distributed-representation/activation-pattern",
+          "sense:bayesian-cognition/neural-encoding-proposal",
+          "sense:double-dissociation/task-pair",
+          "sense:model-representation-simulation/model"
+        ]
+      },
+      {
+        "id": "contrast",
+        "operation": "covers",
+        "observed": "Diagnostic observations supplied",
+        "criterion": "Observations needed to separate the accounts",
+        "senses": [
+          "sense:levels-of-analysis/level-bridge",
+          "sense:distributed-representation/readout-contrast",
+          "sense:bayesian-cognition/update-mechanism",
+          "sense:double-dissociation/reverse-selectivity",
+          "sense:empirical-underdetermination/discriminating-prediction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sum-route",
+      "question": "Does the arithmetic study distinguish counting from immediate lookup?",
+      "observations": "Children give correct sums. A model predicts longer response times for more counting steps. A competing lookup model predicts equal times in the matched trials. Timings are recorded but the contrast sheet is missing.",
+      "proposal": "The trial pattern favors the counting model over this lookup rival.",
+      "rival": "The recorded contrast fails to favor counting.",
+      "inputs": {
+        "level": {
+          "sense": "sense:levels-of-analysis/mental-procedure",
+          "observed": "procedure",
+          "criterion": "procedure",
+          "reason": "Timed predictions concern how the answer is reached."
+        },
+        "contrast": {
+          "sense": "sense:levels-of-analysis/level-bridge",
+          "observed": null,
+          "criterion": [
+            "step effect",
+            "matched items"
+          ],
+          "reason": "The proposals differ on the step effect under controlled comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/model",
+          "reason": "A model can supply a prediction before its empirical standing is known."
+        }
+      ],
+      "judgment": "The models disagree, but the observed pattern remains open.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": [
+          "step effect",
+          "matched items"
+        ],
+        "evidence": "The sheet shows the predicted increase across matched sums with more counting steps.",
+        "judgment": "The result favors counting over the specified constant-time rival. It leaves other retrieval models open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shape-code",
+      "question": "Does this toy code need a joint readout to identify all three shapes?",
+      "observations": "The three binary units give 110, 101 and 011. A reader can inspect the entire activation vector. The comparison asks whether one unit alone can identify all three items.",
+      "proposal": "The pattern discriminates all three where one unit cannot.",
+      "rival": "The joint state also loses a distinction.",
+      "inputs": {
+        "level": {
+          "sense": "sense:distributed-representation/activation-pattern",
+          "observed": "activity pattern",
+          "criterion": "activity pattern",
+          "reason": "These values describe states of the model. Its anatomical interpretation remains open."
+        },
+        "contrast": {
+          "sense": "sense:distributed-representation/readout-contrast",
+          "observed": [
+            "three distinct vectors",
+            "binary single units"
+          ],
+          "criterion": [
+            "three distinct vectors",
+            "binary single units"
+          ],
+          "reason": "Three distinct states encode the items. One binary unit supplies only two states."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/representation",
+          "reason": "The representation is defined by how shape identity maps to state."
+        }
+      ],
+      "judgment": "A joint reader can distinguish the three labels on this codebook.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": [
+          "two distinct vectors",
+          "binary single units"
+        ],
+        "evidence": "The last vector is corrected to 101 so that two shapes now coincide.",
+        "judgment": "Even the complete code confounds those shapes. The single-unit comparison cannot rescue it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "cue-code",
+      "question": "Does the study support this specific population code over a rival?",
+      "observations": "The proposed code predicts a population response profile and when it should appear as cue reliability changes. The rival matches choices but predicts a different profile. Recordings show the proposed profile in the specified interval.",
+      "proposal": "The contrast favors the proposed implementation.",
+      "rival": "The evidence establishes only a shared behavioral result.",
+      "inputs": {
+        "level": {
+          "sense": "sense:bayesian-cognition/neural-encoding-proposal",
+          "observed": "population activity",
+          "criterion": "population activity",
+          "reason": "The question concerns a physical representation of uncertainty."
+        },
+        "contrast": {
+          "sense": "sense:bayesian-cognition/update-mechanism",
+          "observed": [
+            "profile difference",
+            "predicted timing"
+          ],
+          "criterion": [
+            "profile difference",
+            "predicted timing"
+          ],
+          "reason": "Both the pattern and its timing distinguish the specified mechanism."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:empirical-underdetermination/discriminating-prediction",
+          "reason": "The rival was chosen because it predicts the same choices and different activity."
+        }
+      ],
+      "judgment": "The combined findings favor this code over the named alternative.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "choices alone",
+        "evidence": "A provenance check finds that the displayed profile and timing were simulated predictions. The study recorded choices alone.",
+        "judgment": "The discriminating predictions remain useful, but the observations cannot select the implementation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "crossed-scores",
+      "question": "Do these performances show a reversal of selective disadvantage?",
+      "observations": "Both distractions are tested on the same word and shape tasks with comparable baselines. The first hurts words more. The second harms both equally.",
+      "proposal": "The pattern contains a double dissociation.",
+      "rival": "There is no reverse selective loss.",
+      "inputs": {
+        "level": {
+          "sense": "sense:double-dissociation/task-pair",
+          "observed": "same task pair",
+          "criterion": "same task pair",
+          "reason": "A reversal needs the same two outcomes under both conditions."
+        },
+        "contrast": {
+          "sense": "sense:double-dissociation/reverse-selectivity",
+          "observed": [
+            "words worse first"
+          ],
+          "criterion": [
+            "words worse first",
+            "shapes worse second"
+          ],
+          "reason": "The second contrast must point in the opposite direction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:factor-interaction/factor-combination",
+          "reason": "An interaction in magnitude alone need not produce a crossing."
+        }
+      ],
+      "judgment": "The first asymmetry is present but the second comparison is tied.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": [
+          "words worse first",
+          "shapes worse second"
+        ],
+        "evidence": "The corrected second scoring key shows a greater fall for shapes.",
+        "judgment": "The ordering reverses. Its explanation still requires a model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "weather-model",
+      "question": "Does matching the seasonal rainfall total identify the model of storm timing?",
+      "observations": "Two models predict the same seasonal total but place storms in different weeks. The report compares totals only. Its diagnostics specify the two rival weekly patterns.",
+      "proposal": "The observations discriminate between the timing models.",
+      "rival": "The observed agreement is limited to the seasonal total.",
+      "inputs": {
+        "level": {
+          "sense": "sense:model-representation-simulation/model",
+          "observed": "seasonal aggregate",
+          "criterion": "weekly pattern",
+          "reason": "The proposed distinction is defined at a finer resolution."
+        },
+        "contrast": {
+          "sense": "sense:empirical-underdetermination/discriminating-prediction",
+          "observed": [
+            "rival weeks",
+            "advance predictions"
+          ],
+          "criterion": [
+            "rival weeks",
+            "advance predictions"
+          ],
+          "reason": "Both proposed timing patterns are specified before comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:levels-of-analysis/level-bridge",
+          "reason": "A connection between an aggregate target and a proposed process needs evidence at the appropriate level."
+        }
+      ],
+      "judgment": "The forecast differences exist on paper alone.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "weekly pattern",
+        "evidence": "The analyst retrieves weekly observations and finds the first model’s distinctive two-week gap where the second forecasts rain.",
+        "judgment": "This timing contrast favors the first account for this season. Agreement on the total had concealed it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

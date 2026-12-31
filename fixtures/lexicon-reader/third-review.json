@@ -1,0 +1,855 @@
+{
+  "decision_commit": "c7403820aeeaab3a0ff432fb067f1ad01df0b9f0",
+  "third_lock_sha256": "d86a3911dae2eaab26114b7973686f0d4acf46eca1037d895feee313a35622a3",
+  "questions_sha256": "7815af624616aec47b06463ae88172de6183c8d78568d557d29c847a11fbe6bf",
+  "routes_sha256": "35e8b8d7e45b1c4d2bd54ad7cf368213b5aef7e2b227537f19a58bc9f1c862aa",
+  "browser_sha256": "cd1d43f68b69d5fa6c4a90e77f036fe32c29364024defd1db0d2c1d608334704",
+  "pool_count": 1634,
+  "scope": "One AI editor screened the union of the five-group budgets ordered by path, without displaying rank, search method or scores. Wider searches of the main text supplied additional diagnostic evidence. A single retrieved page must support each credit. Evidence outside a returned budget cannot count toward its score. No independent reviewer.",
+  "assessments": [
+    {
+      "n": 1,
+      "assessment": "The satisfiability discussion tests consistency. No passage found encodes both parts of an exactly-one constraint.",
+      "passages": []
+    },
+    {
+      "n": 2,
+      "assessment": "The decision problem and inclusion are explicit. The page stops before explaining how a solver itself can be used to check an instance.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/decisions-and-certificates.md",
+          "grade": "partial",
+          "anchor": "Every problem in P also belongs to NP.",
+          "reason": "Gives the answer for decision problems and both class definitions, but leaves the construction or reason for inclusion unstated."
+        }
+      ]
+    },
+    {
+      "n": 3,
+      "assessment": "A sampled image illustrates a discrete grid. I found no explanation of why computing uses discrete states to represent data.",
+      "passages": [
+        {
+          "path": "tables/entries/scan-sampling.md",
+          "grade": "partial",
+          "anchor": "Image sampling relates the captured pixel dimensions to the size of the original area.",
+          "reason": "Gives a concrete grid of samples for an original, but no account of the digital representation choice."
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "assessment": "Even the discussion of compiler output leaves out the benefit of working in assembly for a particular task.",
+      "passages": []
+    },
+    {
+      "n": 5,
+      "assessment": "The passages on filtering and plant bloom supply no error guarantee for a membership filter.",
+      "passages": []
+    },
+    {
+      "n": 6,
+      "assessment": "Measurement and assessment alone do not explain a reason graduate admissions programs retain this test.",
+      "passages": []
+    },
+    {
+      "n": 7,
+      "assessment": "A journal discussion gives a contact for conflicting instructions. Its example concerns revision requests and leaves the conflicting editorial decisions unresolved.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/review-decision.md",
+          "grade": "partial",
+          "anchor": "Ask the editor to resolve genuinely incompatible instructions.",
+          "reason": "Gives an escalation step in manuscript review. It does not deal with a rejection after an apparent acceptance."
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "assessment": "Reviewers can focus on different aspects of one submission. The journal example shows this with the scope of the conclusion and the sample.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/review-decision.md",
+          "grade": "direct",
+          "anchor": "One reviewer likes a strong conclusion. Another finds that the sample excludes half the population named in it.",
+          "reason": "The same paper receives different reviews because the reviewers weight the claim and the evidence for it differently."
+        },
+        {
+          "path": "tables/entries/peer-disagreement.md",
+          "grade": "partial",
+          "anchor": "Verify what each assessed, what evidence each saw and how the judgments were formed.",
+          "reason": "Different evidence can explain disagreement among peers. The passage leaves the manuscript review setting implicit."
+        }
+      ]
+    },
+    {
+      "n": 9,
+      "assessment": "The permissions test is useful for deciding which study materials are allowed. The evidentiary value of a grade remains open.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/scholarship/exam-permissions.md",
+          "grade": "partial",
+          "anchor": "Check the named materials, permitted tools, communication rules and citation instructions for the particular sitting.",
+          "reason": "Provides a concrete source for the rule on materials. It leaves old exams and proof by grade untreated."
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "assessment": "Manuscript stages and examples of notable papers leave the incentives or reasons to publish seemingly pointless work unexplained.",
+      "passages": []
+    },
+    {
+      "n": 11,
+      "assessment": "Consistency and narrative omniscience do not address a possible conflict between divine knowledge and power.",
+      "passages": []
+    },
+    {
+      "n": 12,
+      "assessment": "The guide illustrates several other fallacies. I found no test for the links in a purported slide from one event to another.",
+      "passages": []
+    },
+    {
+      "n": 13,
+      "assessment": "The material conditional and the direction of a prerequisite are explained. The two English forms are never explicitly aligned in a passage I found.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/implication-and-cause.md",
+          "grade": "partial",
+          "anchor": "a material conditional fails only when its antecedent is true and its consequent false.",
+          "reason": "Supplies the precise falsifying case. It omits the mapping of only-if wording to antecedent and consequent."
+        },
+        {
+          "path": "guides/atlas/test-a-confidence-claim.md",
+          "grade": "partial",
+          "anchor": "A possible ticket holder without a reservation defeats the proposed converse.",
+          "reason": "Works through the direction of a necessary condition with a counterexample. The two phrasings are absent."
+        },
+        {
+          "path": "tables/entries/necessary-sufficient-condition.md",
+          "grade": "partial",
+          "anchor": "A counterexample must preserve the proposed antecedent while denying the consequent.",
+          "reason": "Explains the direction and counterexample test but does not translate both wordings."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "assessment": "The freedom discussion sets out a compatibilist criterion, shows it at work in a decision and contrasts a stronger requirement.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/free-will.md",
+          "grade": "direct",
+          "anchor": "Compatibilists can ground freedom in the way an action issues from the agent’s own capacities, values and responsiveness to reasons, even in a determined world.",
+          "reason": "The agent’s response to reasons supplies an argument under a stated conception of control. The alternative standard makes the assumption visible."
+        }
+      ]
+    },
+    {
+      "n": 15,
+      "assessment": "General tests for knowledge and defeat do not apply a scientific criterion to scientism’s own claim.",
+      "passages": []
+    },
+    {
+      "n": 16,
+      "assessment": "A network training example explains a computational model. It supplies no source for biological knowledge representation or evidence of a neural implementation.",
+      "passages": []
+    },
+    {
+      "n": 17,
+      "assessment": "No passage tests sleep against an addiction criterion or distinguishes a neighboring condition.",
+      "passages": []
+    },
+    {
+      "n": 18,
+      "assessment": "An account of posterior probability leaves open how a biological system could implement that model of cognition.",
+      "passages": []
+    },
+    {
+      "n": 19,
+      "assessment": "I found no technique for reducing inner speech while reading.",
+      "passages": []
+    },
+    {
+      "n": 20,
+      "assessment": "Tests of scientific reasoning are present, but no page examines Information Metabolism as a theory.",
+      "passages": []
+    },
+    {
+      "n": 21,
+      "assessment": "The baptism and profession examples concern other churches. No specifically Russian Orthodox criterion was identified.",
+      "passages": []
+    },
+    {
+      "n": 22,
+      "assessment": "One Christian reading identifies Jesus with the incarnate Son and distinguishes the Son and Father within one God.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/incarnation-and-trinity.md",
+          "grade": "direct",
+          "anchor": "The Incarnation concerns the Son as one person who is fully divine and fully human. In this account, Jesus’ human life belongs to the Son.",
+          "reason": "The opening identifies Jesus, gives the relation within the Trinity and explains the distinction through prayer."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/trinitarian-reading.md",
+          "grade": "partial",
+          "anchor": "The doctrine states that the three are distinct persons of the one God.",
+          "reason": "The Father–Son distinction and divinity are explicit. The identification of Jesus with the Son is left implicit here."
+        }
+      ]
+    },
+    {
+      "n": 23,
+      "assessment": "Accounts of the meaning of bread and wine omit reasons for substituting juice.",
+      "passages": []
+    },
+    {
+      "n": 24,
+      "assessment": "Accounts of historical names and biblical interpretation offer no reading of the Egyptian livestock episodes.",
+      "passages": []
+    },
+    {
+      "n": 25,
+      "assessment": "The rest commandment gives part of the setting. The treatment of gathering sticks and the reason for the punishment are missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/sabbath-and-sunday.md",
+          "grade": "partial",
+          "anchor": "The commandment in Exodus 20 links seventh-day rest to the creation account.",
+          "reason": "Identifies the relevant rest commandment and its biblical setting. The gathering and sanction remain unexplained."
+        }
+      ]
+    },
+    {
+      "n": 26,
+      "assessment": "Demand shifts are explained. Responsibility for killing animals through purchases is a separate issue the pages do not settle.",
+      "passages": []
+    },
+    {
+      "n": 27,
+      "assessment": "The Zen page mentions moments of insight but never identifies a parallel to stream entry or explains their relation.",
+      "passages": []
+    },
+    {
+      "n": 28,
+      "assessment": "The goal is described. Wider reading supplies evidence of lay participation and a path of practice, but leaves the particular issue of marriage open.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/nibbana.md",
+          "grade": "partial",
+          "anchor": "What has ceased is the grasping and aversion that previously shaped the response.",
+          "reason": "Identifies what needs to cease in a specific account of liberation. This falls short of a path or a rule concerning marriage."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/sangha.md",
+          "grade": "partial",
+          "anchor": "The noble Sangha refers to those who have reached particular stages of awakening and can include lay people.",
+          "reason": "Gives evidence about lay progress in a named tradition. It cannot equate lay status with marriage or full liberation."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/four-truths.md",
+          "grade": "partial",
+          "anchor": "The path includes understanding, intention, speech, action, livelihood, effort, mindfulness and concentration.",
+          "reason": "Names practices on the path to cessation. The household question is unresolved."
+        }
+      ]
+    },
+    {
+      "n": 29,
+      "assessment": "The distinction between discovering a path and following an earlier teaching bears on the premise. It does not identify earlier Buddhas’ religious practices.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/awakened-titles.md",
+          "grade": "partial",
+          "anchor": "In Theravada usage it emphasizes the distinction between discovering the path and following a path already taught.",
+          "reason": "Highlights why one should distinguish the role of a Buddha from inheriting a teacher’s practice. No earlier tradition is identified."
+        }
+      ]
+    },
+    {
+      "n": 30,
+      "assessment": "The general motivation material supplies no meditation technique. Outside it, just sitting illustrates how a demand for immediate results can be relaxed.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/buddhism/just-sitting.md",
+          "grade": "partial",
+          "anchor": "Releasing a demand for an immediate experience can be part of the discipline through which the person pursues that aim.",
+          "reason": "Gives an attitude toward a session that lacks a special experience. A link to increasing the desire to practice is missing."
+        }
+      ]
+    },
+    {
+      "n": 31,
+      "assessment": "The marginal cost example calculates a single increment. It never connects a pattern of changing increments to a convexity assumption.",
+      "passages": []
+    },
+    {
+      "n": 32,
+      "assessment": "The public goods entry names the free-rider problem and shows how difficult exclusion allows others to enjoy the benefit.",
+      "passages": [
+        {
+          "path": "tables/entries/public-good.md",
+          "grade": "direct",
+          "anchor": "free-rider-problem Can participants enjoy the benefit while leaving payment to others?",
+          "reason": "Gives the requested economics term and relates the benefit to difficulty excluding a noncontributor."
+        },
+        {
+          "path": "tables/entries/collective-action-provision-and-appropriation-shortfalls.md",
+          "grade": "partial",
+          "anchor": "Free-riding, group size, monitoring, sanctions, and governance mechanisms",
+          "reason": "Names the factor in a discussion of insufficient contributions. It does not explicitly explain how the nonpayer gets the benefit."
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "assessment": "No evaluation of Sowell’s book for a beginner was identified.",
+      "passages": []
+    },
+    {
+      "n": 34,
+      "assessment": "Inflation and monetary expansion are distinguished, but a feedback loop with wages and how it might end are missing.",
+      "passages": []
+    },
+    {
+      "n": 35,
+      "assessment": "The example shows how a treasury can issue and refinance debt. There is no explicit comparison with household financing constraints.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/public-debt.md",
+          "grade": "partial",
+          "anchor": "Replacing a maturing bond can produce large gross issues with little change in the stock.",
+          "reason": "Gives a concrete treasury financing operation. It leaves the difference from a household’s options unexplained."
+        }
+      ]
+    },
+    {
+      "n": 36,
+      "assessment": "Electoral selection and administrative discretion leave the concrete duties of the US president unspecified.",
+      "passages": []
+    },
+    {
+      "n": 37,
+      "assessment": "Sampling of political opinion does not address the meeting or explain its significance for the election.",
+      "passages": []
+    },
+    {
+      "n": 38,
+      "assessment": "Generic market boundaries and movement of people leave out trade checks and the arrangements at the Irish border.",
+      "passages": []
+    },
+    {
+      "n": 39,
+      "assessment": "No explanation of decisions about the 2018 World Cup boycott was located.",
+      "passages": []
+    },
+    {
+      "n": 40,
+      "assessment": "Discussions of opposition and institutions supply no reason to preserve an imprisoned rival’s life.",
+      "passages": []
+    },
+    {
+      "n": 41,
+      "assessment": "No title style was found prescribing capitalization of the components of a hyphenated word.",
+      "passages": []
+    },
+    {
+      "n": 42,
+      "assessment": "A mid-sentence parenthesis illustrates an interruption. It cannot tell a writer on which side of a closing parenthesis to place a full stop.",
+      "passages": []
+    },
+    {
+      "n": 43,
+      "assessment": "Examples use the word neither. I found no rule or usage contrast concerning number agreement with it.",
+      "passages": []
+    },
+    {
+      "n": 44,
+      "assessment": "Statistical distribution and patterns of speech leave the shortened Linux term and its final vowel unexplained.",
+      "passages": []
+    },
+    {
+      "n": 45,
+      "assessment": "Neither an early attestation of the expression nor a historical account of its provenance was found.",
+      "passages": []
+    },
+    {
+      "n": 46,
+      "assessment": "Descriptions of grammatical categories in other languages leave the Māori evidence unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 47,
+      "assessment": "Affix placement on a base is illustrated elsewhere. A diagnostic that compares it with clitics or particles remains missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/roots-and-affixes.md",
+          "grade": "partial",
+          "anchor": "The plural suffix s attaches to painter.",
+          "reason": "Identifies the relevant stem and affix in a worked example. It leaves out how to test for a clitic."
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "assessment": "The stress example gives a reason to listen. A single written form can hide a pattern of prominence that distinguishes two grammatical uses.",
+      "passages": [
+        {
+          "path": "tables/entries/english-stress-shift.md",
+          "grade": "direct",
+          "anchor": "Some English words share a written form across noun and verb uses while the syllable with primary stress differs.",
+          "reason": "The next sentence explicitly instructs the reader to listen. This supplies a concrete reason to prioritize speech for that analysis."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/speech-articulation.md",
+          "grade": "direct",
+          "anchor": "A spelling can hide the gesture",
+          "reason": "The example shows a phonetic distinction obscured by identical printed letters. Listening gives information for the analysis that the letters alone omit."
+        },
+        {
+          "path": "tables/entries/phone-phoneme-grapheme-orthography-pronunciation.md",
+          "grade": "partial",
+          "anchor": "Do not infer phoneme identity from spelling",
+          "reason": "Gives a constraint on relying on orthography, without fully explaining the preference for speech."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/speech-and-transcription.md",
+          "grade": "partial",
+          "anchor": "After [s] in “spin” the stop usually lacks that strong puff",
+          "reason": "Contrasts two sounds corresponding to the same letter. Their relevance to a choice of speech over writing is implicit."
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "assessment": "No beginner’s resource specifically for computational linguistics was identified.",
+      "passages": []
+    },
+    {
+      "n": 50,
+      "assessment": "French elision and forms of address leave out the historical change in obligatory subjects.",
+      "passages": []
+    },
+    {
+      "n": 51,
+      "assessment": "A page ties spread to squared deviations from a mean and illustrates the relation to standard deviation with measured heights.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/spread-and-error.md",
+          "grade": "direct",
+          "anchor": "Variance summarizes squared deviations from a mean.",
+          "reason": "Gives the central operation, its interpretation as spread and an example with squared units."
+        },
+        {
+          "path": "tables/entries/statistical-summary-interval.md",
+          "grade": "partial",
+          "anchor": "What average or estimated squared deviation from the selected center is requested?",
+          "reason": "Explains the squared spread idea, leaving the particular role of the mean less explicit."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/principal-components.md",
+          "grade": "partial",
+          "anchor": "The first principal direction runs along the largest spread.",
+          "reason": "Illustrates variance visually through a centered cloud of points but omits the effect of squaring deviations."
+        }
+      ]
+    },
+    {
+      "n": 52,
+      "assessment": "The entry on unusual values supplies a criterion for what is being flagged, without a procedure for updating a reference or threshold as observations arrive.",
+      "passages": [
+        {
+          "path": "tables/entries/distribution-shape-skewness-tail-outlier-extreme-value.md",
+          "grade": "partial",
+          "anchor": "Declare the outlier rule and decision authority before inspection where possible.",
+          "reason": "The page distinguishes a discrepancy from a model or bulk from a simple extreme. It gives no online detection algorithm."
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "assessment": "A shifted device illustrates a false alarm under the null and a missed shift under the alternative alongside the two definitions.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/test-errors.md",
+          "grade": "direct",
+          "anchor": "A type I error rejects a true null hypothesis. A type II error fails to reject it under an alternative where it is false.",
+          "reason": "The device example connects the labels with distinct, memorable errors in the two settings."
+        }
+      ]
+    },
+    {
+      "n": 54,
+      "assessment": "The summary statistics pages do not relate Beta shape parameters to the specified moments.",
+      "passages": []
+    },
+    {
+      "n": 55,
+      "assessment": "General regression examples use numerical predictors. No approach for the nominal predictor and continuous response was identified.",
+      "passages": []
+    },
+    {
+      "n": 56,
+      "assessment": "The quantum account explains the role of phase and a constraint on measurable distributions. A comparison with ordinary probability is missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/quantum-spread.md",
+          "grade": "partial",
+          "anchor": "Their momentum distributions can differ because the wave function contains more than that density.",
+          "reason": "Supplies a quantum feature that affects predictions. It leaves the reader to work out the contrast with other probabilistic models."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/state-and-representation.md",
+          "grade": "partial",
+          "anchor": "Integrating the resulting density over a region gives the probability of detecting the particle there.",
+          "reason": "Connects a normalized complex wave function to measurement probabilities without the requested comparison."
+        }
+      ]
+    },
+    {
+      "n": 57,
+      "assessment": "Statements about energy budgets do not supply or analyze the missing cost of a counting operation.",
+      "passages": []
+    },
+    {
+      "n": 58,
+      "assessment": "A collision discussion elsewhere supplies the relevant conservation conditions. It does not follow the impact with an initially stationary ball to the stopping result.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/collision-accounts.md",
+          "grade": "partial",
+          "anchor": "Only in an elastic collision is total kinetic energy also conserved.",
+          "reason": "States the two conservation laws. The worked bodies approach each other and stick, a different stopping mechanism."
+        }
+      ]
+    },
+    {
+      "n": 59,
+      "assessment": "The distinction between potential and kinetic energy leaves the transfers involved in braking a descent unaccounted for.",
+      "passages": []
+    },
+    {
+      "n": 60,
+      "assessment": "A numerical heat pump example bears on the efficiency of alternative heating. It does not consider when lamp heat displaces a heating load.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/engineering/moving-heat.md",
+          "grade": "partial",
+          "anchor": "Three units of heat reach the room. The heating coefficient of performance is three, the delivered heat divided by work input.",
+          "reason": "Shows why a separate heater can supply several units of room heat per unit of electricity. Lighting and the overlap with demand remain unstated."
+        }
+      ]
+    },
+    {
+      "n": 61,
+      "assessment": "Dust in the sky and ventilation rates leave the settling speed and its dependence on particle and air conditions unexplained.",
+      "passages": []
+    },
+    {
+      "n": 62,
+      "assessment": "Depth in a water budget or a well is identified. The method, cost and accuracy for measuring water depth are absent.",
+      "passages": []
+    },
+    {
+      "n": 63,
+      "assessment": "The acoustics and electrical entries give no source specific to the sound of an electric vehicle.",
+      "passages": []
+    },
+    {
+      "n": 64,
+      "assessment": "Design drawings and plots appear in unrelated senses. No monochrome batch printing procedure for DWG files was found.",
+      "passages": []
+    },
+    {
+      "n": 65,
+      "assessment": "Accounts of aerosols in a different setting do not explain the suitability of Freon as a propellant.",
+      "passages": []
+    },
+    {
+      "n": 66,
+      "assessment": "I found no relation between peppermint and other mints or culinary uses of the term.",
+      "passages": []
+    },
+    {
+      "n": 67,
+      "assessment": "Examples of wet surfaces do not establish how a pizza stone responds to soap or whether it can be recovered.",
+      "passages": []
+    },
+    {
+      "n": 68,
+      "assessment": "Garlic preparation and browning supply relevant effects, but I found no page explaining the cooking choice for these aromatics before adding the sauce.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/garlic-cuts.md",
+          "grade": "partial",
+          "anchor": "Heating would introduce a further difference in the chemistry and the aroma.",
+          "reason": "Specifies a heat effect on garlic. It gives no contrast between frying first and cooking in the sauce."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/kitchen/browning.md",
+          "grade": "partial",
+          "anchor": "When surfaces dry, their temperature can rise more quickly and browning accelerates.",
+          "reason": "Explains browning and aroma development in vegetables. Applying it to frying the specific ingredients before liquid is added remains implicit."
+        }
+      ]
+    },
+    {
+      "n": 69,
+      "assessment": "Storage of leftovers and temperature effects do not explain dates or quality deterioration during frozen storage.",
+      "passages": []
+    },
+    {
+      "n": 70,
+      "assessment": "No cleaning implement and fingernail-like mechanism were identified.",
+      "passages": []
+    },
+    {
+      "n": 71,
+      "assessment": "Local chord symbols illustrate harmony. Independent musical lines are described elsewhere, but neither page explains the requested relation to counterpoint.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/key-labels.md",
+          "grade": "partial",
+          "anchor": "A symbol directly over a word usually asks for a local harmony there.",
+          "reason": "Shows what to look for in the harmonic reading of a chord chart. It leaves the contrapuntal reading unaddressed."
+        },
+        {
+          "path": "tables/entries/musical-texture.md",
+          "grade": "partial",
+          "anchor": "A melody with accompaniment and several independent melodies organize attention differently.",
+          "reason": "Explains the independence of simultaneous lines. It leaves the term counterpoint and the comparison to harmony unstated."
+        }
+      ]
+    },
+    {
+      "n": 72,
+      "assessment": "Piano pitch and tuning examples give no account of an action mechanism affecting soft playing.",
+      "passages": []
+    },
+    {
+      "n": 73,
+      "assessment": "No exercise for developing musical composition was located. Advice on remembering material does not meet this requirement.",
+      "passages": []
+    },
+    {
+      "n": 74,
+      "assessment": "Pitch spelling and key labels do not supply chromatic solfège syllables.",
+      "passages": []
+    },
+    {
+      "n": 75,
+      "assessment": "A visible entrance cue and a shared rule for turns illustrate how performers coordinate. Neither account establishes a jazz practice.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/seated-flute.md",
+          "grade": "partial",
+          "anchor": "Standing can make a featured player easier to see and can signal an entrance in some recital traditions.",
+          "reason": "Identifies a signal and its meaning in a recital setting. The passage expressly limits this to certain traditions."
+        },
+        {
+          "path": "tables/entries/improvisation-convention.md",
+          "grade": "partial",
+          "anchor": "A group fixes an opening, a closing gesture and a rule for passing attention.",
+          "reason": "Shows how a convention can coordinate improvising performers. The example does not identify jazz musicians or their signals."
+        }
+      ]
+    },
+    {
+      "n": 76,
+      "assessment": "Quality checks on digitized pages and image formats give no storage strategy for a large collection or protection against loss.",
+      "passages": []
+    },
+    {
+      "n": 77,
+      "assessment": "No scene illustrates the effect of a circular polarizer.",
+      "passages": []
+    },
+    {
+      "n": 78,
+      "assessment": "The explanation connects channel correction to a neutral target and shows why a different framing or mixed light can change the result.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/white-balance.md",
+          "grade": "direct",
+          "anchor": "A different composition can change which surfaces the camera uses to estimate the illuminant.",
+          "reason": "The explanation of automatic balance and its dependence on the sampled surfaces follows the channel model and mixed-light example."
+        }
+      ]
+    },
+    {
+      "n": 79,
+      "assessment": "Lifecycle concepts omit camera-specific wear from repeated exposures.",
+      "passages": []
+    },
+    {
+      "n": 80,
+      "assessment": "No concrete trust check for a photographic equipment review was identified. Peer review of research addresses a different practice.",
+      "passages": []
+    },
+    {
+      "n": 81,
+      "assessment": "Register and editorial preference illustrate stylistic choices. They do not address development by a writer using a second language.",
+      "passages": []
+    },
+    {
+      "n": 82,
+      "assessment": "A narrator exercise suggests a local revision. A clearer whole-draft editing pass was found in a wider search for story order and disclosure.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/person-and-access.md",
+          "grade": "partial",
+          "anchor": "Check who speaks outside the quotation and what that voice can know.",
+          "reason": "This is a useful local check for inconsistent viewpoint. The page addresses the person of a passage and does not present a next step for the completed novel."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/story-and-plot.md",
+          "grade": "direct",
+          "anchor": "In one, put events in the order they happened and mark the causal links. In the other, put the disclosures in reading order.",
+          "reason": "Gives a specific editing pass a novelist can run on a completed plot and explains how to check the reader’s developing expectations."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/detail-or-filler.md",
+          "grade": "direct",
+          "anchor": "If three nearby gestures already carry that tension, keep the one the reader will remember.",
+          "reason": "Gives an actionable revision pass for existing scenes. The omission and replacement tests show how to identify dispensable detail."
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "assessment": "Early writing here concerns scripts and materials. No page compares saving a promising idea with developing it early in a career.",
+      "passages": []
+    },
+    {
+      "n": 84,
+      "assessment": "A worked pair of past descriptions demonstrates the error of assuming an event located in the past was completed.",
+      "passages": [
+        {
+          "path": "tables/entries/tense-aspect.md",
+          "grade": "direct",
+          "anchor": "Every past tense reference is counted as a completed task.",
+          "reason": "The door-painting example identifies the specific inference that can mislead a reader about what happened in the story."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/third-person-thought.md",
+          "grade": "partial",
+          "anchor": "The narration keeps its pronouns and often its tense, while the character supplies an opinion",
+          "reason": "Shows how tense can stay constant while a voice changes. The difficulty here concerns attribution more than time."
+        }
+      ]
+    },
+    {
+      "n": 85,
+      "assessment": "One example tests what an action reveals and another shows how to choose between gestures. The exploratory drafting process is missing.",
+      "passages": [
+        {
+          "path": "tables/entries/characterization.md",
+          "grade": "partial",
+          "anchor": "What trait does an action invite the reader to infer?",
+          "reason": "Gives a test for what a character’s behavior conveys to a reader. It does not explain how drafting discovers that behavior."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/detail-or-filler.md",
+          "grade": "partial",
+          "anchor": "The gesture stays the same while the stakes change. Now decide which expectation you want to raise.",
+          "reason": "Supplies a way to evaluate possible character details, without a method for exploratory drafting."
+        }
+      ]
+    },
+    {
+      "n": 86,
+      "assessment": "The itinerary explains feasibility and travel times. It does not reconcile a clock or calendar with Fogg’s mistaken date.",
+      "passages": []
+    },
+    {
+      "n": 87,
+      "assessment": "The publishing history of another novelist cannot establish a censorship effect on the Strugatskys’ work.",
+      "passages": []
+    },
+    {
+      "n": 88,
+      "assessment": "A fable and an animal character are adjacent subjects. Benjamin’s actions and specific allegorical role are missing.",
+      "passages": []
+    },
+    {
+      "n": 89,
+      "assessment": "No passage connects the claimed abridgement of this novel to an effect on the reader.",
+      "passages": []
+    },
+    {
+      "n": 90,
+      "assessment": "Neither contemporary forensic practice nor its influence on the Holmes stories is discussed in a passage I found.",
+      "passages": []
+    },
+    {
+      "n": 91,
+      "assessment": "An artist’s brief and aesthetic taste are discussed in general. No evidence was found that bears on the ideal behind these particular Baroque depictions.",
+      "passages": []
+    },
+    {
+      "n": 92,
+      "assessment": "Electoral procedures and Christian doctrines supply no named presidential example tested against a religious criterion.",
+      "passages": []
+    },
+    {
+      "n": 93,
+      "assessment": "The account of containment describes the very US–Soviet case set aside by the question. A comparison with another rivalry is missing.",
+      "passages": []
+    },
+    {
+      "n": 94,
+      "assessment": "The history of other letters cannot date the ampersand’s disappearance from alphabet lessons.",
+      "passages": []
+    },
+    {
+      "n": 95,
+      "assessment": "Historical accounts of the war did not address how the two types of equipment were deployed.",
+      "passages": []
+    },
+    {
+      "n": 96,
+      "assessment": "A GeoJSON coordinate example supplies no procedure for creating TopoJSON.",
+      "passages": []
+    },
+    {
+      "n": 97,
+      "assessment": "An R lesson gives the package, commands and example for a spatial task. It stops short of recommending a learning resource in its text.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/island-centroids.md",
+          "grade": "partial",
+          "anchor": "In R, load sf and use valid polygons in a suitable local projected coordinate system.",
+          "reason": "Teaches a concrete operation with the sf package. It does not name a tutorial, book or similar learning reference for further study."
+        }
+      ]
+    },
+    {
+      "n": 98,
+      "assessment": "A valid input geometry is assumed by the intersection query. No explanation of the noding issue or relevant check or repair was identified.",
+      "passages": []
+    },
+    {
+      "n": 99,
+      "assessment": "A precise format limitation helps evaluate shapefile export. The distinction between the two kinds of geodatabase is missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/shapefile-parts.md",
+          "grade": "partial",
+          "anchor": "A shapefile’s attribute field names are limited to ten characters.",
+          "reason": "The export discussion gives a concrete reason to prefer a different format, but treats geodatabases together."
+        }
+      ]
+    },
+    {
+      "n": 100,
+      "assessment": "The distinction between centroids and points on a surface is useful. The command shown is for R and leaves the QGIS operation missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/island-centroids.md",
+          "grade": "partial",
+          "anchor": "For a label that must land on the feature, try st_point_on_surface(g)",
+          "reason": "The example explains why a centroid can miss the feature and presents an alternative in a different tool. It does not give a QGIS procedure."
+        }
+      ]
+    }
+  ]
+}

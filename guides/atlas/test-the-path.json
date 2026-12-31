@@ -1,0 +1,239 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-path",
+    "title": "Which connection does the map actually allow?",
+    "reader": "A librarian checking the area served by a mobile branch.",
+    "method": "Name the geometric or network relation in the claim. Look for a barrier that prevents that relation under the stated model. A close point can remain unreachable and a crossing may offer no turn.",
+    "limit": "The model uses the supplied links and restrictions. It gives no independent evidence of current conditions or safe passage.",
+    "checks": [
+      {
+        "id": "relation",
+        "operation": "same",
+        "observed": "Relation computed",
+        "criterion": "Relation requested",
+        "senses": [
+          "sense:distance-buffer/buffer-source",
+          "sense:network-junction/junction-node",
+          "sense:network-direction/trip-direction",
+          "sense:operational-resource-capacity-demand/reservation"
+        ]
+      },
+      {
+        "id": "blocks",
+        "operation": "disjoint",
+        "observed": "Mapped conditions",
+        "criterion": "Conditions excluding the connection",
+        "senses": [
+          "sense:distance-buffer/buffer-exclusion",
+          "sense:network-junction/movement-restriction",
+          "sense:network-direction/reverse-permission",
+          "sense:system-composition-dependency/dependency"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "orchard-strip",
+      "question": "Does the school map identify a strip on both sides of the orchard fence?",
+      "observations": "The map selects points within the agreed radius of the orchard polygon, including every interior point. Its mask keeps both sides. The project asks for the fence strip.",
+      "proposal": "The output represents the requested strip.",
+      "rival": "Interior points far from the fence can remain.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:distance-buffer/buffer-source",
+          "observed": "whole polygon",
+          "criterion": "boundary line",
+          "reason": "The origin for distance must be the fence."
+        },
+        "blocks": {
+          "sense": "sense:distance-buffer/buffer-exclusion",
+          "observed": [
+            "both sides"
+          ],
+          "criterion": [
+            "inside removed",
+            "outside removed"
+          ],
+          "reason": "The brief includes both sides."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-operating-context/proximity",
+          "reason": "Proximity depends on which object supplies the reference."
+        }
+      ],
+      "judgment": "The mask fits. The source geometry includes the entire orchard.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "boundary line",
+        "evidence": "The analyst repeats the same distance and mask on the fence line.",
+        "judgment": "The resulting strip now follows the fence on both sides."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "turn-at-mill",
+      "question": "Does the model allow a turn from Mill Street onto Dock Road?",
+      "observations": "The street model joins Mill and Dock at a shared node and permits every turn absent from its restriction list. The list shows through traffic and no ban on this turn.",
+      "proposal": "The model allows the turn.",
+      "rival": "An explicit turn ban excludes it.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:network-junction/junction-node",
+          "observed": "shared node",
+          "criterion": "shared node",
+          "reason": "The movement requires a connection between the streets."
+        },
+        "blocks": {
+          "sense": "sense:network-junction/movement-restriction",
+          "observed": [
+            "through traffic"
+          ],
+          "criterion": [
+            "turn ban"
+          ],
+          "reason": "Through movement and turning can have separate permissions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:system-composition-dependency/interface",
+          "reason": "An interface can connect components while limiting the exchanges between them."
+        }
+      ],
+      "judgment": "The node exists and the supplied list permits the modeled turn.",
+      "revision": {
+        "check": "blocks",
+        "field": "observed",
+        "value": [
+          "through traffic",
+          "turn ban"
+        ],
+        "evidence": "A corrected restriction table bans this specific turn for the modeled vehicle.",
+        "judgment": "The junction remains connected. The vehicle cannot make the requested turn in this model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "book-van",
+      "question": "Can the library van use the direct link to return from the school?",
+      "observations": "The available route is modeled from depot to school. Its segment table marks the reverse movement closed. A request asks for the school-to-depot link.",
+      "proposal": "The modeled route supports the direct return.",
+      "rival": "A restriction prevents that conclusion.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:network-direction/trip-direction",
+          "observed": "outward",
+          "criterion": "return",
+          "reason": "The ordered pair changes when the van goes back."
+        },
+        "blocks": {
+          "sense": "sense:network-direction/reverse-permission",
+          "observed": [
+            "reverse closed"
+          ],
+          "criterion": [
+            "reverse closed"
+          ],
+          "reason": "A reverse restriction rules out the link even if a route query reverses the endpoints."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:spatial-catchment/travel-impedance",
+          "reason": "Travel impedance can differ between directions."
+        }
+      ],
+      "judgment": "The query runs outward and the reverse edge is closed.",
+      "revision": {
+        "check": "relation",
+        "field": "observed",
+        "value": "return",
+        "evidence": "A second query runs from school to depot under the same restrictions.",
+        "judgment": "The direction is correct now. The closed edge still prevents the direct return."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "shared-booth",
+      "question": "Can the gallery use the booked booth for a remote talk?",
+      "observations": "The gallery has a reservation for the booth. The talk depends on a separate audio link, which the equipment log marks unavailable.",
+      "proposal": "The booking and dependency checks support the talk.",
+      "rival": "An unavailable dependency blocks the planned use.",
+      "inputs": {
+        "relation": {
+          "sense": "sense:operational-resource-capacity-demand/reservation",
+          "observed": "booth booking",
+          "criterion": "booth booking",
+          "reason": "The reservation must cover the space in the plan."
+        },
+        "blocks": {
+          "sense": "sense:system-composition-dependency/dependency",
+          "observed": [
+            "audio unavailable"
+          ],
+          "criterion": [
+            "audio unavailable",
+            "booth closed"
+          ],
+          "reason": "The talk needs the separate link as well as the room."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:network-junction/movement-restriction",
+          "reason": "A connection may exist while one particular use remains blocked."
+        }
+      ],
+      "judgment": "The space is reserved. The audio dependency is unavailable.",
+      "revision": {
+        "check": "blocks",
+        "field": "observed",
+        "value": [],
+        "evidence": "The log now shows the audio link restored with no closure recorded for the booth.",
+        "judgment": "The booking and stated dependency pass. A speaking test would be a separate check."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

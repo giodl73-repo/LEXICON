@@ -1,0 +1,176 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "binding-capacity",
+    "title": "Where does the service run short?",
+    "reader": "An operator checking whether a promised service fits in a fixed window.",
+    "method": "Choose the delivered unit at the point of use. Match demand and capacity to the same window. Compare usable capacity after losses with demand including any backlog due in the window. Report the margin and identify the limiting stage.",
+    "limit": "An aggregate margin says little about within-window timing. These examples assume the listed units are interchangeable and available when needed. A real schedule also needs a sequencing check.",
+    "checks": [
+      {
+        "id": "window",
+        "operation": "same",
+        "observed": "Capacity window",
+        "criterion": "Demand window",
+        "senses": [
+          "sense:bottleneck-queue/arrival-process",
+          "sense:lead-time-buffer/replenishment-lead-time",
+          "sense:maintenance-threshold/maintenance-window"
+        ]
+      },
+      {
+        "id": "margin",
+        "operation": "at-least",
+        "observed": "Usable units",
+        "criterion": "Units due",
+        "unit": "service units within the case",
+        "senses": [
+          "sense:bottleneck-queue/waiting-backlog",
+          "sense:energy-service/useful-energy-output",
+          "sense:infrastructure-service/service-level"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "returns-desk",
+      "question": "Can the gallery clear every return due this hour?",
+      "observations": "The desk can close 12 loans before noon. Nine more books will arrive before 11:15 and five are already waiting. Every return takes one slot.",
+      "proposal": "There is capacity to spare after clearing every return.",
+      "rival": "The opening backlog pushes work beyond available slots.",
+      "inputs": {
+        "window": {
+          "sense": "sense:bottleneck-queue/arrival-process",
+          "observed": "11 to noon",
+          "criterion": "11 to noon",
+          "reason": "Arrivals and the promise use one hour."
+        },
+        "margin": {
+          "sense": "sense:bottleneck-queue/waiting-backlog",
+          "observed": 12,
+          "criterion": 14,
+          "reason": "Nine arrivals plus five waiting make fourteen closures due."
+        }
+      },
+      "judgment": "The desk is two slots short. The nine new arrivals alone hide the backlog.",
+      "revision": {
+        "check": "margin",
+        "field": "observed",
+        "value": 15,
+        "evidence": "A second clerk can handle three complete returns in parallel in the same hour.",
+        "judgment": "Fifteen slots cover fourteen returns with one to spare. The extra clerk helps only if the scanner is also available."
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/demand",
+          "reason": "The service promise includes work already queued as well as expected arrivals."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pump-window",
+      "question": "Can the reserve pump maintain the promised output through the inspection?",
+      "observations": "The main pump is offline for six hours. A reserve is rated at 120 units over eight hours. The service promise calls for 100 usable units during the six-hour inspection.",
+      "proposal": "The pump can deliver 120 units in the inspection period.",
+      "rival": "The only available output figure uses a longer interval than the outage.",
+      "inputs": {
+        "window": {
+          "sense": "sense:maintenance-threshold/maintenance-window",
+          "observed": "eight hours",
+          "criterion": "six hours",
+          "reason": "The intervention window fixes how long the reserve can contribute."
+        },
+        "margin": {
+          "sense": "sense:infrastructure-service/service-level",
+          "observed": 120,
+          "criterion": 100,
+          "reason": "Use output at the delivery point."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:infrastructure-service/network-redundancy",
+          "reason": "The reserve is an alternative path only while it can supply the service."
+        },
+        {
+          "sense": "sense:dependability-reliability-availability-resilience/availability",
+          "reason": "The condition of an individual pump and the availability of the service are different questions."
+        }
+      ],
+      "judgment": "Withhold the margin. A uniform eight-hour rate would give only 90 units in six hours. Test the actual setting.",
+      "revision": {
+        "check": "window",
+        "field": "observed",
+        "value": "six hours",
+        "evidence": "A six-hour test independently delivers the full 120 units by using the reserve’s higher operating setting.",
+        "judgment": "The measured six-hour output leaves twenty units in the stated window. Check shorter interruptions separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "buffer-stock",
+      "question": "Will stored energy cover demand until the next delivery?",
+      "observations": "The depot holds 90 energy units. The next delivery is due in three days and demand is 25 useful units each day. Conversion losses have yet to be measured.",
+      "proposal": "Stored energy gives fifteen units of slack.",
+      "rival": "Losses could consume the buffer before replenishment.",
+      "inputs": {
+        "window": {
+          "sense": "sense:lead-time-buffer/replenishment-lead-time",
+          "observed": "three days",
+          "criterion": "three days",
+          "reason": "The lead time defines the buffer period."
+        },
+        "margin": {
+          "sense": "sense:energy-service/useful-energy-output",
+          "observed": null,
+          "criterion": 75,
+          "reason": "Compare useful output with three days of end-use demand."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lead-time-buffer/lead-time-demand",
+          "reason": "Total useful demand is 25 times three for this forecast."
+        }
+      ],
+      "judgment": "Do not subtract useful demand from stored input. Obtain delivered output for this store and conversion setting.",
+      "revision": {
+        "check": "margin",
+        "field": "observed",
+        "value": 72,
+        "evidence": "A conversion test finds that the 90 stored units provide 72 useful units.",
+        "judgment": "Usable supply falls three units short. Demand reduction or an earlier delivery would have to cover the gap."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

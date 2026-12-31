@@ -1,0 +1,856 @@
+{
+  "scope": "These are development judgments on the two familiar sets. The earlier assessments remain locked. This file adds passages in the new material only. A question wins on one returned page, never by joining partials. One AI editor reviewed the explanations and the additional candidates, with access to the development results.",
+  "sets": {
+    "original": [
+      {
+        "n": 27,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/contemplation-and-thought.md",
+        "grade": "partial",
+        "anchor": "Someone remembers a difficult conversation. One possibility is to keep rehearsing replies. Another is to observe that irritation is present, notice when it grows and recognize when it is absent. Instructions on mindfulness of mind in the Satipaṭṭhāna discourse illustrate the second sort of task.",
+        "reason": "Describes a way of noticing an experience rather than staying caught in thought. It leaves out how the contrasting concentration practice is organized."
+      },
+      {
+        "n": 39,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/poll-and-vote.md",
+        "grade": "direct",
+        "anchor": "Even an honest count of everyone you know can be a poor election forecast. The people you meet can share a neighborhood, occupation or outlook, and some may be less willing to discuss voting than others. A poll also needs to distinguish eligible people, registered voters and the people who actually turn out.",
+        "reason": "Acquaintances can cluster by place, work and views. Willingness to talk and actual turnout can further separate the observed sample from the electorate."
+      },
+      {
+        "n": 44,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/interruptions.md",
+        "grade": "partial",
+        "anchor": "A pair of commas can fold a short interruption into the flow of a sentence. Parentheses usually place the same material a little farther in the background. A pair of em dashes can give it a beat of its own. Try reading three versions aloud before choosing.",
+        "reason": "Demonstrates one valid use of an em dash for an emphatic interruption. The roles of the en dash and hyphen are missing."
+      },
+      {
+        "n": 48,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/case-in-context.md",
+        "grade": "direct",
+        "anchor": "Compare “They called Mira” with “Mira called them.” The same group can be the subject in the first sentence and the object in the second. English marks that difference in the pronoun forms they and them. The name Mira stays the same here. Languages differ in how much work case forms do.",
+        "reason": "The pronoun pair demonstrates how grammatical case can mark the subject and object of a verb."
+      },
+      {
+        "n": 54,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/repeated-means.md",
+        "grade": "direct",
+        "anchor": "A confidence interval procedure uses sampling variability to track a fixed population value. Under its assumptions, a procedure with 95% coverage gives intervals containing that value in 95% of repetitions in the long run. After observing one interval, it either contains the fixed mean or misses it.",
+        "reason": "Explains what has long-run coverage and why that frequency gives no corresponding probability for the observed interval."
+      },
+      {
+        "n": 75,
+        "path": "volumes/01-structure-quantity-choice/reader/music/key-labels.md",
+        "grade": "direct",
+        "anchor": "Suppose a singer finds the sustained high notes in C just beyond a comfortable range. Moving the arrangement down a whole step to B-flat major brings those notes down with it, at the cost of lowering the bottom as well. Other keys let an arranger adjust register without changing the distances between notes.",
+        "reason": "Transposition to a different key can fit a voice while preserving the relative intervals."
+      },
+      {
+        "n": 76,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/zoom-and-focus.md",
+        "grade": "partial",
+        "anchor": "Fix the camera and subject, focus on a detailed target at the long end, then zoom out with autofocus off. Inspect the target closely at several settings. A wide depth of field can hide a small shift. Electronic compensation can also operate in some systems.",
+        "reason": "Supplies a test for a focus shift on a stationary target. It leaves out the distinction between subject motion and camera movement."
+      },
+      {
+        "n": 77,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/zoom-aperture.md",
+        "grade": "partial",
+        "anchor": "On a zoom marked f/3.5–5.6, the two numbers commonly give the widest available aperture at the short and long ends respectively. At full zoom the lens can open only to f/5.6. The marking leaves the range of smaller openings unspecified.",
+        "reason": "Identifies a zoom’s short and long ends and distinguishes the aperture marking. It leaves out what makes a lens telephoto."
+      },
+      {
+        "n": 80,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/png-and-raw.md",
+        "grade": "partial",
+        "anchor": "Render a snow scene twice with different white balance settings. Save each rendering as a PNG. Both can preserve the supplied pixels exactly while showing the snow differently. They need not preserve the original filtered samples or the camera’s calibration data.",
+        "reason": "Shows the advantage of choosing white balance during raw development. The example contrasts the result with PNG and leaves JPEG implicit."
+      },
+      {
+        "n": 81,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/limits-of-third-person.md",
+        "grade": "partial",
+        "anchor": "Third person identifies the grammar of the telling. Limited third person confines knowledge to a particular perspective for a stretch of the story. An omniscient narrator can cross between minds, supply a future or judge events beyond any one character’s knowledge.",
+        "reason": "Distinguishes third-person grammar from restrictions on access but stops short of contrasting a first-person voice."
+      },
+      {
+        "n": 81,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/third-person-thought.md",
+        "grade": "partial",
+        "anchor": "Free indirect discourse, also called free indirect style, can carry a character’s thoughts in a third-person sentence. The narration keeps its pronouns and often its tense, while the character supplies an opinion, an exclamation or a sense of what matters right now. A sequence of these shifts can suggest a stream of thought.",
+        "reason": "Gives a technique for access to thought in third person. It does not compare how first person changes access."
+      },
+      {
+        "n": 84,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/third-person-thought.md",
+        "grade": "partial",
+        "anchor": "“Today” places us close to the moment of disappointment. “Of course” sounds like a familiar grievance. A dry narrator could also make that remark. Compare the words with the narrator’s language elsewhere and with Nia’s speech before deciding whose attitude they carry.",
+        "reason": "Explains how to attribute a judgment to the character’s habitual language. It does not show the work contradicting the judgment."
+      }
+    ],
+    "fresh": [
+      {
+        "n": 1,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/operator-notation.md",
+        "grade": "direct",
+        "anchor": "An operator is part of an expression’s syntax. A function is a callable value or named computation in many programming languages. The distinction is easiest to see when the two ways of writing a computation give the same result.",
+        "reason": "Names the syntax and shows how a callable can represent the same computation, including a limit on treating operator syntax as a call."
+      },
+      {
+        "n": 2,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/hardware-boundaries.md",
+        "grade": "direct",
+        "anchor": "A hypervisor presents a virtual machine to a guest operating system. An exokernel gives protected access to low-level resources so that application libraries can implement operating-system abstractions. Both arrange for programs to share a computer. Their clients receive different interfaces.",
+        "reason": "Contrasts the guest machine interface with protected low-level access and places the higher-level abstractions in application libraries."
+      },
+      {
+        "n": 3,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/two-guarantees.md",
+        "grade": "direct",
+        "anchor": "Suppose the benchmark is the smallest total walking distance attainable using four pickup locations. An illustrative guarantee permits at most six locations and promises total distance at most twice the four-location optimum. The plan can use fewer than six. The distance guarantee still uses the original four-location problem.",
+        "reason": "A four-site optimum is the benchmark for a plan allowed six sites and twice the distance, making both promises and the trade explicit."
+      },
+      {
+        "n": 4,
+        "path": "volumes/01-structure-quantity-choice/reader/computing/deciding-instances.md",
+        "grade": "direct",
+        "anchor": "Calling a decision problem undecidable rules out a single algorithm that always finishes with the correct answer for every permitted input. Humans and programs can solve individual instances. The words “every input” do crucial work.",
+        "reason": "Distinguishes a single decision procedure for every input from a successful argument about one input."
+      },
+      {
+        "n": 6,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/chapter-and-article.md",
+        "grade": "direct",
+        "anchor": "The reader of a journal article may arrive through a search for one finding. A book chapter has neighbors and often a place in a longer argument. Start with what the reader is entitled to know at that point. The answer affects the pacing, vocabulary and amount of recap.",
+        "reason": "The amount of explanation and recap changes with possible prior chapters and the self-contained argument an article reader needs."
+      },
+      {
+        "n": 7,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/graduate-appointments.md",
+        "grade": "direct",
+        "anchor": "A graduate assistantship combines enrollment with an appointment involving assigned work, often in return for a stipend and other support. A research assistantship contributes to a research project. A teaching assistantship helps deliver a course. The appointment letter establishes which duties and benefits apply.",
+        "reason": "Describes the separate duties under appointments made alongside graduate enrollment and identifies which document controls the local terms."
+      },
+      {
+        "n": 8,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/exam-permissions.md",
+        "grade": "direct",
+        "anchor": "An open-book exam permits consultation of specified resources. Cheating can still include getting unauthorized assistance, sharing answers or presenting another person’s work as one's own. Access to a book, collaboration with another person and permission to reproduce text are separate questions.",
+        "reason": "Separates authorized reference material from help or copying and applies the local permission rule to a boundary case."
+      },
+      {
+        "n": 9,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/spoken-and-shared.md",
+        "grade": "direct",
+        "anchor": "A live slide and a self-contained document have different jobs. During a presentation the audience has the speaker, a few seconds to locate a visual point and little control over the pace. A later reader has time but may have missed the explanation. Choose the minimum that preserves the intended inference in each setting.",
+        "reason": "A presenter can explain a sparse display. The later reader needs the inference preserved in the material that travels with it."
+      },
+      {
+        "n": 10,
+        "path": "volumes/01-structure-quantity-choice/reader/scholarship/publishing-algorithms.md",
+        "grade": "direct",
+        "anchor": "Pseudocode communicates an algorithm while abstracting from a particular programming language. Runnable code lets another researcher inspect an implementation or try to reproduce a result. Publishing executable software is welcomed or requested in many computational venues.",
+        "reason": "Contrasts presenting the abstract steps with reproducing the implementation. Makes publication of working software conditional on the venue."
+      },
+      {
+        "n": 11,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/identity-and-elimination.md",
+        "grade": "direct",
+        "anchor": "A type identity theory identifies a kind of mental state with a kind of physical state. Eliminativism about a particular mental category predicts that a better science may dispense with the category itself. Both positions can be physicalist. They disagree about what survives the change of theory.",
+        "reason": "Identity preserves a mental kind by identifying it physically. Elimination can dispense with that kind altogether."
+      },
+      {
+        "n": 12,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/thinking-and-contingency.md",
+        "grade": "direct",
+        "anchor": "In Descartes’ exercise of radical doubt, even being deceived requires that I exist while thinking. The Cogito gives the thinker a certainty that survives the exercise. Quentin Meillassoux uses this example to distinguish the necessity of a connection from the necessity of the thinker’s existence.",
+        "reason": "Distinguishes the certainty of existence while thinking from any requirement that the thinker or the correlation must exist."
+      },
+      {
+        "n": 13,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/divine-language.md",
+        "grade": "partial",
+        "anchor": "The label covers different ministries. Critics quote particular teachers, including Kenneth Copeland, and do not speak for everyone in the movement. A claim about authority derived from God also differs from a claim that each person is an independent creator. Ask which claim the speaker actually makes.",
+        "reason": "Identifies one specific disagreement between Christian uses of divine language. The wider comparison of meanings of God remains missing."
+      },
+      {
+        "n": 13,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/conceptions-of-god.md",
+        "grade": "direct",
+        "anchor": "For many religious people God names a personal creator who can know, will and respond. Others understand the divine in terms of the whole of reality or an ultimate ground of existence. The question of what someone means by God comes before deciding whether that account is true.",
+        "reason": "Compares a personal creator with the whole of reality and an ultimate ground. It does not presume a universal definition."
+      },
+      {
+        "n": 14,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/observer-selection.md",
+        "grade": "direct",
+        "anchor": "Imagine a fictional life spanning exactly 80 of 1,000 numbered years. Draw a year uniformly from the calendar. The chance of drawing a year in that life is 8 percent. Now draw uniformly from years when the person kept a diary. Every dated observation falls within the lifetime. The sampling rules answer different questions.",
+        "reason": "The diary example changes the denominator from all years to years of possible observation. It explains why the probability claim needs a selection rule."
+      },
+      {
+        "n": 15,
+        "path": "volumes/01-structure-quantity-choice/reader/reasoning/atheism-and-argument.md",
+        "grade": "direct",
+        "anchor": "One philosophical criticism of popular New Atheism concerns a move from explaining a phenomenon without reference to a deity to ruling out every conception of God. A successful explanation can remove a reason for a belief without settling all the reasons someone might hold it. The criticism has to address a particular argument.",
+        "reason": "Separates removing one argument for design from refuting all divine conceptions and limits the criticism to arguments that actually take this step."
+      },
+      {
+        "n": 16,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/depth-from-two-eyes.md",
+        "grade": "direct",
+        "anchor": "Look at a distant object with a finger between it and your face. In this simple arrangement the near finger has crossed disparity relative to the point you fixate. The eyes would have to converge more to fixate the finger. Fixate the finger instead. The farther object now has uncrossed disparity.",
+        "reason": "Changing fixation places the nearer and farther targets on opposite sides of the reference, explaining crossed and uncrossed disparity."
+      },
+      {
+        "n": 17,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/apparent-movement.md",
+        "grade": "direct",
+        "anchor": "In the psychology of vision, “apparent movement” and “apparent motion” commonly describe the same family of effects. An observer experiences motion even though no object physically follows the corresponding continuous path. A specific experiment may give a narrower name to one effect.",
+        "reason": "Identifies two common labels for a movement percept in the absence of a continuous moving object and allows for narrower experimental terms."
+      },
+      {
+        "n": 18,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/seeing-again.md",
+        "grade": "direct",
+        "anchor": "For the experience that something once seen cannot be unseen, one precise cognitive term is one-shot perceptual learning. A single revealing example can change how someone organizes an ambiguous image. In this setting researchers also speak of perceptual disambiguation. The phrase “cannot be unseen” can overstate the permanence of the effect.",
+        "reason": "Names one-shot perceptual learning, shows a disambiguated image and avoids claiming that every such change is permanent."
+      },
+      {
+        "n": 19,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/returning-to-a-task.md",
+        "grade": "direct",
+        "anchor": "Experiments on suspended goals have found longer resumption times after longer or more demanding interruptions. Familiarity with the rules and the cues available at return also matter. A visible bookmark and a note about the next unresolved check can change how much someone needs to reconstruct.",
+        "reason": "Different times are measured for a switch and for resumption. The relevant delay varies with the interruption and cues available on return."
+      },
+      {
+        "n": 20,
+        "path": "volumes/01-structure-quantity-choice/reader/attention/mathematics-and-wellbeing.md",
+        "grade": "direct",
+        "anchor": "Doing mathematics does not by itself establish whether an activity is psychologically healthy for a given person. Separate the experience of working on a problem from the conditions of a mathematician’s employment. Someone may enjoy a sustained proof attempt and find a precarious appointment stressful.",
+        "reason": "Separates the activity from its working conditions and limits any psychological inference from occupation alone."
+      },
+      {
+        "n": 21,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/love-and-desire.md",
+        "grade": "direct",
+        "anchor": "In one Catholic account, love includes willing the good of the other person. Lust describes a disordered desire for sexual pleasure, for example when someone treats pleasure as an end detached from the good of the person involved. The intensity of a feeling does little by itself to distinguish the two.",
+        "reason": "Makes the Catholic comparison in terms of desiring pleasure and willing the other person's good, with an explicit limit on inferring motive."
+      },
+      {
+        "n": 22,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/christological-labels.md",
+        "grade": "direct",
+        "anchor": "Monophysitism is a historically disputed label for accounts speaking of one nature in Christ after the union. Eutychianism names a particular position associated with the fifth-century monk Eutyches. In the conventional critical account, Christ’s humanity is absorbed into the divine so that full humanity is lost.",
+        "reason": "Distinguishes the wider contested one-nature label from the specific position attributed to Eutyches and explains how Miaphysite accounts differ."
+      },
+      {
+        "n": 23,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/divine-language.md",
+        "grade": "direct",
+        "anchor": "Some Word of Faith teachers describe believers as “little gods.” In this teaching, being made in God's image and receiving divine life in spiritual rebirth can mean sharing God's kind of life and exercising delegated spiritual authority. Stronger versions speak of belonging to God's own class of being.",
+        "reason": "Connects divine likeness and rebirth to a claim about believers’ spiritual authority while qualifying which teachers make that claim."
+      },
+      {
+        "n": 24,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/years-before-the-flood.md",
+        "grade": "direct",
+        "anchor": "Methuselah reaches 969 years in the familiar Hebrew chronology. Even after hundreds of years the genealogy repeatedly records a death. That pattern stresses mortality while placing these lives in a remarkable primeval age. Ages generally become shorter in the generations following the Flood in Genesis 11.",
+        "reason": "Gives a literary reading of exceptional ages alongside repeated deaths in the primeval genealogy, supported by a comparison with a king list."
+      },
+      {
+        "n": 25,
+        "path": "volumes/01-structure-quantity-choice/reader/faith/atonement.md",
+        "grade": "direct",
+        "anchor": "Ordinary obedience is already owed. On this view, a person cannot draw on a surplus of ordinary duties to repair the wrong. Christ as human can act on humanity’s behalf. As divine, his freely given life has a worth sufficient for the repair. His voluntary death goes beyond what he owes for any sin of his own.",
+        "reason": "Anselm’s account explains how the voluntary offering by Christ as human and divine can supply satisfaction that ordinary human obedience cannot."
+      },
+      {
+        "n": 26,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/contemplation-and-thought.md",
+        "grade": "direct",
+        "anchor": "In Buddhist instructions, contemplation can mean sustained, directed observation of a particular aspect of experience. Thought is a broader category. A chain of ideas can wander from topic to topic, serve a deliberate reflection or itself become something the practitioner observes.",
+        "reason": "Identifies directed observation and distinguishes it from wandering ideas, with the possibility that thought itself becomes an object of contemplation."
+      },
+      {
+        "n": 27,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/awakened-titles.md",
+        "grade": "direct",
+        "anchor": "In the Buddha Sutta the Buddha makes known a path his disciples then follow. The contrast there concerns the relation to discovering and teaching the path. It need not imply that a liberated disciple is still subject to the attachments from which the discourse says both are free.",
+        "reason": "Explains the Pali form and how discovering and teaching the path distinguishes the fuller title in Theravada usage."
+      },
+      {
+        "n": 28,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/rahula-and-the-bond.md",
+        "grade": "direct",
+        "anchor": "Rāhula is the name of the Buddha’s son. A traditional account connects his name with a fetter or bond. In that story the news of a son brings home to the future Buddha another tie to household life just as he is contemplating renunciation.",
+        "reason": "Gives the traditional connection to a bond of family attachment and distinguishes the naming story from a linguistic derivation."
+      },
+      {
+        "n": 29,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/awakened-titles.md",
+        "grade": "partial",
+        "anchor": "Buddho is a nominative singular form. In a chant several titles in that form can describe the same person. A translator may choose a short English name in one sentence and spell out the full epithet in another. Separate the grammatical ending from the added qualification.",
+        "reason": "Shows how recognizing Pali grammatical form helps in reading a title in a chant. It leaves the decision about studying a particular language implicit."
+      },
+      {
+        "n": 29,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/source-languages.md",
+        "grade": "direct",
+        "anchor": "Learning a language can help a reader check which word, grammatical relation or textual variant a Buddhist translation represents. Pali is especially useful for studying the Theravada canon. Sanskrit can open other Buddhist texts, including works in Buddhist Hybrid Sanskrit.",
+        "reason": "Connects the reader’s language choice to a corpus and a particular job such as checking a translation against the underlying grammar."
+      },
+      {
+        "n": 30,
+        "path": "volumes/01-structure-quantity-choice/reader/buddhism/just-sitting.md",
+        "grade": "direct",
+        "anchor": "A person can come to Zen because of suffering, undertake a discipline oriented toward liberation and receive an instruction to let go of measuring progress during a sitting. Some Zen programs give a more prominent role to work with kōans and moments of insight. Check which lineage, instruction and meaning of “goal” are involved.",
+        "reason": "Distinguishes the reason for entering practice from the instruction to let go of striving during a sitting in a particular Zen tradition."
+      },
+      {
+        "n": 31,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/banks-and-leverage.md",
+        "grade": "direct",
+        "anchor": "Average leverage can be much higher at banks than at non-financial firms. For a bank, many liabilities are also products. Households want deposits that store purchasing power and make payments. The bank funds a portfolio of loans and other assets in part with those deposits.",
+        "reason": "Compares a bank's deposit liabilities and lending with the financing of a nonfinancial business and explains how this can raise leverage."
+      },
+      {
+        "n": 32,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/public-debt.md",
+        "grade": "direct",
+        "anchor": "In a simplified year a government spends 120 and receives 100. The shortfall is 20. It issues 25 of new debt and keeps five as additional cash. With no other changes, debt rises by 25 even though the deficit is 20. Drawing down cash could have produced a smaller increase instead.",
+        "reason": "A cash accumulation example separates outlays, the deficit and debt issuance. The page also identifies adjustments in reported accounts."
+      },
+      {
+        "n": 33,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/no-free-lunch.md",
+        "grade": "direct",
+        "anchor": "The no free lunch axiom in a production model rules out obtaining a positive output with no inputs. In a net-output description, inputs have negative entries and outputs have positive entries. The only feasible vector with all entries nonnegative, when doing nothing is possible, is the zero vector.",
+        "reason": "Specifies the feasible production restriction using the signs of the net outputs and gives an example of the excluded possibility."
+      },
+      {
+        "n": 34,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/retirement-and-population.md",
+        "grade": "direct",
+        "anchor": "Four workers each contribute 10 to support one pension of 40. If there are only two workers per pensioner, unchanged contributions now provide 20. To pay the same pension from that source alone, each worker would have to contribute 20. Higher wages can help when payments are a share of earnings and benefits do not rise equally fast.",
+        "reason": "The worker-to-pensioner calculation shows the missing contributions and explains how contribution levels or changing years in retirement affect the gap."
+      },
+      {
+        "n": 35,
+        "path": "volumes/01-structure-quantity-choice/reader/economy/economics-in-2021.md",
+        "grade": "direct",
+        "anchor": "Brantly Callaway and Pedro H. C. Sant’Anna, “Difference-in-Differences with multiple time periods,” Journal of Econometrics, December 2021, organize effects by group and time. If regions adopt a policy in different years, a reader can ask which comparison identifies an effect for each adoption group before aggregating.",
+        "reason": "Identifies 2021 journal publications by Callaway and Sant’Anna and by Barrot, Grassi and Sauvagnat, with the implications for staggered policies and network spillovers."
+      },
+      {
+        "n": 36,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/communist-traditions.md",
+        "grade": "direct",
+        "anchor": "Anarcho-communists characteristically reject a transitional state and emphasize voluntary federations and self-management. Left communism names several currents within revolutionary Marxism. Some Italian left communists, including Bordiga, assigned a central political role to a revolutionary party and to taking power.",
+        "reason": "Shared aims are compared with disagreement about a transitional state, party organization, councils and voluntary federations."
+      },
+      {
+        "n": 37,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/government-by-lot.md",
+        "grade": "direct",
+        "anchor": "Demarchy and stochocracy have both been used for government involving random selection of decision makers. Sortition is the familiar name for selection by lot. There is no universal rule that these two rarer labels identify different systems. A particular author can give one of them a narrower job.",
+        "reason": "Links both labels to sortition and shows how a specific proposal for functional bodies gives demarchy a narrower use."
+      },
+      {
+        "n": 38,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/sticker-candidate.md",
+        "grade": "direct",
+        "anchor": "In Massachusetts electoral terminology, a sticker candidate runs without having a name printed among the regular choices for the office. A voter can use a prepared adhesive label in a write-in space to supply the candidate information that would otherwise be written by hand. “Sticker” describes the way the name reaches the ballot.",
+        "reason": "Explains how a sticker supplies information in the write-in space in a named jurisdiction and identifies the importance of local election rules."
+      },
+      {
+        "n": 39,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/privacy-and-public-opinion.md",
+        "grade": "direct",
+        "anchor": "A general data protection framework across the EU gives many different disputes a common legal vocabulary. The US has historically used a mix of sector-specific rules, state measures and other arrangements. A dispute over information at a school and one at a bank may therefore surface under separate labels.",
+        "reason": "Distinguishes the EU’s general framework from US sectoral and state rules and challenges the inference about personal attitudes with survey evidence."
+      },
+      {
+        "n": 40,
+        "path": "volumes/01-structure-quantity-choice/reader/politics/containment-and-interests.md",
+        "grade": "direct",
+        "anchor": "A historical US interest in opposing the expansion of communist governments was the balance of power. Policymakers feared that governments closely aligned with the Soviet Union could change access to allies, trade and strategic positions. The reasoning depended on expected alignment. The label “socialist” by itself predicts much less.",
+        "reason": "The containment example connects American strategic and economic interests with the choice to oppose a change of alignment, without equating every socialist policy with that risk."
+      },
+      {
+        "n": 41,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/sardonic-or-sarcastic.md",
+        "grade": "direct",
+        "anchor": "“Sardonic” describes a dry, bitter or scornfully amused attitude. “Sarcastic” draws attention to the cutting use of language, often saying something whose intended force reverses the surface praise. The same line can be both. Look for what the speaker is doing and the tone in which it is done.",
+        "reason": "Contrasts a bitter attitude with a cutting use of language and explains how a single remark can be both."
+      },
+      {
+        "n": 42,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/one-move.md",
+        "grade": "direct",
+        "anchor": "To emigrate is to leave one country to settle in another. To immigrate is to enter a country to live there. The same move supports both verbs. Choose the verb whose point of view fits the country under discussion. “Migrate” can describe movement without privileging either endpoint.",
+        "reason": "The same relocation is viewed from the country of departure or the country of arrival."
+      },
+      {
+        "n": 43,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/using-resources.md",
+        "grade": "direct",
+        "anchor": "For a person who makes the most of available resources, “resourceful” is a natural compliment when the emphasis is ingenuity. “Efficient” emphasizes results for the effort or material used. “Economical” suggests care to avoid waste. The best word depends on what “maximum” means in the sentence.",
+        "reason": "Supplies resourceful for ingenuity and distinguishes two alternatives that emphasize economy or output."
+      },
+      {
+        "n": 44,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/number-after-zero.md",
+        "grade": "direct",
+        "anchor": "In ordinary English counting expressions, one takes the singular form and other whole-number counts normally take the plural. That is why a display can read “zero messages,” “one message” and “two messages.” Grammatical number selects a form. It does not assert that several things exist.",
+        "reason": "Gives the ordinary English one versus other counting rule and demonstrates how zero patterns in count expressions."
+      },
+      {
+        "n": 45,
+        "path": "volumes/01-structure-quantity-choice/reader/usage/adjective-endings.md",
+        "grade": "direct",
+        "anchor": "“Geometric progression” and “theoretical physics” are established combinations. Geometrical is also a normal adjective, and theoretic survives, especially in combinations such as “game-theoretic model.” Their existence does not make all replacements equally idiomatic. Compare examples in the intended field.",
+        "reason": "Explains the additional ending and contrasts established uses of geometric and theoretical with alternatives where convention or meaning differs."
+      },
+      {
+        "n": 46,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/three-word-relations.md",
+        "grade": "direct",
+        "anchor": "In “a red bicycle,” red combines with bicycle to form a phrase. That is a syntagmatic relation. Blue and red can occupy the same position in “a ___ bicycle.” That is a paradigmatic comparison. Treat the bicycle as an object with a color attribute whose value is red. That describes the semantic relation between the object and the property.",
+        "reason": "Uses the same bicycle and color to demonstrate combination, substitution and a property attributed to a thing."
+      },
+      {
+        "n": 47,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/parts-and-names.md",
+        "grade": "direct",
+        "anchor": "Metonymy is a way of referring through an association. Meronymy is a lexical relation between a name for a part and a name for its whole. A meronomy can organize a series of these relations into a part hierarchy. Mereology studies parts, wholes and their formal properties.",
+        "reason": "Separates figurative reference, a lexical part relation, a structured hierarchy and the broader theory of parts."
+      },
+      {
+        "n": 48,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/pronoun-patterns.md",
+        "grade": "direct",
+        "anchor": "Common ancestry predicts further regular correspondences in basic vocabulary and grammar. Contact can spread forms or patterns between neighbors, so check where, when and through whom contact could have occurred. Chance resemblance also has to be evaluated.",
+        "reason": "Explains the pronoun pattern and what further evidence would distinguish descent from contact or an accidental similarity."
+      },
+      {
+        "n": 49,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/h-in-english.md",
+        "grade": "direct",
+        "anchor": "The English sound at the beginning of “heat” can be described phonetically as a voiceless version of the following vowel. Phonologically /h/ patterns as a consonant. One description concerns the shape of the vocal tract and the other the sound’s place in a system.",
+        "reason": "Distinguishes the articulatory effect of the following vowel from the syllable position and function of English /h/."
+      },
+      {
+        "n": 50,
+        "path": "volumes/01-structure-quantity-choice/reader/linguistics/scripts-and-sound.md",
+        "grade": "direct",
+        "anchor": "Policies favoring Hangul in publishing, schooling and public communication helped make Hangul-dominant reading ordinary. Japanese schools continue to teach a substantial shared set of characters alongside the kana. A script reform changes what generations of readers have practiced as well as the symbols on the page.",
+        "reason": "Connects the script choices to policy and education and shows how context and sound-based writing can resolve ambiguities."
+      },
+      {
+        "n": 51,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/filtering.md",
+        "grade": "direct",
+        "anchor": "For a continuous position and velocity with linear dynamics, linear measurements and Gaussian initial uncertainty and noise, the standard Kalman filter updates the exact conditional mean and covariance under the usual independence assumptions. A particle filter represents the distribution with weighted samples.",
+        "reason": "Distinguishes the model from estimating a current state, comparing linear Gaussian inference with a sample-based approximation."
+      },
+      {
+        "n": 52,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/chance-and-count.md",
+        "grade": "direct",
+        "anchor": "A probability assigns a chance to an event under a model. An observed proportion divides the number of successes in a group by the number of eligible observations. In independent repetitions with the same probability of success, the sample proportion estimates that probability. The estimate varies from sample to sample.",
+        "reason": "Separates a model probability from an observed fraction and states conditions under which repeated trials estimate the chance."
+      },
+      {
+        "n": 53,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/deviance-in-trees.md",
+        "grade": "direct",
+        "anchor": "For ordinary least-squares regression with equal weights, a leaf predicts its mean. Observations 2, 4 and 6 give a prediction of 4 and a residual sum of squares of 8. A split into {2, 4} and {6} leaves total squared error 2. The reduction of 6 describes fit on those observations.",
+        "reason": "Gives method-specific node loss with a numeric least-squares example and contrasts classification error with the rule for choosing a split."
+      },
+      {
+        "n": 54,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/sparse-coefficients.md",
+        "grade": "direct",
+        "anchor": "Take the loss to be half the square of the distance from a proposed coefficient b to an unpenalized target z. Add λ times the absolute value of b, with λ positive. For z greater than λ the minimizing value is z − λ. For z below −λ it is z + λ. For every z in between, including both endpoints, the answer is zero. This is soft thresholding.",
+        "reason": "Works through the corner of the absolute penalty to identify a whole interval of targets for which zero minimizes the loss."
+      },
+      {
+        "n": 55,
+        "path": "volumes/01-structure-quantity-choice/reader/statistics/effects-without-correlation.md",
+        "grade": "direct",
+        "anchor": "The mean dial setting is zero. The products of dial setting and brightness are −1, 0 and 1, with mean zero. The covariance is therefore zero, and both variables have nonzero variation. Pearson correlation is zero. The conditional pattern is still exact. This example distinguishes zero linear correlation from independence.",
+        "reason": "The square response to a symmetric dial has zero covariance and nonzero variation in both variables despite a real effect of the setting."
+      },
+      {
+        "n": 56,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/time-from-rotation.md",
+        "grade": "direct",
+        "anchor": "UT0 is an Earth-rotation time derived at an observing station before correction for polar motion. UT1 accounts for the motion of the rotation pole relative to the crust. GMT, Greenwich Mean Time, is an older name associated with mean solar time at Greenwich. In ordinary civil use GMT often labels the zero-offset clock.",
+        "reason": "Identifies the polar-motion correction and distinguishes a historical label for Greenwich time from modern rotation and civil times."
+      },
+      {
+        "n": 57,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/state-and-representation.md",
+        "grade": "direct",
+        "anchor": "A quantum state vector can be described abstractly in a Hilbert space. For a spinless particle moving on a line, one representation of that vector is a square-integrable complex wave function of position. In this example the spaces are related by an inner-product-preserving correspondence. They need not describe two different physical systems.",
+        "reason": "Identifies the position wave function as a representation of the abstract vector and states the square-integrability condition."
+      },
+      {
+        "n": 58,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/qcd-scale.md",
+        "grade": "direct",
+        "anchor": "In quantum chromodynamics, or QCD, the strength used to describe the strong interaction varies with the energy scale of the calculation. Λ, often written Lambda QCD, is a dimensionful integration constant for that running. Specifying it in a particular convention is a way of fixing the coupling at other scales.",
+        "reason": "Shows how the energy scale enters the running coupling and explains the limits of interpreting the value as a universal threshold."
+      },
+      {
+        "n": 59,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/wet-surfaces.md",
+        "grade": "direct",
+        "anchor": "Wet cloth, sand or stone can send less diffuse light back to your eye. Water changes the optical boundaries both between grains and at the outer surface. More light can travel through the absorbing material before it gets another chance to escape.",
+        "reason": "Connects the changed optical boundaries and internal paths to absorption before diffuse light can return."
+      },
+      {
+        "n": 60,
+        "path": "volumes/01-structure-quantity-choice/reader/physics/colored-flames.md",
+        "grade": "direct",
+        "anchor": "An ultrasonic humidifier can put tiny droplets containing dissolved minerals into the air. Air reaching a gas stove can carry some of this material into the flame. Excited atoms in the hot gas emit light at characteristic wavelengths. A yellow or orange contribution can stand out against a blue flame.",
+        "reason": "A mineral aerosol can reach a gas flame and emit visible light when excited. The page separates this explanation from a safety assessment."
+      },
+      {
+        "n": 61,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/tool-steel.md",
+        "grade": "direct",
+        "anchor": "The example comparison lists roughly 0.7 percent tungsten by mass for VC-131 and no corresponding specified addition for VC-130. Both show chromium near 12 percent. A blank column in a summary is different from a laboratory finding of precisely zero tungsten in a sample.",
+        "reason": "Uses the supplied grade designations and a tabulated difference in tungsten additions and limits the inference to the product comparison."
+      },
+      {
+        "n": 62,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/drawings-for-production.md",
+        "grade": "direct",
+        "anchor": "A design drawing, sometimes abbreviated “Design Dwg.,” communicates the intended arrangement, function or interfaces. A manufacturing drawing, often “Mfg. Dwg.,” gives the shop and inspector enough information to make and verify an item. The same controlled sheet can do both jobs.",
+        "reason": "Explains the different jobs of the two drawings and shows what manufacturing and inspection additionally require."
+      },
+      {
+        "n": 63,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/turning-a-turbine.md",
+        "grade": "direct",
+        "anchor": "A Tesla turbine transfers energy to a stack of closely spaced disks through viscous shear. In a Pelton turbine, jets push on shaped buckets as the water changes direction. A Francis turbine uses a bladed reaction runner with a pressure change through it. Each design produces torque by changing the flow’s angular momentum.",
+        "reason": "Contrasts energy transfer by viscous drag on disks with jet deflection by buckets and a bladed runner."
+      },
+      {
+        "n": 64,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/reynolds-length.md",
+        "grade": "direct",
+        "anchor": "For flow through a full round pipe, a common pair is mean speed and internal diameter. For many noncircular duct correlations use hydraulic diameter, four times the flow area divided by the wetted perimeter. A full rectangular duct 2 by 1 in the same length units has area 2, perimeter 6 and hydraulic diameter 8/6.",
+        "reason": "Links the internal diameter of a full round pipe to the corresponding velocity convention and contrasts a local distance on a plate."
+      },
+      {
+        "n": 65,
+        "path": "volumes/01-structure-quantity-choice/reader/engineering/fuel-on-descent.md",
+        "grade": "direct",
+        "anchor": "In a car with deceleration fuel cut-off, a descent in gear can use less fuel at that moment than a descent in neutral with the engine idling. When the wheels are turning the engine above a control threshold and no power is requested, the controller can temporarily stop injection. An idling engine normally needs fuel to keep itself turning.",
+        "reason": "Makes the comparison conditional on a car with fuel cut-off and explains why neutral idling can require fuel while engine braking requires none."
+      },
+      {
+        "n": 66,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/layered-shells.md",
+        "grade": "direct",
+        "anchor": "A sfogliatella riccia has a shell of many crisp ridges. Sfogliatelle is the plural. An Italian American bakery may sell a related, often elongated pastry as a lobster tail. One common distinction is the filling. Look for a dense, sweet ricotta mixture in the riccia and a lighter pastry cream or whipped filling in the tail.",
+        "reason": "Identifies the shared shell or name and a common ricotta versus cream distinction with variation among bakeries."
+      },
+      {
+        "n": 67,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/pot-and-stew.md",
+        "grade": "direct",
+        "anchor": "Stewing means cooking pieces of food gently in liquid. A stew is also the dish that results. Casserole can mean a deep cooking vessel or the food cooked in it. The categories overlap. A cook can stew lamb in a covered casserole in the oven.",
+        "reason": "Distinguishes a way of cooking from a vessel and a dish, with examples of overlapping British and American uses."
+      },
+      {
+        "n": 68,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/cream-soups.md",
+        "grade": "direct",
+        "anchor": "In “cream of mushroom soup,” mushroom names the principal flavor. “Cream of” signals a rich, usually smooth, thickened soup. In a classical preparation the cook might thicken stock with roux, then finish with cream, or start with a milk-based white sauce. The name supplies no fixed proportion of dairy.",
+        "reason": "Describes the expected texture and flavor of a cream soup and compares traditional thickening with the effect of purée."
+      },
+      {
+        "n": 69,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/scallion-cut.md",
+        "grade": "direct",
+        "anchor": "Follow the stalk from the roots toward the tips. Put the firm, closely wrapped white base in one pile. Where the leaves separate into flexible hollow green tubes, start the other. Pale green is a transition. For most cooking, texture is a more useful dividing line than an exact shade.",
+        "reason": "Gives a usable boundary at the hollow leaves and a cooking rule for the pale transition."
+      },
+      {
+        "n": 70,
+        "path": "volumes/01-structure-quantity-choice/reader/kitchen/resting-flavor.md",
+        "grade": "direct",
+        "anchor": "A long rest can redistribute dissolved seasoning. In a stew, salt can diffuse from the surrounding liquid into less salty pieces of vegetable. A spoonful with both broth and carrot may taste more balanced the next day even though nobody added salt. Some strong aromas also become less prominent.",
+        "reason": "Diffusion can even out the seasoning of a vegetable and broth. The effect on a crisp topping can go the other way."
+      },
+      {
+        "n": 71,
+        "path": "volumes/01-structure-quantity-choice/reader/music/bow-rosin.md",
+        "grade": "direct",
+        "anchor": "Rosin helps bow hair grip a string during part of its vibration. In many product lines, light rosin is harder and less sticky. Dark rosin is often softer and gives more grip. A player may want a stickier formulation on a heavier string or in a cool, dry room. Too much grip can make a clean start difficult.",
+        "reason": "Describes usual hardness and grip and explains why processing, environment and manufacturer limit comparison by shade."
+      },
+      {
+        "n": 72,
+        "path": "volumes/01-structure-quantity-choice/reader/music/ionian.md",
+        "grade": "direct",
+        "anchor": "As scales with C as their center, C major and C Ionian have the same notes in the same interval pattern. There is no pitch to change when switching between those two labels. “Major” can also name a key. “Ionian” identifies a mode and invites comparison with other modes.",
+        "reason": "Identifies the common pitch collection and center and distinguishes a scale comparison from an account of key and harmonic function."
+      },
+      {
+        "n": 72,
+        "path": "volumes/01-structure-quantity-choice/reader/music/key-labels.md",
+        "grade": "partial",
+        "anchor": "On a chord chart, C typically names a major chord rooted on C. Am names a minor chord rooted on A. As labels for keys, C and Am can instead mean C major and A minor, the familiar pair with no sharps or flats in the key signature. A chord symbol tells you much less about the tonal center of the whole piece.",
+        "reason": "Explains key labels, local chords and the tonal center. It leaves the comparison with Ionian open."
+      },
+      {
+        "n": 73,
+        "path": "volumes/01-structure-quantity-choice/reader/music/staff-ruling.md",
+        "grade": "direct",
+        "anchor": "A rastrum, or staff pen, draws the parallel lines of a musical staff together. The traditional implement has several nibs held at fixed distances. With a five-nib head, one pass can leave five ink lines and four spaces ready for notation. The plural rastra occurs in descriptions of manuscripts.",
+        "reason": "Names the rastrum and explains how a row of nibs produces the five lines in one pass."
+      },
+      {
+        "n": 74,
+        "path": "volumes/01-structure-quantity-choice/reader/music/bow-length.md",
+        "grade": "direct",
+        "anchor": "Bow length broadly follows the useful reach of the player’s arm in playing position. Violin and viola bows are often nearly equal in length. A cello bow is generally a little shorter. Double bass bows vary enough that some are longer than cello bows. The family has no strict descending rule.",
+        "reason": "Compares arm travel and string response. The examples explain why the four lengths need not be in strict descending order."
+      },
+      {
+        "n": 75,
+        "path": "volumes/01-structure-quantity-choice/reader/music/seated-flute.md",
+        "grade": "direct",
+        "anchor": "Yes. A flute soloist can perform seated. A solo identifies a musical role. Standing can make a featured player easier to see and can signal an entrance in some recital traditions. Neither the role nor the way a flute makes sound requires the player to stand.",
+        "reason": "Explains that the musical role allows seated playing and illustrates the practical constraints of breathing, cueing and staging."
+      },
+      {
+        "n": 76,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/png-and-raw.md",
+        "grade": "direct",
+        "anchor": "A PNG describes an image grid with defined samples such as grayscale values, RGB colors or palette indices and optional transparency. A typical camera raw file preserves measurements from the sensor along with data for interpreting them. On a common mosaic sensor each site measures light through one color filter.",
+        "reason": "Distinguishes rendered grid samples from the filtered sensor measurements used to develop a picture before discussing storage."
+      },
+      {
+        "n": 77,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/film-to-file.md",
+        "grade": "direct",
+        "anchor": "Ordinary color print film gives a negative. A bright part of the scene makes a dark part of that film. Slide or reversal film gives a positive transparency that can be viewed directly. Digitizing still starts from those two different originals.",
+        "reason": "Describes the opposite polarities and the need to account for a colored mask, as well as different capture and scan constraints."
+      },
+      {
+        "n": 78,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/kicker.md",
+        "grade": "direct",
+        "anchor": "A kicker is an accent light, often placed behind the subject and off to one side, aimed back toward the subject. From the camera it can put a bright edge on a cheek, shoulder or hair. That narrow highlight can separate a dark coat from a dark background. You may also hear edge or rim light.",
+        "reason": "Identifies a light behind and to the side and explains the bright outline it can make on a subject."
+      },
+      {
+        "n": 79,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/panorama-tools.md",
+        "grade": "direct",
+        "anchor": "For a mostly automatic stitch within Photoshop, try Photomerge with overlapping files and a suitable layout. Hugin is a useful choice when you want to examine and edit the control points that match features in neighboring photos. Those choices matter more when the first automatic panorama fails.",
+        "reason": "Gives a concrete choice between an automated panorama and manual checking of control points in two named tools."
+      },
+      {
+        "n": 80,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/zoom-and-focus.md",
+        "grade": "direct",
+        "anchor": "A parfocal zoom keeps a subject at the same distance in focus while the focal length changes. Its lens groups compensate for the focus shift that changing magnification would otherwise cause. A varifocal design can require refocusing. The distinction belongs to the lens and how the system controls it.",
+        "reason": "Explains optical compensation in a parfocal design and why a still photograph and a continuous take impose different demands."
+      },
+      {
+        "n": 80,
+        "path": "volumes/01-structure-quantity-choice/reader/photography/zoom-aperture.md",
+        "grade": "partial",
+        "anchor": "A constant maximum aperture means the same widest f-number is available across the zoom. You can still stop down. Whether the subject stays in focus as you zoom is a different specification. Light lost inside the lens can vary even at a common f-number.",
+        "reason": "Separates the issue of staying in focus from constant aperture. It does not explain how optics or a controller maintain focus."
+      },
+      {
+        "n": 81,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/interruptions.md",
+        "grade": "direct",
+        "anchor": "A pair of commas can fold a short interruption into the flow of a sentence. Parentheses usually place the same material a little farther in the background. A pair of em dashes can give it a beat of its own. Try reading three versions aloud before choosing.",
+        "reason": "Distinguishes ordinary integration, an aside and a more emphatic interruption using three punctuations of one sentence."
+      },
+      {
+        "n": 82,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/detail-or-filler.md",
+        "grade": "direct",
+        "anchor": "A detail earns space by changing what a reader can picture, infer, expect or feel. Filler spends the reader’s time without doing enough of that work for the scene. A fact can be accurate, vivid and expendable. A pause can be essential.",
+        "reason": "Supplies a removal and replacement test covering pace, expectations, characterization and atmosphere."
+      },
+      {
+        "n": 83,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/limits-of-third-person.md",
+        "grade": "partial",
+        "anchor": "Third person identifies the grammar of the telling. Limited third person confines knowledge to a particular perspective for a stretch of the story. An omniscient narrator can cross between minds, supply a future or judge events beyond any one character’s knowledge.",
+        "reason": "Explains whose knowledge can limit the scene. The technique for expressing the thought in third person remains unnamed."
+      },
+      {
+        "n": 83,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/third-person-thought.md",
+        "grade": "direct",
+        "anchor": "Free indirect discourse, also called free indirect style, can carry a character’s thoughts in a third-person sentence. The narration keeps its pronouns and often its tense, while the character supplies an opinion, an exclamation or a sense of what matters right now. A sequence of these shifts can suggest a stream of thought.",
+        "reason": "Names free indirect discourse and demonstrates how a third-person passage can convey the character’s own thought without a reporting tag."
+      },
+      {
+        "n": 84,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/ebook-copies.md",
+        "grade": "direct",
+        "anchor": "A writer can try to limit lost sales by making unauthorized copies harder to find while keeping a legitimate edition easy to buy or borrow. A practical starting point is to agree with the publisher on who monitors listings and who can ask the distributor or host to remove an unauthorized copy. No such process can guarantee a livelihood.",
+        "reason": "Describes how a publisher and writer can address verified unauthorized listings and why links removed cannot be counted as sales recovered."
+      },
+      {
+        "n": 85,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/writing-games.md",
+        "grade": "direct",
+        "anchor": "Writing can teach an action, make the stakes of a choice intelligible or let a character respond to what a player has done. Its importance depends on how much of the experience relies on those functions and what players can learn through the controls, pictures and sound alone.",
+        "reason": "Explains how wording can clarify stakes and agency in one design and get in the way of learning by doing in another."
+      },
+      {
+        "n": 86,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/limits-of-third-person.md",
+        "grade": "direct",
+        "anchor": "In British and American literary fiction, conspicuously authoritative narration familiar from many nineteenth-century novels lost prestige with twentieth-century modernism. Close views through individual consciousness gained prominence.",
+        "reason": "Compares access to minds and a qualified change from modernism to the revival of omniscient forms, with scope and counting limits."
+      },
+      {
+        "n": 86,
+        "path": "volumes/01-structure-quantity-choice/reader/writing/third-person-thought.md",
+        "grade": "partial",
+        "anchor": "Free indirect discourse, also called free indirect style, can carry a character’s thoughts in a third-person sentence. The narration keeps its pronouns and often its tense, while the character supplies an opinion, an exclamation or a sense of what matters right now. A sequence of these shifts can suggest a stream of thought.",
+        "reason": "Illustrates access to one character in third person, without a comparison with omniscience over a century."
+      },
+      {
+        "n": 87,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/cheese.md",
+        "grade": "direct",
+        "anchor": "On the train to Amsterdam, Laarmans gives an expansive answer to a customs question. The officer insists on a plain yes or no. The cheese merchant Hornstra strikes Laarmans much the same way. In half an hour the business is done and the representative is back outside with his contract.",
+        "reason": "The officer and Hornstra in Amsterdam are brisk foils for the Belgian clerk’s theatrical preparation, filtered through his perspective."
+      },
+      {
+        "n": 88,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/starry-pole.md",
+        "grade": "direct",
+        "anchor": "In the Introduction to Songs of Experience, Blake’s “starry pole” evokes the apparent pivot of the starry heavens. As Earth turns, stars seem to circle a celestial pole. The image can stand for the whole ordered movement of the night sky. Naming one particular star would narrow the image considerably.",
+        "reason": "Explains the apparent celestial pivot, how it can stand for the heavens and how the call to Earth links it to restoration."
+      },
+      {
+        "n": 89,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/zweig-imprint.md",
+        "grade": "direct",
+        "anchor": "The apparent contradiction turns on where the publisher operated. The 1939 German-language edition of Stefan Zweig’s novel Ungeduld des Herzens, known in English as Beware of Pity, lists Bermann-Fischer and Allert de Lange in Stockholm and Amsterdam. It was published outside Nazi Germany.",
+        "reason": "Identifies the two foreign publication cities in the 1939 record and traces Bermann-Fischer’s exile after leaving Germany and Austria."
+      },
+      {
+        "n": 90,
+        "path": "volumes/01-structure-quantity-choice/reader/literature/eighty-days.md",
+        "grade": "direct",
+        "anchor": "In Jules Verne’s 1872 setting, the proposed schedule gives 23 days from London through Suez and Bombay to Calcutta, 19 more to Yokohama via Hong Kong and 22 across the Pacific. Seven days by rail across the United States and nine back to London use all 80. A missed weekly sailing could cost almost a week.",
+        "reason": "Tests the fictional itinerary against the available time and distinguishes Train’s period claim from Bly’s later documented trip."
+      },
+      {
+        "n": 91,
+        "path": "volumes/01-structure-quantity-choice/reader/history/battle-sizes.md",
+        "grade": "direct",
+        "anchor": "An ancient account of Cannae in 216 BCE gives the Roman side, including allies, roughly 80,000 infantry and over 6,000 cavalry. At Agincourt in 1415, one reconstruction from administrative records puts the English at about 9,000 and the French at 12,000. Both sets of figures invite scrutiny.",
+        "reason": "Compares campaign scales using reported numbers for the Roman side and a reconstruction at Agincourt, with limits on the comparison."
+      },
+      {
+        "n": 92,
+        "path": "volumes/01-structure-quantity-choice/reader/history/cuneiform.md",
+        "grade": "partial",
+        "anchor": "Cuneiform names a writing system recognized by its wedge-shaped signs. Sumerian and Akkadian are among the languages written with it. Clay is a material that can carry the marks. A catalog can identify any one of these properties while leaving another uncertain.",
+        "reason": "Identifies a clay writing medium and distinguishes it from a script or language. It leaves papyrus and the comparison with Egypt unexplained."
+      },
+      {
+        "n": 92,
+        "path": "volumes/01-structure-quantity-choice/reader/history/papyrus-and-clay.md",
+        "grade": "direct",
+        "anchor": "The Nile’s wetlands supplied papyrus, whose stalks could be made into sheets for writing in ink. Mesopotamian scribes could shape local clay and press a stylus into it while moist. Materials, writing techniques and scribal training reinforced one another. Modern collections also reflect what survived.",
+        "reason": "Relates raw materials to scribal practice, differential preservation and Egyptian use of clay as an explicit exception."
+      },
+      {
+        "n": 93,
+        "path": "volumes/01-structure-quantity-choice/reader/history/cliodynamics.md",
+        "grade": "direct",
+        "anchor": "Cliodynamics studies long-term historical change using explicit models and comparative data. A researcher proposes how variables interact over time, derives a consequence and checks it against historical records. Historical sociology and comparative history also investigate causal structures.",
+        "reason": "Names cliodynamics, illustrates a feedback model and checks a rival explanation against records."
+      },
+      {
+        "n": 94,
+        "path": "volumes/01-structure-quantity-choice/reader/history/outlet-history.md",
+        "grade": "direct",
+        "anchor": "The resemblance concerns the two parallel flat blades. Early Japanese installations used imported American wall outlets and flat-blade plugs in places such as banks, offices and large homes. That put an American pattern into use while many ordinary households still drew power from lamp sockets.",
+        "reason": "Traces an early route for US hardware into Japan, later standards and an incentive to retain compatibility, with limits on the historical inference."
+      },
+      {
+        "n": 95,
+        "path": "volumes/01-structure-quantity-choice/reader/history/soyuz-eleven.md",
+        "grade": "direct",
+        "anchor": "Yes. On 30 June 1971 the Soviet cosmonauts Georgy Dobrovolsky, Vladislav Volkov and Viktor Patsayev died aboard Soyuz 11 during the return from Salyut 1. A valve opened prematurely during module separation at about 168 kilometers altitude. The crew lost cabin pressure while still in space.",
+        "reason": "Identifies the three Soyuz 11 deaths and the altitude of pressure loss, distinguishing the event from the discovery on the ground."
+      },
+      {
+        "n": 96,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/transit-trip.md",
+        "grade": "direct",
+        "anchor": "In the GTFS schedule model used by Google Transit, a route groups trips that riders recognize as one service, such as the number 6 bus. A trip describes a run visiting a sequence of stops. It carries a route identifier and a service identifier. The service calendar says on which dates it operates.",
+        "reason": "Uses route and trip identifiers and service dates to explain how one service can have multiple scheduled runs."
+      },
+      {
+        "n": 97,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/no-intersection.md",
+        "grade": "partial",
+        "anchor": "A parcel touches reserve 1 and is far from reserve 2. A join on NOT ST_Intersects finds the disjoint pair with reserve 2 and wrongly admits the parcel. NOT EXISTS checks for the absence of any intersecting pair. A shared boundary point counts as an intersection.",
+        "reason": "Illustrates intersection at a shared point. Neither the overlap condition nor the ArcGIS specification is given."
+      },
+      {
+        "n": 97,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/spatial-overlap.md",
+        "grade": "direct",
+        "anchor": "Two geometries intersect if they have any point in common. Overlap is a narrower relationship. For two polygons, their common part must have area, and each polygon must also have some area outside the other. In an ArcGIS Server query, choose the predicate for the features you want returned.",
+        "reason": "Uses shared edges and containment to show how two polygons can intersect without satisfying the narrower overlap predicate."
+      },
+      {
+        "n": 98,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/mac-command-line.md",
+        "grade": "direct",
+        "anchor": "A command line is a place to type a command and its arguments. On macOS, open Terminal to get a shell prompt. The shell can ask macOS to launch QGIS or run a command line program installed with it. This is different from the Python console inside QGIS.",
+        "reason": "Explains Terminal, the shell, a Mac application launch with arguments and how an executable path affects a QGIS command."
+      },
+      {
+        "n": 99,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/island-centroids.md",
+        "grade": "direct",
+        "anchor": "Use st_centroid(g) for one point per input feature. Each piece contributes by area. For separate points use st_centroid(st_cast(g, \"POLYGON\"))",
+        "reason": "Gives both sf calls, distinguishes one area-weighted centroid from one per polygon and explains why a label may need a different point."
+      },
+      {
+        "n": 100,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/nearby-features.md",
+        "grade": "partial",
+        "anchor": "If the question is how many schools have a stop nearby, count distinct school identifiers or use EXISTS. If it is how many pupils can walk to one within 400 meters, the geometry test alone is insufficient. The short line to a stop could cross a river.",
+        "reason": "A spatial use of EXISTS shows how to qualify a feature by the presence of a neighbor. The exclusion and intersection steps are missing."
+      },
+      {
+        "n": 100,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/no-intersection.md",
+        "grade": "direct",
+        "anchor": "To select each feature from A that intersects none of B, reject A as soon as one intersecting B exists. In PostGIS, use a correlated NOT EXISTS subquery with ST_Intersects. First put valid geometries in a shared coordinate reference system and decide how to handle missing geometry.",
+        "reason": "Explains the correlated absence test and supplies SQL and a counterexample to a pairwise negative join."
+      },
+      {
+        "n": 100,
+        "path": "volumes/01-structure-quantity-choice/reader/mapping/spatial-overlap.md",
+        "grade": "partial",
+        "anchor": "Two geometries intersect if they have any point in common. Overlap is a narrower relationship. For two polygons, their common part must have area, and each polygon must also have some area outside the other. In an ArcGIS Server query, choose the predicate for the features you want returned.",
+        "reason": "Explains the intersection test and its difference from overlap. It leaves out how to exclude every matching pair in PostGIS."
+      }
+    ]
+  }
+}

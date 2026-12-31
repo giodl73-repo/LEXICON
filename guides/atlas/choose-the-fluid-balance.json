@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-the-fluid-balance",
+    "title": "Which quantity balances in this fluid problem?",
+    "reader": "A student checking a calculation that uses a water level, floating body or narrowing pipe.",
+    "method": "Pick the reference surface or section. Check that the proposed balance applies to this fluid at this time. Compare a simple change of depth, displaced volume or area with the predicted response.",
+    "limit": "Flowing systems can require a dynamic pressure model. A steady-flow identity alone leaves friction losses and required pump power open.",
+    "checks": [
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Conditions in the problem",
+        "criterion": "Assumptions needed for the balance",
+        "senses": [
+          "sense:hydrostatic-head/surface-pressure",
+          "sense:fluid-displacement/floating-equilibrium",
+          "sense:continuity-flow/continuity-conditions",
+          "sense:stock-flow-balance/stock"
+        ]
+      },
+      {
+        "id": "response",
+        "operation": "same",
+        "observed": "Reported response to the change",
+        "criterion": "Expected response from the balance",
+        "senses": [
+          "sense:hydrostatic-head/pressure-excess",
+          "sense:fluid-displacement/immersed-extent",
+          "sense:continuity-flow/mean-normal-speed",
+          "sense:geometric-measure/volume"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "open-tank",
+      "question": "Should the pressure difference double when the water column doubles?",
+      "observations": "A gauge reads from the same bottom point in an open tank. The water is still and its density is unchanged. The surface-to-gauge depth doubles. The pressure difference also doubles.",
+      "proposal": "The gauge response follows hydrostatics.",
+      "rival": "The reported change is inconsistent with a doubled head.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:hydrostatic-head/surface-pressure",
+          "observed": [
+            "same surface reference",
+            "still water",
+            "same density"
+          ],
+          "criterion": [
+            "same surface reference",
+            "still water",
+            "same density"
+          ],
+          "reason": "The measured excess must refer to the surface in both readings."
+        },
+        "response": {
+          "sense": "sense:hydrostatic-head/pressure-excess",
+          "observed": "doubled",
+          "criterion": "doubled",
+          "reason": "Pressure in excess of the surface value is proportional to depth."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/pressure",
+          "reason": "Pressure is force per unit area even when the tank widens near the top."
+        }
+      ],
+      "judgment": "The gauge difference should and does double under the stated assumptions.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "unchanged",
+        "evidence": "The recorded gauge difference is corrected to the same value at both levels.",
+        "judgment": "That cannot follow from this hydrostatic model. Inspect the reference and the location of the sensing port."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "floating-box",
+      "question": "Does the model box displace enough additional water?",
+      "observations": "A box floats freely in still water. A load equal to the weight of half a liter of water is added. The box reaches a new equilibrium without flooding.",
+      "proposal": "The additional displacement supports the load.",
+      "rival": "The recorded displacement is too small to balance it alone.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:fluid-displacement/floating-equilibrium",
+          "observed": [
+            "free float",
+            "same water",
+            "no flooding"
+          ],
+          "criterion": [
+            "free float",
+            "same water",
+            "no flooding"
+          ],
+          "reason": "The added weight must be supported entirely by additional buoyancy."
+        },
+        "response": {
+          "sense": "sense:fluid-displacement/immersed-extent",
+          "observed": "quarter liter",
+          "criterion": "half liter",
+          "reason": "A half-liter equivalent load requires a half-liter increase in the same water."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/weight",
+          "reason": "Weight supplies the downward force in the balance."
+        }
+      ],
+      "judgment": "A quarter liter supplies only half of the required extra buoyancy.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "half liter",
+        "evidence": "Re-reading the displacement scale gives an increase of half a liter.",
+        "judgment": "The additional buoyancy now balances the added load."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "narrow-section",
+      "question": "Does the speed ratio fit a pipe of half the original diameter?",
+      "observations": "A circular full pipe carries steady incompressible flow without branches. The diameter at the second station is half the first. The speed log has no second-station entry.",
+      "proposal": "The mean speed rises fourfold.",
+      "rival": "The reported ratio violates continuity under the given assumptions.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:continuity-flow/continuity-conditions",
+          "observed": [
+            "steady",
+            "incompressible",
+            "no branch"
+          ],
+          "criterion": [
+            "steady",
+            "incompressible",
+            "no branch"
+          ],
+          "reason": "These assumptions make volume flux the same at both sections."
+        },
+        "response": {
+          "sense": "sense:continuity-flow/mean-normal-speed",
+          "observed": null,
+          "criterion": "fourfold",
+          "reason": "A quarter of the first area requires four times the mean speed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/flow",
+          "reason": "Flow describes the amount crossing a section per unit time."
+        }
+      ],
+      "judgment": "The required ratio is four. The recorded response remains unknown.",
+      "revision": {
+        "check": "response",
+        "field": "observed",
+        "value": "twofold",
+        "evidence": "The missing meter log shows only a doubled mean speed.",
+        "judgment": "The reported pair of speeds and diameters cannot describe the stated flow. Check both meters and the possibility of a branch."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "tank-inventory",
+      "question": "Will a doubled level double the stored volume?",
+      "observations": "A tank has vertical walls and a flat floor. Its initial water depth is positive and measured from the floor. The measured height doubles and the inventory report doubles the volume.",
+      "proposal": "The volume change follows the tank geometry.",
+      "rival": "The inventory uses an unsupported scaling.",
+      "inputs": {
+        "conditions": {
+          "sense": "sense:stock-flow-balance/stock",
+          "observed": [
+            "constant section",
+            "floor datum"
+          ],
+          "criterion": [
+            "constant section",
+            "floor datum"
+          ],
+          "reason": "Equal height increments add equal volume only under this stated geometry and origin."
+        },
+        "response": {
+          "sense": "sense:geometric-measure/volume",
+          "observed": "doubled",
+          "criterion": "doubled",
+          "reason": "Volume in this tank is its constant footprint area times the depth."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:hydrostatic-head/vertical-head",
+          "reason": "The depth above a sensor may differ from the depth above the tank floor."
+        }
+      ],
+      "judgment": "The report follows the geometry of the straight-sided tank.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "widening section",
+          "floor datum"
+        ],
+        "evidence": "The drawing is corrected to a tank whose cross-section increases steadily with height.",
+        "judgment": "For this shape the upper equal-height slice holds more than the lower one. The doubled volume is too small."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

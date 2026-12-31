@@ -1,0 +1,206 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-argument-gap",
+    "title": "Which step takes the argument too far?",
+    "reader": "A discussion moderator checking whether a conclusion is supported by the reasons given.",
+    "method": "Reconstruct the intervening claims in their strongest plausible form. Check every needed transition. Identify any stated exception or shift that blocks this route to the conclusion.",
+    "limit": "Finding a gap defeats the offered route. The conclusion may have independent support. A short argument may also omit a premise its audience has good reason to accept.",
+    "checks": [
+      {
+        "id": "links",
+        "operation": "covers",
+        "observed": "Transitions with support",
+        "criterion": "Transitions needed",
+        "senses": [
+          "sense:slippery-slope/slope-transition",
+          "sense:sorites-chain/tolerance-step",
+          "sense:equivocation-argument/bridging-expression"
+        ]
+      },
+      {
+        "id": "blockers",
+        "operation": "disjoint",
+        "observed": "Features found on review",
+        "criterion": "Features that defeat this route",
+        "senses": [
+          "sense:slippery-slope/stopping-rule",
+          "sense:sorites-chain/step-iteration",
+          "sense:equivocation-argument/sense-switch"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "guest-passes",
+      "question": "Does the written process support this slide into permanent entry?",
+      "observations": "A guest pass triggers automatic renewal. Three renewals trigger membership. A separate rule cancels the pass after its first renewal.",
+      "proposal": "The documented chain carries a pass through to membership.",
+      "rival": "An intervening rule stops this chain.",
+      "inputs": {
+        "links": {
+          "sense": "sense:slippery-slope/slope-transition",
+          "observed": [
+            "pass to renewal",
+            "renewals to membership"
+          ],
+          "criterion": [
+            "pass to renewal",
+            "renewals to membership"
+          ],
+          "reason": "Both automatic transitions appear in the written procedure."
+        },
+        "blockers": {
+          "sense": "sense:slippery-slope/stopping-rule",
+          "observed": [
+            "first renewal cap"
+          ],
+          "criterion": [
+            "first renewal cap"
+          ],
+          "reason": "The cap prevents reaching the third renewal."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:causal-reasoning/causal-mechanism",
+          "reason": "The causal route depends on what the system actually permits at each step."
+        }
+      ],
+      "judgment": "The cap breaks the sequence before conversion.",
+      "revision": {
+        "check": "blockers",
+        "field": "observed",
+        "value": [],
+        "evidence": "The board repeals the cap and confirms that no other intervention stops automatic renewal in this example.",
+        "judgment": "The warning now has a specified mechanism all the way to membership."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "small-meeting",
+      "question": "Does the club’s definition permit the one-person step all the way through?",
+      "observations": "The proposed sequence goes from seven through ten attendees. An eight-person meeting is small. Under the current rules small means fewer than ten.",
+      "proposal": "The rule preserves smallness at each proposed step.",
+      "rival": "The sequence crosses the definition’s boundary.",
+      "inputs": {
+        "links": {
+          "sense": "sense:sorites-chain/tolerance-step",
+          "observed": [
+            "seven to eight",
+            "eight to nine"
+          ],
+          "criterion": [
+            "seven to eight",
+            "eight to nine",
+            "nine to ten"
+          ],
+          "reason": "The induction needs all three transitions."
+        },
+        "blockers": {
+          "sense": "sense:sorites-chain/step-iteration",
+          "observed": [],
+          "criterion": [
+            "change of definition mid-series"
+          ],
+          "reason": "A single stable definition is required throughout the sequence."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ambiguity-vagueness/precisification",
+          "reason": "A chosen cutoff can sharpen a vague term for a specific decision."
+        }
+      ],
+      "judgment": "The last step fails under the current definition.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "seven to eight",
+          "eight to nine",
+          "nine to ten"
+        ],
+        "evidence": "The club instead defines small as fewer than eleven for the entire exercise.",
+        "judgment": "The limited chain now works through ten. The next step would still fail."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "free-lecture",
+      "question": "Does the flyer support the claim that the talk has no content restrictions?",
+      "observations": "The flyer calls the event free. Its explanatory note says there is no ticket charge. The conclusion uses free to mean the absence of content restrictions.",
+      "proposal": "The same meaning supports the conclusion throughout.",
+      "rival": "The argument trades on two senses of free.",
+      "inputs": {
+        "links": {
+          "sense": "sense:equivocation-argument/bridging-expression",
+          "observed": [
+            "flyer wording",
+            "conclusion wording"
+          ],
+          "criterion": [
+            "flyer wording",
+            "conclusion wording"
+          ],
+          "reason": "The same expression occurs in the offered premise and the inference."
+        },
+        "blockers": {
+          "sense": "sense:equivocation-argument/sense-switch",
+          "observed": [
+            "price to permission"
+          ],
+          "criterion": [
+            "price to permission"
+          ],
+          "reason": "An unlicensed move from cost to permission breaks the route."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conceptual-dispute/verbal-dispute",
+          "reason": "A verbal clarification can reveal a remaining substantive question."
+        }
+      ],
+      "judgment": "The price promise cannot establish editorial freedom.",
+      "revision": {
+        "check": "blockers",
+        "field": "observed",
+        "value": [
+          "consistent permission sense"
+        ],
+        "evidence": "The organizer replaces the price gloss with an explicit statement that free here means no content restrictions.",
+        "judgment": "The revised wording now directly supports the narrow claim about content."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

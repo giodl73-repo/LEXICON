@@ -1,0 +1,1209 @@
+{
+  "contract": "lexicon-collection-wave-5-admissions-v1",
+  "date": "2026-12-30",
+  "maturity": "candidate",
+  "admission_review": "signals/roles/check/lexicon-collection-wave-5-content-review.md",
+  "literature_review": "signals/discover/literature/lexicon-collection-wave-5-sources.md",
+  "entries": [
+    {
+      "id": "amortized-operation",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "037791677f91107938054c9e85cf8602acb67fd8675caacddb2fa8d352780103"
+    },
+    {
+      "id": "assembly-instruction",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "aa2327650cf7f583186a7c77e24bbbe89dcdfb0213cde375be76edd784c75806"
+    },
+    {
+      "id": "bloom-membership",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "a938bbcd0540d21c00a8ac32ebdec61b938648e7a5336ad99a8585a7789e67b0"
+    },
+    {
+      "id": "bounded-key-cache",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "9df84846e1fca30401f0fbd7e5f872e297d2027b67c6a15c562aeb815b6c98c5"
+    },
+    {
+      "id": "breadth-first-distance",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "479ed62b23b1a33d4bbe808c6d9796d52838fd8d88bcdad4f57e6ad82d21a5bd"
+    },
+    {
+      "id": "decision-verifier",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "49b629410571c225624ceb2d683a78b5e57beb15988323f49c45ec25d2fe9193"
+    },
+    {
+      "id": "delimited-records",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "6eb5c7930800cfb78738ce430ec6899733ca1ce76655cadddd6e68c84ebcfcd4"
+    },
+    {
+      "id": "digital-representation",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "5989efb9fa6a2161f948ff1b805c92a5140a9e13a1183131fa6f5790675b62e5"
+    },
+    {
+      "id": "distinct-count-sketch",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "ceb356511cf344688292229ab59027cec44e0f00a6196ea88d268ab64ec5e135"
+    },
+    {
+      "id": "encoded-input-length",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "73dcff3454d94faa4d6daf9c4f7456da2403c9a71163b2f63d8ce5bd95bfe454"
+    },
+    {
+      "id": "exactly-one-constraint",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "92099c4184f7fdd0d5c19ccd2427d33f60d02ce6597cfe6e4db439fb840968fa"
+    },
+    {
+      "id": "grapheme-boundary",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "211260ace37e1001dbefef7f663bef3efcc1b18fec1738bd09695c5b8843ffa7"
+    },
+    {
+      "id": "join-multiplicity",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "84bbf94ff8f50abfa1322b962e95147863ae7b2db6949bed6129aa761d6ef749"
+    },
+    {
+      "id": "mapping-reduction",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "9becd08faf5b19ad56eb4250c1867fbf2ea32653d0dd31458e1620ce9031e5db"
+    },
+    {
+      "id": "memory-locality",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "ed043a5d29915af9e3bcf3983d823e7f723b736c0046c87bf0646f660b98a19a"
+    },
+    {
+      "id": "planar-noding",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "ee9bf82e4ed05407cd3803798c16631c1f00749be0753691f93785eefd9922a0"
+    },
+    {
+      "id": "point-polygon-test",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "2ad6c33f10a5668ec2ac9475481b26b90e78b8088edf14d8ff2d98562a54d1b8"
+    },
+    {
+      "id": "relational-key",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "aa61e2c2aca43ba953a77c4171e824a66d2e91cd67577b60e86cd320d974e96a"
+    },
+    {
+      "id": "restore-objectives",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "6e5f2ca8452662db11c9345b4c1acab69ac0c2a8c14dbebd1df1930e2ff94c74"
+    },
+    {
+      "id": "shared-arc-topology",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "4b69e82543ef6057feb54ac6d418d5a9694203ec65bde7de6e330fca0833c783"
+    },
+    {
+      "id": "stack-queue-order",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "7adb305701c8041ceab78b31d3eac717f88f3364c1e26a8344913d8186891035"
+    },
+    {
+      "id": "tree-visit-order",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "5d8c32356b63e43bc3f2d8f8195d4dbcc6759b5ee0ad419ad4444b16821a594f"
+    },
+    {
+      "id": "unicode-encoding-length",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "0dd699e729db554f40594f4051a83cfb10a4eda830e0ffd113e9ef9a65c2f8df"
+    },
+    {
+      "id": "unicode-normalization",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "f46bd344c94937fb6fe2d2466f7f1d9d43b8cb382c93a2d2c1886018fe64badd"
+    },
+    {
+      "id": "virtual-machine-state",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "cf470859e93c0159a615a8eefca1993d452be47b73b8fcde12b4df4ac815ee12"
+    },
+    {
+      "id": "citation-chasing",
+      "domain": "information",
+      "division": "010",
+      "source_sha256": "7968a433e928e1e447eb9c2a3bafd955fddad29c89137beab3264af3b7e1f771"
+    },
+    {
+      "id": "publication-date",
+      "domain": "information",
+      "division": "010",
+      "source_sha256": "1dc6592ff546d59bacc28147f5a5f7edfbddf282f82cc31859362eb72551d154"
+    },
+    {
+      "id": "citation-window",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "db40f53503e00b8cd1f85bdb1391363c2b5ec17d62ddfa76725d7dcf4415f861"
+    },
+    {
+      "id": "database-search-translation",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "9ab67b85cad6b44549b5d44939afa4fec12e0a4ddc9ada13d42e348b7b4e7497"
+    },
+    {
+      "id": "file-fixity",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "5e0f2fe2ae96e6af4b21392be14968296d7a616faafabcf02816f7b8f50ab9f2"
+    },
+    {
+      "id": "independent-storage-copy",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "d05cef57669a29f707bc7205e7578bb9cb3d6d7284813cb504db17dd93145453"
+    },
+    {
+      "id": "inverted-index",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "aaa42530897a9772c7a343546c192ada928b76a7c5b095826022bfb82783c931"
+    },
+    {
+      "id": "positional-search",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "72029ec1be7450169cc787ed48ae3a6f450627f2e1060fcec542322cf3b21035"
+    },
+    {
+      "id": "search-tokenization",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "c62a9484e8d22e2ae972f7375fb0e1920bc87656839346ce02616935d821d3e1"
+    },
+    {
+      "id": "article-version",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "961c8a0ea5c90373d46d828eff62ef5b0e2f46da0ce29df3daa7fe37be88eeff"
+    },
+    {
+      "id": "conflicting-editorial-notices",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "1575a344456000c70fd0a9fee3b38dab8bfb950ae33953c09abe629f716a88d4"
+    },
+    {
+      "id": "publication-notice",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "48f0bdce73f0d10fae5c447798bdd0fe723ee9ff7d4e541efda3c616fbb4e41b"
+    },
+    {
+      "id": "referee-recommendation",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "96c0dc4c650f604aecc3a39061decd84657ef1bc997f51ada1fd2910dfc8b4e9"
+    },
+    {
+      "id": "review-variability",
+      "domain": "information",
+      "division": "070",
+      "source_sha256": "64c19470dfdbb9f8db6f83146c495a0c2c8fcb37843d0c27005ec26e04d0d9cd"
+    },
+    {
+      "id": "foreknowledge-power",
+      "domain": "philosophy",
+      "division": "110",
+      "source_sha256": "0547b92151b5bb3f46bac1e15aacc465daa2c9ec620fecd1508795bafed2ea62"
+    },
+    {
+      "id": "modal-basis",
+      "domain": "philosophy",
+      "division": "110",
+      "source_sha256": "deda4e4721e56adad51d630c64efb4829b88a5423175e0836be9ccd0fbf5cc26"
+    },
+    {
+      "id": "belief-substitution",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "5334a01ec22d3444bbae95beb66074aa6442aca65cd3dfcf85cbef772e39ddf6"
+    },
+    {
+      "id": "compatibilist-agency",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "54ae1094f344e0fe3a33fab656036361de7e7f3fb6fc5c39307cdae31325735d"
+    },
+    {
+      "id": "empirical-testability",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "f558de5c94a24e9ad9ba3e28b52755ef4a3d9710ba8b1507d722bd277ddc7110"
+    },
+    {
+      "id": "epistemic-luck",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "e0078969119492cc3b6b7f2e152c053ac5229a637875808e43241bd044a6cd1b"
+    },
+    {
+      "id": "self-application-test",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "cea119f6df9a6deb5da11267f5660f93f796d8d0feb5ea0910a4d9147742a9ba"
+    },
+    {
+      "id": "weakness-of-will",
+      "domain": "philosophy",
+      "division": "120",
+      "source_sha256": "d42135d85b815df739f9878489208addaa2fdc7beb4c0c005688c9a42cd37cef"
+    },
+    {
+      "id": "attentional-blink",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "9126c505e4ff69ae81bcc61fe0eb735bdde4766c657a8c72215ac0de4e470f16"
+    },
+    {
+      "id": "auditory-streaming",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "e9d473cf80e0c38a82d344dd6356a48159cc3f75edf78e33eef1b8726e57258d"
+    },
+    {
+      "id": "bayesian-cognition",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "3adf4e93df801628696d73afd1b9f9883d9592f109dfffe2e80fcdc723b5de7e"
+    },
+    {
+      "id": "color-constancy",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "ed57dd899100dd956c4a1feb78def3b8200c43ff8a6a318c7512cf18f94e1e6c"
+    },
+    {
+      "id": "conjunction-fallacy",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "29811375e5185736578c31d503c70745c6142d32af4208ed91ad7389fda78abc"
+    },
+    {
+      "id": "cue-blocking",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "4663dec5102e005b54b6023f41cc5f489634483f25275b071d7c82019cb80973"
+    },
+    {
+      "id": "depth-cues",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "1278da4df35b4f2aad70e0bd5693c88728005525c077f8e5d17913ffcc0b691b"
+    },
+    {
+      "id": "distributed-representation",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "83ca482df700bc2c5934290bc5c697d447913727a6ca13fa8d14b5a2490c7f55"
+    },
+    {
+      "id": "double-dissociation",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "9355caddabff51b0a668b515bbc1b0bc66c7a9b07528b7f54ceed2463a871f36"
+    },
+    {
+      "id": "extinction-renewal",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "79f43ec0070cd825470abf583923c0e413a8977d675b823afea2a52c958c6389"
+    },
+    {
+      "id": "habituation",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "4d3e012603ccaa7d942c2cd2cb05b73531d366e987169df7b74986fcb5e992a6"
+    },
+    {
+      "id": "inattentional-blindness",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "1f858b5dce39dcafe65b1de5813228f9adbb01117667dab42aec1cf66f8c9764"
+    },
+    {
+      "id": "inner-speech-reading",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "e60852e359645d6219e88d5925b19f18cc219ea4e6a57bf9f27ae2fd740d92d3"
+    },
+    {
+      "id": "levels-of-analysis",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "8926d52ed1b01f2a9240ed59628d81f9278032edcb83bcef49d221f4d0c7e403"
+    },
+    {
+      "id": "outcome-bias",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "c4dfdd358fe2a3e6e04f6fc6ce68586fba572cd804bf6632d5b81277e232a488"
+    },
+    {
+      "id": "planning-fallacy",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "012ddf3d2c64cd91c2269510d456ce7f3140232d6797ac49f63ee9e4862cba93"
+    },
+    {
+      "id": "reading-eye-movements",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "be17ec2eef71f3b0dea1166358e25f8f71ae38e7f5b33bd3f2611ff8fb97b2b5"
+    },
+    {
+      "id": "task-switch-cost",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "a154e404983ef8b1f50357249363467d4600b024f285dcf3ab68ebac00f4fa5a"
+    },
+    {
+      "id": "word-decoding",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "5a3c77ec98b215262189c4a0fa6aa1093ece37c21147eaed193759d6ecf026e0"
+    },
+    {
+      "id": "empty-restriction",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "7cdf88b214f449dab2596e407052f7a123a24da935e4335691630ab58066a01c"
+    },
+    {
+      "id": "equivocation-argument",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "d5482f40e608804ccd8439243d45b59003f7018cd35338a266199b4f4d398a24"
+    },
+    {
+      "id": "existential-elimination",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "9929f612d3facbf086bc085127043448f0698e9c2463554751ba587420d8be86"
+    },
+    {
+      "id": "inclusive-disjunction",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "fbd112bf7ea7963ee456f00fa207f7a67f9cafd31cb4c76fef0d2ff749c940bf"
+    },
+    {
+      "id": "material-conditional",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "42e6bec4ddebae2e8dc1d1f8cf50ef40c6d8103725031024a788feb243cddf03"
+    },
+    {
+      "id": "negation-scope",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "fc5120fed1a0b664e0456b0c7dfedf98704e9af78dbc008b1e2733c1ad5206ca"
+    },
+    {
+      "id": "quantifier-order",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "6cfb05d8458a44254d15be8b16a0e2d6b8430eac206e8a30bbd90887130a3964"
+    },
+    {
+      "id": "slippery-slope",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "e43be1f6b0c75a61971473cda1f21c0a441bc1cc68a7b400826f87723a7dd4a2"
+    },
+    {
+      "id": "sorites-chain",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "affe6c82e7c92f0ae01b3e153c7566b6750bd418b21064114c1ed1e460148266"
+    },
+    {
+      "id": "unique-existence",
+      "domain": "philosophy",
+      "division": "160",
+      "source_sha256": "589645669b2831dd003ef337c6cc593b26ee7cb46cf2b395f3da214995bfc257"
+    },
+    {
+      "id": "beyond-duty",
+      "domain": "philosophy",
+      "division": "170",
+      "source_sha256": "987de9a2fb857a54cbbafda75527a767006c9689c179b9b26b278cb81b55d33a"
+    },
+    {
+      "id": "coercive-proposal",
+      "domain": "philosophy",
+      "division": "170",
+      "source_sha256": "8e02e594611de97f4870d1ab0b76bf9b1621a9df1f2f894711a2d7c12abbffa1"
+    },
+    {
+      "id": "intended-side-effect",
+      "domain": "philosophy",
+      "division": "170",
+      "source_sha256": "e58613964def76f6a302bee1f1984fe17c6496fe5298aec2ec33f2cfa1d858db"
+    },
+    {
+      "id": "moral-luck",
+      "domain": "philosophy",
+      "division": "170",
+      "source_sha256": "e407f6139fc36203659067bd1098f20cdb330bcb32ecedafeb02d16c7ed06ddd"
+    },
+    {
+      "id": "plague-narrative-scope",
+      "domain": "religion",
+      "division": "220",
+      "source_sha256": "54908521146fcb6116fca9f2783c83072b651469b73037f5d779c5d9791c4a31"
+    },
+    {
+      "id": "divine-sonship",
+      "domain": "religion",
+      "division": "230",
+      "source_sha256": "836b74de97ba9c0752a0962ad57812f7d6907698946d82d8d38a846a19926120"
+    },
+    {
+      "id": "communion-cup",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "aff350647393f6429eab94129edf49bb160578fca3de1bff84bdf66e9bbb6a5c"
+    },
+    {
+      "id": "awakening-comparison",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "5c2bd89443c1bc125af1d99673903094263df3e13844be1f336f807a7c77132a"
+    },
+    {
+      "id": "householder-path",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "bbe4708348712f5ae37887afb2c97878cbffc8f23e428553eadef9f9f65f726f"
+    },
+    {
+      "id": "previous-buddhas",
+      "domain": "religion",
+      "division": "290",
+      "source_sha256": "0d77b5fcdfff4b21e37b3f411c93ac081a1a2a86208b09740248dab6a312b2a3"
+    },
+    {
+      "id": "campaign-contact",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "af822a6c74be5b08dbbb9c3a85df5c00dfb09cc3c7877bf993f9aeb03060e15b"
+    },
+    {
+      "id": "goods-border-controls",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "3d5bf97d00713ca68eb311fd9179f5eb840118c7057e7aa031cb7dd380c5c287"
+    },
+    {
+      "id": "presidential-veto",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "bb9bc52f197f8fac468326ed2ace77088b67c7e7d8796f1d890c85870a9a7866"
+    },
+    {
+      "id": "publishing-censorship",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "a0646d1360803846064de4959d9a15c7a19ffbe26ed0969e28354a85795d9c78"
+    },
+    {
+      "id": "convex-production-cost",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "d0283cce95efc47f7883e48009fe932494ba32b8524438bc53a9b7577aa764c1"
+    },
+    {
+      "id": "fiscal-feedback",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "024aaafd3866ed764f1091a50d841afd228a759ec829aa0f517b78499410d536"
+    },
+    {
+      "id": "provision-threshold",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "26faf0498b654a2562c7f2eae439282b1014ffe24fda0bc70af68e008661248d"
+    },
+    {
+      "id": "wage-price-feedback",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "62270451355ca486c6d79823d4ecd17a407aaab69d934726bb2e23676f613b5e"
+    },
+    {
+      "id": "clitic-host",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "db0389d301bfc71032a07bf0a4b2d4661d60688c602691408f1577db4f2e8731"
+    },
+    {
+      "id": "language-modality",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "179abf24b6cf6fbc9c1d0b07ba32b05dd9d868e0f387821a0ac67e36c28bd080"
+    },
+    {
+      "id": "orthographic-depth",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "f26b764bb17106c5ef638bc453b35caab6fbbe78ab5336123bce64596913c5c2"
+    },
+    {
+      "id": "transcription-detail",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "6eac81bb1090dc893d9f88600ab2f983167699debef69435854a2c5eca5efb3e"
+    },
+    {
+      "id": "word-class-distribution",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "ee32389d7cff7c8faecf379128323f1e13f77373e41bf5baeee72175356cf3ac"
+    },
+    {
+      "id": "alphabet-recitation",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "890d460e080d26413fe59b5de63f31628af7fa110fc5f9e9ca542533a8bfe9c8"
+    },
+    {
+      "id": "expressive-clipping",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "a4ad844091f84695a47458164d0555279bde04e93135289ddc47fb46b29fb71b"
+    },
+    {
+      "id": "hyphenated-title",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "cc63ba83331279844b7029b2586a8ed143d01e6ff5ff497953d665697c90b2db"
+    },
+    {
+      "id": "neither-agreement",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "8a95a07ac68d891bbfb889c7678ec52d4785ae80ea356f54c0f4f14ff55a36b2"
+    },
+    {
+      "id": "parenthetical-stop",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "11013e293b3c6eaf1d8f694238a6e0cb11e26328bf7ff5f28a0ae174df5f2a4f"
+    },
+    {
+      "id": "saying-attestation",
+      "domain": "language",
+      "division": "420",
+      "source_sha256": "625611bf85e28a865ffd4f2d7dfc3343d68afa8095846b061178abbb075ee31a"
+    },
+    {
+      "id": "french-subject-expression",
+      "domain": "language",
+      "division": "440",
+      "source_sha256": "0c03053c4468755d70571cea8de483a48e5db4202d340bf5c466263939b908be"
+    },
+    {
+      "id": "bayes-reversal",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "627a904386969245d61b8acea49cb93a7a6e73034570e056b61c0a18bf41c10c"
+    },
+    {
+      "id": "beta-moment-fit",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "b9009f67879373e8bd2efed3b0a018d89babeb830ee1bccc73c40a98489159e8"
+    },
+    {
+      "id": "convex-function",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "9ee74f8ef419b7ec730cdf94f10203fbc813b09d2bebd517d6a9108bd5046d61"
+    },
+    {
+      "id": "exponential-change",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "c280483af4c93a0e254f27d64670197bf5895a73d1c1f06936c4e01238288eef"
+    },
+    {
+      "id": "exponential-monitor",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "7cd3f48ede6f27b4f5738a82e53ca8ee2f012aa5c646f8086c5ac4c1a7b540f8"
+    },
+    {
+      "id": "group-variance-partition",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "ff4e02c344c186223e2f279a5439ba818a780fac3db978c5953c2b9a8eae6f8c"
+    },
+    {
+      "id": "inclusion-exclusion-count",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "7b4ff0ec3a4ca0db83f7fa504eae8dd0a42bb6f52e1b110d9dad4a2e49d8b730"
+    },
+    {
+      "id": "independent-versus-disjoint",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "02c1c84c355ea9fe4a3fb83952f018ac45ae19a9c1ea33d6dfa97a4331e6ff4e"
+    },
+    {
+      "id": "inverse-function-domain",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "015095e2155f868eca9f2aa2be25f5846b6b3a67547a1609ce1b87213510282a"
+    },
+    {
+      "id": "median-absolute-deviation",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "091df4cb21079271359aa4999188299475fd84cfc029d54cdacb1b27d0221338"
+    },
+    {
+      "id": "multiple-testing",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "66c70d5d45c3ee5a42f8753e9e31c14c0766f4f449e59931f3a3d83bca73aaa2"
+    },
+    {
+      "id": "online-anomaly-score",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "128d877b5aaa143b5dde0bc727f7be34f4bfdad3e088ed653b1de18adeafdb72"
+    },
+    {
+      "id": "ordered-selection",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "e83c1d426d647ab1c82abccbe36691b663c99cb2fff7666f8eda88b859068f30"
+    },
+    {
+      "id": "p-value-interpretation",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "fecf7408968f8ace47b9f685bbb64f64402b2a6b2e7be7fb310df9843cb9aaab"
+    },
+    {
+      "id": "replacement-sampling",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "b092c1757e5dc2d6614c41664a990d8b39881e3b6a8d98c246fbfad9f7f41f1d"
+    },
+    {
+      "id": "standardized-residual",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "9df4d5aaa72a197591083e669933d245beaf6c63e7acd83500491ece70fb5222"
+    },
+    {
+      "id": "test-error-direction",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "d263a2833cced7f532eb4b9981701d401394af8ec92a495dde48dfb40b2c2da1"
+    },
+    {
+      "id": "unordered-selection",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "890a5af2d7c4a1d11006218f1fdcb70d704b5824e70ce55e7a59c9b9c97b337e"
+    },
+    {
+      "id": "variance-divisor",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "19ba27b649a76c84b040652e4515e29d2c881fb106b50df0c1bcde45e2730f30"
+    },
+    {
+      "id": "acoustic-beats",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "d9b79dde7474077b4cc290f7f7b75e42b184154af556cc4d0f23757b25aae262"
+    },
+    {
+      "id": "center-of-mass-motion",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "8edc03e9768af38b5cd0bead437d53089b01c38c4c579a82885f3dcd5f5e9b89"
+    },
+    {
+      "id": "continuity-flow",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "d5ec4c8bfe6316b63c814df94f92d80392d01ce1a1a49ebaebb87d30a28dc5db"
+    },
+    {
+      "id": "controlled-descent",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "cfe1da4b75f789c6206a40495cea988a5a5947680069d5190de1c7985cf1ab92"
+    },
+    {
+      "id": "critical-angle",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "85cbd0c48a70e76b0a328753adb87cefb1a9b1d20b2269e20ea8d3a158997b14"
+    },
+    {
+      "id": "diffraction-resolution",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "09752841b16e0cf4d1bfbc4ab5641afb1aa9d5f9464a614718235901f72d8da6"
+    },
+    {
+      "id": "diffusion-scale",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "a9030503cea9bf16983340279ac122ee99814d537bce30708709d431f6a4a0fe"
+    },
+    {
+      "id": "fluid-displacement",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "b9729deacb488de2b7217bbe0e7034b91f7b50ea7c2e3968b40f9177f832cb51"
+    },
+    {
+      "id": "head-on-collision",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "f06b0175765bdbd997cce794a8d3d993859b3c89df942d147d8a81c6e1c2cf83"
+    },
+    {
+      "id": "heating-substitution",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "bb361c54a5cbec99a6f6b54bbbf0c79a042c4ae764837722e49412cb000b7961"
+    },
+    {
+      "id": "hydrostatic-head",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "7461b524e5147f26d6f0ff14f8416938a9966d11ec7db7969e4ac3628063d7f5"
+    },
+    {
+      "id": "landauer-erasure",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "3172891a7f99327baa6fc5020af1a68bcd4bc5e58b7a13811fcae00f17bd54a5"
+    },
+    {
+      "id": "mechanical-impulse",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "edc75590cee7f470be5b978746fc46d4626bdb418d7e1702d2c80d6aa1068098"
+    },
+    {
+      "id": "particle-settling",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "3904c6b795de491fb941d0e77a95c430cbeed319bea0c763957ce7b6cd32ea99"
+    },
+    {
+      "id": "polarized-reflection",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "51e928a8124866177b45d05cae3721d75315f575b4d194ef42db355510acc2b4"
+    },
+    {
+      "id": "quantum-alternatives",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "abbbdad6930a6da76fefe60610938ab72666b144984d400374adfe002eb53eaf"
+    },
+    {
+      "id": "real-virtual-image",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "718f54fd0bc4486b319c6aa54a1b971d411ab3990b9dfd34066453f3099d3206"
+    },
+    {
+      "id": "wave-superposition",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "3f5eed9dce4f21cd26ef4c0a014df5f40beda4e79598f54c5ac22dd898eb628b"
+    },
+    {
+      "id": "equilibrium-vapor-pressure",
+      "domain": "science",
+      "division": "540",
+      "source_sha256": "39727657ffd6a29e4ff6c4f7a8c9e23ec54480454da3c1db897b0e57cbf6049d"
+    },
+    {
+      "id": "groundwater-transmission",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "bdcbc5cf836cfd4a28ab518f72bddce46b804bcf7a614ba6b5c1ae781fc886c2"
+    },
+    {
+      "id": "radiometric-clock",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "20870fd557d670d2ae25bd90bb2f88572ebd7da1aab250dafae0b8b7f389de77"
+    },
+    {
+      "id": "seismic-arrival-gap",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "0a2d1766e67ad324ad63a8a3b0d582be6881f89db1a7684fa899e4a62206e990"
+    },
+    {
+      "id": "provider-attribution",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "9c51657f12f2c298c8cdf469dd3ee28ff31b15992bcbade35d308bc95acbe9a7"
+    },
+    {
+      "id": "service-run-chart",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "c0319f2e28fb05d621ac9e756412677dd37181843e92bd980c31b72b0cb4b341"
+    },
+    {
+      "id": "survey-mode-effect",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "0521e60c4d07b4664b658cdaddadd5e71a297760b71e0de35880932af3a121a3"
+    },
+    {
+      "id": "antialias-filter",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "e62369619edc47c1cf64fbef3f4c9ab732be1f64e0bd00d5f072cd92c86cf727"
+    },
+    {
+      "id": "batch-plot-override",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "eceff28f8115c82a64705fe629f5c9de808214d86d136c26f4b6401a15ce6759"
+    },
+    {
+      "id": "battery-aging-history",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "51be82f1ccf7476b68552383502cd3d88e34cfdfcd427d32a80e99b13efac22b"
+    },
+    {
+      "id": "battery-charge-health",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "9b0e8e1da77bdb6eabd918120a509537b37a5153197de5a70bdd04452d1c37ce"
+    },
+    {
+      "id": "converter-clipping",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "850fb0bc1941c5263d2d73c9632a7ded83812e75b83d6b90c844eaf4524fbf24"
+    },
+    {
+      "id": "echo-ranging",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "2c216f22c265b9ab655ff5bd188423e81020c45557b9a9d240d0e509e409b778"
+    },
+    {
+      "id": "electric-vehicle-sound",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "f306df1e6e37a5cf735b6e197be49c7a2683d190b13b48a923568d177dc10621"
+    },
+    {
+      "id": "filter-response",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "ae4034292cb76af08934e4de74e4d160d1380f92295b55b546512babde37d342"
+    },
+    {
+      "id": "heat-exchanger-effectiveness",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "08bf5a70a96a67d41ed43ea9a1ab27b5403af8dd74a2436cf11fce9bdc061ebf"
+    },
+    {
+      "id": "illuminant-estimation",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "a331e787264c1562a165f79e64c1824539ce0ea55ceda5cdbd58f593d5f656e1"
+    },
+    {
+      "id": "image-sensor-noise",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "46845822ad9ab8fbe9d8eb863f22e0d9af519aeaf0f236dfeea1bd7eccbc1de1"
+    },
+    {
+      "id": "instrument-resolution",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "d4b1f6479433ed83633ff067e01719b40cf8bd0dc350ba710513b3409f416e85"
+    },
+    {
+      "id": "layout-viewport-scale",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "aa29b66ab0589fb94193c6001f41c623b9a71a96db8f6edd58afb98505ec1db1"
+    },
+    {
+      "id": "level-transducer-datum",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "435192ed0117a2f6f4628504ddaf737d90f92e1ec289e1ba969e9a2e183aae19"
+    },
+    {
+      "id": "nested-drawing-reference",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "baad53e72f5b1200a43acfa0f24f592e702060d068a94f9fc4886ccabe906448"
+    },
+    {
+      "id": "regenerative-braking",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "e313324946a20cfe03983346734abf8b8bd25e1b192abbd2fd8269591326fe57"
+    },
+    {
+      "id": "shutter-actuation",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "8e827e4a22d1de65bbd3d48a69e76bdc7bf38754d3e66d6e09199619056da3cd"
+    },
+    {
+      "id": "vehicle-energy-intensity",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "e70acd166aaf5b28ca5c664bbc1876f940030d4a19c7053bdf7e16e185eb2bb0"
+    },
+    {
+      "id": "composite-soil-sample",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "dc8f2d6f034850095a531b3169251e6932bc8f3e23420da4155e6872fd35ee85"
+    },
+    {
+      "id": "crop-stand-density",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "52507ea099607675c71f46071b1f0a3df9a9f89e3dd96b085abf8c56fa8c2883"
+    },
+    {
+      "id": "harvest-pass-loss",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "264b0c6a5e236b8fce25903e92d779fde8568263f998479c6afa50817cdebf53"
+    },
+    {
+      "id": "produce-chilling-injury",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "bd38ae96fa4d4d31fb55e49f0149266cbd1fe2a43713cb8a1571c095b2267a79"
+    },
+    {
+      "id": "aromatic-sequence",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "cb2a386a31ac8c3a805e48b20d22f864f0a7ffd0ed6e69273590970e046d3de2"
+    },
+    {
+      "id": "cleaning-surface-compatibility",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "acabf5b9e23d813dc00edf0a4349ee4a8b1293850594bc37b163d678ca7389a1"
+    },
+    {
+      "id": "culinary-mint",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "c9ee9e4e0137f8f226011da54459fe2736602ab28e36f1a7c1afecf83a8fb8e6"
+    },
+    {
+      "id": "freeze-texture",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "2b91ff9cabdaaf357692dc3d1d275639742532f093f4669ae655c806ef2b2e90"
+    },
+    {
+      "id": "freezer-burn",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "7f3dd27f00a3c963e19f1194bf936ad5b8111b6b6b4c815a1fa4de4e9db5469c"
+    },
+    {
+      "id": "frozen-quality-date",
+      "domain": "technology",
+      "division": "640",
+      "source_sha256": "06fcaa926345fc91b24a8560d747bcbd90a985b862bbec584bb8e60acdb9808e"
+    },
+    {
+      "id": "economic-order-quantity",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "ddfa92aa0fe620b2245521994e77aabde0690c68a276240b558ed59777234d4f"
+    },
+    {
+      "id": "inventory-cutoff",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "1e8f044b1c9545f87f7f2079031eb03d469475f8f7fad3c554424c37b2231c50"
+    },
+    {
+      "id": "order-fill-rate",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "24a89f58ee069e7e583eff575b12f0851929b92987e69a076ebdd4f226288b5b"
+    },
+    {
+      "id": "overhead-driver",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "2a04b1e5795165cd7c0f368776f7ae1f3565a1bf3d52434debf4915d8b24dc51"
+    },
+    {
+      "id": "responsibility-matrix",
+      "domain": "technology",
+      "division": "650",
+      "source_sha256": "5e3d3c015e177026ffb1bb061d6f929124e65319dd78c68ea8599506b074ee87"
+    },
+    {
+      "id": "acceptance-sampling",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "65c278b4bbf0e97b9bcce74a2fd280023119d846b4ac6394d1872fae36eeb3fa"
+    },
+    {
+      "id": "build-direction",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "424ac9c80ee4a98c72be976bb6e10bcbd0cdcfe99ac20793659dda9a21928d15"
+    },
+    {
+      "id": "first-pass-yield",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "dda953e7737ab7683dfd4f60cf961123d3b455e569855ca1d16a801d425a51cf"
+    },
+    {
+      "id": "heat-affected-zone",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "55bcafc8189be8f8a91d7bc39ccdca808d65e4f1472b180ff3ac135cd3bd9495"
+    },
+    {
+      "id": "process-capability",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "08e6092217977ee72c035456c40a1fe314d125145e59e0a34316e1881a77d7be"
+    },
+    {
+      "id": "tempered-steel-state",
+      "domain": "technology",
+      "division": "670",
+      "source_sha256": "2ae125222010328f980f56fbb6e5f3f3fed45b43cd01b04ce73b883e50ebf5b9"
+    },
+    {
+      "id": "building-thermal-mass",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "186b64a0a0f6481426d002fe7d451ffd81757578ca75b01f61f9dcb2ca71d763"
+    },
+    {
+      "id": "thermal-bridge",
+      "domain": "technology",
+      "division": "690",
+      "source_sha256": "f07ef958a30157a6de588cfc7ef28aa60785624edff9805a0c1924b3083847a7"
+    },
+    {
+      "id": "chromatic-solfege",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "a0c0414e28306823dbb75312742163dedd8a913a0437a226b8438a62b4a94d8b"
+    },
+    {
+      "id": "counterpoint-harmony",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "5befad109a24e6bb5e0034e68859b00845e153f23919b56093811293293c9c75"
+    },
+    {
+      "id": "piano-soft-control",
+      "domain": "arts",
+      "division": "780",
+      "source_sha256": "5fcabb89f1bc28ef4a11614a46d3abe5f4a60b8eef5157eaf0600de064ee17aa"
+    },
+    {
+      "id": "character-discovery",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "f2eca68193ac27a42099a7e3c85490947849de55e5accadb6c5cf360ac9b2c37"
+    },
+    {
+      "id": "draft-revision-order",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "302b05f20a75e7acd09a839cc32f73b7037bae18fcefe4649c695f4c3cf8bf7f"
+    },
+    {
+      "id": "narrative-tense-shift",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "6304cd1b761adb979272568b1163c205579b16e08813acc9eed48c9a117213a3"
+    },
+    {
+      "id": "fictional-abridgment",
+      "domain": "literature",
+      "division": "810",
+      "source_sha256": "b18711d4ba6f090e996d2a174261cb432877bdc1e5112fc50d79717012dd442e"
+    },
+    {
+      "id": "representative-character",
+      "domain": "literature",
+      "division": "820",
+      "source_sha256": "56dc327e2746b50b7feff4df49d84bc797a05674984ff52e03fb1ee34be18160"
+    },
+    {
+      "id": "calendar-reconciliation",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "368906f5be4e3507821fb0d199826c749c6c7daea86c9e660a348b842d8648a4"
+    }
+  ]
+}

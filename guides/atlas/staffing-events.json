@@ -1,0 +1,237 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "staffing-events",
+    "title": "What movement belongs in this staffing report?",
+    "reader": "An operations analyst reconciling a roster with a job-opening dashboard.",
+    "method": "Fix the reporting boundary and date. Match the unit in the event log to the requested measure. Inspect the transition record for the event that the measure counts and distinguish movements during the period from positions open on a date.",
+    "limit": "The cases use local reporting definitions. A roster change alone cannot establish why someone moved, whether replacement was necessary or how difficult a vacancy was to fill.",
+    "checks": [
+      {
+        "id": "boundary",
+        "operation": "same",
+        "observed": "Boundary of the reported event",
+        "criterion": "Boundary of the proposed measure",
+        "senses": [
+          "sense:employee-turnover/turnover-boundary",
+          "sense:internal-mobility/destination-position",
+          "sense:job-vacancy/vacancy-reference-date",
+          "sense:software-module-service-resource/service"
+        ]
+      },
+      {
+        "id": "event",
+        "operation": "includes",
+        "observed": "Events or states shown",
+        "criterion": "Evidence needed to count",
+        "senses": [
+          "sense:employee-turnover/separation-event",
+          "sense:internal-mobility/promotion-movement",
+          "sense:job-vacancy/active-recruitment",
+          "sense:software-transaction-message-contract/software-transaction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "second-branch",
+      "question": "Does a transfer out of the east branch count in company turnover?",
+      "observations": "The company measure counts exits from the employer. The company roster records a transfer to the west branch with continuous employment.",
+      "proposal": "The move is a company separation.",
+      "rival": "The employee changed sites within the company.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:employee-turnover/turnover-boundary",
+          "observed": "whole employer",
+          "criterion": "whole employer",
+          "reason": "The chart is for the full employer."
+        },
+        "event": {
+          "sense": "sense:employee-turnover/separation-event",
+          "observed": [
+            "site exit",
+            "internal transfer"
+          ],
+          "criterion": "employer exit",
+          "reason": "An internal change leaves the employment spell intact."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/organization",
+          "reason": "Both sites currently belong to one reporting organization."
+        }
+      ],
+      "judgment": "Exclude the move from employer separations. Retain the branch exit.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "site exit",
+          "employer exit"
+        ],
+        "evidence": "The receiving branch is shown to belong to a different employer and the original employment ends on transfer.",
+        "judgment": "Count the exit from the original employer. The reason for leaving is a separate classification."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "new-desk",
+      "question": "Can the transfer report classify Nia's move as a promotion?",
+      "observations": "The employer records movement to another post. The reporting rule requires a higher grade within this employer. The appointment notice lists grade four after grade three.",
+      "proposal": "Nia has a qualifying promotion.",
+      "rival": "The move may be lateral.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:internal-mobility/destination-position",
+          "observed": "same employer",
+          "criterion": "same employer",
+          "reason": "The destination post belongs to the original organization."
+        },
+        "event": {
+          "sense": "sense:internal-mobility/promotion-movement",
+          "observed": [
+            "new post",
+            "higher grade"
+          ],
+          "criterion": "higher grade",
+          "reason": "The grade difference supplies the advancement criterion."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/organizational-position",
+          "reason": "A position change has already been verified."
+        }
+      ],
+      "judgment": "Classify the movement as a promotion under the local grade rule.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "new post",
+          "same grade"
+        ],
+        "evidence": "The pay office corrects the destination to grade three and confirms the different post.",
+        "judgment": "Record lateral movement. The new assignment and continued employment remain on file."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "three-adverts",
+      "question": "Is the curator post an opening in the month-end count?",
+      "observations": "At month-end one unfilled post can start within the allowed period. The rule requires active outside recruitment, but the advertisement log has not been recovered.",
+      "proposal": "The post qualifies as an opening.",
+      "rival": "Recruitment may still be restricted to current staff.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:job-vacancy/vacancy-reference-date",
+          "observed": "month end",
+          "criterion": "month end",
+          "reason": "The position is assessed at the requested date."
+        },
+        "event": {
+          "sense": "sense:job-vacancy/active-recruitment",
+          "observed": null,
+          "criterion": "external recruitment",
+          "reason": "A recruitment record is needed independently of the budget."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organization-role-authority/organizational-position",
+          "reason": "The three possible listings would still concern one organizational position."
+        }
+      ],
+      "judgment": "Leave the opening unresolved pending recruitment evidence.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "external recruitment"
+        ],
+        "evidence": "Three public listings are matched to the one active post at month-end.",
+        "judgment": "Count one opening. The three listings are evidence of recruitment, not three separate jobs."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "service-transfer",
+      "question": "Does the service roster show an effective reassignment of the vacant shift?",
+      "observations": "The archive's scheduling service sends a change message. The roster counts only a completed assignment transaction in that service. The log names the scheduling service and shows a message alone.",
+      "proposal": "The service filled the shift.",
+      "rival": "The roster has only a request for a change.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:software-module-service-resource/service",
+          "observed": "scheduling service",
+          "criterion": "scheduling service",
+          "reason": "This service maintains the authoritative shift roster."
+        },
+        "event": {
+          "sense": "sense:software-transaction-message-contract/software-transaction",
+          "observed": [
+            "message sent"
+          ],
+          "criterion": "assignment completed",
+          "reason": "The status requires a completed change in the roster."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:job-vacancy/vacancy-closure",
+          "reason": "A filled assignment is the event that closes this opening under the stated rule."
+        }
+      ],
+      "judgment": "Leave the shift open in the confirmed roster.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": [
+          "message sent",
+          "assignment completed"
+        ],
+        "evidence": "The service journal records the completed reassignment against the same shift.",
+        "judgment": "Mark the roster assignment complete. Actual attendance remains unverified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

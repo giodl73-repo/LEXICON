@@ -1,0 +1,229 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "identify-the-release",
+    "title": "Can a reader recover the object the author meant?",
+    "reader": "A catalog editor auditing a data citation after a repository move.",
+    "method": "Name the intended object and version. Resolve the identifier or mapping and compare the destination with the claim. Check that the surviving record retains the specific detail needed to identify or interpret the object.",
+    "limit": "Identification, current access and authority to reuse material are separate decisions. These tests do not certify the contents of the object.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Target found",
+        "criterion": "Target named in the claim",
+        "senses": [
+          "sense:persistent-identifier/resolution-target",
+          "sense:metadata-crosswalk/destination-property",
+          "sense:data-version-citation/release-designation",
+          "sense:lexicon-entry-publication/publication-state"
+        ]
+      },
+      {
+        "id": "detail",
+        "operation": "includes",
+        "observed": "Details preserved",
+        "criterion": "Detail needed for recovery",
+        "senses": [
+          "sense:persistent-identifier/landing-page-description",
+          "sense:metadata-crosswalk/round-trip-loss",
+          "sense:data-version-citation/subset-specification",
+          "sense:software-type-value-function/value"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "harbor-map",
+      "question": "Does the old reference still identify the harbor map?",
+      "observations": "The register links the identifier to map H17. The resolver returns an item page for H17 with its accession number. The audit requires the correct map and a matching accession entry.",
+      "proposal": "The identifier still locates the intended record.",
+      "rival": "The reference may lead only to a collection.",
+      "inputs": {
+        "target": {
+          "sense": "sense:persistent-identifier/resolution-target",
+          "observed": "map H17",
+          "criterion": "map H17",
+          "reason": "The destination is compared with the originally assigned object."
+        },
+        "detail": {
+          "sense": "sense:persistent-identifier/landing-page-description",
+          "observed": [
+            "accession H17"
+          ],
+          "criterion": "accession H17",
+          "reason": "The page distinguishes the map from the collection."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/identifier",
+          "reason": "The retained name supplies the reference across the move."
+        }
+      ],
+      "judgment": "The record passes the identification check. Download availability was not tested.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "harbor collection",
+        "evidence": "The redirect is changed to a collection page listing H17 among many accessions.",
+        "judgment": "The number is still visible, but the destination no longer identifies H17 as the page's subject under this rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-dates",
+      "question": "Can the catalog recover which date describes publication?",
+      "observations": "An export carries the right map and both dates in one unqualified field. The import task requires the publication role to be recoverable without consulting the source.",
+      "proposal": "The role survives the mapping.",
+      "rival": "The date values survive without their roles.",
+      "inputs": {
+        "target": {
+          "sense": "sense:metadata-crosswalk/destination-property",
+          "observed": "map record",
+          "criterion": "map record",
+          "reason": "The destination still describes the same map."
+        },
+        "detail": {
+          "sense": "sense:metadata-crosswalk/round-trip-loss",
+          "observed": [
+            "two dates"
+          ],
+          "criterion": "publication role",
+          "reason": "The date values do not indicate their source functions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-scope/metadata-property",
+          "reason": "The original properties had different meanings even where their value type matched."
+        }
+      ],
+      "judgment": "Keep the dates and flag the unresolved role.",
+      "revision": {
+        "check": "detail",
+        "field": "observed",
+        "value": [
+          "two dates",
+          "publication role"
+        ],
+        "evidence": "A revised export attaches a controlled publication qualifier to the corresponding date.",
+        "judgment": "The importer can recover that date's role. Other source distinctions need their own checks."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "east-district",
+      "question": "Can a reader recover the eastern-district subset of release four?",
+      "observations": "The citation links to a preserved release four, but the copied table includes only the collection title. The stored filter field is unreadable.",
+      "proposal": "The data citation is precise enough for the subset.",
+      "rival": "The preserved release may contain several possible districts.",
+      "inputs": {
+        "target": {
+          "sense": "sense:data-version-citation/release-designation",
+          "observed": "release four",
+          "criterion": "release four",
+          "reason": "The earlier release is the state used for the reported result."
+        },
+        "detail": {
+          "sense": "sense:data-version-citation/subset-specification",
+          "observed": null,
+          "criterion": "east district filter",
+          "reason": "The selected district distinguishes the relevant rows."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:provisional-data/as-retrieved-snapshot",
+          "reason": "A preserved state can differ from a later revision."
+        }
+      ],
+      "judgment": "Release identity is secure. Subset recovery is unresolved.",
+      "revision": {
+        "check": "detail",
+        "field": "observed",
+        "value": [
+          "east district filter"
+        ],
+        "evidence": "A readable citation appendix gives the exact district field and value for release four.",
+        "judgment": "The cited subset is now identifiable. Reproducing the calculation requires its method as well."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "entry-export",
+      "question": "Does the exported value describe the publication state of the entry?",
+      "observations": "The export schema defines a field for publication state. The reader receives a text value marked candidate. The dictionary says candidate belongs to editorial maturity, while publication requires a separate release value.",
+      "proposal": "The value identifies publication state.",
+      "rival": "The export conflates maturity with release.",
+      "inputs": {
+        "target": {
+          "sense": "sense:lexicon-entry-publication/publication-state",
+          "observed": "editorial maturity",
+          "criterion": "publication state",
+          "reason": "The governing question is whether the entry has been issued."
+        },
+        "detail": {
+          "sense": "sense:software-type-value-function/value",
+          "observed": [
+            "candidate value"
+          ],
+          "criterion": "release value",
+          "reason": "A well-formed text value can belong to a different vocabulary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-crosswalk/source-property",
+          "reason": "The source property controls which meaning can be carried forward."
+        }
+      ],
+      "judgment": "The value cannot establish publication. Both the property and the vocabulary need correction.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "publication state",
+        "evidence": "The next export reads the publication column but still carries the old candidate value.",
+        "judgment": "The property is now correct. The release vocabulary mismatch remains unresolved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

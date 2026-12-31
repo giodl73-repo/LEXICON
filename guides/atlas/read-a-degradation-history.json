@@ -1,0 +1,267 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-degradation-history",
+    "title": "Which history could account for the observed damage?",
+    "reader": "A materials reviewer deciding what an inspection record can support.",
+    "method": "Distinguish the observed change from its proposed mechanism. Reconstruct the exposure history and look for a measurement that distinguishes a competing account. Preserve the original inspection boundary and report any unresolved gap.",
+    "limit": "These distinctions help interpret records. They cannot diagnose a live structure, certify remaining life or replace an engineering assessment.",
+    "checks": [
+      {
+        "id": "history",
+        "operation": "covers",
+        "observed": "Documented parts of the exposure history",
+        "criterion": "Parts required for this comparison",
+        "senses": [
+          "sense:fatigue-loading/cyclic-stress-range",
+          "sense:creep-relaxation/creep-strain",
+          "sense:friction-and-wear/sliding-exposure",
+          "sense:corrosion-distribution/reference-thickness"
+        ]
+      },
+      {
+        "id": "ambiguity",
+        "operation": "disjoint",
+        "observed": "Known competing explanations or measurement defects",
+        "criterion": "Issues the specific claim requires resolved",
+        "senses": [
+          "sense:fatigue-loading/fatigue-detail",
+          "sense:creep-relaxation/sustained-stress",
+          "sense:friction-and-wear/wear-volume",
+          "sense:corrosion-distribution/inspection-resolution"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "repeated-loads",
+      "question": "Can the archive compare repeated exposure for two otherwise matched details?",
+      "observations": "Each file contains a peak and cycle counts. Only the first includes lower stress values, so the second range is unknown. The records concern identical detail classes and contain no exceptional event.",
+      "proposal": "Both histories are ready for a stress-range comparison.",
+      "rival": "A missing lower value leaves one range undetermined.",
+      "inputs": {
+        "history": {
+          "sense": "sense:fatigue-loading/cyclic-stress-range",
+          "observed": [
+            "peaks",
+            "counts"
+          ],
+          "criterion": [
+            "peaks",
+            "counts",
+            "lower values"
+          ],
+          "reason": "The upper and lower values determine each stress range."
+        },
+        "ambiguity": {
+          "sense": "sense:fatigue-loading/fatigue-detail",
+          "observed": [],
+          "criterion": [
+            "different details",
+            "exceptional load"
+          ],
+          "reason": "The comparison holds detail type and event class constant."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/stress",
+          "reason": "A maximum stress alone cannot describe a repeated swing."
+        }
+      ],
+      "judgment": "The records support a count comparison. The range comparison requires the second set of lower values.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "peaks",
+          "counts",
+          "lower values"
+        ],
+        "evidence": "The original second trace supplies the lower value paired with each recorded peak.",
+        "judgment": "The archive now supports the stated cyclic exposure comparison. It supplies no independent verdict on remaining life."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "held-strip",
+      "question": "Does the record support the reported constant-stress creep comparison?",
+      "observations": "The test logs contain strain history and the sustained-stress control record. A temperature drift flag appears during the hold. The comparison requires stable temperature and no fixture slip.",
+      "proposal": "The trace meets the constant-condition comparison.",
+      "rival": "Temperature drift may contribute to the observed change.",
+      "inputs": {
+        "history": {
+          "sense": "sense:creep-relaxation/creep-strain",
+          "observed": [
+            "strain",
+            "stress control"
+          ],
+          "criterion": [
+            "strain",
+            "stress control"
+          ],
+          "reason": "The response must be paired with the variable being held."
+        },
+        "ambiguity": {
+          "sense": "sense:creep-relaxation/sustained-stress",
+          "observed": [
+            "temperature drift"
+          ],
+          "criterion": [
+            "temperature drift",
+            "fixture slip"
+          ],
+          "reason": "The stated hold is intended to isolate time dependence under fixed conditions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-interval",
+          "reason": "Both control and response must refer to the same interval."
+        }
+      ],
+      "judgment": "The variable pairing is appropriate. The flagged temperature change prevents the proposed comparison.",
+      "revision": {
+        "check": "ambiguity",
+        "field": "observed",
+        "value": [],
+        "evidence": "The calibration log traces the flag to a display offset. An independent temperature record confirms stability over the hold.",
+        "judgment": "The record meets the documented comparison conditions and can be evaluated for additional strain over time."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sliding-pair",
+      "question": "Is the fourfold wear difference comparable at equal exposure?",
+      "observations": "Two specimens have recorded wear volumes, equal normal loads and matching sliding distances. The first file lists the same counterface and cooling conditions for both.",
+      "proposal": "The volume comparison uses matched exposure conditions.",
+      "rival": "The contact pair may differ between tests.",
+      "inputs": {
+        "history": {
+          "sense": "sense:friction-and-wear/sliding-exposure",
+          "observed": [
+            "load",
+            "distance"
+          ],
+          "criterion": [
+            "load",
+            "distance"
+          ],
+          "reason": "Both exposure quantities must match for a direct volume comparison."
+        },
+        "ambiguity": {
+          "sense": "sense:friction-and-wear/wear-volume",
+          "observed": [],
+          "criterion": [
+            "changed counterface",
+            "deposit mistaken for wear"
+          ],
+          "reason": "The review excludes differences in contact material and misidentified surface change."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/material",
+          "reason": "The material on the opposite side of the contact is part of the comparison."
+        }
+      ],
+      "judgment": "The record supports a difference in wear volume under the matched conditions.",
+      "revision": {
+        "check": "ambiguity",
+        "field": "observed",
+        "value": [
+          "changed counterface"
+        ],
+        "evidence": "A later inventory identifies a different counterface alloy in the second test.",
+        "judgment": "The volumes are still observations. The comparison cannot attribute their difference to the two specimens alone."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "thin-spot",
+      "question": "Can two maps establish how local thickness changed at the same point?",
+      "observations": "The earlier map gives a mean only. The later map gives individual values. Their coordinate origins have not been aligned. The claim concerns a specific marked location.",
+      "proposal": "The maps establish local change at that point.",
+      "rival": "The earlier values and spatial correspondence are both missing.",
+      "inputs": {
+        "history": {
+          "sense": "sense:corrosion-distribution/reference-thickness",
+          "observed": [
+            "later grid"
+          ],
+          "criterion": [
+            "earlier grid",
+            "later grid"
+          ],
+          "reason": "A local baseline needs the earlier values as well as the later readings."
+        },
+        "ambiguity": {
+          "sense": "sense:corrosion-distribution/inspection-resolution",
+          "observed": [
+            "unmatched positions"
+          ],
+          "criterion": [
+            "unmatched positions",
+            "unmeasured point"
+          ],
+          "reason": "Local changes require common positions at adequate resolution."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:maintenance-threshold/condition-trend",
+          "reason": "A trend must follow the same feature over time."
+        }
+      ],
+      "judgment": "The average cannot stand in for a prior reading at the mark. Alignment is also unresolved.",
+      "revision": {
+        "check": "history",
+        "field": "observed",
+        "value": [
+          "earlier grid",
+          "later grid"
+        ],
+        "evidence": "The original earlier grid is recovered, but its coordinate origin is still unidentified.",
+        "judgment": "Both maps now contain local measurements. Register the positions before estimating change at the marked point."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

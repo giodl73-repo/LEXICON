@@ -1,0 +1,269 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-an-institutional-decision",
+    "title": "Did this event actually produce the claimed public consequence?",
+    "reader": "A reader checking a description of an official act, an election contact or a border arrangement.",
+    "method": "Identify the actor and the exact consequence at issue. Establish the steps shown in the record and ask what could interrupt the proposed inference. Record the limited finding when the chain ends.",
+    "limit": "The recipe checks a specified procedure or historical account. It does not issue a legal determination or infer intent from a person’s identity.",
+    "checks": [
+      {
+        "id": "steps",
+        "operation": "covers",
+        "observed": "Steps or provisions documented",
+        "criterion": "Steps the claim depends on",
+        "senses": [
+          "sense:presidential-veto/return-objections",
+          "sense:campaign-contact/campaign-object",
+          "sense:goods-border-controls/regulatory-alignment",
+          "sense:institutional-comparison/formal-competence"
+        ]
+      },
+      {
+        "id": "interruption",
+        "operation": "disjoint",
+        "observed": "Potential interruptions present",
+        "criterion": "Interruptions that defeat this particular inference",
+        "senses": [
+          "sense:presidential-veto/override-effect",
+          "sense:campaign-contact/contact-response",
+          "sense:goods-border-controls/inspection-location",
+          "sense:meeting-quorum/quorum-threshold"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-chambers",
+      "question": "Did this veto prevent enactment after both chambers reconsidered?",
+      "observations": "A federal bill was timely returned to its chamber of origin with objections. Both chambers voted. Only one reached the two-thirds requirement.",
+      "proposal": "The veto stood.",
+      "rival": "The two chambers overrode it.",
+      "inputs": {
+        "steps": {
+          "sense": "sense:presidential-veto/return-objections",
+          "observed": [
+            "return with objections",
+            "both votes"
+          ],
+          "criterion": [
+            "return with objections",
+            "both votes"
+          ],
+          "reason": "A return and the results of both votes are recorded."
+        },
+        "interruption": {
+          "sense": "sense:presidential-veto/override-effect",
+          "observed": [
+            "one chamber short"
+          ],
+          "criterion": [
+            "both override"
+          ],
+          "reason": "One successful vote cannot overcome the veto on its own."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meeting-quorum/vote-denominator",
+          "reason": "The threshold must be checked against the proper voting base in each chamber."
+        }
+      ],
+      "judgment": "The bill did not pass over the veto.",
+      "revision": {
+        "check": "interruption",
+        "field": "observed",
+        "value": [
+          "both override"
+        ],
+        "evidence": "A corrected roll call shows that the second chamber also reached the required two-thirds vote.",
+        "judgment": "The veto occurred but was overcome. The bill becomes law over the president’s objection."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "campaign-invitation",
+      "question": "Does this fictional campaign file show that an offer was taken up for discussion?",
+      "observations": "An intermediary proposes supplying a campaign with research about a rival. A reply accepts a meeting on that subject. The archive attributes the reply to the campaign office and contains no record of delivery.",
+      "proposal": "The office agreed to discuss the offer.",
+      "rival": "Only the invitation can be attributed to the exchange.",
+      "inputs": {
+        "steps": {
+          "sense": "sense:campaign-contact/campaign-object",
+          "observed": [
+            "proposed assistance",
+            "accepting reply"
+          ],
+          "criterion": [
+            "proposed assistance",
+            "accepting reply"
+          ],
+          "reason": "The proposal offers research on a rival and the file contains a reply accepting a meeting on that subject."
+        },
+        "interruption": {
+          "sense": "sense:campaign-contact/contact-response",
+          "observed": [
+            "no transfer record"
+          ],
+          "criterion": [
+            "reply by unrelated party"
+          ],
+          "reason": "A response can be attributed to the office only if the sender acted for it. Evidence of delivery is unnecessary for this narrower claim."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:historical-corroboration/shared-assertion",
+          "reason": "Identify the precise assertion the two items bear on before weighing their support."
+        }
+      ],
+      "judgment": "Report agreement to meet. Leave receipt open.",
+      "revision": {
+        "check": "interruption",
+        "field": "observed",
+        "value": [
+          "no transfer record",
+          "reply by unrelated party"
+        ],
+        "evidence": "The reply is traced to a commentary account outside the campaign that had copied the invitation.",
+        "judgment": "The file now supports the offer alone. It supplies no acceptance by the office."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "inland-checks",
+      "question": "Can this agreed route operate without a scheduled frontier inspection?",
+      "observations": "For this category of goods the partners recognize the same product tests and accept customs verification at an inland terminal. The schedule specifies no further stop for the category.",
+      "proposal": "The agreement permits the described route without a routine frontier inspection.",
+      "rival": "The schedule still requires inspection at the frontier.",
+      "inputs": {
+        "steps": {
+          "sense": "sense:goods-border-controls/regulatory-alignment",
+          "observed": [
+            "recognized product tests",
+            "inland verification"
+          ],
+          "criterion": [
+            "recognized product tests",
+            "inland verification"
+          ],
+          "reason": "Both regulatory and customs verification are accounted for."
+        },
+        "interruption": {
+          "sense": "sense:goods-border-controls/inspection-location",
+          "observed": [
+            "inland check"
+          ],
+          "criterion": [
+            "frontier inspection required"
+          ],
+          "reason": "The agreement assigns the routine check inland."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:public-policy-program-service-regulation-implementation/policy-implementation",
+          "reason": "Implementation requires a place and process for actual verification."
+        }
+      ],
+      "judgment": "The arrangement relocates a check while keeping verification in place.",
+      "revision": {
+        "check": "interruption",
+        "field": "observed",
+        "value": [
+          "inland check",
+          "frontier inspection required"
+        ],
+        "evidence": "An annex adds a mandatory frontier inspection for this category, leaving the inland check in place.",
+        "judgment": "That category now requires the additional stop."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "delegated-board",
+      "question": "Did the regional board have authority to take this vote?",
+      "observations": "The charter delegates the decision to the board, provides a quorum rule and records the vote. The attendance register satisfies the rule.",
+      "proposal": "The board had the delegated power and sufficient attendance.",
+      "rival": "The vote lacked the required attendance.",
+      "inputs": {
+        "steps": {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "observed": [
+            "delegation",
+            "vote recorded"
+          ],
+          "criterion": [
+            "delegation",
+            "vote recorded"
+          ],
+          "reason": "The relevant delegation and exercise are documented."
+        },
+        "interruption": {
+          "sense": "sense:meeting-quorum/quorum-threshold",
+          "observed": [
+            "chair absent"
+          ],
+          "criterion": [
+            "below quorum"
+          ],
+          "reason": "The chair’s absence does not defeat the rule because the remaining attendance suffices."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:presidential-veto/reconsideration-vote",
+          "reason": "A recorded vote can fail to have the claimed effect if a required condition was missing."
+        }
+      ],
+      "judgment": "The two procedural conditions are met. The merits remain a separate issue.",
+      "revision": {
+        "check": "interruption",
+        "field": "observed",
+        "value": [
+          "chair absent",
+          "below quorum"
+        ],
+        "evidence": "A corrected attendance count removes the observers who had been counted as members and falls below quorum.",
+        "judgment": "The delegation remains, but this meeting lacked the required attendance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

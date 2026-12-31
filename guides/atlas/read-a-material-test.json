@@ -1,0 +1,235 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-material-test",
+    "title": "Which property does this test actually establish?",
+    "reader": "A reader comparing material claims made from recorded test curves.",
+    "method": "Identify the part of the curve or dimensional change used in the claim. Reconstruct specimen geometry, boundary conditions and the comparison point. Check whether the property could change when those conditions change.",
+    "limit": "The cases compare documented measurements under simplified assumptions. They cannot qualify a material or specify an acceptable design load.",
+    "checks": [
+      {
+        "id": "feature",
+        "operation": "includes",
+        "observed": "Features recorded by the test",
+        "criterion": "Feature the proposed property requires",
+        "senses": [
+          "sense:elastic-modulus/young-modulus",
+          "sense:thermal-expansion/temperature-increment",
+          "sense:yield-and-ultimate-strength/yield-strength",
+          "sense:ductility-and-toughness/tensile-toughness"
+        ]
+      },
+      {
+        "id": "condition",
+        "operation": "same",
+        "observed": "Comparison condition in the record",
+        "criterion": "Condition required for interpretation",
+        "senses": [
+          "sense:elastic-modulus/linear-elastic-slope",
+          "sense:thermal-expansion/thermal-restraint",
+          "sense:yield-and-ultimate-strength/yield-criterion",
+          "sense:ductility-and-toughness/fracture-test-condition"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-rods",
+      "question": "Can the recorded slopes be compared as Young's moduli?",
+      "observations": "Both pulls remain in the verified linear elastic range. The archive has force and extension traces for rods of unequal area but lacks dimensions. The question concerns material slopes.",
+      "proposal": "The slopes are ready for a modulus comparison.",
+      "rival": "The traces still describe specimen stiffness.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:elastic-modulus/young-modulus",
+          "observed": [
+            "force extension"
+          ],
+          "criterion": "stress strain",
+          "reason": "A material slope needs force and displacement normalized by specimen dimensions."
+        },
+        "condition": {
+          "sense": "sense:elastic-modulus/linear-elastic-slope",
+          "observed": "linear elastic",
+          "criterion": "linear elastic",
+          "reason": "The verified segment matches the required response range."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/stress",
+          "reason": "Stress removes the dependence on loaded area in this uniaxial comparison."
+        }
+      ],
+      "judgment": "The segment is appropriate. The raw traces still confound geometry with material response.",
+      "revision": {
+        "check": "feature",
+        "field": "observed",
+        "value": [
+          "force extension",
+          "stress strain"
+        ],
+        "evidence": "Certified dimensional records allow the archive to supply normalized stress and strain curves for both rods.",
+        "judgment": "Compare the slopes of the normalized linear segments under the common test conditions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "warmed-strip",
+      "question": "May the strip's recorded movement be used as free expansion?",
+      "observations": "The file gives initial length, measured material temperature change and end displacement. The fixture log says both ends were held. The comparison assumes a freely moving end.",
+      "proposal": "The measured movement represents free expansion.",
+      "rival": "The fixture restrained the change in length.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:thermal-expansion/temperature-increment",
+          "observed": [
+            "temperature change",
+            "displacement",
+            "length"
+          ],
+          "criterion": "temperature change",
+          "reason": "The material temperature change is documented for this interval."
+        },
+        "condition": {
+          "sense": "sense:thermal-expansion/thermal-restraint",
+          "observed": "fixed ends",
+          "criterion": "free end",
+          "reason": "The endpoint condition governs how expansion appears as motion."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermal-quantity/temperature",
+          "reason": "The record concerns the material's temperature, which can differ from the room reading."
+        }
+      ],
+      "judgment": "The thermal observations are present. Fixed ends make the free-movement inference unsuitable.",
+      "revision": {
+        "check": "condition",
+        "field": "observed",
+        "value": "free end",
+        "evidence": "A fixture photograph for this specimen shows a released sliding end. The fixed-end note belongs to a different test.",
+        "judgment": "Use the displacement as the recorded free movement for the stated temperature interval under the exercise assumptions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "offset-mark",
+      "question": "Can the two certificates compare yield using the same offset?",
+      "observations": "Both certificates list a stress at a declared offset and a separate peak. The procurement review asks for the same 0.2 percent offset criterion. Both headings initially state that criterion.",
+      "proposal": "The certificates give comparable offset yield values.",
+      "rival": "The second may use another offset convention.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:yield-and-ultimate-strength/yield-strength",
+          "observed": [
+            "offset stress",
+            "peak stress"
+          ],
+          "criterion": "offset stress",
+          "reason": "A peak alone could not supply the desired property."
+        },
+        "condition": {
+          "sense": "sense:yield-and-ultimate-strength/yield-criterion",
+          "observed": "point two percent",
+          "criterion": "point two percent",
+          "reason": "The offset fixes which intersection defines yield."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/stress",
+          "reason": "Both results are stresses on the same area basis."
+        }
+      ],
+      "judgment": "The stated headings support comparison of the two yield values.",
+      "revision": {
+        "check": "condition",
+        "field": "observed",
+        "value": "point one percent",
+        "evidence": "The original second certificate shows a 0.1 percent offset. Its copied heading was incorrect.",
+        "judgment": "The two yield values use different conventions. Recover a common offset result before ranking them."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "broken-samples",
+      "question": "Can the archive rank tensile energy absorption at room temperature?",
+      "observations": "The archive contains only final elongation for sample B, tested cold. Sample A has a full room-temperature stress-strain curve. The comparison requires full curves under matched room conditions.",
+      "proposal": "The pair supports a ranking of tensile toughness.",
+      "rival": "The second sample lacks both the curve and the required temperature.",
+      "inputs": {
+        "feature": {
+          "sense": "sense:ductility-and-toughness/tensile-toughness",
+          "observed": [
+            "elongation"
+          ],
+          "criterion": "full curve",
+          "reason": "Tensile energy absorption depends on stress over the strain history."
+        },
+        "condition": {
+          "sense": "sense:ductility-and-toughness/fracture-test-condition",
+          "observed": "cold",
+          "criterion": "room",
+          "reason": "The requested comparison fixes temperature."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:work-energy-power/energy",
+          "reason": "Energy absorption cannot be derived from a terminal displacement alone."
+        }
+      ],
+      "judgment": "Neither the required energy evidence nor the matched temperature is present for B.",
+      "revision": {
+        "check": "feature",
+        "field": "observed",
+        "value": [
+          "elongation",
+          "full curve"
+        ],
+        "evidence": "The full cold-test curve for B is recovered from the instrument archive.",
+        "judgment": "The curve now permits a cold-test energy estimate. Its temperature still differs from A's."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

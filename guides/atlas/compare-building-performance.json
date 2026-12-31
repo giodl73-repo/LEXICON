@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-building-performance",
+    "title": "Will a building comparison survive a change of scale?",
+    "reader": "A design reviewer comparing a component test, a drawing and an occupied building.",
+    "method": "Locate the boundary of the measurement. Check area, exposure, operating state and time of observation before translating a result to another room, wall or building. Keep direct observations separate from modeled values.",
+    "limit": "These checks concern the stated comparison. Comfort, suitability and code compliance need their own evidence and an applicable standard.",
+    "checks": [
+      {
+        "id": "scale",
+        "operation": "same",
+        "observed": "Boundary or scale in the record",
+        "criterion": "Boundary or scale in the question",
+        "senses": [
+          "sense:building-energy-intensity/floor-area-convention",
+          "sense:air-leakage-ventilation/test-pressure",
+          "sense:conductive-heat-flux/conductive-heat-flux",
+          "sense:architectural-daylighting/task-illumination"
+        ]
+      },
+      {
+        "id": "conditions",
+        "operation": "covers",
+        "observed": "Matched features of the comparison",
+        "criterion": "Features needed for the proposed interpretation",
+        "senses": [
+          "sense:building-energy-intensity/annual-building-use",
+          "sense:air-leakage-ventilation/natural-infiltration",
+          "sense:conductive-heat-flux/thermal-gradient",
+          "sense:architectural-daylighting/occupied-daylight-period"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "annex-meter",
+      "question": "Is the reported annual intensity comparable with the main building's earlier year?",
+      "observations": "Both years use site electricity and the same twelve-month window. The new report divides the main meter by the combined main and annex area. The original denominator covered the main building alone.",
+      "proposal": "The figures support a direct main-building comparison.",
+      "rival": "The new floor area extends beyond the meter.",
+      "inputs": {
+        "scale": {
+          "sense": "sense:building-energy-intensity/floor-area-convention",
+          "observed": "main and annex",
+          "criterion": "main building",
+          "reason": "The denominator must follow the area represented by the unchanged meter."
+        },
+        "conditions": {
+          "sense": "sense:building-energy-intensity/annual-building-use",
+          "observed": [
+            "annual",
+            "site"
+          ],
+          "criterion": [
+            "annual",
+            "site"
+          ],
+          "reason": "The reporting period and energy basis already match."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-measure/area",
+          "reason": "Area is the size measure used to normalize consumption."
+        }
+      ],
+      "judgment": "The apparent improvement could be produced solely by adding unmetered floor space.",
+      "revision": {
+        "check": "scale",
+        "field": "observed",
+        "value": "main building",
+        "evidence": "The analyst recomputes the rate with the original main-building area.",
+        "judgment": "The two annual site intensities now share a boundary. Changes in building use still matter for interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "studio-exchange",
+      "question": "Does the file support an ordinary-use exchange comparison for both studios?",
+      "observations": "The reports use the same enclosed volumes and nominal schedules. One value comes from an imposed-pressure test. The other comes from a normal-use log. The comparison needs matching occupancy and weather records.",
+      "proposal": "Both values represent exchange during use.",
+      "rival": "One value describes an envelope test under different conditions.",
+      "inputs": {
+        "scale": {
+          "sense": "sense:air-leakage-ventilation/test-pressure",
+          "observed": "pressure test",
+          "criterion": "ordinary use",
+          "reason": "The test driving force differs from the intended condition."
+        },
+        "conditions": {
+          "sense": "sense:air-leakage-ventilation/natural-infiltration",
+          "observed": [
+            "occupancy"
+          ],
+          "criterion": [
+            "occupancy",
+            "weather"
+          ],
+          "reason": "Weather can affect ordinary exchange through the envelope."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:system-composition-dependency/boundary",
+          "reason": "The two enclosed volumes use the same boundary rule."
+        }
+      ],
+      "judgment": "The test condition differs and the weather comparison is missing.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "occupancy",
+          "weather"
+        ],
+        "evidence": "Matched weather records become available for both dates. The pressure-test value is unchanged.",
+        "judgment": "The weather comparison is now possible. An ordinary-use rate for the first studio is still missing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-panels",
+      "question": "Do the panel measurements support comparison of mean heat flux?",
+      "observations": "Both panels were initially reported in watts per square meter with matching temperature differences and steady conditions. The panel areas differ.",
+      "proposal": "Both figures support comparison on an area basis.",
+      "rival": "One panel may report total watts.",
+      "inputs": {
+        "scale": {
+          "sense": "sense:conductive-heat-flux/conductive-heat-flux",
+          "observed": "per area",
+          "criterion": "per area",
+          "reason": "The requested quantity is heat rate per surface area."
+        },
+        "conditions": {
+          "sense": "sense:conductive-heat-flux/thermal-gradient",
+          "observed": [
+            "temperature difference",
+            "steady state"
+          ],
+          "criterion": [
+            "temperature difference",
+            "steady state"
+          ],
+          "reason": "The review specifies comparable thermal conditions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermal-quantity/heat-transfer",
+          "reason": "Energy crossing the panels is the transfer being compared."
+        }
+      ],
+      "judgment": "With those labels, the measurements support a flux comparison under the stated conditions.",
+      "revision": {
+        "check": "scale",
+        "field": "observed",
+        "value": "total rate",
+        "evidence": "The second instrument log shows watts across the whole panel. The copied area suffix came from the first report.",
+        "judgment": "Divide the second rate by its own panel area before comparing fluxes."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "reading-room",
+      "question": "Does the daylight study cover both rows of desks during the requested hours?",
+      "observations": "The study maps the full room at desk height. It includes a noon view and glare assessment but omits the morning and afternoon periods named in the brief.",
+      "proposal": "The study covers the stated task locations and hours.",
+      "rival": "The temporal sample is incomplete.",
+      "inputs": {
+        "scale": {
+          "sense": "sense:architectural-daylighting/task-illumination",
+          "observed": "desk plane",
+          "criterion": "desk plane",
+          "reason": "The measurement surface matches the reading task across both rows."
+        },
+        "conditions": {
+          "sense": "sense:architectural-daylighting/occupied-daylight-period",
+          "observed": [
+            "noon"
+          ],
+          "criterion": [
+            "morning",
+            "noon",
+            "afternoon"
+          ],
+          "reason": "Coverage of occupied times is separate from spatial coverage."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:architectural-representation/architectural-model",
+          "reason": "The design model represents the room but each rendering represents particular conditions."
+        }
+      ],
+      "judgment": "The spatial scope fits. A noon view leaves both other periods open.",
+      "revision": {
+        "check": "conditions",
+        "field": "observed",
+        "value": [
+          "morning",
+          "noon",
+          "afternoon"
+        ],
+        "evidence": "The design team supplies equivalent morning and afternoon maps with the same desk locations and view directions.",
+        "judgment": "The study now covers the three requested times. Actual comfort and all-season performance remain untested."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

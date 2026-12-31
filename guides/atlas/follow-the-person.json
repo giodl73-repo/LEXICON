@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-person",
+    "title": "Which life does the record describe?",
+    "reader": "A historian assembling a family history or a collective biography.",
+    "method": "Fix the kind of subject being counted. Require identifying links and evidence for the role the account gives that subject. Let a missing link stay open even when the story reads smoothly.",
+    "limit": "These comparisons concern synthetic historical records. They establish neither the private identity of a living person nor a legal status.",
+    "checks": [
+      {
+        "id": "subject",
+        "operation": "same",
+        "observed": "Subject identified",
+        "criterion": "Subject needed",
+        "senses": [
+          "sense:genealogical-linkage/genealogical-candidate",
+          "sense:prosopography/career-unit",
+          "sense:life-writing/remembering-self",
+          "sense:person-individual-social-actor-group-community-society/individual"
+        ]
+      },
+      {
+        "id": "links",
+        "operation": "covers",
+        "observed": "Links supplied by the sources",
+        "criterion": "Links required for the inference",
+        "senses": [
+          "sense:genealogical-linkage/family-relation-record",
+          "sense:prosopography/person-concordance",
+          "sense:life-writing/event-self",
+          "sense:citizenship-nationality-residency-membership-political-status/residency"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-ellen",
+      "question": "Does the dock register connect the younger Ellen to the recorded parent?",
+      "observations": "Two cousins share the name Ellen. The dock register gives the younger one's trade. The curator requires both a trade match and a relationship statement naming the identified person.",
+      "proposal": "The link meets the curator's evidence rule.",
+      "rival": "A namesake remains possible.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:genealogical-linkage/genealogical-candidate",
+          "observed": "younger Ellen",
+          "criterion": "younger Ellen",
+          "reason": "The age and trade anchor the proposed person."
+        },
+        "links": {
+          "sense": "sense:genealogical-linkage/family-relation-record",
+          "observed": [
+            "trade match"
+          ],
+          "criterion": [
+            "trade match",
+            "parent statement"
+          ],
+          "reason": "A trade can distinguish the cousins without establishing parentage."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:descent-kinship-pedigree-genealogy/pedigree",
+          "reason": "An uncertain link can affect several branches in a pedigree."
+        }
+      ],
+      "judgment": "The trade helps identify the candidate. The register supplies no parent statement.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "trade match",
+          "parent statement"
+        ],
+        "evidence": "A signed supplement gives the same trade and age and names the parent of that Ellen.",
+        "judgment": "The evidence now supports the specific link under review. Other bearers of the name remain separate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "eight-chairs",
+      "question": "Can the society report the number of distinct chairs from its table?",
+      "observations": "The table has one row for each of six people. Stable identifiers and all eight appointment records are linked. The society asks for a count of individuals.",
+      "proposal": "Row count gives the number of chairs as people.",
+      "rival": "Rows count terms of office.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:prosopography/career-unit",
+          "observed": "person",
+          "criterion": "person",
+          "reason": "The intended unit is an individual."
+        },
+        "links": {
+          "sense": "sense:prosopography/person-concordance",
+          "observed": [
+            "identifiers",
+            "appointments"
+          ],
+          "criterion": [
+            "identifiers",
+            "appointments"
+          ],
+          "reason": "The links allow repeat terms to be checked."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:person-individual-social-actor-group-community-society/social-group",
+          "reason": "A group can persist while its members serve repeatedly."
+        }
+      ],
+      "judgment": "The table supports six distinct chairs across eight terms.",
+      "revision": {
+        "check": "subject",
+        "field": "observed",
+        "value": "appointment",
+        "evidence": "The export now has one row per appointment with the same links attached.",
+        "judgment": "Eight rows count terms. Use the person identifiers to recover the six chairs."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "apprentice-note",
+      "question": "Did the apprentice describe the fair as a turning point that season?",
+      "observations": "The notebook contains a sentence calling the fair decisive. It appears in the apprentice's hand. Only the date of the original page is known.",
+      "proposal": "The judgment belongs to the apprentice that season.",
+      "rival": "The apprentice added it much later.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:life-writing/remembering-self",
+          "observed": "apprentice",
+          "criterion": "apprentice",
+          "reason": "The hand identifies the writer of the judgment."
+        },
+        "links": {
+          "sense": "sense:life-writing/event-self",
+          "observed": [
+            "page date"
+          ],
+          "criterion": [
+            "page date",
+            "dated wording"
+          ],
+          "reason": "The sentence could be a later addition by the same person."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:diary-inscription/retrospective-addition",
+          "reason": "An annotation can postdate the leaf it occupies."
+        }
+      ],
+      "judgment": "The writer fits. The page date cannot settle when the sentence was added.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "page date",
+          "dated wording"
+        ],
+        "evidence": "A dated copy from the same season already includes the sentence in the apprentice's account.",
+        "judgment": "The copy shows that the judgment was already in circulation that season. It cannot supply the exact day the apprentice wrote it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "resident-roll",
+      "question": "Does the register count individual residents on the census date?",
+      "observations": "The housing register records occupied addresses and checks the census date. It has no evidence of which occupants usually live there. A profile claims a count of individual residents.",
+      "proposal": "The register meets the resident definition.",
+      "rival": "The register lacks a person-level residence link.",
+      "inputs": {
+        "subject": {
+          "sense": "sense:person-individual-social-actor-group-community-society/individual",
+          "observed": "address",
+          "criterion": "individual",
+          "reason": "One dwelling can contain several people."
+        },
+        "links": {
+          "sense": "sense:citizenship-nationality-residency-membership-political-status/residency",
+          "observed": [
+            "census date"
+          ],
+          "criterion": [
+            "census date",
+            "usual home"
+          ],
+          "reason": "Presence at a date cannot establish this project's usual-home criterion."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prosopography/career-unit",
+          "reason": "The unit of a roster controls how to interpret its count."
+        }
+      ],
+      "judgment": "The register has neither an individual unit nor the required home evidence.",
+      "revision": {
+        "check": "subject",
+        "field": "observed",
+        "value": "individual",
+        "evidence": "Staff transcribe one row for each visitor and resident named at the address, keeping the same date.",
+        "judgment": "People can now be counted individually. Their usual residence remains unresolved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

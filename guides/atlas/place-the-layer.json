@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "place-the-layer",
+    "title": "When did this feature enter the work?",
+    "reader": "A curator separating evidence of making from later change.",
+    "method": "Locate the feature in the sequence of layers. Check for a second observation that distinguishes the proposed cause from another event at that depth. Report location and attribution separately.",
+    "limit": "A position in a sequence gives relative order. Dating an intervention or naming a maker may require other records.",
+    "checks": [
+      {
+        "id": "position",
+        "operation": "same",
+        "observed": "Observed position",
+        "criterion": "Position the account requires",
+        "senses": [
+          "sense:underdrawing/drawing-stratum",
+          "sense:pentimento/working-sequence",
+          "sense:painting-glaze/glaze-position",
+          "sense:claim-evidence/provenance"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Discriminating observations",
+        "criterion": "Evidence needed for attribution",
+        "senses": [
+          "sense:underdrawing/layout-registration",
+          "sense:pentimento/revision-continuity",
+          "sense:painting-glaze/glaze-pigment",
+          "sense:inference-deduction-induction-abduction-analogy/abduction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "second-sleeve",
+      "question": "Is the line beside the sleeve part of the first layout?",
+      "observations": "An infrared image shows a faint arc aligned with the cuff. A layer note places it over the final paint. The arc follows the sleeve for its full length.",
+      "proposal": "The arc guided the first painted cuff.",
+      "rival": "The recorded position places it too late.",
+      "inputs": {
+        "position": {
+          "sense": "sense:underdrawing/drawing-stratum",
+          "observed": "over paint",
+          "criterion": "below paint",
+          "reason": "A line placed over the finished cuff cannot have guided its first layer."
+        },
+        "evidence": {
+          "sense": "sense:underdrawing/layout-registration",
+          "observed": [
+            "arc alignment",
+            "full contour"
+          ],
+          "criterion": [
+            "arc alignment",
+            "full contour"
+          ],
+          "reason": "The long match makes a layout function plausible if the order fits."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:painting-condition-report/examination-scope",
+          "reason": "A technical image records only the features its method can reveal."
+        }
+      ],
+      "judgment": "The position rules out the proposed order even with close alignment.",
+      "revision": {
+        "check": "position",
+        "field": "observed",
+        "value": "below paint",
+        "evidence": "A corrected key places the aligned arc below the first paint layer.",
+        "judgment": "The order and fit support a layout line. The identity of the drafter remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shifting-hand",
+      "question": "Did the hand move while the portrait was being painted?",
+      "observations": "A finished hand covers an earlier position. The report puts both passages in one campaign and shows a shared sleeve and continuous brushwork.",
+      "proposal": "The painter revised the hand in progress.",
+      "rival": "The second hand belongs to later treatment.",
+      "inputs": {
+        "position": {
+          "sense": "sense:pentimento/working-sequence",
+          "observed": "first campaign",
+          "criterion": "first campaign",
+          "reason": "The change must belong to the making of this portrait."
+        },
+        "evidence": {
+          "sense": "sense:pentimento/revision-continuity",
+          "observed": [
+            "shared sleeve",
+            "continuous strokes"
+          ],
+          "criterion": [
+            "shared sleeve",
+            "continuous strokes"
+          ],
+          "reason": "Both observations tie the two positions to the same figure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conservation-restoration/intervention-record",
+          "reason": "A dated intervention can change the interpretation of a hidden feature."
+        }
+      ],
+      "judgment": "The two positions support a revision in progress.",
+      "revision": {
+        "check": "position",
+        "field": "observed",
+        "value": "later treatment",
+        "evidence": "A treatment ledger identifies the upper hand as a replacement painted decades later.",
+        "judgment": "The hidden hand predates a repair. This pair no longer establishes a pentimento."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "amber-film",
+      "question": "Does the amber film belong to the original painted shadows?",
+      "observations": "The film sits above the shaded paint. The report calls for a colorant record and a boundary following the folds. It documents the first and leaves the second unrecorded. The date of the film is unknown.",
+      "proposal": "The file supports an original glaze.",
+      "rival": "The film is a later coating.",
+      "inputs": {
+        "position": {
+          "sense": "sense:painting-glaze/glaze-position",
+          "observed": null,
+          "criterion": "first campaign",
+          "reason": "Both original paint and later coatings can sit over the shadow."
+        },
+        "evidence": {
+          "sense": "sense:painting-glaze/glaze-pigment",
+          "observed": [
+            "colorant"
+          ],
+          "criterion": [
+            "colorant",
+            "fold boundary"
+          ],
+          "reason": "A selective edge would distinguish the shadow from a general discoloration."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:artwork-medium-form-composition-style-genre/art-medium",
+          "reason": "A material description can separate paint from finish."
+        }
+      ],
+      "judgment": "The colorant fits either date. Without the boundary or the timing, leave both readings open.",
+      "revision": {
+        "check": "position",
+        "field": "observed",
+        "value": "later finish",
+        "evidence": "A dated coating record assigns the film to a later varnishing campaign.",
+        "judgment": "The later finish explains the amber cast. The missing edge record still limits reconstruction of the shadows."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "margin-smoke",
+      "question": "Did the scorch mark enter the ledger in the warehouse fire?",
+      "observations": "A chain of custody places the book in the warehouse during the fire. A scorch crosses an earlier repair. No one has checked whether it also crosses the new binding fitted after the fire.",
+      "proposal": "The fire is the best explanation in this file.",
+      "rival": "The file still lacks a way to separate the fire from later damage.",
+      "inputs": {
+        "position": {
+          "sense": "sense:claim-evidence/provenance",
+          "observed": "warehouse at fire",
+          "criterion": "warehouse at fire",
+          "reason": "The proposed event requires the ledger to be present."
+        },
+        "evidence": {
+          "sense": "sense:inference-deduction-induction-abduction-analogy/abduction",
+          "observed": [
+            "earlier repair"
+          ],
+          "criterion": [
+            "earlier repair",
+            "later binding"
+          ],
+          "reason": "An observation at each boundary would narrow the interval around the fire."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pentimento/working-sequence",
+          "reason": "The same sequence test distinguishes a working revision from a later addition."
+        }
+      ],
+      "judgment": "The repair supplies only an earliest bound. The fire remains one possible cause.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "earlier repair",
+          "later binding"
+        ],
+        "evidence": "The later binding covers the scorch. The warehouse fire is the only recorded heat event in the interval.",
+        "judgment": "The fire is now the best documented explanation. An unrecorded incident remains possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

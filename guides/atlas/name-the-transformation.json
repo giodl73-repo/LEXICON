@@ -1,0 +1,243 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "name-the-transformation",
+    "title": "What changed between these two written forms?",
+    "reader": "A reader checking a catalog search that returns an unexpected spelling.",
+    "method": "Identify the transformation before comparing the forms. Name what the comparison needs to preserve and look for a loss of exactly that information. A useful search key may discard a distinction an editor needs to recover.",
+    "limit": "The comparison concerns the stated operation on these examples. It cannot verify a whole writing system, an individual's chosen spelling or the identity of a person.",
+    "checks": [
+      {
+        "id": "process",
+        "operation": "same",
+        "observed": "Operation documented",
+        "criterion": "Operation being assessed",
+        "senses": [
+          "sense:bidirectional-text/order-recovery",
+          "sense:transliteration/transliteration-rule",
+          "sense:catalog-romanization/romanization-policy",
+          "sense:lexeme-word-phrase-clause-sentence-utterance/lexeme"
+        ]
+      },
+      {
+        "id": "loss",
+        "operation": "disjoint",
+        "observed": "Distinctions lost in the example",
+        "criterion": "Distinctions the task must preserve",
+        "senses": [
+          "sense:bidirectional-text/logical-order",
+          "sense:transliteration/transliteration-collision",
+          "sense:catalog-romanization/romanized-word-division",
+          "sense:identity-naming-classification-versioning/entity-identity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "year-in-heading",
+      "question": "Does extracting the heading preserve the order of the year?",
+      "observations": "The editor compares copied text with the stored year. An extraction log records the loss of layout and the reversal of two digits.",
+      "proposal": "This extraction preserves the order of the digits.",
+      "rival": "The copy changes the year.",
+      "inputs": {
+        "process": {
+          "sense": "sense:bidirectional-text/order-recovery",
+          "observed": "text extraction",
+          "criterion": "text extraction",
+          "reason": "The check concerns the copied string."
+        },
+        "loss": {
+          "sense": "sense:bidirectional-text/logical-order",
+          "observed": [
+            "page layout",
+            "digit order"
+          ],
+          "criterion": [
+            "digit order"
+          ],
+          "reason": "The form of the heading can change without changing the year."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:phone-phoneme-grapheme-orthography-pronunciation/orthography",
+          "reason": "A writing convention and a program's representation of it are different things."
+        }
+      ],
+      "judgment": "Losing digit order defeats this use of the copy.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [
+          "page layout"
+        ],
+        "evidence": "A corrected extractor preserves the original sequence of digits while still dropping line layout.",
+        "judgment": "The year survives this extraction. The visible layout is a separate task."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "marked-pair",
+      "question": "Does the script conversion keep the two names distinguishable?",
+      "observations": "Two otherwise identical names differ in one letter. A conversion table uses a mark to distinguish them in the target script. The printed outputs preserve that mark.",
+      "proposal": "The conversion preserves the tested contrast.",
+      "rival": "The conversion merges these two spellings.",
+      "inputs": {
+        "process": {
+          "sense": "sense:transliteration/transliteration-rule",
+          "observed": "script conversion",
+          "criterion": "script conversion",
+          "reason": "Both names are represented in the target script under the same rule."
+        },
+        "loss": {
+          "sense": "sense:transliteration/transliteration-collision",
+          "observed": [],
+          "criterion": [
+            "letter contrast"
+          ],
+          "reason": "Distinct outputs retain the one difference being tested."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation",
+          "reason": "The test concerns spelling, independently of any translation of meaning."
+        }
+      ],
+      "judgment": "The pair remains distinguishable in the printed conversion.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [
+          "letter contrast"
+        ],
+        "evidence": "In the revised conversion table both source letters map to the same unmarked letter.",
+        "judgment": "The revised mapping merges this pair. Other words may still be recoverable."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "joined-title",
+      "question": "Does the export of this romanized title keep the distinctions the project requires?",
+      "observations": "A catalog export joins two words the rule keeps apart. It also loses tone marks. A comparison identifies no other differences. The catalog initially asks about word division.",
+      "proposal": "The export meets the stated requirement.",
+      "rival": "The export loses a required distinction.",
+      "inputs": {
+        "process": {
+          "sense": "sense:catalog-romanization/romanization-policy",
+          "observed": "catalog romanization",
+          "criterion": "catalog romanization",
+          "reason": "The selected table governs this record."
+        },
+        "loss": {
+          "sense": "sense:catalog-romanization/romanized-word-division",
+          "observed": [
+            "word boundary",
+            "tone"
+          ],
+          "criterion": [
+            "word boundary"
+          ],
+          "reason": "The catalog tests spacing for this title. Tone is outside this particular requirement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:name-authority-control/variant-access-point",
+          "reason": "A variant access point can help readers reach a record under a different spelling."
+        }
+      ],
+      "judgment": "The joined form fails the spacing rule.",
+      "revision": {
+        "check": "loss",
+        "field": "criterion",
+        "value": [
+          "punctuation"
+        ],
+        "evidence": "The library changes the task to testing punctuation alone. The space and tone marks are still missing.",
+        "judgment": "The export passes the punctuation test. It would still fail the earlier test of word division."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "same-name",
+      "question": "Can the new dictionary key distinguish the two headwords?",
+      "observations": "An index groups inflected words under their lexemes. Two distinct lexemes share a spelling. Separate record numbers survive in the displayed key.",
+      "proposal": "The key distinguishes the two lexemes.",
+      "rival": "The key joins distinct lexical entries.",
+      "inputs": {
+        "process": {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/lexeme",
+          "observed": "lexeme grouping",
+          "criterion": "lexeme grouping",
+          "reason": "The index groups forms by vocabulary item."
+        },
+        "loss": {
+          "sense": "sense:identity-naming-classification-versioning/entity-identity",
+          "observed": [
+            "inflection"
+          ],
+          "criterion": [
+            "lexeme identity"
+          ],
+          "reason": "Different inflections can share a key here. The two underlying entries must remain distinct."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:catalog-romanization/romanized-name",
+          "reason": "A catalog form may serve as a route to a record without uniquely identifying it."
+        }
+      ],
+      "judgment": "The numbers keep the two entries distinct despite their shared spelling.",
+      "revision": {
+        "check": "loss",
+        "field": "observed",
+        "value": [
+          "inflection",
+          "lexeme identity"
+        ],
+        "evidence": "The shortened key drops the record numbers. No other discriminator remains.",
+        "judgment": "The shortened key is useful for finding both entries but cannot select one of them."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

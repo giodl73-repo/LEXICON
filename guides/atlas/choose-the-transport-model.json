@@ -1,0 +1,254 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "choose-the-transport-model",
+    "title": "What determines how long the change takes?",
+    "reader": "A reader checking a prediction about moving particles or a changing phase.",
+    "method": "Identify the physical regime and the variables actually held constant. Vary one scale at a time and compare the observed response with the model’s prediction.",
+    "limit": "An equilibrium relation can identify an endpoint without supplying a time to reach it. A scaling rule can fail outside the range used to derive it.",
+    "checks": [
+      {
+        "id": "regime",
+        "operation": "covers",
+        "observed": "Conditions verified",
+        "criterion": "Conditions needed for this model",
+        "senses": [
+          "sense:particle-settling/terminal-balance",
+          "sense:diffusion-scale/diffusivity",
+          "sense:equilibrium-vapor-pressure/liquid-reserve",
+          "sense:thermal-quantity/heat-capacity"
+        ]
+      },
+      {
+        "id": "change",
+        "operation": "same",
+        "observed": "Response recorded",
+        "criterion": "Response predicted in this regime",
+        "senses": [
+          "sense:particle-settling/particle-scale",
+          "sense:diffusion-scale/diffusion-distance",
+          "sense:equilibrium-vapor-pressure/saturation-pressure",
+          "sense:thermal-expansion/free-thermal-movement"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "grain-doubling",
+      "question": "Is a fourfold speed increase plausible when diameter doubles?",
+      "observations": "Two dense spheres of the same material settle in the same liquid. Their diameters differ by a factor of two. Both are in the low-Reynolds-number continuum regime at terminal speed.",
+      "proposal": "The speed comparison follows the Stokes scaling.",
+      "rival": "The reported factor disagrees with that scaling.",
+      "inputs": {
+        "regime": {
+          "sense": "sense:particle-settling/terminal-balance",
+          "observed": [
+            "same material",
+            "same liquid",
+            "low Reynolds",
+            "terminal"
+          ],
+          "criterion": [
+            "same material",
+            "same liquid",
+            "low Reynolds",
+            "terminal"
+          ],
+          "reason": "These conditions hold the density and viscosity terms fixed and justify the drag approximation."
+        },
+        "change": {
+          "sense": "sense:particle-settling/particle-scale",
+          "observed": "fourfold",
+          "criterion": "fourfold",
+          "reason": "The speed varies with the square of diameter under these conditions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:matter-load-measure/mass-density",
+          "reason": "Density contrast supplies the driving weight per volume after buoyancy."
+        }
+      ],
+      "judgment": "Doubling diameter gives the fourfold speed ratio in this approximation.",
+      "revision": {
+        "check": "change",
+        "field": "observed",
+        "value": "twofold",
+        "evidence": "A calibrated trial instead reports a speed ratio of two at the same diameter ratio.",
+        "judgment": "The result disagrees with the proposed regime. Recheck size, currents and the assumptions behind the drag law."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "widening-cloud",
+      "question": "Does this cloud widen like free diffusion?",
+      "observations": "A one-axis simulation has constant diffusivity and no drift or boundaries. The analyst compares root mean square displacements after one second and four seconds.",
+      "proposal": "The measured ratio agrees with free diffusion.",
+      "rival": "The ratio instead follows linear growth over this interval.",
+      "inputs": {
+        "regime": {
+          "sense": "sense:diffusion-scale/diffusivity",
+          "observed": [
+            "constant diffusivity",
+            "unbounded",
+            "no drift"
+          ],
+          "criterion": [
+            "constant diffusivity",
+            "unbounded",
+            "no drift"
+          ],
+          "reason": "The simple square-root rule needs a stable, unconstrained model for this comparison."
+        },
+        "change": {
+          "sense": "sense:diffusion-scale/diffusion-distance",
+          "observed": "fourfold",
+          "criterion": "twofold",
+          "reason": "The square root of four is two."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/displacement",
+          "reason": "Displacement is measured relative to the starting point along one axis."
+        }
+      ],
+      "judgment": "A fourfold change is too large for the specified diffusion model.",
+      "revision": {
+        "check": "change",
+        "field": "observed",
+        "value": "twofold",
+        "evidence": "The analyst corrects a column label. Four was the ratio of mean squares and two the ratio of their square roots.",
+        "judgment": "The revised width ratio agrees with the model."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "vapor-plateau",
+      "question": "Should the vapor return to its earlier pressure in this model?",
+      "observations": "A simulation removes a small amount of pure vapor. Liquid remains. The vessel returns to its starting temperature and equilibrates. The displayed pressure returns to its original value.",
+      "proposal": "The display follows the saturation model.",
+      "rival": "The display conflicts with that equilibrium prediction.",
+      "inputs": {
+        "regime": {
+          "sense": "sense:equilibrium-vapor-pressure/liquid-reserve",
+          "observed": [
+            "pure substance",
+            "liquid remains",
+            "same temperature",
+            "equilibrium"
+          ],
+          "criterion": [
+            "pure substance",
+            "liquid remains",
+            "same temperature",
+            "equilibrium"
+          ],
+          "reason": "Liquid present at a fixed temperature supplies the equilibrium condition."
+        },
+        "change": {
+          "sense": "sense:equilibrium-vapor-pressure/saturation-pressure",
+          "observed": "original pressure",
+          "criterion": "original pressure",
+          "reason": "The same pure substance at that temperature has the same saturation pressure."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermodynamic-system-state-phase/process-path",
+          "reason": "The liquid and vapor are two phases of the same substance."
+        }
+      ],
+      "judgment": "The restored pressure agrees with the model.",
+      "revision": {
+        "check": "change",
+        "field": "observed",
+        "value": "lower pressure",
+        "evidence": "The saved output instead shows a persistently lower final pressure after the specified return to equilibrium.",
+        "judgment": "This conflicts with the premises. Check temperature, remaining liquid and whether the output is final."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "daily-heating",
+      "question": "Does doubling the energy input double the free expansion in this model?",
+      "observations": "A rod is heated uniformly without loss. Its heat capacity and linear expansion coefficient remain constant and it is free to extend. The reported length increase doubles when the supplied heat doubles.",
+      "proposal": "The length change follows the linear model.",
+      "rival": "The change disagrees with one of the proportional steps.",
+      "inputs": {
+        "regime": {
+          "sense": "sense:thermal-quantity/heat-capacity",
+          "observed": [
+            "constant capacity",
+            "no loss",
+            "uniform temperature"
+          ],
+          "criterion": [
+            "constant capacity",
+            "no loss",
+            "uniform temperature"
+          ],
+          "reason": "At fixed heat capacity, doubling the net input doubles the temperature rise."
+        },
+        "change": {
+          "sense": "sense:thermal-expansion/free-thermal-movement",
+          "observed": "doubled",
+          "criterion": "doubled",
+          "reason": "For fixed length and expansion coefficient, free extension scales with temperature rise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:diffusion-scale/diffusion-distance",
+          "reason": "Diffusion distance gives a different example. It varies with the square root of time under the stated diffusion model."
+        }
+      ],
+      "judgment": "Both steps predict a doubled extension within this range.",
+      "revision": {
+        "check": "change",
+        "field": "observed",
+        "value": "unchanged",
+        "evidence": "The revised report shows the same extension after twice the input.",
+        "judgment": "The data violate the proposed scaling. Check for a restraint or an incorrect heat balance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

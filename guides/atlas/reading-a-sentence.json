@@ -1,0 +1,281 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "reading-a-sentence",
+    "title": "Which reading fits the structure and context of this sentence?",
+    "reader": "A copy editor deciding how to explain an ambiguous line.",
+    "method": "State the proposed grouping, role or temporal reading. Locate the expression it depends on. Identify the evidence that distinguishes this reading and check whether the surrounding text supplies it.",
+    "limit": "The diagnostic is tied to the example and variety under discussion. Another construction or a different discourse context may support another reading.",
+    "checks": [
+      {
+        "id": "focus",
+        "operation": "same",
+        "observed": "Expression or relation located",
+        "criterion": "Focus of the proposed reading",
+        "senses": [
+          "sense:syntactic-constituency/candidate-span",
+          "sense:argument-structure/argument-realization",
+          "sense:anaphora/antecedent-candidate",
+          "sense:tense-aspect/reference-interval",
+          "sense:process-aspect-state-activity-accomplishment-achievement-semelfactive/aspectual-accomplishment"
+        ]
+      },
+      {
+        "id": "diagnostic",
+        "operation": "includes",
+        "observed": "Evidence in the example",
+        "criterion": "Discriminating evidence",
+        "senses": [
+          "sense:syntactic-constituency/constituent-substitution",
+          "sense:argument-structure/selected-argument",
+          "sense:anaphora/reference-ambiguity",
+          "sense:tense-aspect/completion-inference",
+          "sense:syntax-grammar-acceptability-grammaticality-usage/grammar"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "red-key",
+      "question": "Does the marked span pass the pronoun test?",
+      "observations": "The sentence is Mina found the red key. The marked span is the red key. The exercise asks whether it can replace the whole marked object without leaving a modifier behind. The trial reads Mina found it.",
+      "proposal": "The span passes this substitution test.",
+      "rival": "The editor may have tested only a smaller span.",
+      "inputs": {
+        "focus": {
+          "sense": "sense:syntactic-constituency/candidate-span",
+          "observed": "the red key",
+          "criterion": "the red key",
+          "reason": "The proposed object includes its modifier."
+        },
+        "diagnostic": {
+          "sense": "sense:syntactic-constituency/constituent-substitution",
+          "observed": [
+            "clean replacement"
+          ],
+          "criterion": "clean replacement",
+          "reason": "The substitution leaves a complete clause with the intended reference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:lexeme-word-phrase-clause-sentence-utterance/phrase",
+          "reason": "A multiword expression is being tested for phrase status."
+        }
+      ],
+      "judgment": "Count this trial as positive evidence for the grouping.",
+      "revision": {
+        "check": "focus",
+        "field": "observed",
+        "value": "red key",
+        "evidence": "An inspection of the markup shows the article lay outside the highlighted span. The trial removed it too.",
+        "judgment": "The trial supports the larger span. A literal substitution for the highlight would leave the article behind."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "on-the-shelf",
+      "question": "Is the location selected by the verb in this line?",
+      "observations": "The exercise asks about on the shelf in Nell put the mug on the shelf. The supplied pattern for put in its placement use includes a destination.",
+      "proposal": "The phrase realizes a selected location.",
+      "rival": "It could be an extra description of where an activity happened.",
+      "inputs": {
+        "focus": {
+          "sense": "sense:argument-structure/argument-realization",
+          "observed": "on the shelf",
+          "criterion": "on the shelf",
+          "reason": "The phrase supplies the location being classified."
+        },
+        "diagnostic": {
+          "sense": "sense:argument-structure/selected-argument",
+          "observed": [
+            "destination selected"
+          ],
+          "criterion": "destination selected",
+          "reason": "The stated placement pattern calls for a destination."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:syntax-grammar-acceptability-grammaticality-usage/syntax",
+          "reason": "The same phrase type can play different structural roles."
+        }
+      ],
+      "judgment": "Treat the phrase as a selected location here.",
+      "revision": {
+        "check": "diagnostic",
+        "field": "observed",
+        "value": [
+          "location added"
+        ],
+        "evidence": "The comparison line instead reads Nell polished the mug on the shelf. The supplied polishing pattern does not select a destination.",
+        "judgment": "For this reading the location is additional detail. A possible attachment to the noun would require its own analysis."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "late-arrival",
+      "question": "Can the editor expand she to Bea in the arrival sentence?",
+      "observations": "Ava thanked Bea when she arrived. The editor requires an earlier mention of Bea and an explicit continuation identifying her as the arrival. The continuation is missing.",
+      "proposal": "Expand the pronoun to Bea.",
+      "rival": "Ava could be the person who arrived.",
+      "inputs": {
+        "focus": {
+          "sense": "sense:anaphora/antecedent-candidate",
+          "observed": "Bea",
+          "criterion": "Bea",
+          "reason": "Bea is an available antecedent in the sentence."
+        },
+        "diagnostic": {
+          "sense": "sense:anaphora/reference-ambiguity",
+          "observed": null,
+          "criterion": "Bea arrived",
+          "reason": "The supplied sentence leaves both names available."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:communication-conversation-discourse-narrative-dialogue/discourse",
+          "reason": "A later discourse cue could settle the interpretation."
+        }
+      ],
+      "judgment": "Preserve the ambiguity until the next line is available.",
+      "revision": {
+        "check": "diagnostic",
+        "field": "observed",
+        "value": [
+          "Ava arrived"
+        ],
+        "evidence": "The narrator adds that Ava had just arrived while Bea had been waiting.",
+        "judgment": "Use Ava in this reading and leave the original ambiguous wording in the quotation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "unfinished-door",
+      "question": "Does the line establish that the door was finished?",
+      "observations": "The report says she was painting the door at noon. The completion register requires a statement that the paint job reached its endpoint.",
+      "proposal": "Enter a completed door in the register.",
+      "rival": "The line reports work in progress.",
+      "inputs": {
+        "focus": {
+          "sense": "sense:tense-aspect/reference-interval",
+          "observed": "door at noon",
+          "criterion": "door at noon",
+          "reason": "The sentence concerns the specified job and time."
+        },
+        "diagnostic": {
+          "sense": "sense:tense-aspect/completion-inference",
+          "observed": [
+            "in progress"
+          ],
+          "criterion": "endpoint reached",
+          "reason": "The progressive leaves completion open."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:process-aspect-state-activity-accomplishment-achievement-semelfactive/aspectual-accomplishment",
+          "reason": "Painting a whole door provides a possible endpoint for the task."
+        }
+      ],
+      "judgment": "Record progress without asserting completion.",
+      "revision": {
+        "check": "diagnostic",
+        "field": "observed",
+        "value": [
+          "endpoint reached"
+        ],
+        "evidence": "A second line confirms completion of the door by noon and corrects the earlier progress description.",
+        "judgment": "The added statement supports completion by the reference time. The earlier form alone did not."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "full-circuit",
+      "question": "Does the sentence entail completion of one circuit?",
+      "observations": "The exercise asks about one circuit in Sam was running a lap. The mark scheme requires both a bounded task and a construction asserting the endpoint.",
+      "proposal": "The sentence reports a completed lap.",
+      "rival": "It describes progress toward the endpoint.",
+      "inputs": {
+        "focus": {
+          "sense": "sense:process-aspect-state-activity-accomplishment-achievement-semelfactive/aspectual-accomplishment",
+          "observed": "one bounded lap",
+          "criterion": "one bounded lap",
+          "reason": "A lap supplies an endpoint to running."
+        },
+        "diagnostic": {
+          "sense": "sense:syntax-grammar-acceptability-grammaticality-usage/grammar",
+          "observed": [
+            "progressive"
+          ],
+          "criterion": "completion asserted",
+          "reason": "The form presents the action from within."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:tense-aspect/viewpoint-aspect",
+          "reason": "The viewpoint can leave an available endpoint unreached."
+        }
+      ],
+      "judgment": "The bounded task is clear. Completion is open.",
+      "revision": {
+        "check": "diagnostic",
+        "field": "observed",
+        "value": [
+          "completion asserted"
+        ],
+        "evidence": "The writer revises the line to Sam completed a lap.",
+        "judgment": "The new construction reports the endpoint. Running time remains unspecified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

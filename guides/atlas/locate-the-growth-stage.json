@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-growth-stage",
+    "title": "Which stage of growth does the record establish?",
+    "reader": "A field observer comparing a plant response across seasons or sites.",
+    "method": "State the event that would count as progress. Match the part of the plant or population at issue and locate the observations on either side of that event. Leave an unobserved interval open.",
+    "limit": "The comparison locates a transition. Weather, damage or seed supply can each matter without being established as its cause.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Event or structure observed",
+        "criterion": "Event or structure in the claim",
+        "senses": [
+          "sense:plant-phenophase/phenophase-definition",
+          "sense:plant-regrowth/axillary-bud",
+          "sense:seedling-recruitment/germination-event",
+          "sense:thermal-time/accumulation-origin"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Available observations",
+        "criterion": "Evidence needed to locate the transition",
+        "senses": [
+          "sense:plant-phenophase/onset-bracket",
+          "sense:plant-regrowth/regrowth-origin",
+          "sense:seedling-recruitment/seedling-establishment",
+          "sense:thermal-time/daily-heat-contribution"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "two-orchards",
+      "question": "Do both orchards bracket first open flower within the same week?",
+      "observations": "The warm plot has closed buds Monday and open flowers Thursday. The cooler plot has closed buds Monday and a Thursday photograph filed under swollen buds. Both plots have one visit on each date.",
+      "proposal": "Both plots document the same transition during the week.",
+      "rival": "The cooler plot documents an earlier phase only.",
+      "inputs": {
+        "target": {
+          "sense": "sense:plant-phenophase/phenophase-definition",
+          "observed": "bud swelling",
+          "criterion": "open flower",
+          "reason": "The cooler plot determines whether both records use the flowering criterion."
+        },
+        "record": {
+          "sense": "sense:plant-phenophase/onset-bracket",
+          "observed": [
+            "monday",
+            "thursday"
+          ],
+          "criterion": [
+            "monday",
+            "thursday"
+          ],
+          "reason": "The two visits bound the comparison in time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:climate-anomaly/seasonal-reference",
+          "reason": "The common week anchors the seasonal comparison despite different temperatures."
+        }
+      ],
+      "judgment": "The dates align, but the cooler plot lacks a recorded open flower.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "open flower",
+        "evidence": "An uncropped copy shows open petals on the cooler tree. The recorder corrects the Thursday classification.",
+        "judgment": "Both plots bracket first bloom within the week. Neither record resolves which tree opened first."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "storm-branch",
+      "question": "Did a marked lateral bud supply the new leader?",
+      "observations": "A before image marks a bud at the third node. A later image appears to trace the new upright shoot to that node. The original tip snapped off during the storm.",
+      "proposal": "A surviving lateral bud supplied the leader.",
+      "rival": "The visible leader may belong to a neighboring stem.",
+      "inputs": {
+        "target": {
+          "sense": "sense:plant-regrowth/axillary-bud",
+          "observed": "third node",
+          "criterion": "third node",
+          "reason": "The marked bud fixes the proposed point of origin."
+        },
+        "record": {
+          "sense": "sense:plant-regrowth/regrowth-origin",
+          "observed": [
+            "before",
+            "attachment"
+          ],
+          "criterion": [
+            "before",
+            "attachment"
+          ],
+          "reason": "An attachment view links the later shoot with the earlier plant."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:organism-cell-gene-development-metabolism-disease-mechanism/biological-development",
+          "reason": "The question concerns development within this shrub."
+        }
+      ],
+      "judgment": "The two views support the lateral origin if the apparent attachment is continuous.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "before"
+        ],
+        "evidence": "A side view reveals crossed stems and a hidden attachment under leaves.",
+        "judgment": "The original bud is documented. The leader cannot yet be assigned to it or to the neighboring stem."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "clearing-register",
+      "question": "Can the decline be located after germination in the north clearing?",
+      "observations": "The north register starts with 60 seeds and ends with six established seedlings. A sheet with 48 germinations lacks a plot label. The south clearing was monitored in the same week.",
+      "proposal": "Most losses in the north occurred after germination.",
+      "rival": "The intermediate count may describe a different clearing.",
+      "inputs": {
+        "target": {
+          "sense": "sense:seedling-recruitment/germination-event",
+          "observed": null,
+          "criterion": "north",
+          "reason": "The germination tally must belong to the cohort in question."
+        },
+        "record": {
+          "sense": "sense:seedling-recruitment/seedling-establishment",
+          "observed": [
+            "seed",
+            "intermediate",
+            "census"
+          ],
+          "criterion": [
+            "seed",
+            "intermediate",
+            "census"
+          ],
+          "reason": "The three records could separate the two phases once linked."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ecological-disturbance/observation-grain",
+          "reason": "A plot is the spatial unit of the claim."
+        }
+      ],
+      "judgment": "The timing of the north losses remains open until the middle sheet is linked.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "south",
+        "evidence": "The field notebook pairs the 48 germinations with a south plot label.",
+        "judgment": "Exclude that tally from the north comparison. North losses could have occurred on either side of germination."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "heat-ledgers",
+      "question": "Do the two field ledgers permit direct comparison from emergence?",
+      "observations": "Both use the same temperature series and formula. Field A starts at emergence. Field B starts at sowing. The checklist requires emergence dates and daily contributions for each field.",
+      "proposal": "The existing totals can be compared directly.",
+      "rival": "The totals include different stages.",
+      "inputs": {
+        "target": {
+          "sense": "sense:thermal-time/accumulation-origin",
+          "observed": "sowing",
+          "criterion": "emergence",
+          "reason": "The start in field B must match the event used in A."
+        },
+        "record": {
+          "sense": "sense:thermal-time/daily-heat-contribution",
+          "observed": [
+            "daily contributions"
+          ],
+          "criterion": [
+            "daily contributions",
+            "emergence dates"
+          ],
+          "reason": "Daily values alone cannot locate the common start."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-organization/time-interval",
+          "reason": "A cumulative measure has a beginning as well as an endpoint."
+        }
+      ],
+      "judgment": "Both the starting convention and missing dates prevent direct comparison.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "daily contributions",
+          "emergence dates"
+        ],
+        "evidence": "A field note supplies both emergence dates without altering the reported totals.",
+        "judgment": "The dates now allow a recalculation. The existing field B total still includes time before emergence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

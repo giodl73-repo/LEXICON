@@ -1,0 +1,251 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "limit-the-ruling",
+    "title": "How far does this religious classification reach?",
+    "reader": "A comparative religion student interpreting a label, a text and a local exception.",
+    "method": "Identify the source making the classification. Compare the type of judgment it makes with the claim attributed to it. Require a record that connects the judgment to this item or occasion.",
+    "limit": "The exercise concerns the language of records. A religious authority or the relevant community addresses questions of practice. A ritual classification gives no medical assurance.",
+    "checks": [
+      {
+        "id": "kind",
+        "operation": "same",
+        "observed": "Classification in the source",
+        "criterion": "Claim attributed to it",
+        "senses": [
+          "sense:ritual-purity/purity-register",
+          "sense:kosher-designation/mark-category",
+          "sense:religious-dispensation/dispensation-effect",
+          "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-waiver"
+        ]
+      },
+      {
+        "id": "scope",
+        "operation": "covers",
+        "observed": "Limits recorded",
+        "criterion": "Information needed to apply the description",
+        "senses": [
+          "sense:ritual-purity/purity-context",
+          "sense:kosher-designation/product-match",
+          "sense:religious-dispensation/dispensation-extent",
+          "sense:policy-rule-constraint-decision-exception/exception"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "temporary-state",
+      "question": "May the class label this passage an accusation of misconduct?",
+      "observations": "A fictional source book describes a ritual condition in a named ceremony and period. A margin heading labels it a moral accusation. The passage itself assigns no fault.",
+      "proposal": "The source makes a moral accusation.",
+      "rival": "The heading imports a different kind of judgment.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:ritual-purity/purity-register",
+          "observed": "ritual condition",
+          "criterion": "moral accusation",
+          "reason": "A temporary ritual condition can arise without an allegation."
+        },
+        "scope": {
+          "sense": "sense:ritual-purity/purity-context",
+          "observed": [
+            "ceremony",
+            "period"
+          ],
+          "criterion": [
+            "ceremony",
+            "period"
+          ],
+          "reason": "The classification needs a bounded context."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ritual-ceremony-observance-sacred-practice-symbolic-action/observance",
+          "reason": "An observance can constrain what is done on a particular occasion."
+        }
+      ],
+      "judgment": "The heading adds blame that the described passage does not supply.",
+      "revision": {
+        "check": "kind",
+        "field": "observed",
+        "value": "moral accusation",
+        "evidence": "An omitted continuation explicitly accuses an official of deliberately breaking a duty during the ceremony.",
+        "judgment": "The added accusation supports the heading for that passage. The condition alone still implies no fault."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blue-wrapper",
+      "question": "Does the wrapper file document the certifier's classification for this item?",
+      "observations": "A teaching archive has a wrapper with a category mark. It has the exact product code but lacks the certifier's key for that series.",
+      "proposal": "The file supports the classification.",
+      "rival": "The meaning of the mark remains unsettled.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:kosher-designation/mark-category",
+          "observed": "certification category",
+          "criterion": "certification category",
+          "reason": "The question concerns a religious designation on a historic wrapper."
+        },
+        "scope": {
+          "sense": "sense:kosher-designation/product-match",
+          "observed": [
+            "product code"
+          ],
+          "criterion": [
+            "product code",
+            "issuer key"
+          ],
+          "reason": "The same-looking symbol can have another meaning under a different scheme."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:metadata-scope/description-target",
+          "reason": "The label must describe the version of the product on display."
+        }
+      ],
+      "judgment": "The wrapper identifies an item. The mark still needs its own key.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": [
+          "product code",
+          "issuer key"
+        ],
+        "evidence": "The archive adds the issuing body's key for the relevant year and product series.",
+        "judgment": "The code can now be described under that scheme. The file supplies no ingredient or safety ruling."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "journey-letter",
+      "question": "Does the letter describe an exception for this year's travelers?",
+      "observations": "A grant identifies the travelers by name and refers to the current journey. It describes relief for a particular occasion under a continuing rule.",
+      "proposal": "The catalog can describe a particular grant for this group.",
+      "rival": "The documented grant covers another occasion.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:religious-dispensation/dispensation-effect",
+          "observed": "particular grant",
+          "criterion": "particular grant",
+          "reason": "The action is limited in scope."
+        },
+        "scope": {
+          "sense": "sense:religious-dispensation/dispensation-extent",
+          "observed": [
+            "travelers",
+            "current journey"
+          ],
+          "criterion": [
+            "travelers",
+            "current journey"
+          ],
+          "reason": "A named group and a dated occasion are both needed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:vocation-rule-of-life/dispensation",
+          "reason": "Dispensation should be read with the terms attached to the commitment."
+        }
+      ],
+      "judgment": "Both the people and the occasion match this year's catalog entry.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": [
+          "travelers",
+          "prior journey"
+        ],
+        "evidence": "A dated endorsement identifies the previous year's journey instead.",
+        "judgment": "The letter can document the earlier exception. It cannot supply one for the current occasion."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "costume-waiver",
+      "question": "Does the costume waiver in the studio file cover the matinee?",
+      "observations": "The signed entry names the cast and the Friday evening show. The stage rule requires a separate exception for each performance. The matinee has the same cast.",
+      "proposal": "The waiver covers the matinee.",
+      "rival": "The exception is tied to the evening.",
+      "inputs": {
+        "kind": {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-waiver",
+          "observed": "waiver",
+          "criterion": "waiver",
+          "reason": "A waived obligation can be scoped to one occurrence."
+        },
+        "scope": {
+          "sense": "sense:policy-rule-constraint-decision-exception/exception",
+          "observed": [
+            "cast",
+            "evening"
+          ],
+          "criterion": [
+            "cast",
+            "matinee"
+          ],
+          "reason": "A matching cast alone does not satisfy the event condition."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:religious-dispensation/dispensation-extent",
+          "reason": "An exception needs the particular occasion to which it belongs."
+        }
+      ],
+      "judgment": "The evening waiver leaves the matinee outside the recorded scope.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": [
+          "cast",
+          "evening",
+          "matinee"
+        ],
+        "evidence": "A signed addendum records a separate matinee exception for the same cast.",
+        "judgment": "The named cast now has a documented matinee exception in this studio's record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

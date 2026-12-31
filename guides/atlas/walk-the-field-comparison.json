@@ -1,0 +1,242 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "walk-the-field-comparison",
+    "title": "Can this count represent the field or the pass through it?",
+    "reader": "A grower checking the scale and timing of a measurement before changing a field plan.",
+    "method": "Draw the area the decision concerns. Mark the comparison locations and stages, then check whether the samples share a compatible area, depth or time reference. Preserve separately the events that happened before the observed operation.",
+    "limit": "A representative estimate still has sampling uncertainty. Local crop, season and equipment conditions govern whether a comparison transfers.",
+    "checks": [
+      {
+        "id": "coverage",
+        "operation": "covers",
+        "observed": "Field evidence supplied",
+        "criterion": "Sampling conditions needed",
+        "senses": [
+          "sense:crop-stand-density/row-sample-area",
+          "sense:composite-soil-sample/core-pattern",
+          "sense:harvest-pass-loss/preharvest-ground-loss",
+          "sense:grain-moisture-basis/standard-moisture-mass"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Reference actually used",
+        "criterion": "Reference required for the calculation",
+        "senses": [
+          "sense:crop-stand-density/living-stand",
+          "sense:composite-soil-sample/soil-management-zone",
+          "sense:harvest-pass-loss/harvest-sample-area",
+          "sense:marketable-yield/harvested-area"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "row-sample",
+      "question": "Can we compare the two stand estimates per square meter?",
+      "observations": "Both field crews sample several locations at the same crop stage. One reports living plants per row meter and the other per square meter. Their row spacings differ.",
+      "proposal": "The reports already have a common area basis.",
+      "rival": "The first report still needs an area conversion.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:crop-stand-density/row-sample-area",
+          "observed": [
+            "multiple locations",
+            "same stage"
+          ],
+          "criterion": [
+            "multiple locations",
+            "same stage"
+          ],
+          "reason": "Spatial coverage and stage make a comparison of established plants interpretable."
+        },
+        "basis": {
+          "sense": "sense:crop-stand-density/living-stand",
+          "observed": "mixed units",
+          "criterion": "plants per square meter",
+          "reason": "A row length corresponds to a different area when spacing changes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cropping-intensity/physical-crop-area",
+          "reason": "The physical area is the land occupied, independent of how often the field is used."
+        }
+      ],
+      "judgment": "The two numerical values are not yet comparable.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "plants per square meter",
+        "evidence": "The crew divides each row count by measured row length times spacing before combining the estimates.",
+        "judgment": "Both reports now express living plants per square meter at the same stage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-soil-zones",
+      "question": "Does this sample support a separate decision for the west field?",
+      "observations": "A crew collects comparable increments throughout the west field at the agreed depth. The bag label is unreadable. A nearby yard was sampled on the same day.",
+      "proposal": "This bag represents the west field alone.",
+      "rival": "The bag combines different management zones.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:composite-soil-sample/core-pattern",
+          "observed": [
+            "multiple west sites",
+            "common depth"
+          ],
+          "criterion": [
+            "multiple west sites",
+            "common depth"
+          ],
+          "reason": "The west field needs coverage by comparable increments."
+        },
+        "basis": {
+          "sense": "sense:composite-soil-sample/soil-management-zone",
+          "observed": null,
+          "criterion": "west only",
+          "reason": "The bag’s provenance must exclude the separately managed yard."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/sampling-frame",
+          "reason": "A list of intended sampling sites cannot establish what ended up in a particular container."
+        }
+      ],
+      "judgment": "The site plan is suitable. The identity of the mixed sample remains open.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "west and yard",
+        "evidence": "The mixing sheet confirms that the yard increments entered the same bag.",
+        "judgment": "The result cannot support a west-only estimate without another sample."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "kernel-baseline",
+      "question": "Can the crew subtract the raw kernel counts directly?",
+      "observations": "The preharvest sample contains three kernels in one square meter. The postharvest sample contains eleven kernels in two square meters under otherwise comparable conditions.",
+      "proposal": "The difference of raw counts is a loss per square meter.",
+      "rival": "The areas need normalization before subtraction.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:harvest-pass-loss/preharvest-ground-loss",
+          "observed": [
+            "before sample",
+            "after sample"
+          ],
+          "criterion": [
+            "before sample",
+            "after sample"
+          ],
+          "reason": "Both stages are observed, making a baseline correction possible."
+        },
+        "basis": {
+          "sense": "sense:harvest-pass-loss/harvest-sample-area",
+          "observed": "unequal areas",
+          "criterion": "one square meter each",
+          "reason": "The subtraction must use a common area basis."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:marketable-yield/harvested-area",
+          "reason": "Harvested area supplies the spatial unit for interpreting how much output was lost."
+        }
+      ],
+      "judgment": "Subtracting three from eleven mixes areas. The normalized difference is 2.5 per square meter.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "one square meter each",
+        "evidence": "A corrected area sheet shows both counts came from one-square-meter frames.",
+        "judgment": "With the corrected areas the raw difference of eight is also the difference per square meter."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "grain-weights",
+      "question": "Can the mill compare the two plots’ grain output directly?",
+      "observations": "The weigh tickets record two plots of different sizes. Both masses have been converted to the same moisture reference. The report compares total kilograms as if they were yields.",
+      "proposal": "The columns support a direct yield comparison.",
+      "rival": "The totals still need a land-area denominator.",
+      "inputs": {
+        "coverage": {
+          "sense": "sense:grain-moisture-basis/standard-moisture-mass",
+          "observed": [
+            "common moisture",
+            "verified masses"
+          ],
+          "criterion": [
+            "common moisture",
+            "verified masses"
+          ],
+          "reason": "Both loads must be expressed on the same standard moisture basis."
+        },
+        "basis": {
+          "sense": "sense:marketable-yield/harvested-area",
+          "observed": "total kilograms",
+          "criterion": "kilograms per hectare",
+          "reason": "Different plot areas require an output rate for comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:harvest-pass-loss/harvest-sample-area",
+          "reason": "A common sampled area prevents an apparent loss or gain caused only by the footprint."
+        }
+      ],
+      "judgment": "The masses are comparable as totals, while yield per hectare remains missing.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "kilograms per hectare",
+        "evidence": "The mill divides each corrected mass by the verified hectares of its plot.",
+        "judgment": "The resulting rates support the requested area-based comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "count-the-distinct-outcomes",
+    "title": "Will the pool of possibilities cover the request?",
+    "reader": "A planner estimating how many distinct assignments, groups or options are available.",
+    "method": "Specify what makes two outcomes different. Remove forbidden repetitions and duplicate descriptions, then compare the surviving count with the number required.",
+    "limit": "The count establishes a numerical condition. Simultaneous feasibility, availability of a particular member and fairness of an allocation may require additional checks.",
+    "checks": [
+      {
+        "id": "identity",
+        "operation": "same",
+        "observed": "Rule used for distinctness",
+        "criterion": "Rule the task calls for",
+        "senses": [
+          "sense:ordered-selection/position-identity",
+          "sense:unordered-selection/order-invariance",
+          "sense:inclusion-exclusion-count/union-target"
+        ]
+      },
+      {
+        "id": "supply",
+        "operation": "at-least",
+        "observed": "Number available",
+        "criterion": "Number required",
+        "unit": "distinct outcomes",
+        "senses": [
+          "sense:ordered-selection/permutation-total",
+          "sense:unordered-selection/combination-total",
+          "sense:inclusion-exclusion-count/overlap-adjustment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "desk-assignments",
+      "question": "Can the club offer thirteen different two-role assignments?",
+      "observations": "Four volunteers can each serve as reader or recorder. They cannot serve in both roles on one assignment. The list treats swapping jobs as a new arrangement.",
+      "proposal": "There are enough assignments.",
+      "rival": "The club falls short.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:ordered-selection/position-identity",
+          "observed": "ordered roles",
+          "criterion": "ordered roles",
+          "reason": "The reader and recorder slots are distinct."
+        },
+        "supply": {
+          "sense": "sense:ordered-selection/permutation-total",
+          "observed": 12,
+          "criterion": 13,
+          "reason": "Four choices followed by three yield twelve ordered pairs."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/positional-index",
+          "reason": "Slot position changes what a person is asked to do."
+        }
+      ],
+      "judgment": "Twelve falls one short of the request.",
+      "revision": {
+        "check": "supply",
+        "field": "observed",
+        "value": 20,
+        "evidence": "A fifth fully eligible volunteer joins, giving five choices followed by four.",
+        "judgment": "Twenty assignments cover the request without double duty."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "trio-cards",
+      "question": "Can a teacher print ten distinct trio cards from five singers?",
+      "observations": "Each card lists three different singers with no assigned roles. Reordering names changes nothing. The class has five singers.",
+      "proposal": "The pool covers ten cards.",
+      "rival": "There are too few trios.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:unordered-selection/order-invariance",
+          "observed": "same members",
+          "criterion": "same members",
+          "reason": "The task counts groups and ignores order within each group."
+        },
+        "supply": {
+          "sense": "sense:unordered-selection/combination-total",
+          "observed": 10,
+          "criterion": 10,
+          "reason": "Five times four times three divided by six gives ten."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-set-collection-membership-relation-function-structure/mathematical-set",
+          "reason": "A set ignores the order of its members."
+        }
+      ],
+      "judgment": "Exactly ten trios are possible.",
+      "revision": {
+        "check": "supply",
+        "field": "observed",
+        "value": 4,
+        "evidence": "One singer leaves the class. Four singers remain and each trio is identified by the one left out.",
+        "judgment": "Only four cards are now possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "festival-badges",
+      "question": "Are thirty different performers available for the opening?",
+      "observations": "The choir lists twenty performers and the orchestra fifteen for the same afternoon. Six verified identities occur on both lists. Each performer counts once.",
+      "proposal": "At least thirty different people are available.",
+      "rival": "The lists overlap too much.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:inclusion-exclusion-count/union-target",
+          "observed": "one per person",
+          "criterion": "one per person",
+          "reason": "The opening counts distinct performers regardless of instrument or part."
+        },
+        "supply": {
+          "sense": "sense:inclusion-exclusion-count/overlap-adjustment",
+          "observed": 29,
+          "criterion": 30,
+          "reason": "The union is twenty plus fifteen minus six."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:record-deduplication/duplicate-target",
+          "reason": "The check counts people, including those who share a name."
+        }
+      ],
+      "judgment": "The joint roster falls one person short.",
+      "revision": {
+        "check": "supply",
+        "field": "observed",
+        "value": 31,
+        "evidence": "The registrar corrects two false matches. The overlap is four, leaving 31 individuals.",
+        "judgment": "The revised roster clears the numerical requirement."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

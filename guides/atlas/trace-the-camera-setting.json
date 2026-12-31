@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-the-camera-setting",
+    "title": "Which part of the camera changed the result?",
+    "reader": "A photographer evaluating a claim made from a set of images or a camera log.",
+    "method": "Identify the stage that the setting can affect. Recover the exposure, capture mode or reference evidence that makes the claimed effect distinguishable from a change elsewhere in the pipeline.",
+    "limit": "Implementation and available controls vary by model. A rendered image alone can conceal choices made at capture, during processing and at export.",
+    "checks": [
+      {
+        "id": "stage",
+        "operation": "same",
+        "observed": "Stage documented",
+        "criterion": "Stage the claim concerns",
+        "senses": [
+          "sense:illuminant-estimation/channel-gain",
+          "sense:image-sensor-noise/collected-signal",
+          "sense:shutter-actuation/curtain-mode",
+          "sense:motion-blur/shutter-window"
+        ]
+      },
+      {
+        "id": "controls",
+        "operation": "covers",
+        "observed": "Conditions or records available",
+        "criterion": "Controls needed to distinguish this explanation",
+        "senses": [
+          "sense:illuminant-estimation/neutral-anchor",
+          "sense:image-sensor-noise/photon-variation",
+          "sense:shutter-actuation/completed-exposures",
+          "sense:experimental-comparison/experimental-manipulation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "blue-wall",
+      "question": "Can the gray card check the camera’s global white-balance gains?",
+      "observations": "The developer uses the same processing stage as the camera comparison. A known gray card appears near a window. The wall is lit by a different lamp.",
+      "proposal": "The card checks the light falling on the wall.",
+      "rival": "The card describes a different illuminant.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:illuminant-estimation/channel-gain",
+          "observed": "channel correction",
+          "criterion": "channel correction",
+          "reason": "The comparison must address the color gains. Brightness alone leaves the channel balance open."
+        },
+        "controls": {
+          "sense": "sense:illuminant-estimation/neutral-anchor",
+          "observed": [
+            "neutral card"
+          ],
+          "criterion": [
+            "neutral card",
+            "same illumination"
+          ],
+          "reason": "A neutral surface needs the subject’s light to provide a reference for that subject."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:correlated-color-temperature/light-chromaticity",
+          "reason": "A measured light chromaticity belongs to the local source or mixture."
+        }
+      ],
+      "judgment": "The patch is neutral but does not sample the wall lighting.",
+      "revision": {
+        "check": "controls",
+        "field": "observed",
+        "value": [
+          "neutral card",
+          "same illumination"
+        ],
+        "evidence": "The photographer moves the card alongside the wall under the lamp and repeats the comparison.",
+        "judgment": "The card now supplies a reference for the subject light. Other parts of the room may still differ."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sensor-patch",
+      "question": "Does this fourfold increase imply twice the shot-noise-limited ratio?",
+      "observations": "Matched unsaturated trials use a steady patch. Raw collected charge rises from 100 to 400 electrons. Read noise is negligible at both settings.",
+      "proposal": "The count model predicts twice the ratio.",
+      "rival": "The change involves only output gain.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:image-sensor-noise/collected-signal",
+          "observed": "collected charge",
+          "criterion": "collected charge",
+          "reason": "The square-root law concerns detected counts before a display multiplier."
+        },
+        "controls": {
+          "sense": "sense:image-sensor-noise/photon-variation",
+          "observed": [
+            "linear range",
+            "shot noise dominant",
+            "steady patch"
+          ],
+          "criterion": [
+            "linear range",
+            "shot noise dominant",
+            "steady patch"
+          ],
+          "reason": "Other limits or changing subject texture could invalidate this comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:camera-exposure/highlight-clipping",
+          "reason": "Highlight clipping would break the simple count comparison."
+        }
+      ],
+      "judgment": "Four times the charge gives twice the shot-noise-limited ratio.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "display values",
+        "evidence": "The numbers are corrected to rendered brightness codes from one exposure with a fourfold processing gain.",
+        "judgment": "The captured signal has not changed. A display multiplier cannot improve the original ratio."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "night-sequence",
+      "question": "Can the log support a count of 600 mechanical exposures?",
+      "observations": "The session completed 600 intervals with one still per interval. The archive shows a time-lapse movie and a mode log. The log’s shutter field is obscured.",
+      "proposal": "The session added 600 ordinary mechanical captures.",
+      "rival": "The sequence used a fully electronic shutter.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:shutter-actuation/curtain-mode",
+          "observed": null,
+          "criterion": "mechanical",
+          "reason": "The mechanism determines whether this camera moves the curtains for each still."
+        },
+        "controls": {
+          "sense": "sense:shutter-actuation/completed-exposures",
+          "observed": [
+            "six hundred completed",
+            "one per interval"
+          ],
+          "criterion": [
+            "six hundred completed",
+            "one per interval"
+          ],
+          "reason": "Scheduled intervals alone could include missed frames."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:fatigue-loading/cycle-count",
+          "reason": "Cycle counts apply to the component that moved during the load history."
+        }
+      ],
+      "judgment": "The capture count is known. Mechanical use remains open.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "fully electronic",
+        "evidence": "The camera’s original log confirms a fully electronic mode for every exposure.",
+        "judgment": "The 600 captures do not imply 600 mechanical curtain cycles for this sequence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "motion-pair",
+      "question": "Can the comparison attribute a shorter streak to a briefer exposure?",
+      "observations": "Two photographs use the same moving target, camera position and display scale. The test shortens the actual interval of light collection and the streak becomes shorter.",
+      "proposal": "The comparison supports an exposure-time explanation.",
+      "rival": "The difference was introduced after capture.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:motion-blur/shutter-window",
+          "observed": "light collection",
+          "criterion": "light collection",
+          "reason": "Streak length depends on image travel during the actual exposure window."
+        },
+        "controls": {
+          "sense": "sense:experimental-comparison/experimental-manipulation",
+          "observed": [
+            "same motion",
+            "same camera",
+            "same scale"
+          ],
+          "criterion": [
+            "same motion",
+            "same camera",
+            "same scale"
+          ],
+          "reason": "The comparison is designed to isolate exposure duration from target movement and display size."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:image-sensor-noise/rendering-gain",
+          "reason": "A rendering change can alter appearance while leaving the recorded exposure intact."
+        }
+      ],
+      "judgment": "With the motion held fixed, the briefer interval supports a shorter streak.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "editing",
+        "evidence": "An audit finds a single exposure and an edited copy with the streak shortened in processing.",
+        "judgment": "The images cannot establish the effect of capture duration. The difference arose in editing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

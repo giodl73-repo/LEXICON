@@ -1,0 +1,259 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-a-recurrence",
+    "title": "Is the repeated signal coming from one source?",
+    "reader": "An observer deciding which periodic signal to follow up.",
+    "method": "Associate observations with a specific source. List the checks a proposed repetition must survive, then look for features the proposed account excludes. Inspect the actual gaps in sampling before naming a period.",
+    "limit": "Passing a screen justifies follow-up under its stated assumptions. A physical identification needs independent evidence and a search for credible alternatives.",
+    "checks": [
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Checks with supporting evidence",
+        "criterion": "Checks required for this candidate",
+        "senses": [
+          "sense:transit-photometry/transit-ephemeris",
+          "sense:period-alias/off-cadence-test",
+          "sense:eclipsing-binary/orbital-recurrence",
+          "sense:catalog-crossmatch/epoch-propagation"
+        ]
+      },
+      {
+        "id": "conflicts",
+        "operation": "disjoint",
+        "observed": "Features observed in the follow-up",
+        "criterion": "Features incompatible with the proposed reading",
+        "senses": [
+          "sense:transit-photometry/astrophysical-false-positive",
+          "sense:period-alias/alias-peak",
+          "sense:eclipsing-binary/secondary-minimum",
+          "sense:catalog-crossmatch/blend-ambiguity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "neighboring-dip",
+      "question": "Should the team keep the bright star as the host of the repeating dip?",
+      "observations": "Three events have comparable depths and occur near the predicted times. The first image review shows no shift toward a neighboring star. The team requires stable depth, timing and localization for follow-up.",
+      "proposal": "The bright star remains a viable host candidate.",
+      "rival": "A nearby variable could be responsible for the dip.",
+      "inputs": {
+        "support": {
+          "sense": "sense:transit-photometry/transit-ephemeris",
+          "observed": [
+            "depth",
+            "timing"
+          ],
+          "criterion": [
+            "depth",
+            "timing"
+          ],
+          "reason": "The third event supplies a check on the recurrence prediction."
+        },
+        "conflicts": {
+          "sense": "sense:transit-photometry/astrophysical-false-positive",
+          "observed": [],
+          "criterion": [
+            "dip on neighbor",
+            "detector fault"
+          ],
+          "reason": "The proposed host fails the screen if the light loss comes from the neighbor."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/signal",
+          "reason": "The observed dimming is real in the combined aperture even if its host is uncertain."
+        }
+      ],
+      "judgment": "Retain the bright star provisionally. The repeated timing alone cannot identify the companion.",
+      "revision": {
+        "check": "conflicts",
+        "field": "observed",
+        "value": [
+          "dip on neighbor"
+        ],
+        "evidence": "Difference images at the next event place the missing light on the neighboring pair.",
+        "judgment": "Reassign the follow-up to the neighbor. The recurrence survives, but the proposed bright host fails."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "half-night",
+      "question": "Does the run distinguish the shorter period from its daily alias?",
+      "observations": "Two trial periods predict the nightly brightness equally well. The team will retain the shorter period alone only after a measurement at an intervening phase favors it. No result so far contradicts it.",
+      "proposal": "The existing record singles out the shorter period.",
+      "rival": "The cadence leaves the alias unresolved.",
+      "inputs": {
+        "support": {
+          "sense": "sense:period-alias/off-cadence-test",
+          "observed": [
+            "nightly fit"
+          ],
+          "criterion": [
+            "nightly fit",
+            "intermediate fit"
+          ],
+          "reason": "The two models give different intermediate predictions."
+        },
+        "conflicts": {
+          "sense": "sense:period-alias/alias-peak",
+          "observed": [],
+          "criterion": [
+            "intermediate mismatch",
+            "clock error"
+          ],
+          "reason": "The absence of a conflict is weaker than a discriminating observation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/cycle-phase",
+          "reason": "Equal sampled phase can mask different rates of cycling."
+        }
+      ],
+      "judgment": "Both periods fit the observed phase. Seek a reading where the predictions differ by more than the measurement uncertainty.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "nightly fit",
+          "intermediate fit"
+        ],
+        "evidence": "A second observatory measures the missing phase. Its value agrees with the shorter period and lies outside the rival's predicted range.",
+        "judgment": "The shorter candidate clears this comparison with the daily alias. Other period candidates still require examination."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "alternating-minima",
+      "question": "Can every two-day interval be treated as a return to the same eclipse?",
+      "observations": "The archived log rounds every dip to one category. Its observed times are two days apart. The review requires repeated timing and rejects a single-type cycle if alternating depths are present.",
+      "proposal": "Each neighboring dip could be the same type of event.",
+      "rival": "The two dips could belong to opposite conjunctions.",
+      "inputs": {
+        "support": {
+          "sense": "sense:eclipsing-binary/orbital-recurrence",
+          "observed": [
+            "regular timing"
+          ],
+          "criterion": [
+            "regular timing"
+          ],
+          "reason": "A consistent gap is necessary for the proposed two-day clock."
+        },
+        "conflicts": {
+          "sense": "sense:eclipsing-binary/secondary-minimum",
+          "observed": null,
+          "criterion": [
+            "alternating depths"
+          ],
+          "reason": "The rounded log cannot distinguish the two possible minima."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/period",
+          "reason": "A period is defined by return to a specified state."
+        }
+      ],
+      "judgment": "The timing fits. Obtain the unrounded light curve before equating successive minima.",
+      "revision": {
+        "check": "conflicts",
+        "field": "observed",
+        "value": [
+          "alternating depths"
+        ],
+        "evidence": "The recovered series shows a stable deep, shallow, deep sequence.",
+        "judgment": "Neighboring minima have different depths. Test a four-day return to the same eclipse and compare velocity information if available."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "retained-option",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-catalogs",
+      "question": "Can a moving star's detections be combined into one variability record?",
+      "observations": "A 1990 catalog and a recent survey have one candidate pair. The association rule requires epoch correction and positional agreement. Positions agree after a preliminary adjustment but the applied epoch has not been verified. Images show a single resolved source.",
+      "proposal": "The association is ready to use.",
+      "rival": "The position comparison may use the wrong epoch.",
+      "inputs": {
+        "support": {
+          "sense": "sense:catalog-crossmatch/epoch-propagation",
+          "observed": [
+            "positional agreement"
+          ],
+          "criterion": [
+            "epoch verified",
+            "positional agreement"
+          ],
+          "reason": "The candidate coordinates must refer to a common observation date."
+        },
+        "conflicts": {
+          "sense": "sense:catalog-crossmatch/blend-ambiguity",
+          "observed": [],
+          "criterion": [
+            "unresolved blend",
+            "second plausible source"
+          ],
+          "reason": "A single match must also survive a check for blended or competing sources."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/identifier",
+          "reason": "The two surveys use different identifiers for the proposed object."
+        }
+      ],
+      "judgment": "Retain the candidate link as provisional. Inspect the epoch attached to the adjustment.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "positional agreement",
+          "epoch verified"
+        ],
+        "evidence": "The reduction file confirms propagation to the plate date using the measured proper motion.",
+        "judgment": "The source passes the association screen. Reconcile the photometric bands before interpreting changes in brightness."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

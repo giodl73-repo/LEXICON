@@ -1,0 +1,255 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-a-measurement",
+    "title": "Can this reading inherit the reference value?",
+    "reader": "A reviewer deciding whether a result can be compared with a named reference.",
+    "method": "Start with the specific reading and work back through its records. Identify the reference actually used and list the links the comparison requires. A familiar instrument name cannot supply a missing link.",
+    "limit": "A complete record supports the stated comparison only within the documented conditions. It cannot guarantee that a result meets a separate tolerance.",
+    "checks": [
+      {
+        "id": "anchor",
+        "operation": "same",
+        "observed": "Reference identified by the record",
+        "criterion": "Reference required for this comparison",
+        "senses": [
+          "sense:metrological-traceability/traceability-endpoint",
+          "sense:reference-material/reference-material-identity",
+          "sense:check-standard/check-artifact",
+          "sense:uncertainty-budget/budget-measurand"
+        ]
+      },
+      {
+        "id": "path",
+        "operation": "covers",
+        "observed": "Evidence recovered for this result",
+        "criterion": "Records required by the review",
+        "senses": [
+          "sense:metrological-traceability/working-standard-link",
+          "sense:reference-material/certified-property",
+          "sense:check-standard/artifact-substitution",
+          "sense:uncertainty-budget/type-b-evaluation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "balance-log",
+      "question": "Can the depot tie the parcel mass to its national mass reference?",
+      "observations": "A May ticket identifies balance B. The depot has the May comparison for B and the record for the national reference. Its index lacks the certificate for the intervening working weight.",
+      "proposal": "The depot can already demonstrate the full chain.",
+      "rival": "One comparison between standards still needs a record.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:metrological-traceability/traceability-endpoint",
+          "observed": "mass reference R",
+          "criterion": "mass reference R",
+          "reason": "The audit specifies R as the endpoint for this parcel."
+        },
+        "path": {
+          "sense": "sense:metrological-traceability/working-standard-link",
+          "observed": [
+            "ticket",
+            "B comparison",
+            "reference record"
+          ],
+          "criterion": [
+            "ticket",
+            "B comparison",
+            "working weight certificate",
+            "reference record"
+          ],
+          "reason": "The weight used on B must itself be linked to R."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/metrological-calibration",
+          "reason": "The balance comparison records the local relation between load and indication."
+        }
+      ],
+      "judgment": "Report the reading with the gap. The index supplies no documented route from the working weight to R.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "ticket",
+          "B comparison",
+          "working weight certificate",
+          "reference record"
+        ],
+        "evidence": "The missing certificate identifies the same working weight, connects it to R and records its uncertainty for May.",
+        "judgment": "The documented chain now reaches R. The depot still needs to compare the combined uncertainty with its billing tolerance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "glass-lot",
+      "question": "Can the museum use the certified refractive index for this glass tile?",
+      "observations": "The seal says lot H. The certificate covers refractive index at the working wavelength and includes the uncertainty and storage record. The receiving clerk entered lot K in the accession book.",
+      "proposal": "The file supports assigning the certified value to the tile.",
+      "rival": "An unresolved lot identity prevents that assignment.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:reference-material/reference-material-identity",
+          "observed": "lot K",
+          "criterion": "lot H",
+          "reason": "The accession book must identify the lot described by the seal and certificate."
+        },
+        "path": {
+          "sense": "sense:reference-material/certified-property",
+          "observed": [
+            "index statement",
+            "uncertainty",
+            "storage"
+          ],
+          "criterion": [
+            "index statement",
+            "uncertainty",
+            "storage"
+          ],
+          "reason": "The stated index and its conditions already appear together."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:measurement-quality/measurement-accuracy",
+          "reason": "Certifying a reference value leaves the accuracy of a later instrument reading to be evaluated."
+        }
+      ],
+      "judgment": "Resolve the disagreement before using the certified number. The optical specification alone cannot identify the specimen.",
+      "revision": {
+        "check": "anchor",
+        "field": "observed",
+        "value": "lot H",
+        "evidence": "A photograph of the original receiving slip confirms H and the registrar corrects the transcription.",
+        "judgment": "The lot and property now match. Carry the certificate's wavelength and uncertainty into the comparison."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "replacement-block",
+      "question": "Does the long chart still describe one check block after the bench move?",
+      "observations": "The file names block S throughout. A move log, a morning test and a signed evening test accompany the transition. A technician remembers opening a spare.",
+      "proposal": "The chart follows a single artifact.",
+      "rival": "A substitution could explain the break in the chart.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:check-standard/check-artifact",
+          "observed": "block S",
+          "criterion": "block S",
+          "reason": "The claim requires the same physical item on each side of the move."
+        },
+        "path": {
+          "sense": "sense:check-standard/artifact-substitution",
+          "observed": [
+            "move log",
+            "morning test",
+            "evening test"
+          ],
+          "criterion": [
+            "move log",
+            "morning test",
+            "evening test"
+          ],
+          "reason": "The transition records bracket the move even if they disagree about identity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:maintenance-threshold/condition-trend",
+          "reason": "A trend across a change of item needs a defensible connection between the two series."
+        }
+      ],
+      "judgment": "The file supports continuity of S subject to the technician's concern. Check the etched serial in the evening photograph.",
+      "revision": {
+        "check": "anchor",
+        "field": "observed",
+        "value": "block T",
+        "evidence": "The photograph shows the evening check was made with block T and the register is corrected.",
+        "judgment": "Split the chart at the substitution. A difference between blocks remains a possible source of the jump until an overlap comparison is available."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "shared-scale",
+      "question": "Does the stated budget account for every component the length review requested?",
+      "observations": "The review concerns corrected length at room temperature. Its checklist asks for repeat scatter, scale correction and thermal allowance. The summary shows repeat scatter and points to a component list that the reviewer cannot open.",
+      "proposal": "The repeated readings suffice for the requested budget.",
+      "rival": "The full budget may omit a source held fixed across repeats.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:uncertainty-budget/budget-measurand",
+          "observed": "corrected length",
+          "criterion": "corrected length",
+          "reason": "Both records concern the same corrected quantity."
+        },
+        "path": {
+          "sense": "sense:uncertainty-budget/type-b-evaluation",
+          "observed": null,
+          "criterion": [
+            "repeat scatter",
+            "scale correction",
+            "thermal allowance"
+          ],
+          "reason": "The shared scale and temperature assumptions call for evidence beyond repeated readings."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/measurement-uncertainty",
+          "reason": "The result needs a dispersion statement for the quantity attributed to this object."
+        }
+      ],
+      "judgment": "The series establishes scatter. Inspect the inaccessible list before judging the scope of the budget.",
+      "revision": {
+        "check": "path",
+        "field": "observed",
+        "value": [
+          "repeat scatter",
+          "scale correction"
+        ],
+        "evidence": "The recovered list includes scatter and the calibration correction. It has no thermal allowance.",
+        "judgment": "The certificate closes one gap. Keep the budget incomplete until a defensible thermal allowance or justification for omitting it appears."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

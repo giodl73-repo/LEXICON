@@ -1,0 +1,281 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "move-or-shift",
+    "title": "What changed in this market comparison?",
+    "reader": "A reader checking an explanation of a price or quantity change.",
+    "method": "Specify the relationship to be compared and the conditions held fixed. Identify the evidence for a change in that relationship or a movement along it. Check the model before extending an observed comparison to a prediction.",
+    "limit": "Prices and quantities can change together for several reasons. The cases assume simple stated schedules and do not identify a real market mechanism from two observations.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Relation examined",
+        "criterion": "Relation named in the explanation",
+        "senses": [
+          "sense:demand-shift/demand-schedule",
+          "sense:supply-shift/supply-schedule",
+          "sense:market-equilibrium/clearing-price",
+          "sense:price-elasticity/elasticity-object",
+          "sense:mathematical-relation-solving/mathematical-function"
+        ]
+      },
+      {
+        "id": "test",
+        "operation": "includes",
+        "observed": "Evidence documented",
+        "criterion": "Evidence needed to support this account",
+        "senses": [
+          "sense:demand-shift/constant-price-demand-comparison",
+          "sense:supply-shift/constant-price-supply-comparison",
+          "sense:market-equilibrium/equilibrium-quantity",
+          "sense:price-elasticity/arc-convention",
+          "sense:prediction-forecast-conditional-projection-backtest-skill/conditional-projection"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "exhibition-tickets",
+      "question": "Do the two buyer schedules show increased demand at five tokens?",
+      "observations": "The survey asks visitors how many tickets they would buy at five tokens before and after a new exhibition. The tallies rise from twenty to thirty at the stated price.",
+      "proposal": "The schedules show greater demand at five.",
+      "rival": "The later figure may reflect a lower price.",
+      "inputs": {
+        "object": {
+          "sense": "sense:demand-shift/demand-schedule",
+          "observed": "buyer schedule",
+          "criterion": "buyer schedule",
+          "reason": "The survey concerns quantities buyers would choose."
+        },
+        "test": {
+          "sense": "sense:demand-shift/constant-price-demand-comparison",
+          "observed": [
+            "more at five"
+          ],
+          "criterion": "more at five",
+          "reason": "The two responses are compared at a common price."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/price",
+          "reason": "The price fixes the row used for comparison."
+        }
+      ],
+      "judgment": "The survey supports greater stated demand at this price.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": [
+          "more at four"
+        ],
+        "evidence": "The later questionnaire actually quoted four tokens for thirty tickets and gave no response at five.",
+        "judgment": "The observed increase is compatible with a price response. Obtain a later five-token observation before inferring a shift."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "paper-cost",
+      "question": "Does the seller file show a smaller offer at two tokens?",
+      "observations": "A higher paper cost is recorded. The first statement offers seventy posters at two tokens. The later statement lists fifty as a maximum capacity and gives no offer.",
+      "proposal": "The seller reduced the offer at two.",
+      "rival": "The second statement may concern capacity alone.",
+      "inputs": {
+        "object": {
+          "sense": "sense:supply-shift/supply-schedule",
+          "observed": "capacity record",
+          "criterion": "seller offer",
+          "reason": "The later figure lacks the required kind of relationship."
+        },
+        "test": {
+          "sense": "sense:supply-shift/constant-price-supply-comparison",
+          "observed": [
+            "first offer at two"
+          ],
+          "criterion": "smaller later offer at two",
+          "reason": "The price comparison needs the second offer."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/capacity",
+          "reason": "The capacity amount sets a limit rather than a quoted sale."
+        }
+      ],
+      "judgment": "Do not label the capacity record a supply schedule.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "seller offer",
+        "evidence": "A signed correction identifies fifty as an offer, though it gives a price of three tokens.",
+        "judgment": "Both records now give offers. The fixed-price comparison is still missing."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "sold-out-show",
+      "question": "Does the register prove the three-token price clears the market?",
+      "observations": "The register records thirty tickets bought and thirty sold. The exercise requires equal independent plans at three tokens. A separate intentions survey exists but is missing.",
+      "proposal": "The price clears the model market.",
+      "rival": "Completed exchanges might hide a queue.",
+      "inputs": {
+        "object": {
+          "sense": "sense:market-equilibrium/clearing-price",
+          "observed": "three token price",
+          "criterion": "three token price",
+          "reason": "All the counts refer to the proposed price."
+        },
+        "test": {
+          "sense": "sense:market-equilibrium/equilibrium-quantity",
+          "observed": null,
+          "criterion": "equal plans",
+          "reason": "The transaction count cannot supply unobserved demand."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:market-competition-production-labor-capital-finance/market",
+          "reason": "The exercise defines the market as this show and its ticket holders and prospective buyers."
+        }
+      ],
+      "judgment": "The equality of trades is known. The equality of plans is open.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": [
+          "demand forty supply thirty"
+        ],
+        "evidence": "The survey confirms forty desired purchases against thirty offered.",
+        "judgment": "There is excess demand of ten at three tokens. The register still balances as a transaction record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "midpoint-fares",
+      "question": "Does the fare worksheet calculate the signed midpoint elasticity of demand?",
+      "observations": "On the supplied schedule fares rise from nine to eleven while trips fall from 110 to 90. The worksheet divides both differences by their starting values.",
+      "proposal": "The worksheet implements the requested convention.",
+      "rival": "The initial bases make the calculation directional.",
+      "inputs": {
+        "object": {
+          "sense": "sense:price-elasticity/elasticity-object",
+          "observed": "demand",
+          "criterion": "demand",
+          "reason": "The supplied schedule holds other influences fixed for riders."
+        },
+        "test": {
+          "sense": "sense:price-elasticity/arc-convention",
+          "observed": [
+            "initial bases"
+          ],
+          "criterion": "midpoint bases",
+          "reason": "The comparison calls for a base of ten for fares and 100 for trips."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cost-price-value-return/price",
+          "reason": "The fare is the price of one trip."
+        }
+      ],
+      "judgment": "The worksheet uses the correct relationship but different percentage bases.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": [
+          "midpoint bases"
+        ],
+        "evidence": "The calculation is revised to use the mean of each pair as its base.",
+        "judgment": "The signed ratio is minus one under the midpoint convention. That value applies to this interval."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "linear-tickets",
+      "question": "Does the model project twenty purchases when the fare is five?",
+      "observations": "The stipulated demand rule gives quantity as thirty minus twice the fare if the hall size stays fixed. The scenario sets the fare to five and holds hall size fixed.",
+      "proposal": "The projection of twenty follows from this scenario.",
+      "rival": "The calculation may use conditions outside the rule.",
+      "inputs": {
+        "object": {
+          "sense": "sense:mathematical-relation-solving/mathematical-function",
+          "observed": "thirty minus twice fare",
+          "criterion": "thirty minus twice fare",
+          "reason": "The function maps a fare of five to twenty."
+        },
+        "test": {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/conditional-projection",
+          "observed": [
+            "hall fixed"
+          ],
+          "criterion": "hall fixed",
+          "reason": "The projection is conditional on unchanged hall size."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:demand-shift/demand-schedule",
+          "reason": "The schedule applies only to the market conditions it specifies."
+        }
+      ],
+      "judgment": "The calculation is supported as a conditional projection.",
+      "revision": {
+        "check": "test",
+        "field": "observed",
+        "value": [
+          "hall expanded"
+        ],
+        "evidence": "The scenario now includes an expanded hall and supplies no revised demand relation.",
+        "judgment": "The arithmetic for the old schedule remains correct. The new scenario lacks an applicable rule."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

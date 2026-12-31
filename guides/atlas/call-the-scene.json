@@ -1,0 +1,257 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "call-the-scene",
+    "title": "Can someone reconstruct this stage moment from the record?",
+    "reader": "A deputy stage manager reading another person's production notes.",
+    "method": "Fix the exact moment or handoff. Check for the recorded links that connect that instant to a person, position or available resource. Mark any step that would have to be guessed.",
+    "limit": "A documented plan can still differ from a performance. This comparison addresses the record alone.",
+    "checks": [
+      {
+        "id": "anchor",
+        "operation": "same",
+        "observed": "Point in the sequence",
+        "criterion": "Point the request names",
+        "senses": [
+          "sense:stage-crossing/cross-trigger",
+          "sense:prompt-book/calling-point",
+          "sense:theatre-sightline/action-mark",
+          "sense:coordinated-work/work-milestone"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "covers",
+        "observed": "Details in the file",
+        "criterion": "Details needed to reconstruct the moment",
+        "senses": [
+          "sense:stage-crossing/stage-orientation",
+          "sense:prompt-book/cue-response",
+          "sense:theatre-sightline/masking-edge",
+          "sense:operational-resource-capacity-demand/reservation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "blue-stool",
+      "question": "Can the understudy reconstruct the cross to the blue stool?",
+      "observations": "A note fixes the move at a knock. A path and stool mark appear on the plan, which labels the turn left without giving a viewpoint.",
+      "proposal": "The plan supplies the required direction.",
+      "rival": "The reader has to guess whose left is meant.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:stage-crossing/cross-trigger",
+          "observed": "knock",
+          "criterion": "knock",
+          "reason": "The same actor moves twice in the scene."
+        },
+        "record": {
+          "sense": "sense:stage-crossing/stage-orientation",
+          "observed": [
+            "route",
+            "stool"
+          ],
+          "criterion": [
+            "route",
+            "stool",
+            "orientation"
+          ],
+          "reason": "The stool moves between versions of the set. A direction key fixes which approach is meant."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:rehearsal-staging/blocking",
+          "reason": "A blocking record places this cross in the larger arrangement."
+        }
+      ],
+      "judgment": "The cue and route are recorded. Orientation is missing.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "route",
+          "stool",
+          "orientation"
+        ],
+        "evidence": "The plan legend states that left is the performer's left facing the audience.",
+        "judgment": "The understudy can reconstruct the approach in the stated convention."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lamp-call",
+      "question": "Does the prompt note tell the operator when to change the lamp?",
+      "observations": "The plan names lamp cue eight, the operator and a circled word at the door slam. The current key identifies that mark as execution.",
+      "proposal": "The note records the release.",
+      "rival": "The mark only requests preparation.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:prompt-book/calling-point",
+          "observed": "execution",
+          "criterion": "execution",
+          "reason": "The current key decides which stage of the call is recorded."
+        },
+        "record": {
+          "sense": "sense:prompt-book/cue-response",
+          "observed": [
+            "operator",
+            "lamp eight"
+          ],
+          "criterion": [
+            "operator",
+            "lamp eight"
+          ],
+          "reason": "The event must be linked to an identified action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:improvisation-convention/performance-cue",
+          "reason": "A signal acquires its force through an agreed performance convention."
+        }
+      ],
+      "judgment": "The key and the action record locate the change at the slam.",
+      "revision": {
+        "check": "anchor",
+        "field": "observed",
+        "value": "preparation",
+        "evidence": "The stage manager supplies a revised key that assigns the circle to preparation.",
+        "judgment": "The mark warns the operator. The release point still needs to be located."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "side-box",
+      "question": "Does the box study document masking during the bow?",
+      "observations": "The plan records the final bow, the wing edge and an open view of the actor. A sketch of the waiting area is required to confirm concealment.",
+      "proposal": "The record checks both views.",
+      "rival": "The crew's visibility remains unchecked.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:theatre-sightline/action-mark",
+          "observed": "final bow",
+          "criterion": "final bow",
+          "reason": "The drape moves before the curtain call."
+        },
+        "record": {
+          "sense": "sense:theatre-sightline/masking-edge",
+          "observed": [
+            "wing edge",
+            "actor"
+          ],
+          "criterion": [
+            "wing edge",
+            "actor",
+            "waiting area"
+          ],
+          "reason": "The crew and the actor lie on different lines."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:visual-viewpoint/visual-occlusion",
+          "reason": "A foreground edge can hide one target while leaving another visible."
+        }
+      ],
+      "judgment": "The study follows the actor's line only.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "wing edge",
+          "actor",
+          "waiting area"
+        ],
+        "evidence": "A plan overlay puts the waiting crew behind the edge from the same box during the bow.",
+        "judgment": "Both requested views are documented for the box at that moment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shift-desk",
+      "question": "Can the workshop hand a shared desk to the second team at signoff?",
+      "observations": "The handoff note names the desk and the signoff event. The reservation is for the next shift. The log omits the next team's acceptance.",
+      "proposal": "The log reconstructs a completed handoff at signoff.",
+      "rival": "The record lacks an acceptance.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:coordinated-work/work-milestone",
+          "observed": "signoff",
+          "criterion": "signoff",
+          "reason": "The handoff is tied to a milestone in the workflow."
+        },
+        "record": {
+          "sense": "sense:operational-resource-capacity-demand/reservation",
+          "observed": [
+            "desk",
+            "booking"
+          ],
+          "criterion": [
+            "desk",
+            "booking",
+            "acceptance"
+          ],
+          "reason": "A reservation allocates time without recording who took over."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:prompt-book/cue-response",
+          "reason": "A release needs an identifiable response when the record is used to reconstruct a handoff."
+        }
+      ],
+      "judgment": "The schedule supplies a desk and time without a receipt.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "desk",
+          "booking",
+          "acceptance"
+        ],
+        "evidence": "The second team adds its acknowledgment against the signoff record.",
+        "judgment": "The record now documents the desk handoff. It does not show subsequent use."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

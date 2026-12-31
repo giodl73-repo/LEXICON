@@ -1,0 +1,271 @@
+{
+  "edition_lock_commit": "cd445041f3a30fdce06080bfb4e83a22d954fe7a",
+  "edition_lock_sha256": "eec202df2b78a8ba5fa8a74ae3ee1a205465959e7f104faa0d7d43f17e48a34c",
+  "pools_sha256": "d5b585c67184ed846a9886a3b247cf9ab07c34e9219b8a4f7b6dc1c53b26f179",
+  "queue_sha256": "1bd166437bcfa7850f06a0631681e06754b13635269888ad1205ca26c9895792",
+  "questions_sha256": "c4701a9b2f8151f346ec55f3907b4d6209e77b1bb532f60148d0d6c46ca1ff88",
+  "order": "First five eligible popular posts in each page-four queue. No type quotas.",
+  "decision_key": "Original API rank on the page. Through covers every eligible row examined. Each omission before the fifth task has a reason. Type is descriptive.",
+  "decisions": {
+    "cs": {
+      "through": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "academia": {
+      "through": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8
+      ],
+      "skipped": {
+        "3": "A former professor’s threats raise a personal safety issue."
+      }
+    },
+    "philosophy": {
+      "through": [
+        1,
+        3,
+        4,
+        5,
+        7
+      ],
+      "skipped": {}
+    },
+    "psychology": {
+      "through": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        8
+      ],
+      "skipped": {
+        "5": "Long-term worsening of depression on a named medication raises a clinical risk question."
+      }
+    },
+    "christianity": {
+      "through": [
+        4,
+        7,
+        10,
+        11,
+        12,
+        13
+      ],
+      "skipped": {
+        "12": "The author was already selected for the Book of Mormon question at rank 10."
+      }
+    },
+    "buddhism": {
+      "through": [
+        1,
+        4,
+        6,
+        7,
+        8,
+        10
+      ],
+      "skipped": {
+        "7": "The same account is credited on the earlier question about chakras."
+      }
+    },
+    "economics": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "skipped": {
+        "5": "This heading names a market phenomenon but gives no task, comparison or request for evidence.",
+        "6": "The same account was selected at rank 2. This is also a subject heading without a specified task."
+      }
+    },
+    "politics": {
+      "through": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13
+      ],
+      "skipped": {
+        "1": "The unspecified confrontation and present willingness of foreign actors depend on a changing political situation.",
+        "2": "The question asks about ongoing US media claims without a date or particular statement to assess.",
+        "3": "The jurisdiction is missing and the outcome depends on current criminal and constitutional law.",
+        "7": "The extent of sanctions and the live policy decisions behind them change with current events.",
+        "10": "The question asks for a projection of objectives in a continuing war."
+      }
+    },
+    "english": {
+      "through": [
+        1,
+        3,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "linguistics": {
+      "through": [
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "skipped": {}
+    },
+    "stats": {
+      "through": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "skipped": {
+        "4": "The requested worked software example in glmnet needs code.",
+        "6": "Assessing the reported mismatch needs the absent graph, data or account of the attempted fit."
+      }
+    },
+    "physics": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "skipped": {}
+    },
+    "engineering": {
+      "through": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "skipped": {
+        "6": "The specific inlet and outlet profiles of a siphon spillway need the missing flow geometry and boundary conditions.",
+        "7": "The title asks for detailing a particular safety-critical bridge bearing without design context.",
+        "8": "Underground structural construction without concrete is safety-critical design advice."
+      }
+    },
+    "cooking": {
+      "through": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        9
+      ],
+      "skipped": {
+        "2": "The question asks for a time limit to judge the safety of unrefrigerated eggs.",
+        "5": "The title requests safe storage advice concerning a botulism risk."
+      }
+    },
+    "music": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "skipped": {
+        "2": "Instrument choice is tied to a specific individual’s physical impairment and unknown movement limits.",
+        "6": "The abbreviation lacks a musical context or an example identifying what is being labeled.",
+        "7": "The title names a topic without a particular question, operation or resource request."
+      }
+    },
+    "photo": {
+      "through": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "skipped": {
+        "2": "The viability of current stock sites as an income source depends on changing market conditions and individual financial circumstances."
+      }
+    },
+    "writing": {
+      "through": [
+        1,
+        4,
+        5,
+        6,
+        7
+      ],
+      "skipped": {}
+    },
+    "literature": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "skipped": {
+        "3": "A date alone does not identify which literary work or allusion is in question.",
+        "4": "The disputed statement by the critic is missing from the title."
+      }
+    },
+    "history": {
+      "through": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "skipped": {}
+    },
+    "gis": {
+      "through": [
+        1,
+        6,
+        7,
+        8,
+        9
+      ],
+      "skipped": {}
+    }
+  }
+}

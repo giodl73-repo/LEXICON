@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-the-digital-copy",
+    "title": "Which quality claim does the digital copy pass?",
+    "reader": "A digitization editor checking a small set of sampled pages.",
+    "method": "Define one opportunity for error and count successes under that definition. Divide by the number checked. Compare the resulting percentage with the local target for this particular task.",
+    "limit": "A sample check cannot certify all pages. Retain the denominator, reference copy and error definition when passing the result to another team.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Item counted",
+        "criterion": "Item in the brief",
+        "senses": [
+          "sense:scan-sampling/capture-evidence",
+          "sense:ocr-accuracy/ocr-unit",
+          "sense:page-reading-order/reading-transition",
+          "sense:dependability-reliability-availability-resilience/availability"
+        ]
+      },
+      {
+        "id": "share",
+        "operation": "at-least",
+        "observed": "Share meeting the criterion",
+        "criterion": "Minimum acceptable share",
+        "unit": "percent",
+        "senses": [
+          "sense:scan-sampling/sampling-audit",
+          "sense:ocr-accuracy/word-match-rate",
+          "sense:page-reading-order/transition-score",
+          "sense:fault-defect-error-failure-incident-outage/outage"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "wide-atlas",
+      "question": "Did the sample meet the native capture target on nine pages out of ten?",
+      "observations": "The brief requires at least 90 percent of pages at the target density before enlargement. A spreadsheet reports nine of ten passes using delivered files.",
+      "proposal": "The sample meets the native capture condition.",
+      "rival": "The audit used the wrong generation.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:scan-sampling/capture-evidence",
+          "observed": "delivery files",
+          "criterion": "native pages",
+          "reason": "Only original capture dimensions count here."
+        },
+        "share": {
+          "sense": "sense:scan-sampling/sampling-audit",
+          "observed": 90,
+          "criterion": 90,
+          "reason": "Nine passes out of ten reach the minimum."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:preservation-surrogate/preservation-master",
+          "reason": "A preservation master has a different role from a viewer's derivative."
+        }
+      ],
+      "judgment": "The percentage fits but refers to the delivery copies.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "native pages",
+        "evidence": "Logs for the ten original scans independently confirm nine captures at the required sampling density.",
+        "judgment": "The native sample passes at 90 percent. The result leaves actual detail resolution open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "news-column",
+      "question": "Does the newspaper column meet the exact-word requirement?",
+      "observations": "A checked column contains 100 aligned words. The first pass reports 96 exact matches. The local target is at least 95 percent.",
+      "proposal": "The column meets the word target.",
+      "rival": "Too many words differ from the reference.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:ocr-accuracy/ocr-unit",
+          "observed": "whole words",
+          "criterion": "whole words",
+          "reason": "The audit counts each aligned word once."
+        },
+        "share": {
+          "sense": "sense:ocr-accuracy/word-match-rate",
+          "observed": 96,
+          "criterion": 95,
+          "reason": "With one hundred words the number of exact matches is also the percentage."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:retrieval-effectiveness/retrieval-hit",
+          "reason": "A misspelled word can affect a search hit even in a strong transcript."
+        }
+      ],
+      "judgment": "Ninety-six exact matches exceed the minimum.",
+      "revision": {
+        "check": "share",
+        "field": "criterion",
+        "value": 98,
+        "evidence": "The publisher raises the minimum for the searchable edition to 98 percent exact matches.",
+        "judgment": "The unchanged column falls two percentage points short under the new rule. The error count has not risen."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "crossed-gutter",
+      "question": "Does the export preserve at least four of five expected jumps?",
+      "observations": "An editor checks five directed links in the approved reading order. A summary reports four of five matched blocks. Its column for transitions is blank.",
+      "proposal": "The summary establishes the link target.",
+      "rival": "The target remains unverified.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:page-reading-order/reading-transition",
+          "observed": "blocks",
+          "criterion": "directed links",
+          "reason": "Correctly identified blocks can still appear out of order."
+        },
+        "share": {
+          "sense": "sense:page-reading-order/transition-score",
+          "observed": null,
+          "criterion": 80,
+          "reason": "Four out of five required jumps correspond to eighty percent."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:indexing-retrieval-unit/passage-window",
+          "reason": "A text window can join unrelated material when the order is wrong."
+        }
+      ],
+      "judgment": "The units differ and no link score is present.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "directed links",
+        "evidence": "A second form names the five directed links correctly. Its score column is still blank.",
+        "judgment": "The right units are now specified. The number of correct jumps remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "library-hours",
+      "question": "Does the reading terminal meet its opening-hours availability target?",
+      "observations": "The library requires access in 98 percent of scheduled minutes. Two minutes of a 100-minute opening period were lost to one outage. The report uses scheduled minutes.",
+      "proposal": "The period meets the target.",
+      "rival": "The outage pushes availability below the threshold.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:dependability-reliability-availability-resilience/availability",
+          "observed": "scheduled minutes",
+          "criterion": "scheduled minutes",
+          "reason": "Only promised service time belongs in this calculation."
+        },
+        "share": {
+          "sense": "sense:fault-defect-error-failure-incident-outage/outage",
+          "observed": 98,
+          "criterion": 98,
+          "reason": "Two unavailable minutes leave 98 of the scheduled 100."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:page-reading-order/transition-score",
+          "reason": "The denominator defines what each success contributes to the total."
+        }
+      ],
+      "judgment": "Availability reaches the inclusive limit despite the outage.",
+      "revision": {
+        "check": "share",
+        "field": "observed",
+        "value": 97,
+        "evidence": "The outage log extends the incident by one minute within the same opening period.",
+        "judgment": "The period now has 97 accessible minutes and falls below target."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

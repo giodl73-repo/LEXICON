@@ -1,0 +1,238 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "separate-the-musical-cues",
+    "title": "Which musical feature could the listener or player actually identify?",
+    "reader": "A music student deciding what to compare before describing the result.",
+    "method": "Choose the property to be explained and the musical reference that gives it meaning. Check whether the example preserves what the proposed distinction needs. Specify the practice or instrument where it holds.",
+    "limit": "A cue used for analysis can disappear in a reduction. A controlled comparison supports an interpretation of these examples. Preferences and judgments of musical quality need more.",
+    "checks": [
+      {
+        "id": "reference",
+        "operation": "same",
+        "observed": "Reference used in the example",
+        "criterion": "Reference needed for the claim",
+        "senses": [
+          "sense:counterpoint-harmony/voice-tracking",
+          "sense:piano-soft-control/soft-pedal-design",
+          "sense:chromatic-solfege/tonic-assignment",
+          "sense:melodic-contour/pitch-direction"
+        ]
+      },
+      {
+        "id": "cue",
+        "operation": "includes",
+        "observed": "Information available to the student",
+        "criterion": "Cue required for this distinction",
+        "senses": [
+          "sense:counterpoint-harmony/relative-motion",
+          "sense:piano-soft-control/attack-comparison",
+          "sense:chromatic-solfege/chromatic-alteration",
+          "sense:instrument-transposition/transposition-offset"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "held-part",
+      "question": "Can this reduction show which part held its pitch?",
+      "observations": "The two-part source is reduced to successive interval labels. The edition says which line was upper at the start. The reduced page omits the continuations of individual parts.",
+      "proposal": "The reduction preserves the held part’s identity.",
+      "rival": "Only the changing intervals survive on that page.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:counterpoint-harmony/voice-tracking",
+          "observed": "same two parts",
+          "criterion": "same two parts",
+          "reason": "The reduction refers to the same pair throughout."
+        },
+        "cue": {
+          "sense": "sense:counterpoint-harmony/relative-motion",
+          "observed": [
+            "interval labels"
+          ],
+          "criterion": "part continuations",
+          "reason": "Naming the intervals cannot identify which part moved by itself."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:musical-texture/part-independence",
+          "reason": "Tracking independent parts requires a way to follow each across time."
+        }
+      ],
+      "judgment": "The interval list alone does not tell us which part held.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "interval labels",
+          "part continuations"
+        ],
+        "evidence": "The editor restores a line for each part with an explicit continuation of the upper pitch.",
+        "judgment": "The upper part can now be followed through the change."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "quiet-attacks",
+      "question": "Can this trial compare the reliability of quiet attacks without pedal help?",
+      "observations": "The same player uses the same target level in one room. Both instruments have their pedals up. The sheet gives an average level for the sounding notes and omits failed attacks.",
+      "proposal": "The record supports a comparison of how reliably notes speak.",
+      "rival": "The sheet discards the failures needed for that comparison.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:piano-soft-control/soft-pedal-design",
+          "observed": "pedals up",
+          "criterion": "pedals up",
+          "reason": "The trial excludes pedal assistance on both instruments."
+        },
+        "cue": {
+          "sense": "sense:piano-soft-control/attack-comparison",
+          "observed": [
+            "average level"
+          ],
+          "criterion": "outcome per attempt",
+          "reason": "A mean of successes cannot count missing attacks."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sound-audition/listening-position",
+          "reason": "The fixed listening position removes one possible difference in perceived sound."
+        }
+      ],
+      "judgment": "The current summary leaves the failure rate unknown.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "average level",
+          "outcome per attempt"
+        ],
+        "evidence": "The assistant supplies a complete log, including every attempted note that failed to sound.",
+        "judgment": "The two failure rates can now be compared under the chosen conditions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "altered-degree",
+      "question": "Does this exercise supply enough information to choose di over ra?",
+      "observations": "The worksheet specifies movable do with C as tonic. An arrow points to the black key between C and D without a written degree or accidental.",
+      "proposal": "The written information selects the raised tonic.",
+      "rival": "The key alone leaves both spellings open.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:chromatic-solfege/tonic-assignment",
+          "observed": "C as do",
+          "criterion": "C as do",
+          "reason": "The tonic is explicitly supplied."
+        },
+        "cue": {
+          "sense": "sense:chromatic-solfege/chromatic-alteration",
+          "observed": [
+            "keyboard location"
+          ],
+          "criterion": "raised do",
+          "reason": "Choosing di requires a raised tonic reading in this exercise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:instrument-transposition/written-pitch",
+          "reason": "A written pitch can carry spelling information that is absent from an isolated sound."
+        }
+      ],
+      "judgment": "The key locates the sound, leaving the degree unspecified.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "keyboard location",
+          "raised do"
+        ],
+        "evidence": "The teacher adds a C with a sharp sign to the label.",
+        "judgment": "Use di for the stated spelling. The piano key has not changed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "contour-transposition",
+      "question": "Can the student verify a single transposition of a passage?",
+      "observations": "A comparison lists the rise and fall of both lines over the same aligned events. A separate row records the exact signed pitch offset at each pair. Every offset is the same.",
+      "proposal": "The student can verify the fixed transposition.",
+      "rival": "The record establishes only matching direction.",
+      "inputs": {
+        "reference": {
+          "sense": "sense:melodic-contour/pitch-direction",
+          "observed": "same pitch directions",
+          "criterion": "same pitch directions",
+          "reason": "The two lines agree in direction over aligned events."
+        },
+        "cue": {
+          "sense": "sense:instrument-transposition/transposition-offset",
+          "observed": [
+            "constant signed offset",
+            "matching directions"
+          ],
+          "criterion": "constant signed offset",
+          "reason": "Direction alone does not establish a single interval of displacement."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:chromatic-solfege/tonic-assignment",
+          "reason": "A change of tonic can preserve relative degrees while changing sounding pitches."
+        }
+      ],
+      "judgment": "The offset row supplies the stronger check.",
+      "revision": {
+        "check": "cue",
+        "field": "observed",
+        "value": [
+          "matching directions"
+        ],
+        "evidence": "The abridged worksheet retains only the direction arrows and removes all pitch values and offsets.",
+        "judgment": "The new page shows shared contour. It cannot establish a fixed transposition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

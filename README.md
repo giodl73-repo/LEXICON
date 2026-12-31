@@ -4,6 +4,7 @@
 
 [Read Lexicon](https://giodl73-repo.github.io/LEXICON/) ·
 [Browse the catalog](tables/LEXICON-CATALOG.md) ·
+[Explore 1,000 Atlas cases](guides/atlas/INDEX.md) ·
 [Read the vision](VISION.md) ·
 [Contribute](CONTRIBUTING.md)
 
@@ -51,6 +52,11 @@ See the [Environment example](tables/examples/environment.md) or the
 5. **Apply with a guide.** A [Factor Guide](guides/INDEX.md) narrows selected
    entries to a bounded problem without becoming a second authority.
 
+6. **Change one input.** In [Lexicon Atlas](guides/atlas/INDEX.md), ask who
+   is missing from a [crossing count](guides/atlas/who-is-counted.md#road-safety).
+   Try the same checks on a workshop. Following more applicants can repair the
+   count while leaving the causal question unanswered.
+
 ## What an entry contains
 
 Each canonical entry uses a table-first form:
@@ -82,25 +88,40 @@ The full contract is recorded in
 
 ## Current state
 
-The canonical machine-readable reference contains:
+[Collection Wave 5](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+reaches **1,000 canonical entries, 250 reusable recipes and 1,000 worked
+cases** in the internal candidate `sim-82`. The reference distinguishes
+5,181 senses, 5,754 factors and 100 specialized views. The Reader offers
+400 short explanations. Each Atlas case compares two readings before
+and after one change to synthetic evidence.
 
-- **133 entries**;
-- **846 senses**;
-- **1,419 factors**;
-- **100 specialized views**;
-- **11 reviewed cross-entry relations**.
+- [Can a desk be booked twice?](guides/atlas/test-both-directions.md#desk-roster)
+  Start with the [concept](tables/entries/exactly-one-constraint.md),
+  try the roster and apply the same tests to [a visitor register](guides/atlas/test-both-directions.md#visitor-register).
+- [Explore the 200 additions](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-REGISTER.md)
+  by question, owner and case. The [sense register](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-SENSES.tsv)
+  shows which 1,916 of the 5,181 senses now supply a direct test. Every
+  Table supplies at least one. The [provisional Dewey map](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-DEWEY.tsv)
+  covers 68 divisions across all ten classes.
+- [Build the Atlas](specs/LEXICON-ATLAS.md) and open
+  `target/proof-set-sim-82/atlas.html`. Choose **New in Wave 5** for
+  250 cases or **Wave 5 transfers** for 50 cases that test earlier concepts.
+  The alphabetical index in the reference PDF points into both books.
+- [Compare 400 real questions](fixtures/lexicon-destination/README.md).
+  In simulated lookups the 300 development titles now have a direct answer
+  first. On 100 fresh titles, five groups gave 3 direct answers, 20 partials
+  and 77 misses, compared with 2, 18 and 80 in the preceding edition.
+  No readers participated. The [follow-up list](fixtures/lexicon-destination/next-work.tsv)
+  records a next step for every new question.
 
-The discovery corpus preserves the **37 source drafts and 205 proposed senses**
-that were admitted together on 2026-08-21. Their identities are now canonical
-at candidate maturity; the original drafts remain historical evidence and do
-not create a second publication authority.
+The website remains a separate published edition. The [release gates](context/waves/2026-11-01-interchange-inspector/GATE-OWNERSHIP.md)
+remain open, including 56 inherited review mismatches among 1,111
+declarations and three failing Rust tests. All 200 new admission hashes match.
 
-The current corpus is a practical conceptual fixed point under the comparison
-controls reviewed so far. It is ready for real-reader testing; it is not a
-claim of completeness across every discipline.
-
-See the [roadmap](ROADMAP.md), [candidate index](signals/discover/candidates/README.md),
-and [active funded expansion wave](context/waves/2026-08-21-funded-domain-gap-roadmap/WAVE.md).
+The [discovery corpus](signals/discover/candidates/README.md) preserves 37
+source drafts and 205 proposed senses admitted in August 2026. These are
+historical records of earlier admissions. See the [roadmap](ROADMAP.md)
+and [active wave](context/waves/2026-08-21-funded-domain-gap-roadmap/WAVE.md).
 
 ## Explore the work
 
@@ -152,28 +173,56 @@ The authoritative project map is [CONTEXT.md](CONTEXT.md). Contributors should
 also read [AGENTS.md](AGENTS.md), [PRODUCT_PLAN.md](PRODUCT_PLAN.md), and the
 [wave index](context/waves/PHASES.md).
 
-Useful validation commands:
+The public repository is `LEXICON`, the active product is Lexicon, the local
+checkout may still be `repos/knowledge-systems/factorium`, and the historical
+Factorium and Formarium imports are frozen. See the
+[identity guide](docs/IDENTITY-AND-CHECKOUT.md) and the
+[Atlas prerequisites](specs/LEXICON-ATLAS.md) before validation.
 
 ```powershell
+cargo build --locked
 node tools\check_candidate_entries.js
 node tools\check_lexicon_candidate_admissions.js
 node tools\check_lexicon_domain_admissions.js
 node tools\check_lexicon_roadmap_admissions.js
 node tools\build_lexicon_contracts.js --check
+node tools\build_lexicon_atlas.js --check
+node --test tests\lexicon_atlas.test.js
+node tools\build_lexicon_collection_crosswalk.js --check
+.\tools\render_proof_set.ps1 -Edition sim-75
+.\tools\render_proof_set.ps1 -Edition sim-76
 node tools\check_lexicon_canonical.js
 node tools\check_lexicon_roadmap_ordinary_language.js sim-75
 node tools\analyze_lexicon_domain_gap_reader_round_2.js
 node tools\check_lexicon_funded_roadmap_closeout.js
-.\tools\render_proof_set.ps1 -Edition sim-75
-.\tools\render_book_proof_pdf.ps1 -Edition sim-75
+node tools\check_lexicon_roadmap_ordinary_language.js sim-76
+node tools\check_lexicon_collection_wave_1.js
+.\tools\render_proof_set.ps1 -Edition sim-77
+node tools\check_lexicon_roadmap_ordinary_language.js sim-77
+node tools\check_lexicon_collection_wave_2.js
+.\tools\render_proof_set.ps1 -Edition sim-78
+node tools\check_lexicon_roadmap_ordinary_language.js sim-78
+node tools\check_lexicon_collection_wave_3.js
+.\tools\render_proof_set.ps1 -Edition sim-79
+node tools\check_lexicon_roadmap_ordinary_language.js sim-79
+node tools\check_lexicon_collection_wave_4.js
+.\tools\render_proof_set.ps1 -Edition sim-82
+node tools\check_lexicon_roadmap_ordinary_language.js sim-82
+node tools\check_lexicon_collection_wave_5.js
+node --test tests\lexicon_reader.test.js tests\lexicon_search_shell.test.js
+python -B -m unittest discover -s tests -p "test_lexicon*.py"
+node tools\check_lexicon_atlas_browser.js
 ```
 
-For a release-candidate proof, require a clean source tree and then verify the
-PDF metadata, embedded fonts, searchable text, source binding, and page layout:
+The two-pass print build uses Python 3.9 or newer and Poppler alongside
+the browser. It checks the PDF metadata, embedded fonts, searchable text,
+source binding, page layout and index against the clean proof.
 
 ```powershell
-.\tools\render_book_proof_pdf.ps1 -Edition sim-75 -RequireCleanSource
-.\tools\check_book_proof_pdf.ps1 -Edition sim-75 -RequireCleanSource
+.\tools\render_book_proof_pdf.ps1 -Edition sim-82 -RequireCleanSource
+.\tools\check_book_proof_pdf.ps1 -Edition sim-82 -RequireCleanSource
+node tools\render_lexicon_atlas_reader.js --require-clean-source
+python tools\check_lexicon_atlas_books.py
 ```
 
 ## Origins

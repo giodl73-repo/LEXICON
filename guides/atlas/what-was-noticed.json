@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "what-was-noticed",
+    "title": "What does a missed signal tell us about attention?",
+    "reader": "A student analyzing a small demonstration of attention.",
+    "method": "Identify the task that was active at the critical moment. Check the record for conditions that make the proposed explanation unavailable, including missing stimuli, nonoverlapping demands or a change in the response rule.",
+    "limit": "A single miss has several explanations. Use a suitable comparison before attributing a difference in performance to an attentional mechanism.",
+    "checks": [
+      {
+        "id": "task",
+        "operation": "same",
+        "observed": "Task in progress",
+        "criterion": "Task required by the interpretation",
+        "senses": [
+          "sense:selective-attention/attended-feature",
+          "sense:change-blindness/change-report",
+          "sense:divided-attention/component-task",
+          "sense:human-action-error-and-recovery/action-error"
+        ]
+      },
+      {
+        "id": "exclusions",
+        "operation": "disjoint",
+        "observed": "Features of this trial",
+        "criterion": "Conditions excluding the proposed reading",
+        "senses": [
+          "sense:selective-attention/competing-input",
+          "sense:change-blindness/change-verification",
+          "sense:divided-attention/demand-overlap",
+          "sense:appraisal-emotion-episode-phenomenal-feeling/phenomenal-feeling"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "blue-bells",
+      "question": "Can the teacher use this miss as an example of overlooking a competing signal?",
+      "observations": "The observer counted blue flashes while a bell was supposed to sound. The exercise excludes trials with an absent bell. The audio report confirms the signal was played.",
+      "proposal": "The trial is eligible for the competing-signal discussion.",
+      "rival": "The bell may never have been presented.",
+      "inputs": {
+        "task": {
+          "sense": "sense:selective-attention/attended-feature",
+          "observed": "count blue flashes",
+          "criterion": "count blue flashes",
+          "reason": "The instruction prioritizes a visual feature."
+        },
+        "exclusions": {
+          "sense": "sense:selective-attention/competing-input",
+          "observed": [
+            "bell present"
+          ],
+          "criterion": [
+            "bell absent"
+          ],
+          "reason": "A competing sound has to be available."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:signal-detection/signal-present-trial",
+          "reason": "A miss requires a signal-present trial."
+        }
+      ],
+      "judgment": "The trial is eligible. A single miss cannot establish how attention was allocated.",
+      "revision": {
+        "check": "exclusions",
+        "field": "observed",
+        "value": [
+          "bell absent"
+        ],
+        "evidence": "The playback log shows the bell channel was silent during this trial.",
+        "judgment": "Exclude this trial. No missed bell can be inferred from an absent signal."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "missing-lamp",
+      "question": "Does the observer's answer qualify as a missed scene change?",
+      "observations": "A viewer asked to report changes answers none. The designer intended to remove a lamp, but the playback sheet lists identical frames before and after the cut.",
+      "proposal": "The viewer missed a change.",
+      "rival": "The display never changed.",
+      "inputs": {
+        "task": {
+          "sense": "sense:change-blindness/change-report",
+          "observed": "report changes",
+          "criterion": "report changes",
+          "reason": "A negative report occurred under a change task."
+        },
+        "exclusions": {
+          "sense": "sense:change-blindness/change-verification",
+          "observed": [
+            "identical frames"
+          ],
+          "criterion": [
+            "identical frames",
+            "second frame missing"
+          ],
+          "reason": "The display record must support a real alteration."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/stimulus",
+          "reason": "The frames actually shown are the relevant stimuli."
+        }
+      ],
+      "judgment": "Set the trial aside. The planned edit alone cannot justify a miss.",
+      "revision": {
+        "check": "exclusions",
+        "field": "observed",
+        "value": [
+          "lamp removed"
+        ],
+        "evidence": "A recording of the display confirms a version without the lamp in the second view. The sheet named the wrong file.",
+        "judgment": "Record a missed change in this trial. The response alone cannot establish the mechanism."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tone-and-dot",
+      "question": "Is this run suitable for estimating the cost of concurrent demands?",
+      "observations": "The run assigns dot tracking and tone counting with matched single-task baselines. The log shows the tones started only after tracking ended. The rule excludes disjoint intervals.",
+      "proposal": "The run is a concurrent comparison.",
+      "rival": "The tasks took place in succession.",
+      "inputs": {
+        "task": {
+          "sense": "sense:divided-attention/component-task",
+          "observed": "tracking and counting",
+          "criterion": "tracking and counting",
+          "reason": "Both intended activities occur in the session."
+        },
+        "exclusions": {
+          "sense": "sense:divided-attention/demand-overlap",
+          "observed": [
+            "disjoint intervals"
+          ],
+          "criterion": [
+            "disjoint intervals",
+            "missing baseline"
+          ],
+          "reason": "The timing rules out the proposed concurrent comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/comparison-condition",
+          "reason": "The single-task runs supply the reference conditions."
+        }
+      ],
+      "judgment": "The same session can contain two separate tasks. Exclude the run from this analysis.",
+      "revision": {
+        "check": "exclusions",
+        "field": "observed",
+        "value": [
+          "overlapping intervals"
+        ],
+        "evidence": "A synchronized log puts the tone sequence inside the tracking interval, with the same matched baselines.",
+        "judgment": "The run is eligible. Examine both scores before drawing conclusions about a cost."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "surprise-report",
+      "question": "Does the slip establish an experienced feeling after the unexpected cue?",
+      "observations": "The tutor accepts a direct report of felt surprise following a missed response. The session records a missed button press. The observer marked the feeling field as inferred from behavior.",
+      "proposal": "The learner reported feeling surprised.",
+      "rival": "The observer inferred surprise from the error.",
+      "inputs": {
+        "task": {
+          "sense": "sense:human-action-error-and-recovery/action-error",
+          "observed": "missed response",
+          "criterion": "missed response",
+          "reason": "The unexpected cue was followed by an omitted response."
+        },
+        "exclusions": {
+          "sense": "sense:appraisal-emotion-episode-phenomenal-feeling/phenomenal-feeling",
+          "observed": [
+            "observer inference"
+          ],
+          "criterion": [
+            "observer inference",
+            "no self report"
+          ],
+          "reason": "The evidence concerns what the learner experienced."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:change-blindness/change-report",
+          "reason": "A report of what was noticed would be a different report from a feeling."
+        }
+      ],
+      "judgment": "The omission is documented. Leave the feeling unattributed.",
+      "revision": {
+        "check": "exclusions",
+        "field": "observed",
+        "value": [
+          "learner self report"
+        ],
+        "evidence": "The original slip contains the learner's own description of feeling surprised immediately after the cue.",
+        "judgment": "Report the experience as self-described. It cannot establish why the response was missed."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

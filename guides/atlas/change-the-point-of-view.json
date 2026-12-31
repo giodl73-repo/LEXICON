@@ -1,0 +1,218 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "change-the-point-of-view",
+    "title": "Are these two answers about the same thing?",
+    "reader": "An interviewer comparing two descriptions of a shared scene.",
+    "method": "Hold the item fixed and identify what each speaker was asked to do. Compare the frames that give their answers meaning. A change in the task can produce different answers even if the speakers agree.",
+    "limit": "A controlled comparison can establish a difference in these responses. It cannot turn a small sample into a claim about how speakers of a language perceive the world.",
+    "checks": [
+      {
+        "id": "anchor",
+        "operation": "same",
+        "observed": "Item or relation in the second task",
+        "criterion": "Item or relation in the first task",
+        "senses": [
+          "sense:color-naming/color-sample",
+          "sense:spatial-language-frames/spatial-ground",
+          "sense:perception-sensation-appearance-illusion-hallucination/appearance",
+          "sense:evaluation-measure-scale-criterion/evaluation-scale"
+        ]
+      },
+      {
+        "id": "frame",
+        "operation": "same",
+        "observed": "Frame in the second task",
+        "criterion": "Frame required for comparison",
+        "senses": [
+          "sense:color-naming/naming-prompt",
+          "sense:spatial-language-frames/intrinsic-frame",
+          "sense:meaning-reference-interpretation-use/use-context",
+          "sense:similarity-difference-analogy-equivalence-match/equivalence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "one-blue",
+      "question": "Do the two reports give comparable naming responses to chip 7?",
+      "observations": "Both sessions use the same chip under the same light. The first asks for its name. The second report records a participant choosing it as the best blue.",
+      "proposal": "Both reports elicit a name for chip 7.",
+      "rival": "The two answers come from different tasks.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:color-naming/color-sample",
+          "observed": "chip 7",
+          "criterion": "chip 7",
+          "reason": "The physical sample is held fixed."
+        },
+        "frame": {
+          "sense": "sense:color-naming/naming-prompt",
+          "observed": "best example",
+          "criterion": "name the chip",
+          "reason": "Choosing a sample reverses the direction of the naming question."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/stimulus",
+          "reason": "A common stimulus can enter two different judgments."
+        }
+      ],
+      "judgment": "The second answer cannot stand in for a naming response.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "name the chip",
+        "evidence": "A second page supplies an answer to the same free naming question for chip 7. The comparison now uses that answer.",
+        "judgment": "The names are comparable under the stated conditions. A single response reveals little about the edges of the category."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "at-the-back",
+      "question": "Do both speakers locate the basket using the bench's own back?",
+      "observations": "Two descriptions use the bench as the landmark. The first points to the backrest. The second explicitly uses the side of the bench farthest from the speaker.",
+      "proposal": "The descriptions use the same intrinsic frame.",
+      "rival": "The descriptions use different frames.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:spatial-language-frames/spatial-ground",
+          "observed": "bench",
+          "criterion": "bench",
+          "reason": "The landmark is the same physical object."
+        },
+        "frame": {
+          "sense": "sense:spatial-language-frames/intrinsic-frame",
+          "observed": "viewer axis",
+          "criterion": "bench axis",
+          "reason": "The bench's own back and the far side from a viewer can diverge."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geometric-reference-structure/reference-frame",
+          "reason": "Reference axes and the objects located along them are distinct."
+        }
+      ],
+      "judgment": "The speakers may indicate the same spot for different reasons.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "bench axis",
+        "evidence": "In a follow-up the second speaker adopts the backrest as the reference and holds to it after moving around the bench.",
+        "judgment": "Both descriptions now use an intrinsic direction. They could still disagree about distance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "paint-label",
+      "question": "Does the second paint description use the viewing conditions the comparison requires?",
+      "observations": "Both viewers describe panel C under the gallery lights. The curator initially wants two accounts of this setting. The first report supplies the reference for the second.",
+      "proposal": "The second report has the requested setting.",
+      "rival": "The requested viewing context is missing.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/appearance",
+          "observed": "panel C",
+          "criterion": "panel C",
+          "reason": "The reports concern the same painted surface."
+        },
+        "frame": {
+          "sense": "sense:meaning-reference-interpretation-use/use-context",
+          "observed": "gallery lights",
+          "criterion": "gallery lights",
+          "reason": "The words describe its appearance under this illumination."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:color-naming/naming-prompt",
+          "reason": "An elicited description has to be read with the task and conditions."
+        }
+      ],
+      "judgment": "Comparing the reported appearances is reasonable under the documented setting.",
+      "revision": {
+        "check": "frame",
+        "field": "criterion",
+        "value": "window daylight",
+        "evidence": "The research question changes. The second report must now supply a daylight description to pair with the first report under the gallery lights.",
+        "judgment": "The second report still describes the gallery lights. It cannot supply the newly requested contrast."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-ratings",
+      "question": "Can the two teams compare their ratings of the same performance under an equivalent rubric?",
+      "observations": "Both teams rate the same recording on five levels. The first rubric gives the top level for accuracy alone. The second also requires fluency.",
+      "proposal": "The scores use equivalent criteria for this comparison.",
+      "rival": "The matching level count conceals a different standard.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:evaluation-measure-scale-criterion/evaluation-scale",
+          "observed": "recording 4",
+          "criterion": "recording 4",
+          "reason": "Both panels score the same recorded performance."
+        },
+        "frame": {
+          "sense": "sense:similarity-difference-analogy-equivalence-match/equivalence",
+          "observed": "accuracy and fluency",
+          "criterion": "accuracy",
+          "reason": "Equivalence depends on the meaning of the levels."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:color-naming/naming-extent",
+          "reason": "A label can apply to different sets of examples under different rules."
+        }
+      ],
+      "judgment": "The top score has different conditions. The two ratings cannot be read as responses to a common standard.",
+      "revision": {
+        "check": "frame",
+        "field": "observed",
+        "value": "accuracy",
+        "evidence": "The second panel repeats the task with the first panel's rubric at all five levels.",
+        "judgment": "The repeated ratings share a scale and criteria. Agreement between the raters still has to be measured."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

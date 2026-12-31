@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-relief",
+    "title": "Which part of a terrain image records height?",
+    "reader": "A field class comparing two representations of a hillside.",
+    "method": "Name the encoded quantity. Reconstruct how it was derived from the terrain and check the legend or parameters needed to interpret it. Put both examples on the same basis before drawing a comparison.",
+    "limit": "The reading applies to these models and their resolution. A surface image cannot establish current ground conditions.",
+    "checks": [
+      {
+        "id": "quantity",
+        "operation": "same",
+        "observed": "Quantity represented",
+        "criterion": "Quantity needed for the claim",
+        "senses": [
+          "sense:contour-interval/vertical-step",
+          "sense:hillshade/shading-value",
+          "sense:terrain-gradient/horizontal-run",
+          "sense:quantity-value-unit-conversion/unit-conversion"
+        ]
+      },
+      {
+        "id": "details",
+        "operation": "covers",
+        "observed": "Settings or observations known",
+        "criterion": "Settings needed for this reading",
+        "senses": [
+          "sense:contour-interval/contour-count",
+          "sense:hillshade/illumination-azimuth",
+          "sense:terrain-gradient/slope-rise",
+          "sense:geometric-measure/area"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "ridge-five",
+      "question": "Is the upper line twenty meters above the lower one?",
+      "observations": "Five apparent contours rise in order along a slope. A legend gives 5 m per interval. The field sheet initially counts four ordinary intervals.",
+      "proposal": "The sheet supports a twenty-meter rise.",
+      "rival": "The count includes an extra interval.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:contour-interval/vertical-step",
+          "observed": "vertical step",
+          "criterion": "vertical step",
+          "reason": "The legend states a height increment."
+        },
+        "details": {
+          "sense": "sense:contour-interval/contour-count",
+          "observed": [
+            "four intervals",
+            "step of five"
+          ],
+          "criterion": [
+            "four intervals",
+            "step of five"
+          ],
+          "reason": "The initial count treats every line as an ordinary level."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:vertical-datum/height-reference-surface",
+          "reason": "Both heights use the same reference surface."
+        }
+      ],
+      "judgment": "Four intervals at five meters give twenty meters.",
+      "revision": {
+        "check": "details",
+        "field": "observed",
+        "value": [
+          "three intervals",
+          "step of five"
+        ],
+        "evidence": "An inspection identifies one line halfway between two ordinary levels as supplementary. The five lines include four ordinary levels and only three full intervals.",
+        "judgment": "The step is still five meters. The corrected rise is fifteen meters."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "two-suns",
+      "question": "Can the opposite shading be attributed to a change of modeled light direction?",
+      "observations": "The model uses the same terrain and light altitude for both outputs. The report gives opposite azimuths and calls the pixel layer an elevation grid.",
+      "proposal": "The layer documents an illumination comparison.",
+      "rival": "The file description identifies another variable.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:hillshade/shading-value",
+          "observed": "elevation",
+          "criterion": "illumination",
+          "reason": "Direction changes shading values without changing height."
+        },
+        "details": {
+          "sense": "sense:hillshade/illumination-azimuth",
+          "observed": [
+            "east light",
+            "west light"
+          ],
+          "criterion": [
+            "east light",
+            "west light"
+          ],
+          "reason": "The two settings establish a change of azimuth."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:raster-resampling/source-grid-support",
+          "reason": "The input raster must cover the same hillside for this comparison."
+        }
+      ],
+      "judgment": "The azimuths differ. The report points to heights, which would not show simulated shading.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "illumination",
+        "evidence": "A layer key identifies the displayed values as modeled illumination and confirms the common grid.",
+        "judgment": "Changing direction can now account for the contrast in the two modeled views."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "half-rise",
+      "question": "Does a five-meter rise establish a twenty-five percent grade here?",
+      "observations": "A class measures five meters of rise. A second reading says twenty meters but the distance is measured along the incline. The exercise requires horizontal run.",
+      "proposal": "The calculation has the required inputs.",
+      "rival": "The twenty meters follow the sloping surface.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:terrain-gradient/horizontal-run",
+          "observed": "surface distance",
+          "criterion": "horizontal run",
+          "reason": "Grade divides by plan distance."
+        },
+        "details": {
+          "sense": "sense:terrain-gradient/slope-rise",
+          "observed": [
+            "five rise",
+            "twenty distance"
+          ],
+          "criterion": [
+            "five rise",
+            "twenty distance"
+          ],
+          "reason": "The magnitudes are available in meters."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/ratio",
+          "reason": "A ratio needs a specified denominator quantity."
+        }
+      ],
+      "judgment": "The arithmetic would give one quarter, but the denominator follows the slope.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "horizontal run",
+        "evidence": "A corrected surveying note identifies the twenty meters as horizontal projection.",
+        "judgment": "Five divided by twenty now supports twenty-five percent."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "square-paces",
+      "question": "Does the survey use the right multiplier to convert square paces into square meters?",
+      "observations": "The scale gives two meters per pace. A surveyor treats one square pace as two square meters. The square has both sides measured in paces.",
+      "proposal": "The multiplier converts the area correctly.",
+      "rival": "The calculation uses only a length factor.",
+      "inputs": {
+        "quantity": {
+          "sense": "sense:quantity-value-unit-conversion/unit-conversion",
+          "observed": "linear factor",
+          "criterion": "area factor",
+          "reason": "A change of length unit enters once for each dimension."
+        },
+        "details": {
+          "sense": "sense:geometric-measure/area",
+          "observed": [
+            "two sides",
+            "square grid"
+          ],
+          "criterion": [
+            "two sides",
+            "square grid"
+          ],
+          "reason": "The area depends on the two perpendicular dimensions."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:terrain-gradient/grade-percent",
+          "reason": "A ratio changes meaning when a distance is replaced by a different quantity."
+        }
+      ],
+      "judgment": "Two converts one side. Both sides contribute to area.",
+      "revision": {
+        "check": "quantity",
+        "field": "observed",
+        "value": "area factor",
+        "evidence": "The surveyor uses four square meters per square pace, multiplying the two length factors.",
+        "judgment": "A square of three paces per side now covers nine square paces or thirty-six square meters."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

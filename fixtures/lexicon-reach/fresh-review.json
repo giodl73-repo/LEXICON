@@ -1,0 +1,780 @@
+{
+  "decision_commit": "0cf8861e15cc5f692a9f031dd97ee2d90430eca3",
+  "fresh_lock_sha256": "0834c3a4cf75f864c7036707af0da9d4b8cfa7bb7295eb2803c1fd60df0229b1",
+  "questions_sha256": "5908aa7baf523adaa30abab1544f2f2928c949eedc619751a28ed9b301e3a409",
+  "routes_sha256": "be74a966c6d5334175e3c0734b369b5ff27e57aea23b124497f1f64e2317734b",
+  "browser_sha256": "f49ae28e64148377f0f3c5c5efb42846dfc775c11c0e628ae1b1b2936f9e4804",
+  "pool_count": 1589,
+  "scope": "One AI reviewer screened the union of the five-page budgets in path order without showing method or rank. Additional text searches across all main pages can supply diagnostic evidence outside the pool. All credits require one page. No oversight by independent judges.",
+  "assessments": [
+    {
+      "n": 1,
+      "assessment": "One entry supplies a computing definition of a function. The operator side and how its syntax differs are missing.",
+      "passages": [
+        {
+          "path": "tables/entries/software-type-value-function.md",
+          "grade": "partial",
+          "anchor": "a function is a callable abstraction with parameters, results, evaluation behavior, and possibly effects.",
+          "reason": "Defines a function as a callable in a programming language. It gives no operator syntax or comparison."
+        }
+      ]
+    },
+    {
+      "n": 2,
+      "assessment": "No page describes either system's hardware interface or how their clients differ.",
+      "passages": []
+    },
+    {
+      "n": 3,
+      "assessment": "The material on computational complexity concerns certificates and running time. The two approximation guarantees are absent.",
+      "passages": []
+    },
+    {
+      "n": 4,
+      "assessment": "Verifying a proposed solution is different from explaining why an undecidable problem can still have individually solvable instances.",
+      "passages": []
+    },
+    {
+      "n": 5,
+      "assessment": "The growth reading separates the direction of the bound from which inputs are being measured. The sorting example covers only a worst-case bound.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/growth-bounds.md",
+          "grade": "direct",
+          "anchor": "Big O gives an eventual upper bound up to a constant multiplier. Big Omega gives a lower bound in the same sense. Big Theta gives both. Each can describe a best, average or worst case once you name the function being bounded.",
+          "reason": "Either bound can be applied to either cost function. The card scan illustrates the two input cases separately."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/computing/sorting-costs.md",
+          "grade": "partial",
+          "anchor": "offers an n log n worst-case comparison bound",
+          "reason": "Gives a concrete bound for a selected input case, without the distinction between the two asymptotic symbols."
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "assessment": "Venue and version comparisons do not explain how placement within a book changes a writer's exposition.",
+      "passages": []
+    },
+    {
+      "n": 7,
+      "assessment": "The material on graduate research does not describe either appointment's duties.",
+      "passages": []
+    },
+    {
+      "n": 8,
+      "assessment": "Rules for evidence or access to records give no boundary for permitted help in an open-book exam.",
+      "passages": []
+    },
+    {
+      "n": 9,
+      "assessment": "The matches concern personal presentation, representation or unrelated uses of “minimal”. None addresses slide density.",
+      "passages": []
+    },
+    {
+      "n": 10,
+      "assessment": "Giving credit for a particular software version leaves the choice of executable code or pseudocode for publication open.",
+      "passages": []
+    },
+    {
+      "n": 11,
+      "assessment": "Uses of type, token and identity elsewhere give no account of the fate of mental kinds on the two theories.",
+      "passages": []
+    },
+    {
+      "n": 12,
+      "assessment": "General treatments of knowledge or doubt do not supply either thinker's interpretation of the Cogito.",
+      "passages": []
+    },
+    {
+      "n": 13,
+      "assessment": "Two readings explain what one Christian tradition means by one God in three persons. Neither compares its meaning of God to another.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/incarnation-and-trinity.md",
+          "grade": "partial",
+          "anchor": "The Trinity concerns Father, Son and Holy Spirit as three persons in one God.",
+          "reason": "Explains a Trinitarian reading of God. Other conceptions are left open."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/faith/trinitarian-reading.md",
+          "grade": "partial",
+          "anchor": "The doctrine states that the three are distinct persons of the one God.",
+          "reason": "Gives a specific Christian meaning and notes disagreement without explaining a second interpretation of God."
+        }
+      ]
+    },
+    {
+      "n": 14,
+      "assessment": "Survival of animals or records is a different selection problem. There is no argument here about the probability of the observer's own existence.",
+      "passages": []
+    },
+    {
+      "n": 15,
+      "assessment": "There is no treatment of New Atheism or an evaluation of its philosophical method.",
+      "passages": []
+    },
+    {
+      "n": 16,
+      "assessment": "Photographic depth of field does not explain binocular disparity, its signs or the perception of depth.",
+      "passages": []
+    },
+    {
+      "n": 17,
+      "assessment": "The material on photographic blur and stellar motion uses different senses. The visual perception terms are unresolved.",
+      "passages": []
+    },
+    {
+      "n": 18,
+      "assessment": "The pages on memory and reconstruction supply no name for the proposed irreversible perceptual or knowledge change.",
+      "passages": []
+    },
+    {
+      "n": 19,
+      "assessment": "Switching costs refer to changing products or institutions. The duration or causes of attentional recovery remain unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 20,
+      "assessment": "General cautions about motivation or inference from brain activity give no evidence about the effects of doing mathematics.",
+      "passages": []
+    },
+    {
+      "n": 21,
+      "assessment": "No account here contrasts the intentions behind lust and love in Christian usage.",
+      "passages": []
+    },
+    {
+      "n": 22,
+      "assessment": "Even the material explaining two natures does not describe either named position or the relationship between them.",
+      "passages": []
+    },
+    {
+      "n": 23,
+      "assessment": "Christian professions of faith and the divine status of Jesus do not explain this group's “little gods” language.",
+      "passages": []
+    },
+    {
+      "n": 24,
+      "assessment": "Hydrological flooding and evidence of life in records supply no interpretation of these biblical lifespans.",
+      "passages": []
+    },
+    {
+      "n": 25,
+      "assessment": "Accounts of Jesus' identity and resurrection do not explain how his death effects forgiveness.",
+      "passages": []
+    },
+    {
+      "n": 26,
+      "assessment": "Discussion of mindfulness, concentration and insightful attention leaves the relation between contemplation and ordinary thought unresolved.",
+      "passages": []
+    },
+    {
+      "n": 27,
+      "assessment": "Neither title is explained. No page interprets the qualification of Buddho.",
+      "passages": []
+    },
+    {
+      "n": 28,
+      "assessment": "Pages about interpretation and naming provide no gloss or tradition for this name.",
+      "passages": []
+    },
+    {
+      "n": 29,
+      "assessment": "The use of one Pali term with a translation does not tell the reader when learning a language would help or what it would add.",
+      "passages": []
+    },
+    {
+      "n": 30,
+      "assessment": "One reading places meditation on an early Buddhist path. It never addresses zazen or the disagreement over the status of that practice.",
+      "passages": []
+    },
+    {
+      "n": 31,
+      "assessment": "Bank lending is shown on both sides of the balance sheet. The comparison of leverage across businesses is missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/economy/deposit-money.md",
+          "grade": "partial",
+          "anchor": "The bank records a loan asset and a deposit liability.",
+          "reason": "Shows how bank business generates liabilities alongside loan assets. No comparison with other firms or leverage ratios follows."
+        }
+      ]
+    },
+    {
+      "n": 32,
+      "assessment": "The spending page distinguishes commitments from cash outlays. It does not reconcile financing with changes in the debt stock.",
+      "passages": [
+        {
+          "path": "tables/entries/public-budget-stages.md",
+          "grade": "partial",
+          "anchor": "In a staged public budget, authority to incur obligations, binding commitments and payments can occur in different periods.",
+          "reason": "Separates actual outlays from two other spending figures. Borrowing and debt stock adjustments remain unresolved."
+        }
+      ]
+    },
+    {
+      "n": 33,
+      "assessment": "Neither an economic formulation of the axiom nor an account of what the model excludes was found.",
+      "passages": []
+    },
+    {
+      "n": 34,
+      "assessment": "Population counts and labor force measures do not connect contributors and beneficiaries or give a pension adjustment.",
+      "passages": []
+    },
+    {
+      "n": 35,
+      "assessment": "Pages about articles and economic concepts supply no set of 2021 papers and their contributions.",
+      "passages": []
+    },
+    {
+      "n": 36,
+      "assessment": "Relative placement on the left and right says nothing specific about the goals or organization of these two movements.",
+      "passages": []
+    },
+    {
+      "n": 37,
+      "assessment": "The returned discussions of representation and sampling never explain the two terms for government by lot.",
+      "passages": []
+    },
+    {
+      "n": 38,
+      "assessment": "References to candidates in elections, drafts and learning exercises leave the meaning of the electoral expression unspecified.",
+      "passages": []
+    },
+    {
+      "n": 39,
+      "assessment": "Rules for handling information, including a right to withdraw consent, do not establish or explain a Europe–US difference in attitudes.",
+      "passages": []
+    },
+    {
+      "n": 40,
+      "assessment": "Discussions of political labels and earlier international conflicts supply no argument about the specific US incentive.",
+      "passages": []
+    },
+    {
+      "n": 41,
+      "assessment": "No account of the connotations of either English adjective is offered.",
+      "passages": []
+    },
+    {
+      "n": 42,
+      "assessment": "The matches on meaning and changes of reference frame never explain the two verbs. An ecological use of emigration illustrates only departure.",
+      "passages": [
+        {
+          "path": "tables/entries/apparent-survival.md",
+          "grade": "partial",
+          "anchor": "Permanent emigration can remove a living animal from that population.",
+          "reason": "Shows movement out of the reference population in a specific example. The arrival perspective and verb comparison are missing."
+        }
+      ]
+    },
+    {
+      "n": 43,
+      "assessment": "The entries on resources and capacity supply no word for a person using them this way.",
+      "passages": []
+    },
+    {
+      "n": 44,
+      "assessment": "Plural spelling, pronunciation and countability do not supply a rule connecting English number to the numeral zero.",
+      "passages": []
+    },
+    {
+      "n": 45,
+      "assessment": "Geometry and general word formation leave the conventional -ic and -ical choices unexplained.",
+      "passages": []
+    },
+    {
+      "n": 46,
+      "assessment": "The attribute of a figure in art is a different sense. No set of examples connects the three linguistic relations.",
+      "passages": []
+    },
+    {
+      "n": 47,
+      "assessment": "Metonymy is defined with its associative mechanism. The other three terms need their own distinctions.",
+      "passages": [
+        {
+          "path": "tables/entries/metaphor-metonymy-symbol-allegory-allusion.md",
+          "grade": "partial",
+          "anchor": "Metonymy substitutes one entity for an associated entity within a single domain by contiguity, part-whole, or role.",
+          "reason": "Supplies the figurative substitution sense alone. It leaves out the three part-related terms."
+        }
+      ]
+    },
+    {
+      "n": 48,
+      "assessment": "The pages explain how to test shared descent against contact and chance. They do not identify the Mitian pattern.",
+      "passages": [
+        {
+          "path": "tables/entries/language-contact.md",
+          "grade": "partial",
+          "anchor": "Look for regular inherited correspondences and a plausible date of contact.",
+          "reason": "Provides a test for inheritance versus borrowing without identifying the proposed family."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/linguistics/family-and-borrowing.md",
+          "grade": "partial",
+          "anchor": "A persuasive account needs recurring correspondences and a way to distinguish inheritance from contact.",
+          "reason": "Explains the chance, descent and borrowing alternatives with diagnostic evidence. No Mitian example is given."
+        }
+      ]
+    },
+    {
+      "n": 49,
+      "assessment": "Accounts of voicing, aspiration and syllables do not make the articulatory and distributional argument for this particular sound.",
+      "passages": []
+    },
+    {
+      "n": 50,
+      "assessment": "Other features of Japanese and Mandarin leave the two writing systems and the role of homophones unaddressed.",
+      "passages": []
+    },
+    {
+      "n": 51,
+      "assessment": "Neither the hidden state model nor the assumptions and purpose of the two filters are explained.",
+      "passages": []
+    },
+    {
+      "n": 52,
+      "assessment": "The independent coin example separates the chance of the next outcome from observed proportions and gives the long-run condition. Other entries supply parts of the distinction.",
+      "passages": [
+        {
+          "path": "tables/entries/item-difficulty.md",
+          "grade": "partial",
+          "anchor": "correct count divided by the eligible total",
+          "reason": "Defines an observed proportion as a group-specific fraction. There is no probability model for the result."
+        },
+        {
+          "path": "tables/entries/nest-survival.md",
+          "grade": "partial",
+          "anchor": "A proportion of found nests that succeed can differ from survival over the entire nesting period.",
+          "reason": "Explains why unequal observation can bias a proportion relative to a target survival probability. The general estimation condition is missing."
+        },
+        {
+          "path": "tables/entries/probability-risk-uncertainty.md",
+          "grade": "partial",
+          "anchor": "Keep observed frequency, model probability, risk score, and decision threshold separate.",
+          "reason": "Places probability in a model and distinguishes observed frequency. It does not say when one estimates the other."
+        },
+        {
+          "path": "tables/entries/reliability-diagram.md",
+          "grade": "partial",
+          "anchor": "Twenty forecasts give a 70 percent chance of a shower. Fourteen showers occur. Plot 0.70 against 0.70 for that group.",
+          "reason": "Separates stated probability and observed proportion in a calibration check. Calibration is being tested here, without deriving a common event probability from repeated trials."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/reasoning/independent-trials.md",
+          "grade": "direct",
+          "anchor": "Long-run proportions can approach one half as old observations carry less weight, without an immediate compensating run.",
+          "reason": "The probability remains one half even after a streak. With repeated independent tosses of the fair coin the observed proportion can approach that number."
+        }
+      ]
+    },
+    {
+      "n": 53,
+      "assessment": "Uses of “cart” or departures from norms never define the quantity used in a fitted tree.",
+      "passages": []
+    },
+    {
+      "n": 54,
+      "assessment": "Social norms and model descriptions leave unanswered how an absolute-value penalty generates exact zeros.",
+      "passages": []
+    },
+    {
+      "n": 55,
+      "assessment": "The U-shaped example shows dependence with zero linear correlation. It gives no causal mechanism. Explaining association without causation answers the converse.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/statistics/regression-and-correlation.md",
+          "grade": "partial",
+          "anchor": "A symmetric U-shaped pattern can have zero linear correlation while the response depends strongly on distance from the center.",
+          "reason": "Gives the non-linear pattern needed for a counterexample but no reason to take that dependence as causal."
+        },
+        {
+          "path": "tables/entries/factor-interaction.md",
+          "grade": "partial",
+          "anchor": "Opposite effects can cancel in a marginal mean.",
+          "reason": "A cancellation mechanism could matter, but this entry does not establish zero correlation between cause and outcome."
+        }
+      ]
+    },
+    {
+      "n": 56,
+      "assessment": "Time, deadlines and timestamps do not explain the polar-motion correction or relate the requested time standards.",
+      "passages": []
+    },
+    {
+      "n": 57,
+      "assessment": "One page gives an interpretation for a normalized position wave function but never relates that representation to an abstract state space.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/physics/quantum-spread.md",
+          "grade": "partial",
+          "anchor": "For a particle in one dimension, the squared magnitude of a normalized position wave function gives a probability density.",
+          "reason": "Describes a normalized position-space wave function and its interpretation. There is no link to abstract vectors or a basis."
+        }
+      ]
+    },
+    {
+      "n": 58,
+      "assessment": "The matches concern measurement scales, physical quantities and parameter fitting in other fields. The QCD parameter is absent.",
+      "passages": []
+    },
+    {
+      "n": 59,
+      "assessment": "The material on moisture, color changes or light propagation does not connect wetting to reduced return of light.",
+      "passages": []
+    },
+    {
+      "n": 60,
+      "assessment": "No page links what the humidifier releases to the color emitted at the flame.",
+      "passages": []
+    },
+    {
+      "n": 61,
+      "assessment": "The steel grade designations and their distinguishing properties were not found.",
+      "passages": []
+    },
+    {
+      "n": 62,
+      "assessment": "An architectural example shows the role of a design drawing. No page contrasts that role with the information needed for manufacture.",
+      "passages": [
+        {
+          "path": "tables/entries/architectural-representation.md",
+          "grade": "partial",
+          "anchor": "Identify whether the line represents a design intention, a measured edge or a diagrammatic relation.",
+          "reason": "Describes projection, scale and intention on a design sheet. The manufacturing drawing and its audience are missing."
+        },
+        {
+          "path": "guides/atlas/read-the-drawing.md",
+          "grade": "partial",
+          "anchor": "The sheet records the architect's intended arrangement.",
+          "reason": "A case explains what the design drawing records without discussing manufacturing instructions."
+        }
+      ]
+    },
+    {
+      "n": 63,
+      "assessment": "The mechanisms of the named turbines are missing. The search found unrelated comparisons of efficiency and amounts.",
+      "passages": []
+    },
+    {
+      "n": 64,
+      "assessment": "No page gives a Reynolds number example, the geometric length used or the convention behind it.",
+      "passages": []
+    },
+    {
+      "n": 65,
+      "assessment": "Uses of “neutral” in cooking or color balance provide no evidence on an engine's downhill fuel delivery.",
+      "passages": []
+    },
+    {
+      "n": 66,
+      "assessment": "Hits on tails in statistics or programming do not identify the pastries or compare how they are made.",
+      "passages": []
+    },
+    {
+      "n": 67,
+      "assessment": "The pages do not establish how either culinary name is used or whether the preparation differs.",
+      "passages": []
+    },
+    {
+      "n": 68,
+      "assessment": "Matches for the variable X or the meaning of terms in general do not explain the soup label.",
+      "passages": []
+    },
+    {
+      "n": 69,
+      "assessment": "No preparation instruction distinguishes the two parts of a scallion or handles the color transition.",
+      "passages": []
+    },
+    {
+      "n": 70,
+      "assessment": "Browning under heat explains a change during cooking. It gives no process for the flavor of resting food.",
+      "passages": []
+    },
+    {
+      "n": 71,
+      "assessment": "The pages on light and dark concern illumination, photographs or historical periods. Bow rosin is absent.",
+      "passages": []
+    },
+    {
+      "n": 72,
+      "assessment": "There is a usable account of C major, signature and tonal center, including a warning about modes. It does not identify Ionian.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/minor-and-major.md",
+          "grade": "partial",
+          "anchor": "A minor is also compatible, and a modal passage can share the same signature.",
+          "reason": "Explains C major and the limits of using a signature to identify a mode. The particular mode is missing."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/music/transposition.md",
+          "grade": "partial",
+          "anchor": "C major and A minor share an ordinary written key signature, but they have different tonal centers.",
+          "reason": "Distinguishes the key and tonal center from the signature using C major. The Ionian comparison is missing."
+        }
+      ]
+    },
+    {
+      "n": 73,
+      "assessment": "Entries about drawing, staffing and notation do not name an implement for writing staff lines.",
+      "passages": []
+    },
+    {
+      "n": 74,
+      "assessment": "Instrument references and the meaning of bass give no account of bow lengths or their mechanical rationale.",
+      "passages": []
+    },
+    {
+      "n": 75,
+      "assessment": "The flute examples concern register and sound. They never address posture or the conventions of solo performance.",
+      "passages": []
+    },
+    {
+      "n": 76,
+      "assessment": "There is an explanation of raw sensor data versus rendered JPEG. The image data in PNG are missing.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/photography/histograms-and-raw.md",
+          "grade": "partial",
+          "anchor": "a RAW file usually lets the editor revise white balance from higher precision sensor data before final tone and color processing.",
+          "reason": "Explains how raw files preserve sensor information. Only JPEG is compared with it."
+        }
+      ]
+    },
+    {
+      "n": 77,
+      "assessment": "The film example explains tonal reversal during scanning. It does not map print and slide film to the two polarities.",
+      "passages": [
+        {
+          "path": "tables/entries/photographic-polarity.md",
+          "grade": "partial",
+          "anchor": "A tonal negative reverses the lightness order of corresponding areas. A scan can reproduce that order or invert it for viewing.",
+          "reason": "Supplies the scanning consequence of a negative, leaving the identification of the two kinds of film to the reader."
+        }
+      ]
+    },
+    {
+      "n": 78,
+      "assessment": "No lighting sense for “kicker” or explanation of its effect was found.",
+      "passages": []
+    },
+    {
+      "n": 79,
+      "assessment": "The returned material does not name or evaluate software for stitching images.",
+      "passages": []
+    },
+    {
+      "n": 80,
+      "assessment": "A zoom changes focal length. The lens discussion does not explain maintaining focus while that happens.",
+      "passages": []
+    },
+    {
+      "n": 81,
+      "assessment": "The punctuation pages give uses for em dashes and for commas separately. The comparison including parentheses remains open.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/dashes.md",
+          "grade": "partial",
+          "anchor": "An em dash (—) can mark an interruption or set off a phrase.",
+          "reason": "Gives an interruption example with paired dashes. The other two marks are missing."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/usage/relative-clauses.md",
+          "grade": "partial",
+          "anchor": "“The maps, which show the ford, are upstairs” treats the maps as already identified and adds information about them.",
+          "reason": "Shows commas marking a non-defining comment. Neither alternative is compared."
+        }
+      ]
+    },
+    {
+      "n": 82,
+      "assessment": "Foreshadowing supplies a test of whether one kind of detail earns its place as a clue. It does not tell us when a detail can safely be cut.",
+      "passages": [
+        {
+          "path": "tables/entries/foreshadowing.md",
+          "grade": "partial",
+          "anchor": "To assess predictive force, reconstruct what the first passage made available at the time.",
+          "reason": "Tests whether an earlier detail serves as a clue. Failure as a clue is insufficient to classify the detail as filler."
+        }
+      ]
+    },
+    {
+      "n": 83,
+      "assessment": "Free indirect discourse and the clerk example show how third-person narration can carry a character's thought without a reporting clause.",
+      "passages": [
+        {
+          "path": "guides/atlas/voice-and-access.md",
+          "grade": "direct",
+          "anchor": "The echo strengthens a free indirect reading. It can carry the clerk’s impatience alongside the narrator’s inflection.",
+          "reason": "The third-person clerk example identifies free indirect style and shows the narrator taking on the character’s habitual language."
+        },
+        {
+          "path": "tables/entries/free-indirect-discourse.md",
+          "grade": "direct",
+          "anchor": "Free indirect discourse can combine a narrator's person and tense with language or evaluation associated with a character.",
+          "reason": "Names the technique, explains the grammatical and expressive cues and gives a third-person example of fear."
+        },
+        {
+          "path": "tables/entries/narrator-focalization.md",
+          "grade": "partial",
+          "anchor": "internal-focalization Whose ignorance keeps a detail from the reader?",
+          "reason": "Explains a way of restricting perspective without showing how a character’s thought can enter third-person narration."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/person-and-access.md",
+          "grade": "partial",
+          "anchor": "“Mara saw Lei close her hand around the key. Mara guessed Lei would keep it.”",
+          "reason": "Shows third-person reporting of thought but stops short of naming and explaining a technique for rendering its flow."
+        }
+      ]
+    },
+    {
+      "n": 84,
+      "assessment": "An identification number for a book and generic material on access controls offer no strategy for lost ebook sales.",
+      "passages": []
+    },
+    {
+      "n": 85,
+      "assessment": "The matches on game conventions and scoring supply no account of how writing serves the design of a game.",
+      "passages": []
+    },
+    {
+      "n": 86,
+      "assessment": "There is clear evidence on how much a third-person teller can know. No historical trend in the use of the two perspectives is documented.",
+      "passages": [
+        {
+          "path": "guides/atlas/voice-and-access.md",
+          "grade": "partial",
+          "anchor": "Third-person narration remains unchanged even if the perspective stays with her.",
+          "reason": "Illustrates how an external voice can be limited to what a character can know. No history of usage follows."
+        },
+        {
+          "path": "tables/entries/narrator-focalization.md",
+          "grade": "partial",
+          "anchor": "An external voice can stay close to one character's experience or move among several.",
+          "reason": "Distinguishes restricted and shifting access, without documenting the use of omniscience over time."
+        },
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/writing/person-and-access.md",
+          "grade": "partial",
+          "anchor": "The third-person version now enters another mind.",
+          "reason": "Illustrates a shift beyond a single character’s knowledge. No evidence of a century of change is supplied."
+        }
+      ]
+    },
+    {
+      "n": 87,
+      "assessment": "No page treats the contrast in Elsschot's novel. The appearances of Belgium or cheese have other contexts.",
+      "passages": []
+    },
+    {
+      "n": 88,
+      "assessment": "The pages on literary interpretation never locate or interpret Blake's phrase.",
+      "passages": []
+    },
+    {
+      "n": 89,
+      "assessment": "No evidence identifies the edition, publisher or circumstances of the Zweig publication.",
+      "passages": []
+    },
+    {
+      "n": 90,
+      "assessment": "General time and setting discussions leave out the available routes and their travel times in the novel's era.",
+      "passages": []
+    },
+    {
+      "n": 91,
+      "assessment": "Neither force sizes nor the sources and limits for a cross-period comparison are supplied.",
+      "passages": []
+    },
+    {
+      "n": 92,
+      "assessment": "The writing history page identifies Mesopotamian clay and survival bias. It omits Egyptian papyrus and the regional comparison.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/history/early-writing.md",
+          "grade": "partial",
+          "anchor": "Clay and perishable writing surfaces have different chances of survival.",
+          "reason": "Identifies clay records in Mesopotamia and a mechanism of differential preservation but never describes Egyptian papyrus use."
+        }
+      ]
+    },
+    {
+      "n": 93,
+      "assessment": "Causal chronology traces historical mechanisms through time and compares rival explanations against documentary traces. Path dependence gives another narrower approach.",
+      "passages": [
+        {
+          "path": "tables/entries/historical-causation.md",
+          "grade": "direct",
+          "anchor": "A historical causal account connects an outcome to conditions, actions and mechanisms through time.",
+          "reason": "Names causal chronology, tests mechanisms against records at intermediate stages and illustrates the approach with two rival causes of declining visits."
+        },
+        {
+          "path": "tables/entries/historical-episode.md",
+          "grade": "partial",
+          "anchor": "A historical episode groups occurrences because they bear on one explanatory question. Its boundaries depend on actors, mechanisms, location and scale.",
+          "reason": "Provides a way to delineate the episode and link events to an explanation without tracing how the causal structure works."
+        },
+        {
+          "path": "tables/entries/path-dependence-lock-in-switching-cost-increasing-returns-critical-juncture-reactive-sequence.md",
+          "grade": "direct",
+          "anchor": "This Table describes historically sequenced mechanisms under which earlier events condition later options.",
+          "reason": "Names and explains path dependence and reactive sequences as bounded approaches to historical causal dynamics."
+        }
+      ]
+    },
+    {
+      "n": 94,
+      "assessment": "The material about electrical power does not address the adoption of the two countries' outlet standards.",
+      "passages": []
+    },
+    {
+      "n": 95,
+      "assessment": "Neither an incident nor evidence locating a crew death in a specific flight phase is given.",
+      "passages": []
+    },
+    {
+      "n": 96,
+      "assessment": "Passenger boardings, journeys and scheduled headways do not define the trip and route records in the transit feed.",
+      "passages": []
+    },
+    {
+      "n": 97,
+      "assessment": "A boundary point illustrates intersection. There is no rule for the overlap predicate or the specific ArcGIS distinction.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/joins-by-location.md",
+          "grade": "partial",
+          "anchor": "A point on a shared boundary can intersect two polygons and fall strictly inside neither.",
+          "reason": "Gives a boundary example of intersection. It never defines overlap or specifies how ArcGIS tests it."
+        }
+      ]
+    },
+    {
+      "n": 98,
+      "assessment": "The QGIS material concerns coordinate systems. No page locates or explains the command line on a Mac.",
+      "passages": []
+    },
+    {
+      "n": 99,
+      "assessment": "The pages on shape and area do not give an R procedure for centroids of disconnected parts.",
+      "passages": []
+    },
+    {
+      "n": 100,
+      "assessment": "The spatial join page identifies the relevant operation and unmatched records. It omits the PostGIS selection step needed to exclude every intersecting feature.",
+      "passages": [
+        {
+          "path": "volumes/01-structure-quantity-choice/reader/mapping/joins-by-location.md",
+          "grade": "partial",
+          "anchor": "Compare the number of distinct school IDs before and after, and inspect unmatched and multiple matches before counting.",
+          "reason": "Identifies a spatial join on intersection and the need to inspect unmatched features. It omits the specific query or exclusion procedure in PostGIS."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "state-the-invariant",
+    "title": "What survives a change of musical notation or tuning?",
+    "reader": "An arranger comparing a rehearsal description with a source part.",
+    "method": "Identify the property that must stay fixed under the proposed transformation. Name the changes that would violate it. A weaker comparison may survive when a stronger one fails.",
+    "limit": "A structural match addresses only the chosen features. It leaves the identity, quality and interpretation of a performance open.",
+    "checks": [
+      {
+        "id": "property",
+        "operation": "same",
+        "observed": "Property compared",
+        "criterion": "Property the claim preserves",
+        "senses": [
+          "sense:instrument-transposition/sounding-pitch",
+          "sense:tuning-reference/interval-system",
+          "sense:melodic-contour/contour-grain",
+          "sense:similarity-difference-analogy-equivalence-match/equivalence"
+        ]
+      },
+      {
+        "id": "violations",
+        "operation": "disjoint",
+        "observed": "Differences recorded",
+        "criterion": "Differences that would break the claim",
+        "senses": [
+          "sense:instrument-transposition/octave-displacement",
+          "sense:tuning-reference/pitch-standard",
+          "sense:melodic-contour/pitch-direction",
+          "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation-equivalence"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "octave-desk",
+      "question": "Does the copyist's test establish exact unison?",
+      "observations": "Two parts have different notation. The copyist converts to sounding pitch and finds the same pitch class an octave apart.",
+      "proposal": "The conversion supports exact unison.",
+      "rival": "An octave still separates the targets.",
+      "inputs": {
+        "property": {
+          "sense": "sense:instrument-transposition/sounding-pitch",
+          "observed": "sounding pitch",
+          "criterion": "sounding pitch",
+          "reason": "An exact unison comparison needs a common sounding basis."
+        },
+        "violations": {
+          "sense": "sense:instrument-transposition/octave-displacement",
+          "observed": [
+            "octave"
+          ],
+          "criterion": [
+            "octave",
+            "other interval"
+          ],
+          "reason": "Matching class alone allows an octave difference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:performance-arrangement/arrangement-choice",
+          "reason": "Redistributing a part can also shift it into another register."
+        }
+      ],
+      "judgment": "The class agrees. The specified heights differ.",
+      "revision": {
+        "check": "violations",
+        "field": "observed",
+        "value": [],
+        "evidence": "A corrected conversion removes a duplicated octave offset. The sounding heights coincide.",
+        "judgment": "The notation now calls for unison. The tuning of an actual performance remains to be heard."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shared-anchor",
+      "question": "Do the two presets specify the same tuning across the range?",
+      "observations": "The preset sheets list the same interval system and the same reference frequency. They differ in tone color. The editor compares tuning specifications alone.",
+      "proposal": "The presets share the tuning specification.",
+      "rival": "Their tuning instructions differ.",
+      "inputs": {
+        "property": {
+          "sense": "sense:tuning-reference/interval-system",
+          "observed": "interval system",
+          "criterion": "interval system",
+          "reason": "The claim includes the relationships among pitches."
+        },
+        "violations": {
+          "sense": "sense:tuning-reference/pitch-standard",
+          "observed": [
+            "tone color"
+          ],
+          "criterion": [
+            "anchor",
+            "interval rule"
+          ],
+          "reason": "A shift in the reference or the interval rule would change the tuning."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:periodic-wave-quantity/frequency",
+          "reason": "The reference names a frequency under the chosen convention."
+        }
+      ],
+      "judgment": "The listed settings agree on tuning. Timbre may still differ.",
+      "revision": {
+        "check": "violations",
+        "field": "observed",
+        "value": [
+          "tone color",
+          "anchor"
+        ],
+        "evidence": "The second sheet is corrected to a different reference frequency while retaining the interval rule.",
+        "judgment": "The system remains shared but the anchor has moved. The full specification differs."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "wider-leap",
+      "question": "Do the two analyses agree on the coarse contour?",
+      "observations": "Both analysts compare directions only. The second marks a wider leap and stronger accent. Their aligned comparison initially reports no reversal.",
+      "proposal": "The directional descriptions agree.",
+      "rival": "A reversed movement breaks the match.",
+      "inputs": {
+        "property": {
+          "sense": "sense:melodic-contour/contour-grain",
+          "observed": "direction",
+          "criterion": "direction",
+          "reason": "The exercise ignores size and emphasis."
+        },
+        "violations": {
+          "sense": "sense:melodic-contour/pitch-direction",
+          "observed": [
+            "leap size",
+            "accent"
+          ],
+          "criterion": [
+            "direction reversal"
+          ],
+          "reason": "The criterion is sensitive to direction only."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:similarity-difference-analogy-equivalence-match/equivalence",
+          "reason": "An equivalence depends on the features kept in the comparison."
+        }
+      ],
+      "judgment": "The wider leap changes detail without disturbing the stated equivalence.",
+      "revision": {
+        "check": "violations",
+        "field": "observed",
+        "value": [
+          "leap size",
+          "accent",
+          "direction reversal"
+        ],
+        "evidence": "The analysts correct one sign and identify a reversed movement.",
+        "judgment": "The descriptions now differ even at the coarse level."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "formal-invite",
+      "question": "Can the translated invitation count as equivalent for the ceremony?",
+      "observations": "The brief preserves both the requested action and formal address. The translation preserves the action but turns the address informal. The evaluator compared the action alone.",
+      "proposal": "The evaluation establishes equivalence for the brief.",
+      "rival": "The informal address conflicts with the brief.",
+      "inputs": {
+        "property": {
+          "sense": "sense:similarity-difference-analogy-equivalence-match/equivalence",
+          "observed": "action only",
+          "criterion": "action and address",
+          "reason": "The proposed relation must retain all the specified features."
+        },
+        "violations": {
+          "sense": "sense:translation-paraphrase-equivalence-adaptation-transcreation/translation-equivalence",
+          "observed": [
+            "informal address"
+          ],
+          "criterion": [
+            "changed action",
+            "informal address"
+          ],
+          "reason": "An informal form changes the register required by this brief."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:melodic-contour/contour-equivalence",
+          "reason": "A reduced description can mask a difference that matters at a finer level."
+        }
+      ],
+      "judgment": "The action matches. The register remains outside the evaluation and has changed.",
+      "revision": {
+        "check": "property",
+        "field": "observed",
+        "value": "action and address",
+        "evidence": "The evaluator expands the comparison to cover both features. The wording stays fixed.",
+        "judgment": "The revised check now covers the right properties and exposes the register mismatch."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-machine-step",
+    "title": "At which layer did the change occur?",
+    "reader": "A teacher checking whether a diagram describes a signal, a written instruction or a running machine.",
+    "method": "Locate the layer named by the proposed explanation. Trace a concrete input across its boundary and identify the transformation documented there.",
+    "limit": "Several layers can change at once. A trace from an abstract model leaves the host implementation open.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Layer observed",
+        "criterion": "Layer named in the explanation",
+        "senses": [
+          "sense:digital-representation/amplitude-bin",
+          "sense:assembly-instruction/assembler-target",
+          "sense:virtual-machine-state/operand-stack",
+          "sense:timestamp-semantics/event-timestamp"
+        ]
+      },
+      {
+        "id": "step",
+        "operation": "includes",
+        "observed": "Transformations recorded",
+        "criterion": "Transformation needed",
+        "senses": [
+          "sense:digital-representation/digital-codeword",
+          "sense:assembly-instruction/emitted-instruction",
+          "sense:virtual-machine-state/stack-effect",
+          "sense:temporal-aggregation/temporal-reducer"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "level-tie",
+      "question": "Did the converter merge two readings before storage?",
+      "observations": "A trace at the converter shows readings 2.1 and 2.4. It rounds to whole levels and emits the same code for both.",
+      "proposal": "The converter merges these inputs by amplitude rounding.",
+      "rival": "This trace cannot locate their merger at the converter.",
+      "inputs": {
+        "level": {
+          "sense": "sense:digital-representation/amplitude-bin",
+          "observed": "converter",
+          "criterion": "converter",
+          "reason": "The proposed loss occurs before a file is written."
+        },
+        "step": {
+          "sense": "sense:digital-representation/digital-codeword",
+          "observed": [
+            "round to whole levels",
+            "encode"
+          ],
+          "criterion": "round to whole levels",
+          "reason": "Nearest-whole rounding sends both readings to 2."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:temporal-aggregation/acquisition-cadence",
+          "reason": "A fixed acquisition cadence says when each reading arrived."
+        }
+      ],
+      "judgment": "The two amplitudes already coincide in the converter output.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "display",
+        "evidence": "The trace label is corrected. The displayed values came from a rounded preview after storage.",
+        "judgment": "The preview loses the distinction. The stored samples might still differ."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "source-expansion",
+      "question": "Did this single spelling turn into two instructions on board A?",
+      "observations": "A teaching manual lists a pseudo-operation called fetch. The example listing shows two emitted instructions. Its target header is missing.",
+      "proposal": "The listing establishes expansion for board A.",
+      "rival": "The example cannot establish expansion for board A.",
+      "inputs": {
+        "level": {
+          "sense": "sense:assembly-instruction/assembler-target",
+          "observed": null,
+          "criterion": "board A assembler",
+          "reason": "The same spelling may be handled differently on another target."
+        },
+        "step": {
+          "sense": "sense:assembly-instruction/emitted-instruction",
+          "observed": [
+            "resolve symbol",
+            "emit two instructions"
+          ],
+          "criterion": "emit two instructions",
+          "reason": "Both emitted operations point back to one source line."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/encoding",
+          "reason": "An encoding depends on the convention used by its receiver."
+        }
+      ],
+      "judgment": "Expansion is visible but its applicability to board A is unsettled.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "board A assembler",
+        "evidence": "The retained build record identifies the listing as the board A assembler output.",
+        "judgment": "On this build the one source operation emits two instructions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "guest-sum",
+      "question": "Does this diagram show the required guest stack effect?",
+      "observations": "The trace names a guest operand stack containing 4 and 5. Its proposed addition removes the top two entries and leaves the stack empty.",
+      "proposal": "The trace models the guest addition correctly.",
+      "rival": "The guest result is missing from this trace.",
+      "inputs": {
+        "level": {
+          "sense": "sense:virtual-machine-state/operand-stack",
+          "observed": "guest operands",
+          "criterion": "guest operands",
+          "reason": "The guest model fixes where the result belongs."
+        },
+        "step": {
+          "sense": "sense:virtual-machine-state/stack-effect",
+          "observed": [
+            "pop two"
+          ],
+          "criterion": "push nine",
+          "reason": "The proposed operation must leave its sum available to the next instruction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:state-event-transition-process-lifecycle/transition",
+          "reason": "A transition includes the state reached after its input event."
+        }
+      ],
+      "judgment": "Consuming the operands alone loses the sum.",
+      "revision": {
+        "check": "step",
+        "field": "observed",
+        "value": [
+          "pop two",
+          "push nine"
+        ],
+        "evidence": "The corrected last panel leaves 9 at the top.",
+        "judgment": "The abstract transition is complete. No physical stack layout follows."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "report-time",
+      "question": "Did the report group by the time of the observation?",
+      "observations": "The dashboard takes an hourly maximum. The column called time comes from the ingest service. Delayed readings can arrive in the next hour.",
+      "proposal": "The dashboard computes maxima by event hour.",
+      "rival": "It groups observations on a different clock.",
+      "inputs": {
+        "level": {
+          "sense": "sense:timestamp-semantics/event-timestamp",
+          "observed": "ingest",
+          "criterion": "event",
+          "reason": "Grouping must start from the moment the event occurred."
+        },
+        "step": {
+          "sense": "sense:temporal-aggregation/temporal-reducer",
+          "observed": [
+            "hourly maximum"
+          ],
+          "criterion": "hourly maximum",
+          "reason": "Taking the maximum is the specified operation within each bucket."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:digital-representation/sample-instant",
+          "reason": "Sampling instants and server receipts can lie on opposite sides of an hour boundary."
+        }
+      ],
+      "judgment": "The chart can shift a late peak into the following hour.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "event",
+        "evidence": "The column now reads the sensor event timestamp in the agreed time zone.",
+        "judgment": "The maximum is now attached to the observed hour even for late arrivals."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

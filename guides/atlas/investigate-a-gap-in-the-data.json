@@ -1,0 +1,262 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "investigate-a-gap-in-the-data",
+    "title": "Where did the missing records go?",
+    "reader": "A reviewer investigating a break in a service series assembled from several files.",
+    "method": "Reconstruct the route from the original observation to the reported value. Locate omitted units, failed links and revised definitions. Look for evidence that can distinguish a true absence from an administrative gap.",
+    "limit": "An intact record trail supports a comparison under the documented rules. It cannot identify the experiences of people who never entered the data.",
+    "checks": [
+      {
+        "id": "trail",
+        "operation": "covers",
+        "observed": "Available records for tracing the gap",
+        "criterion": "Records needed to investigate this gap",
+        "senses": [
+          "sense:record-linkage-quality/missed-link",
+          "sense:health-classification-bridge/classification-revision",
+          "sense:facility-reporting-completeness/submission-completeness",
+          "sense:survey-nonresponse/unit-nonresponse"
+        ]
+      },
+      {
+        "id": "objection",
+        "operation": "disjoint",
+        "observed": "Remaining problems in the comparison",
+        "criterion": "Problems excluded by the intended reading",
+        "senses": [
+          "sense:record-linkage-quality/false-link",
+          "sense:health-classification-bridge/dual-coded-record",
+          "sense:facility-reporting-completeness/confirmed-event-zero",
+          "sense:survey-nonresponse/response-propensity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "split-register",
+      "question": "Can the review estimate both false and missed links in its test set?",
+      "observations": "Two administrative files are joined. Reviewers verify every accepted pair but lack the full truth set for the selected test records. The audit assumes no unresolved identities in any supplied reference record.",
+      "proposal": "Both error counts can be established for this test set.",
+      "rival": "The verification covers only one side of the linkage decision.",
+      "inputs": {
+        "trail": {
+          "sense": "sense:record-linkage-quality/missed-link",
+          "observed": [
+            "accepted review"
+          ],
+          "criterion": [
+            "accepted review",
+            "true pair register"
+          ],
+          "reason": "Missed links require knowledge of the true pairs left outside the accepted set."
+        },
+        "objection": {
+          "sense": "sense:record-linkage-quality/false-link",
+          "observed": [],
+          "criterion": [
+            "ambiguous identities"
+          ],
+          "reason": "The reviewed identities can be classified without uncertainty in this exercise."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/entity-identity",
+          "reason": "Identity across files is the relation under test."
+        }
+      ],
+      "judgment": "False links can be counted among the accepted pairs. The missed-link count remains open.",
+      "revision": {
+        "check": "trail",
+        "field": "observed",
+        "value": [
+          "accepted review",
+          "true pair register"
+        ],
+        "evidence": "The office supplies an independently checked complete register of true pairs for the same test records.",
+        "judgment": "Compare the two lists to count both error types within the test set. Wider performance is still untested."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-manuals",
+      "question": "Can the analysts isolate a coding effect on this set of summaries?",
+      "observations": "Both coding manuals and both tables are present. The earlier table uses last year's summaries. The later one uses this year's summaries. The question concerns the effect of applying different manuals to identical records.",
+      "proposal": "The table comparison isolates a coding effect.",
+      "rival": "A change in the underlying cases could also explain the difference.",
+      "inputs": {
+        "trail": {
+          "sense": "sense:health-classification-bridge/classification-revision",
+          "observed": [
+            "manuals",
+            "tables"
+          ],
+          "criterion": [
+            "manuals",
+            "tables"
+          ],
+          "reason": "Interpreting a coding change requires both definitions and the resulting counts."
+        },
+        "objection": {
+          "sense": "sense:health-classification-bridge/dual-coded-record",
+          "observed": [
+            "different records"
+          ],
+          "criterion": [
+            "different records",
+            "mixed editions"
+          ],
+          "reason": "Distinct records can introduce change unrelated to the coding rules."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/version",
+          "reason": "The two versions are identifiable and can be applied separately."
+        }
+      ],
+      "judgment": "The manuals are known, but the tables combine a year change with a rule change.",
+      "revision": {
+        "check": "objection",
+        "field": "observed",
+        "value": [],
+        "evidence": "Both teams produce a replacement pair of tables by applying their manuals to the same archived summaries.",
+        "judgment": "The comparison now isolates the classification difference on these summaries. Extrapolation needs a separate argument."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "march-zero",
+      "question": "Does the district have confirmed zero events from all reporting offices for March?",
+      "observations": "The expected office roster matches the returned forms. Every form initially appears to show an explicit zero in the event field. No missing fields are flagged.",
+      "proposal": "The report supports zero recorded events across all expected offices.",
+      "rival": "A displayed zero may cover a missing entry.",
+      "inputs": {
+        "trail": {
+          "sense": "sense:facility-reporting-completeness/submission-completeness",
+          "observed": [
+            "roster",
+            "returns"
+          ],
+          "criterion": [
+            "roster",
+            "returns"
+          ],
+          "reason": "All expected units must be represented."
+        },
+        "objection": {
+          "sense": "sense:facility-reporting-completeness/confirmed-event-zero",
+          "observed": [],
+          "criterion": [
+            "blank field",
+            "missing return"
+          ],
+          "reason": "A confirmed zero requires an actual response for the indicator."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:dataset-documentation/missing-value-convention",
+          "reason": "The import convention determines how an empty response appears."
+        }
+      ],
+      "judgment": "All offices have submitted apparent zeroes. The conclusion concerns recorded events only.",
+      "revision": {
+        "check": "objection",
+        "field": "observed",
+        "value": [
+          "blank field"
+        ],
+        "evidence": "Inspection of one original form reveals an empty box that the dashboard displayed as zero.",
+        "judgment": "The district has full form submission but lacks one indicator response. Withhold the all-office zero."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "late-shift-survey",
+      "question": "Can the survey assess differential response by shift?",
+      "observations": "The response file contains shift labels and several unknown shifts. The invitation roster lacks shift counts. The review requires invitations and responses by shift with every shift resolved.",
+      "proposal": "The survey supports a complete comparison of response rates by shift.",
+      "rival": "Both denominators and some shift assignments are missing.",
+      "inputs": {
+        "trail": {
+          "sense": "sense:survey-nonresponse/unit-nonresponse",
+          "observed": [
+            "responses"
+          ],
+          "criterion": [
+            "responses",
+            "invitations"
+          ],
+          "reason": "Unit response rates require the eligible invited group."
+        },
+        "objection": {
+          "sense": "sense:survey-nonresponse/response-propensity",
+          "observed": [
+            "unknown shifts"
+          ],
+          "criterion": [
+            "unknown shifts"
+          ],
+          "reason": "Unassigned responses can change the group comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stratification-aggregation/stratifying-variable",
+          "reason": "Shift is the variable defining the intended strata."
+        }
+      ],
+      "judgment": "The survey lacks group denominators and has unassigned responses.",
+      "revision": {
+        "check": "trail",
+        "field": "observed",
+        "value": [
+          "responses",
+          "invitations"
+        ],
+        "evidence": "The office recovers invitation counts by shift without resolving the response labels.",
+        "judgment": "The denominators are available. Compare bounded alternatives or resolve the remaining shift labels before reporting exact rates."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

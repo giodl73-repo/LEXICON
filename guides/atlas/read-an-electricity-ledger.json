@@ -1,0 +1,236 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-an-electricity-ledger",
+    "title": "What did the energy meter actually count?",
+    "reader": "A reader comparing reported electricity production, storage and demand.",
+    "method": "Draw the accounting boundary and identify the energy stream on each side. Inspect the time base, initial and final states and subtractions already made. Keep a change in demand separate from a change in supply.",
+    "limit": "A reconciled meter account can support the stated calculation. It does not guarantee future output or identify the cost of a different operating schedule.",
+    "checks": [
+      {
+        "id": "boundary",
+        "operation": "same",
+        "observed": "Quantity used in the calculation",
+        "criterion": "Quantity named by the report",
+        "senses": [
+          "sense:gross-net-generation/meter-boundary",
+          "sense:generation-capacity-factor/capacity-hours",
+          "sense:storage-round-trip-efficiency/storage-auxiliary-use",
+          "sense:electric-net-load/residual-net-load"
+        ]
+      },
+      {
+        "id": "double-count",
+        "operation": "disjoint",
+        "observed": "Known distortions in the account",
+        "criterion": "Distortions excluded by the definition",
+        "senses": [
+          "sense:gross-net-generation/station-service",
+          "sense:generation-capacity-factor/capacity-reference",
+          "sense:storage-round-trip-efficiency/storage-cycle-closure",
+          "sense:electric-net-load/time-alignment"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "station-bill",
+      "question": "Does the worksheet report net station generation once?",
+      "observations": "The net meter already excludes plant auxiliaries. The worksheet starts with that meter and then subtracts the auxiliary total again. No line losses are included.",
+      "proposal": "The worksheet implements the station definition.",
+      "rival": "The same plant consumption has been deducted twice.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:gross-net-generation/meter-boundary",
+          "observed": "net station",
+          "criterion": "net station",
+          "reason": "The starting meter already sits at the net boundary."
+        },
+        "double-count": {
+          "sense": "sense:gross-net-generation/station-service",
+          "observed": [
+            "repeated station use"
+          ],
+          "criterion": [
+            "repeated station use",
+            "line deduction"
+          ],
+          "reason": "Each deduction must occur at most once and at the right boundary."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:energy-service/conversion-loss",
+          "reason": "Internal consumption and a later delivery loss play different roles in the account."
+        }
+      ],
+      "judgment": "Reverse the second subtraction to recover the actual net station reading.",
+      "revision": {
+        "check": "double-count",
+        "field": "observed",
+        "value": [],
+        "evidence": "The accountant removes the extra deduction and retains the original net meter total.",
+        "judgment": "The worksheet now reports net generation at the station without a second charge for auxiliaries."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "weekend-output",
+      "question": "Is this a calendar-week capacity factor?",
+      "observations": "A report uses actual generation and constant net capacity for the week. Its denominator includes only hours in which the machine ran. The calendar includes a scheduled weekend stop.",
+      "proposal": "The report gives a full-week capacity factor.",
+      "rival": "The denominator omits idle hours.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:generation-capacity-factor/capacity-hours",
+          "observed": "operating hours",
+          "criterion": "calendar hours",
+          "reason": "The reference energy must span the whole requested period."
+        },
+        "double-count": {
+          "sense": "sense:generation-capacity-factor/capacity-reference",
+          "observed": [],
+          "criterion": [
+            "capacity change",
+            "mixed rating"
+          ],
+          "reason": "One net rating applies across this example."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:operational-resource-capacity-demand/utilization",
+          "reason": "Utilization is meaningful only relative to its stated opportunity for output."
+        }
+      ],
+      "judgment": "The report describes production relative to running hours only.",
+      "revision": {
+        "check": "boundary",
+        "field": "observed",
+        "value": "calendar hours",
+        "evidence": "The reference is recalculated using all 168 hours of the same week.",
+        "judgment": "With the original generation total, the revised reference supports a calendar-week capacity factor."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "overnight-cycle",
+      "question": "Does 90 out of 100 establish a 90 percent round trip for the night?",
+      "observations": "The charging and delivery meters cover the same equipment. Their readings are 100 and 90 kilowatt-hours. Initial and final stored energy are listed as equal.",
+      "proposal": "The pair supports a 90 percent round-trip result.",
+      "rival": "A draw on opening inventory could inflate the apparent return.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:storage-round-trip-efficiency/storage-auxiliary-use",
+          "observed": "full system",
+          "criterion": "full system",
+          "reason": "The two meters use a common system boundary including auxiliaries."
+        },
+        "double-count": {
+          "sense": "sense:storage-round-trip-efficiency/storage-cycle-closure",
+          "observed": [],
+          "criterion": [
+            "inventory draw",
+            "inventory buildup"
+          ],
+          "reason": "Cycle closure is needed for the simple input-to-output ratio."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/stock",
+          "reason": "Stored energy can enter or leave an interval without passing the charge meter during it."
+        }
+      ],
+      "judgment": "The reported equal states support the stated result on this boundary.",
+      "revision": {
+        "check": "double-count",
+        "field": "observed",
+        "value": [
+          "inventory draw"
+        ],
+        "evidence": "A corrected ledger shows that the store ended with fifteen fewer kilowatt-hours than at the start.",
+        "judgment": "The meter ratio remains 0.90, but opening inventory also supplied energy. Withhold the closed-cycle interpretation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "evening-ramp",
+      "question": "Does the chart establish a ramp in demand remaining after solar generation?",
+      "observations": "The chart shows total demand. Solar readings come from another clock an hour behind. The editor wants hourly changes in residual demand after solar only.",
+      "proposal": "The existing chart describes the requested ramp.",
+      "rival": "Both the quantity and the timestamps require correction.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:electric-net-load/residual-net-load",
+          "observed": "total load",
+          "criterion": "net of solar",
+          "reason": "The requested ramp is in the remaining requirement."
+        },
+        "double-count": {
+          "sense": "sense:electric-net-load/time-alignment",
+          "observed": [
+            "clock mismatch"
+          ],
+          "criterion": [
+            "clock mismatch",
+            "repeated subtraction"
+          ],
+          "reason": "Hourly changes require aligned points and one subtraction."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:electrical-quantity/electrical-power",
+          "reason": "The plotted values are rates of electrical transfer over common intervals."
+        }
+      ],
+      "judgment": "The total load trace and displaced solar readings cannot establish the residual change.",
+      "revision": {
+        "check": "double-count",
+        "field": "observed",
+        "value": [],
+        "evidence": "The analyst aligns both clocks. The displayed chart still shows total demand.",
+        "judgment": "The corrected records can now support a calculation. Subtract solar once and calculate the change in the residual before relabeling the chart."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

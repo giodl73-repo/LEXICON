@@ -1,0 +1,299 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-the-matrix",
+    "title": "Which surface made this mark?",
+    "reader": "A cataloger checking a proposed account of how an image was made.",
+    "method": "Identify the part of the tool that carried the design. Match a particular mark to that part, then look for evidence of the transfer itself. Keep different passes separate.",
+    "limit": "A similar outline can survive several processes. Establishing a process for one mark leaves the rest of the work open.",
+    "checks": [
+      {
+        "id": "carrier",
+        "operation": "same",
+        "observed": "Surface bearing the feature",
+        "criterion": "Surface required by the account",
+        "senses": [
+          "sense:relief-printing/printing-ridge",
+          "sense:intaglio-mark/intaglio-ink",
+          "sense:planographic-printing/lithographic-plane",
+          "sense:material-object-artifact-tool-manufacturing-process/tool",
+          "sense:pattern-regularity-motif-template-pattern-formation/template"
+        ]
+      },
+      {
+        "id": "link",
+        "operation": "covers",
+        "observed": "Evidence in the file",
+        "criterion": "Evidence linking surface to result",
+        "senses": [
+          "sense:relief-printing/block-transfer",
+          "sense:intaglio-mark/recess-transfer",
+          "sense:planographic-printing/damped-ground",
+          "sense:artwork-medium-form-composition-style-genre/art-medium",
+          "sense:type-token-instantiation-realization-embodiment/token-instantiation"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "inked-ridge",
+      "question": "Did the raised edge print the black river?",
+      "observations": "A sheet shows a black river with a narrow white bend. A block has a matching inked ridge. The block and sheet carry the same workshop number, but the file lacks an alignment test.",
+      "proposal": "The ridge accounts for the river on this sheet.",
+      "rival": "The two belong to the same workshop and the link to this mark is still missing.",
+      "inputs": {
+        "carrier": {
+          "sense": "sense:relief-printing/printing-ridge",
+          "observed": "raised face",
+          "criterion": "raised face",
+          "reason": "The proposed relief process places ink on the high part."
+        },
+        "link": {
+          "sense": "sense:relief-printing/block-transfer",
+          "observed": [
+            "ink record"
+          ],
+          "criterion": [
+            "ink record",
+            "reversed match"
+          ],
+          "reason": "Reversal lets the cataloger compare the exact bend across the two surfaces."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:edition-impression/print-matrix",
+          "reason": "A matrix can serve many impressions, including later pulls."
+        }
+      ],
+      "judgment": "The ridge fits the process. The workshop number cannot identify the bend.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "ink record",
+          "reversed match"
+        ],
+        "evidence": "A mirrored overlay aligns the white break and a second notch on the bank.",
+        "judgment": "Both interruptions fit this ridge. The date of the pull remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "blue-furrow",
+      "question": "Is the blue stripe evidence of an intaglio pass?",
+      "observations": "A plate log identifies blue in the recess along the stripe. A trial and a matching sheet detail connect the inking to that stripe. A second pass added the border.",
+      "proposal": "The blue came from a recess.",
+      "rival": "The blue came from the flat face.",
+      "inputs": {
+        "carrier": {
+          "sense": "sense:intaglio-mark/intaglio-ink",
+          "observed": "recess",
+          "criterion": "recess",
+          "reason": "Only the part carrying blue can explain that stripe."
+        },
+        "link": {
+          "sense": "sense:intaglio-mark/recess-transfer",
+          "observed": [
+            "trial",
+            "sheet detail"
+          ],
+          "criterion": [
+            "trial",
+            "sheet detail"
+          ],
+          "reason": "The trial locates the color and the sheet detail ties it to the stripe."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:artwork-medium-form-composition-style-genre/art-medium",
+          "reason": "One medium description may need to distinguish several printing passes."
+        }
+      ],
+      "judgment": "The two records support an intaglio stripe. Leave the border separate.",
+      "revision": {
+        "check": "carrier",
+        "field": "observed",
+        "value": "flat face",
+        "evidence": "A corrected plate diagram puts the blue on the face and reserves the recess for the black outline.",
+        "judgment": "The stripe now has a surface source. The black outline could still be intaglio."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "chalk-margin",
+      "question": "Can the workshop explain the clean margin by selective wetting?",
+      "observations": "The bed is level across the drawing and border. A notebook mentions water without saying whether anyone dampened the border. The proof shows a clean edge.",
+      "proposal": "A damp border resisted the greasy ink.",
+      "rival": "The workshop record cannot yet distinguish wetting from a mask.",
+      "inputs": {
+        "carrier": {
+          "sense": "sense:planographic-printing/lithographic-plane",
+          "observed": "level plane",
+          "criterion": "level plane",
+          "reason": "The account requires a plane shared by image and border."
+        },
+        "link": {
+          "sense": "sense:planographic-printing/damped-ground",
+          "observed": null,
+          "criterion": [
+            "border wet",
+            "ink test"
+          ],
+          "reason": "The proof alone leaves the condition of the border uncertain."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:facsimile-reproduction/reproduction-process",
+          "reason": "The source of an image and the process used to copy it can differ."
+        }
+      ],
+      "judgment": "Keep both explanations open until the printer’s notes can be tied to this proof.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "border wet",
+          "ink test"
+        ],
+        "evidence": "The dated trial records a wet border, no mask and an ink test that left the border clear.",
+        "judgment": "The trial supports selective wetting on this pull. A later facsimile needs separate evidence."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "wax-letter",
+      "question": "Was the letter on the wax seal impressed by the brass stamp?",
+      "observations": "A brass stamp bears a backward letter on a projecting tip. A test in the same wax gives a recessed letter. The display seal has a raised letter of that size.",
+      "proposal": "The stamp has a face that can make this letter.",
+      "rival": "The recorded face gives the wrong profile.",
+      "inputs": {
+        "carrier": {
+          "sense": "sense:material-object-artifact-tool-manufacturing-process/tool",
+          "observed": "projecting tip",
+          "criterion": "recessed die",
+          "reason": "A raised wax letter needs space to rise into the tool."
+        },
+        "link": {
+          "sense": "sense:artwork-medium-form-composition-style-genre/art-medium",
+          "observed": [
+            "wax trial",
+            "seal profile"
+          ],
+          "criterion": [
+            "wax trial",
+            "seal profile"
+          ],
+          "reason": "The material and the profile show which direction of relief survived."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:relief-printing/block-transfer",
+          "reason": "A direct transfer reverses the face of the tool and can exchange high and low areas."
+        }
+      ],
+      "judgment": "The brass tip leaves a hollow in the test. The displayed letter projects.",
+      "revision": {
+        "check": "carrier",
+        "field": "observed",
+        "value": "recessed die",
+        "evidence": "An end view reveals a recessed letter on the reverse face of the same stamp. Its trial produces the raised profile.",
+        "judgment": "The stamp can account for this relief through its reverse face. The profile alone cannot identify a unique stamp."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "repeat-tile",
+      "question": "Does the border tile reproduce the stencil's broken corner?",
+      "observations": "An archive groups twelve tiles under a stencil record. The stencil has a break in its upper corner. A register specifies a corner photograph and a dated tile number for each match. Tile nine has only the number.",
+      "proposal": "The archive can count tile nine as an example of the break.",
+      "rival": "The group label is too broad for a match.",
+      "inputs": {
+        "carrier": {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/template",
+          "observed": "broken stencil",
+          "criterion": "broken stencil",
+          "reason": "The claim concerns the damaged template, which differs from its earlier state."
+        },
+        "link": {
+          "sense": "sense:type-token-instantiation-realization-embodiment/token-instantiation",
+          "observed": [
+            "tile number"
+          ],
+          "criterion": [
+            "tile number",
+            "corner photograph"
+          ],
+          "reason": "One instance needs its own evidence even in a numbered series."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:planographic-printing/lithographic-proof",
+          "reason": "A proof tied to a surface can locate a defect more precisely than a later reproduction."
+        }
+      ],
+      "judgment": "The record identifies a tile without showing its corner.",
+      "revision": {
+        "check": "link",
+        "field": "observed",
+        "value": [
+          "tile number",
+          "corner photograph"
+        ],
+        "evidence": "A photograph with the same tile number shows the missing triangle in the correct position.",
+        "judgment": "Count this tile as a match for the feature. The order in which the other tiles were made is still uncertain."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

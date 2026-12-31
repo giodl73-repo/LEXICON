@@ -1,0 +1,254 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "compare-thermal-performance",
+    "title": "Which part of the thermal system did the test measure?",
+    "reader": "A building analyst checking a proposed comparison of two designs.",
+    "method": "Define the area, material or flowing stream under test. Identify the interval and boundary temperatures that make the chosen measure comparable, then verify which paths or capacities the calculation includes.",
+    "limit": "A component test leaves room for installation effects and changing weather. A short trial can describe response time without settling annual energy use.",
+    "checks": [
+      {
+        "id": "boundary",
+        "operation": "same",
+        "observed": "Test object actually represented",
+        "criterion": "Object named in the claim",
+        "senses": [
+          "sense:thermal-bridge/assembly-extent",
+          "sense:building-thermal-mass/peak-lag",
+          "sense:heat-exchanger-effectiveness/stream-identity",
+          "sense:building-energy-intensity/building-energy-boundary"
+        ]
+      },
+      {
+        "id": "basis",
+        "operation": "covers",
+        "observed": "Quantities included",
+        "criterion": "Quantities the chosen measure requires",
+        "senses": [
+          "sense:thermal-bridge/parallel-conductance",
+          "sense:building-thermal-mass/cycle-reset",
+          "sense:heat-exchanger-effectiveness/maximum-transfer",
+          "sense:thermal-quantity/heat-transfer"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "whole-panel",
+      "question": "Is this a valid parallel-path estimate for the full teaching panel?",
+      "observations": "The worksheet covers both insulation and framing under one temperature difference. It uses their area shares to average the two resistance values directly.",
+      "proposal": "The sheet implements the parallel-path balance.",
+      "rival": "The sheet averages the wrong quantity.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:thermal-bridge/assembly-extent",
+          "observed": "full panel",
+          "criterion": "full panel",
+          "reason": "The claim covers both paths under a common temperature difference."
+        },
+        "basis": {
+          "sense": "sense:thermal-bridge/parallel-conductance",
+          "observed": [
+            "area fractions",
+            "resistances"
+          ],
+          "criterion": [
+            "area fractions",
+            "transmittances"
+          ],
+          "reason": "Parallel paths share a driving difference and their heat rates add."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conductive-heat-flux/conductive-heat-rate",
+          "reason": "The total conductive rate combines contributions from each part of the panel."
+        }
+      ],
+      "judgment": "The area coverage is correct but a direct resistance average misses the high-flow path.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "area fractions",
+          "transmittances"
+        ],
+        "evidence": "The worksheet now weights reciprocal resistances and inverts their sum.",
+        "judgment": "This gives the effective panel resistance under the stated approximation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "evening-curve",
+      "question": "Does the monitoring record establish that the room resets overnight?",
+      "observations": "The room with an exposed slab peaks later than its matched neighbor. The project requires an overnight return to the preceding morning’s baseline. The export ends at sunset.",
+      "proposal": "The daily record verifies the reset.",
+      "rival": "The data establish only an afternoon delay.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:building-thermal-mass/peak-lag",
+          "observed": "room cycle",
+          "criterion": "room cycle",
+          "reason": "The claim concerns the room response over successive heating cycles."
+        },
+        "basis": {
+          "sense": "sense:building-thermal-mass/cycle-reset",
+          "observed": [
+            "afternoon peak"
+          ],
+          "criterion": [
+            "afternoon peak",
+            "next morning baseline restored"
+          ],
+          "reason": "Storage must discharge sufficiently to restore the comparison baseline."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:load-shifting/rebound-load",
+          "reason": "A later load can offset an apparent improvement at the original peak."
+        }
+      ],
+      "judgment": "The later maximum is visible, but the record stops too early to verify a reset.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "afternoon peak",
+          "next morning baseline restored"
+        ],
+        "evidence": "A full overnight record shows the room returning to its initial morning temperature.",
+        "judgment": "The measured room temperature resets on this cycle. The slab’s internal temperature distribution remains unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "exchange-bench",
+      "question": "Can this bench report support an effectiveness calculation?",
+      "observations": "The steady single-phase test measures both streams and the actual heat transfer. The inlet temperatures differ by ten kelvin. The file lists only the hot stream’s heat capacity rate.",
+      "proposal": "The file establishes the reference maximum.",
+      "rival": "One stream’s capacity is missing.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:heat-exchanger-effectiveness/stream-identity",
+          "observed": "two-stream exchanger",
+          "criterion": "two-stream exchanger",
+          "reason": "The maximum depends on what can move from the hot to the cold stream."
+        },
+        "basis": {
+          "sense": "sense:heat-exchanger-effectiveness/maximum-transfer",
+          "observed": [
+            "hot rate",
+            "inlet difference"
+          ],
+          "criterion": [
+            "hot rate",
+            "cold rate",
+            "inlet difference"
+          ],
+          "reason": "The smaller rate cannot be identified from the hot side alone."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermal-quantity/specific-heat-capacity",
+          "reason": "Specific heat must be combined with mass flow rate to obtain a capacity rate."
+        }
+      ],
+      "judgment": "The inlet difference is available, but the limiting stream is unknown.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "hot rate",
+          "cold rate",
+          "inlet difference"
+        ],
+        "evidence": "The technician adds the cold stream rate of two kilowatts per kelvin alongside the hot rate of five.",
+        "judgment": "The twenty-kilowatt maximum can now serve as the denominator."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "window-loss",
+      "question": "Does this heat-loss summary include both parts of the window?",
+      "observations": "The report calls its result whole-window heat loss. The drawings define a boundary around glass and frame. The calculation uses glass area only.",
+      "proposal": "The number covers the stated assembly.",
+      "rival": "The heat path through the frame is absent.",
+      "inputs": {
+        "boundary": {
+          "sense": "sense:building-energy-intensity/building-energy-boundary",
+          "observed": "glass and frame",
+          "criterion": "glass and frame",
+          "reason": "The accounting boundary is the complete opening."
+        },
+        "basis": {
+          "sense": "sense:thermal-quantity/heat-transfer",
+          "observed": [
+            "glass"
+          ],
+          "criterion": [
+            "glass",
+            "frame"
+          ],
+          "reason": "Both solid paths contribute to heat transfer through the specified assembly."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermal-bridge/assembly-extent",
+          "reason": "The area of an assembly determines which bridge paths must be checked."
+        }
+      ],
+      "judgment": "The boundary in the drawing includes more than the worksheet includes.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": [
+          "glass",
+          "frame"
+        ],
+        "evidence": "The analyst adds the measured frame contribution under the same temperature difference.",
+        "judgment": "Both paths now enter this assembly estimate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "track-a-book-across-institutions",
+    "title": "What changed when the book moved to a different institution?",
+    "reader": "A librarian comparing descriptions of a book in a publisher's catalog, a reading collection and a school register.",
+    "method": "Fix the edition, physical copy or policy file to which the statement belongs. Identify the layer of evidence, from cover to text to reader marks and institutional action. Ask whether the same conclusion would hold for another copy or setting.",
+    "limit": "A documented change to a copy, its framing or its availability cannot automatically be extended to the work as a whole or to every reader.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Unit identified by the record",
+        "criterion": "Unit named in the claim",
+        "senses": [
+          "sense:literary-paratext/peritext",
+          "sense:literary-abridgment/source-extent",
+          "sense:literary-marginalia/annotated-copy",
+          "sense:school-materials-review/selection-policy-scope"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Documented layers of evidence",
+        "criterion": "Layers required for this claim",
+        "senses": [
+          "sense:literary-paratext/edition-framing-change",
+          "sense:literary-abridgment/abridgment-strategy",
+          "sense:literary-marginalia/annotation-hand",
+          "sense:school-materials-review/materials-disposition"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "harbor-jacket",
+      "question": "Did the second edition introduce a new promise on its jacket?",
+      "observations": "The same novel appears in two editions. The publisher's file has a photograph of the first jacket and a draft advertisement for the second. The claim concerns the second edition as issued.",
+      "proposal": "The issued second jacket documents the new promise.",
+      "rival": "The advertisement may never have appeared on the jacket.",
+      "inputs": {
+        "object": {
+          "sense": "sense:literary-paratext/peritext",
+          "observed": "second edition",
+          "criterion": "second edition",
+          "reason": "The inquiry is about the presentation of a particular edition."
+        },
+        "evidence": {
+          "sense": "sense:literary-paratext/edition-framing-change",
+          "observed": [
+            "first jacket",
+            "advertisement"
+          ],
+          "criterion": [
+            "first jacket",
+            "second jacket"
+          ],
+          "reason": "A comparison of issued jackets needs both physical presentations."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:literary-translation-reception/paratextual-framing",
+          "reason": "The surrounding presentation can change independently of the literary text."
+        }
+      ],
+      "judgment": "The advertisement supports a proposed framing. The second jacket is still missing.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "first jacket",
+          "advertisement",
+          "second jacket"
+        ],
+        "evidence": "A dated deposit copy preserves the second jacket with the new promise printed on it.",
+        "judgment": "The jacket change is now documented across editions. Its effect on actual readers remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "school-reader",
+      "question": "Does the passage map establish how the school edition abridges the named novel?",
+      "observations": "The school edition claims to shorten the whole novel. A comparison sheet gives cuts and joins across the entire story, but its header names an earlier retelling as the reference. The inquiry names the original novel.",
+      "proposal": "The map documents cuts from the original novel.",
+      "rival": "The map may describe only the relationship to a retelling.",
+      "inputs": {
+        "object": {
+          "sense": "sense:literary-abridgment/source-extent",
+          "observed": "earlier retelling",
+          "criterion": "original novel",
+          "reason": "The reference work fixes the meaning of each documented omission."
+        },
+        "evidence": {
+          "sense": "sense:literary-abridgment/abridgment-strategy",
+          "observed": [
+            "cuts",
+            "joins",
+            "whole span"
+          ],
+          "criterion": [
+            "cuts",
+            "joins",
+            "whole span"
+          ],
+          "reason": "A map of the reduced whole must extend beyond one excerpt."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:critical-edition/editorial-base",
+          "reason": "The editorial base determines which differences the comparison can support."
+        }
+      ],
+      "judgment": "The map is detailed but appears tied to a different reference.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "original novel",
+        "evidence": "The source key and matched passages verify that the original novel supplied the reference. The header was copied from another file.",
+        "judgment": "Use the verified map to describe the abridgment relative to that source edition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pencil-reader",
+      "question": "Does this copy document the first owner's objection to the ending?",
+      "observations": "The marked copy is securely identified. A dated letter in the owner's hand cites the closing page and identifies the pencil objection as the owner's own. The archive initially links the letter to this copy.",
+      "proposal": "The objection can be attributed to the first owner of this copy.",
+      "rival": "A different reader could have marked it.",
+      "inputs": {
+        "object": {
+          "sense": "sense:literary-marginalia/annotated-copy",
+          "observed": "copy twelve",
+          "criterion": "copy twelve",
+          "reason": "The source link must identify the same physical volume."
+        },
+        "evidence": {
+          "sense": "sense:literary-marginalia/annotation-hand",
+          "observed": [
+            "dated letter",
+            "hand match"
+          ],
+          "criterion": [
+            "dated letter",
+            "hand match"
+          ],
+          "reason": "Both elements support the attribution in the initial file."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:object-provenance/object-match",
+          "reason": "Evidence tied to another copy cannot identify the writer in this volume."
+        }
+      ],
+      "judgment": "The linked letter supports a reading by this owner in the identified copy.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "copy twenty",
+        "evidence": "The letter's shelfmark is corrected to copy twenty. Its handwriting evidence belongs with that copy.",
+        "judgment": "The objection in copy twelve remains visible. Its attribution to the first owner is now unresolved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "reading-list",
+      "question": "Does the committee file establish that the library withdrew the book?",
+      "observations": "The review file covers a classroom reading list. It contains a request and committee recommendation, without a final decision or an updated catalog record. The question concerns library access.",
+      "proposal": "The file establishes withdrawal from the library.",
+      "rival": "The review concerns an assignment and lacks a final library decision.",
+      "inputs": {
+        "object": {
+          "sense": "sense:school-materials-review/selection-policy-scope",
+          "observed": "classroom list",
+          "criterion": "library collection",
+          "reason": "The scope of a decision must include the collection in question."
+        },
+        "evidence": {
+          "sense": "sense:school-materials-review/materials-disposition",
+          "observed": [
+            "request",
+            "recommendation"
+          ],
+          "criterion": [
+            "decision",
+            "catalog status"
+          ],
+          "reason": "The claim requires an authorized decision and evidence of implementation under this school's rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:education-instruction-curriculum-learning-objective-educational-assessment/curriculum",
+          "reason": "An assigned text is part of a curriculum, while library availability is a separate institutional question."
+        }
+      ],
+      "judgment": "The scope and the stage of this file both fall short of the withdrawal claim.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "library collection",
+        "evidence": "The archivist locates the corresponding library review. It too contains only the request and a recommendation.",
+        "judgment": "The correct process is now in view. Preserve the unresolved status until the decision and catalog record are available."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

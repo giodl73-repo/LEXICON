@@ -1,0 +1,218 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "audit-the-encoding",
+    "title": "Can these two panels share a visual comparison?",
+    "reader": "A designer checking what a reader can infer across two displays.",
+    "method": "Identify the data unit carried by each mark. Then choose the visual feature the reader will compare and recover its mapping in each panel. Try a single familiar value in both panels as a check on the interpretation.",
+    "limit": "Matching mappings permit a particular comparison. They leave the quality of the underlying data and the choice of design open.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit represented on the second panel",
+        "criterion": "Unit on the first panel",
+        "senses": [
+          "sense:axis-transformation/axis-domain",
+          "sense:color-scale/sequential-color-ramp",
+          "sense:raster-resampling/categorical-raster-code",
+          "sense:temporal-aggregation/reporting-bucket"
+        ]
+      },
+      {
+        "id": "mapping",
+        "operation": "same",
+        "observed": "Second panel encoding",
+        "criterion": "Encoding the comparison requires",
+        "senses": [
+          "sense:axis-transformation/tick-interval",
+          "sense:color-scale/legend-break",
+          "sense:raster-resampling/resampling-kernel",
+          "sense:temporal-aggregation/temporal-reducer"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "archive-axes",
+      "question": "Can the editor compare the heights of two equal rises in the archive charts?",
+      "observations": "Both panels track the number of loans each day. The first has a linear vertical scale of ten loans per centimeter. The second has a tenfold rise per centimeter. The caption claims equal rises mean equal additional loans.",
+      "proposal": "The equal rises represent equal additions.",
+      "rival": "The scales assign different meanings to vertical distance.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:axis-transformation/axis-domain",
+          "observed": "daily loans",
+          "criterion": "daily loans",
+          "reason": "The count and reporting period agree."
+        },
+        "mapping": {
+          "sense": "sense:axis-transformation/tick-interval",
+          "observed": "tenfold per centimeter",
+          "criterion": "ten loans per centimeter",
+          "reason": "The second panel encodes a ratio where the caption expects a difference."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:quantity-value-unit-conversion/measurement-unit",
+          "reason": "Both panels count loans. The mismatch arises after the counts have been measured."
+        }
+      ],
+      "judgment": "The caption cannot turn a ratio into a fixed increment. Read the two changes from the labels.",
+      "revision": {
+        "check": "mapping",
+        "field": "observed",
+        "value": "ten loans per centimeter",
+        "evidence": "The designer redraws the second panel with the same linear spacing as the first and rechecks the rises.",
+        "judgment": "A centimeter now represents ten loans in each panel. Compare the newly drawn lengths because the old visual equality may have disappeared."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "shared-green",
+      "question": "Do dark green counties on both sheets meet the same coverage threshold?",
+      "observations": "Both sheets report the percentage of households served. Their legends originally assign dark green to at least 80 percent. The printer proposes a single shared legend.",
+      "proposal": "One legend can describe both sheets.",
+      "rival": "The second sheet might use its own class breaks.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:color-scale/sequential-color-ramp",
+          "observed": "household coverage percent",
+          "criterion": "household coverage percent",
+          "reason": "Both displays order the same measure."
+        },
+        "mapping": {
+          "sense": "sense:color-scale/legend-break",
+          "observed": "at least 80",
+          "criterion": "at least 80",
+          "reason": "The boundary determines which values appear in green."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/evaluation-scale",
+          "reason": "A common scale must give the same category to the same percentage."
+        }
+      ],
+      "judgment": "The original green class supports one threshold. Check the final output before printing.",
+      "revision": {
+        "check": "mapping",
+        "field": "observed",
+        "value": "at least 60",
+        "evidence": "After a district change the second sheet is reclassified and its green class starts at 60 percent.",
+        "judgment": "Use separate legends or restore common breaks. Green alone no longer supports the 80 percent claim."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "forest-tiles",
+      "question": "Can the second raster be read with the original forest-class legend?",
+      "observations": "The maps are displayed on the same target grid. The first uses nearest-neighbor assignment of cover classes. The second interpolates numeric codes. The comparison requires preservation of the original categorical labels by the specified copying rule.",
+      "proposal": "Both maps can be decoded with the original legend.",
+      "rival": "The second grid may contain values outside the class list.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:raster-resampling/categorical-raster-code",
+          "observed": "cover class",
+          "criterion": "cover class",
+          "reason": "The integers identify classes without a quantitative distance between codes."
+        },
+        "mapping": {
+          "sense": "sense:raster-resampling/resampling-kernel",
+          "observed": "bilinear interpolation",
+          "criterion": "nearest neighbor",
+          "reason": "Interpolation mixes the numeric labels of adjacent cells."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:map-generalization/cartographic-aggregation",
+          "reason": "Combining labels for display needs a stated interpretation of the resulting categories."
+        }
+      ],
+      "judgment": "A fractional code has no defined class here. Recover the source labels before using the legend.",
+      "revision": {
+        "check": "mapping",
+        "field": "observed",
+        "value": "nearest neighbor",
+        "evidence": "The analyst regenerates the second grid by selecting the nearest original cell for each output center.",
+        "judgment": "The copied codes can use the original legend. Boundary position remains sensitive to the new alignment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "midnight-level",
+      "question": "Can the two panels be compared as daily high water?",
+      "observations": "Each panel is labeled in meters above the same mark. The first shows daily maxima. The second export carries a daily date but its summary code was lost.",
+      "proposal": "Both panels show the high for each day.",
+      "rival": "One panel might contain a single scheduled reading.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:temporal-aggregation/reporting-bucket",
+          "observed": "local day",
+          "criterion": "local day",
+          "reason": "The reporting windows begin and end together."
+        },
+        "mapping": {
+          "sense": "sense:temporal-aggregation/temporal-reducer",
+          "observed": null,
+          "criterion": "daily maximum",
+          "reason": "A daily date alone leaves the operation open."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:stock-flow-balance/stock",
+          "reason": "A water level records a state that can vary inside a day."
+        }
+      ],
+      "judgment": "The unit and window match. Recover the export rule before comparing peaks.",
+      "revision": {
+        "check": "mapping",
+        "field": "observed",
+        "value": "midnight reading",
+        "evidence": "The original settings show that the second panel takes only the midnight value.",
+        "judgment": "Use the second series for midnight comparisons. Recompute daily highs from finer readings if available."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

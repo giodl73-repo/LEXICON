@@ -1,0 +1,477 @@
+{
+  "schema": "lexicon.atlas-collection.v1",
+  "name": "Lexicon Atlas",
+  "wave": 5,
+  "sections": [
+    {
+      "title": "Evidence and records",
+      "guides": [
+        "who-is-counted",
+        "retrieve-the-right-record",
+        "independent-witnesses"
+      ]
+    },
+    {
+      "title": "Belief and practice",
+      "guides": [
+        "binding-teaching",
+        "recognition-and-office",
+        "observance-window",
+        "dedication-and-use",
+        "trace-a-transfer"
+      ]
+    },
+    {
+      "title": "Institutions and language",
+      "guides": [
+        "follow-the-decision",
+        "same-counting-rule",
+        "context-of-an-utterance"
+      ]
+    },
+    {
+      "title": "Measurement and services",
+      "guides": [
+        "controlled-variation",
+        "indicator-and-baseline",
+        "binding-capacity",
+        "verify-the-endpoint"
+      ]
+    },
+    {
+      "title": "Making and performing",
+      "guides": [
+        "credit-the-right-role",
+        "object-or-copy",
+        "experience-at-the-site",
+        "test-a-design-claim",
+        "allowed-variation"
+      ]
+    },
+    {
+      "title": "Stories and readers",
+      "guides": [
+        "voice-and-access",
+        "order-of-events",
+        "recognize-a-pattern",
+        "locate-the-reading",
+        "which-public"
+      ]
+    },
+    {
+      "title": "Time and place",
+      "guides": [
+        "bound-an-episode",
+        "reason-from-silence",
+        "test-the-rival-cause",
+        "compare-changing-boundaries",
+        "map-the-reach"
+      ]
+    },
+    {
+      "title": "Measurement and experimental comparison",
+      "guides": [
+        "trace-a-measurement",
+        "read-the-qualifier",
+        "count-independent-units",
+        "require-common-support",
+        "challenge-a-model",
+        "preserve-the-assertion",
+        "audit-the-encoding",
+        "balance-detections"
+      ]
+    },
+    {
+      "title": "Earth systems and astronomy",
+      "guides": [
+        "check-the-sky-window",
+        "choose-a-reference-frame",
+        "test-a-recurrence",
+        "account-for-water",
+        "compare-earth-images",
+        "date-the-right-event",
+        "move-from-site-to-region"
+      ]
+    },
+    {
+      "title": "Plant, animal and agricultural systems",
+      "guides": [
+        "locate-the-growth-stage",
+        "trace-a-plant-transfer",
+        "read-a-wildlife-count",
+        "interpret-a-movement-map",
+        "follow-the-counted-unit",
+        "account-for-a-harvest",
+        "audit-a-field-water-budget",
+        "compare-a-diversified-plot"
+      ]
+    },
+    {
+      "title": "Health and care",
+      "guides": [
+        "align-the-care-clock",
+        "follow-service-reach",
+        "link-a-return-to-care",
+        "reconcile-a-service-count",
+        "preserve-the-persons-account",
+        "investigate-a-gap-in-the-data",
+        "compare-quality-reports",
+        "test-a-service-improvement"
+      ]
+    },
+    {
+      "title": "Energy, materials and infrastructure",
+      "guides": [
+        "stress-a-shared-power-budget",
+        "read-an-electricity-ledger",
+        "compare-building-performance",
+        "read-a-material-test",
+        "read-a-degradation-history",
+        "compare-two-transport-services",
+        "close-a-water-account",
+        "challenge-a-utility-headline",
+        "choose-an-asset-comparison"
+      ]
+    },
+    {
+      "title": "Evidence and institutions",
+      "guides": [
+        "verify-an-institutional-action",
+        "challenge-a-panel-inference",
+        "read-a-passage-in-context",
+        "follow-a-museum-object",
+        "track-a-book-across-institutions"
+      ]
+    },
+    {
+      "title": "Institutions and collective decisions",
+      "guides": [
+        "audit-the-count",
+        "follow-the-bill",
+        "read-a-service-clock",
+        "audit-a-tender",
+        "locate-the-public-voice",
+        "test-the-shared-benefit"
+      ]
+    },
+    {
+      "title": "Rules, evidence and remedies",
+      "guides": [
+        "authority-for-a-reading",
+        "proof-and-finding",
+        "review-route",
+        "map-the-promise",
+        "trace-permission",
+        "settled-or-decided"
+      ]
+    },
+    {
+      "title": "Learning and assessment",
+      "guides": [
+        "opportunity-in-the-lesson",
+        "recheck-the-mark",
+        "score-in-context",
+        "flag-an-item",
+        "count-the-cohort",
+        "practice-and-retention",
+        "evidence-of-learning"
+      ]
+    },
+    {
+      "title": "Language and interaction",
+      "guides": [
+        "sequence-of-talk",
+        "contrast-in-the-recording",
+        "form-in-its-environment",
+        "reading-a-sentence",
+        "evidence-from-a-corpus",
+        "language-across-settings",
+        "preserve-the-message"
+      ]
+    },
+    {
+      "title": "Mind, judgment and action",
+      "guides": [
+        "what-was-remembered",
+        "what-was-noticed",
+        "relation-behind-learning",
+        "decision-before-and-after",
+        "test-a-confidence-claim",
+        "whose-experience",
+        "social-setting"
+      ]
+    },
+    {
+      "title": "Work and organizations",
+      "guides": [
+        "count-the-reference-week",
+        "audit-the-hours",
+        "pay-on-a-common-basis",
+        "identify-worker-voice",
+        "staffing-events",
+        "who-controls-the-work"
+      ]
+    },
+    {
+      "title": "Markets and economic measurement",
+      "guides": [
+        "what-would-it-cost",
+        "move-or-shift",
+        "resources-and-thresholds",
+        "count-production-once",
+        "read-the-index",
+        "market-boundaries"
+      ]
+    },
+    {
+      "title": "Public data and accountability",
+      "guides": [
+        "identify-the-release",
+        "release-within-scope",
+        "what-the-record-counts",
+        "check-the-reasons",
+        "confirm-service-continuity"
+      ]
+    },
+    {
+      "title": "Images and their making",
+      "guides": [
+        "read-the-matrix",
+        "place-the-layer",
+        "account-for-the-frame",
+        "read-the-emblem",
+        "identify-the-part",
+        "test-image-tolerance"
+      ]
+    },
+    {
+      "title": "Places, objects and design",
+      "guides": [
+        "read-the-drawing",
+        "walk-the-garden",
+        "read-the-layout",
+        "follow-the-thread",
+        "reconcile-the-survey",
+        "match-the-specification"
+      ]
+    },
+    {
+      "title": "Sound, performance and play",
+      "guides": [
+        "agree-on-the-count",
+        "compare-the-sound",
+        "call-the-scene",
+        "locate-the-cut",
+        "audit-the-tournament",
+        "state-the-invariant"
+      ]
+    },
+    {
+      "title": "Reading across forms",
+      "guides": [
+        "locate-the-break",
+        "map-the-audience",
+        "trace-the-letter",
+        "test-the-lesson",
+        "read-the-title-leaf",
+        "follow-the-disclosure"
+      ]
+    },
+    {
+      "title": "Books and archives",
+      "guides": [
+        "compare-the-retellings",
+        "weigh-the-witnesses",
+        "follow-the-leaf",
+        "test-the-digital-copy",
+        "read-the-finding-aid",
+        "reconcile-the-run"
+      ]
+    },
+    {
+      "title": "Historical evidence",
+      "guides": [
+        "date-the-trace",
+        "follow-the-person",
+        "price-the-past",
+        "retrace-the-journey",
+        "inspect-the-document",
+        "read-the-procession"
+      ]
+    },
+    {
+      "title": "Maps and movement",
+      "guides": [
+        "choose-a-projection",
+        "test-the-path",
+        "check-the-overlay",
+        "read-the-relief",
+        "test-the-boundary",
+        "align-two-places"
+      ]
+    },
+    {
+      "title": "Living traditions",
+      "guides": [
+        "identify-the-observance",
+        "limit-the-ruling",
+        "read-the-rule-of-life",
+        "attribute-the-use",
+        "locate-the-practice",
+        "ask-what-was-reported"
+      ]
+    },
+    {
+      "title": "Languages and interpretation",
+      "guides": [
+        "identify-the-voice",
+        "locate-the-claim",
+        "locate-the-addressee",
+        "name-the-transformation",
+        "read-the-social-cue",
+        "change-the-point-of-view"
+      ]
+    },
+    {
+      "title": "Comparing cultures and collections",
+      "guides": [
+        "find-the-counting-unit",
+        "separate-the-observer",
+        "find-the-extra-premise",
+        "specify-the-artistic-claim",
+        "compare-like-readings",
+        "check-the-display-record"
+      ]
+    },
+    {
+      "title": "Algorithms and representations",
+      "guides": [
+        "test-both-directions",
+        "audit-the-cost-unit",
+        "locate-the-machine-step",
+        "read-a-memory-shortcut",
+        "replay-the-next-visit"
+      ]
+    },
+    {
+      "title": "Files and retrieval",
+      "guides": [
+        "name-the-text-unit",
+        "reconcile-the-rows",
+        "try-the-map-exception",
+        "explain-the-missing-hit",
+        "demonstrate-recovery"
+      ]
+    },
+    {
+      "title": "Scholarly claims",
+      "guides": [
+        "trace-the-editorial-decision",
+        "choose-the-publication-record",
+        "audit-the-literature-search",
+        "try-the-deciding-row",
+        "inspect-the-witnesses"
+      ]
+    },
+    {
+      "title": "Knowledge and agency",
+      "guides": [
+        "try-to-defeat-the-warrant",
+        "keep-the-possibilities-straight",
+        "locate-control-over-action",
+        "isolate-the-moral-difference",
+        "locate-the-argument-gap"
+      ]
+    },
+    {
+      "title": "Cognition and perception",
+      "guides": [
+        "match-evidence-to-a-mental-model",
+        "check-the-reading-tradeoff",
+        "separate-the-attention-cost",
+        "identify-the-learning-history",
+        "isolate-the-perceptual-cue"
+      ]
+    },
+    {
+      "title": "Evidence under uncertainty",
+      "guides": [
+        "restore-the-comparison",
+        "rebuild-the-spread",
+        "challenge-a-live-alert",
+        "decode-a-test-report",
+        "check-the-probability-model"
+      ]
+    },
+    {
+      "title": "Patterns and physical systems",
+      "guides": [
+        "try-the-function-at-the-boundary",
+        "count-the-distinct-outcomes",
+        "account-for-a-collision",
+        "trace-the-energy-budget",
+        "ask-what-adds"
+      ]
+    },
+    {
+      "title": "Light, land and atmosphere",
+      "guides": [
+        "change-the-optical-geometry",
+        "choose-the-transport-model",
+        "choose-the-fluid-balance",
+        "bound-the-earth-inference",
+        "set-the-measurement-zero"
+      ]
+    },
+    {
+      "title": "Engineered services",
+      "guides": [
+        "trace-the-signal-chain",
+        "identify-the-vehicle-mode",
+        "compare-thermal-performance",
+        "prove-the-drawing-output",
+        "qualify-the-material-sample"
+      ]
+    },
+    {
+      "title": "Work at the point of use",
+      "guides": [
+        "trace-the-camera-setting",
+        "read-the-storage-history",
+        "recover-the-kitchen-instruction",
+        "read-the-frozen-food-record",
+        "interpret-the-quality-gate"
+      ]
+    },
+    {
+      "title": "Practice and participation",
+      "guides": [
+        "walk-the-field-comparison",
+        "reconcile-the-stockroom",
+        "read-the-service-comparison",
+        "assign-the-shared-work",
+        "test-the-grammatical-frame"
+      ]
+    },
+    {
+      "title": "Languages and living traditions",
+      "guides": [
+        "choose-the-language-evidence",
+        "trace-a-language-change",
+        "place-a-written-mark",
+        "locate-a-religious-reading",
+        "compare-accounts-of-awakening"
+      ]
+    },
+    {
+      "title": "Institutions, music and reading",
+      "guides": [
+        "check-the-economic-response",
+        "trace-an-institutional-decision",
+        "separate-the-musical-cues",
+        "revise-a-scene-by-its-effect",
+        "read-a-second-record"
+      ]
+    }
+  ]
+}

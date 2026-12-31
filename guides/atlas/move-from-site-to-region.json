@@ -1,0 +1,206 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "move-from-site-to-region",
+    "title": "When can a local record speak for a larger area?",
+    "reader": "An analyst explaining a regional pattern from a network of observations.",
+    "method": "Identify the time span and surroundings of each observation. Check whether the network represents the contrast of interest and look for site changes or gaps that would distort the extension. Name the assumptions behind any estimate between stations.",
+    "limit": "These tests identify missing comparisons. They cannot supply values in unobserved terrain or turn a site contrast into an estimate of cause.",
+    "checks": [
+      {
+        "id": "network",
+        "operation": "covers",
+        "observed": "Settings with comparable evidence",
+        "criterion": "Settings the claim spans",
+        "senses": [
+          "sense:station-homogeneity/neighbor-comparison",
+          "sense:urban-heat-island/rural-reference-site",
+          "sense:spatial-interpolation/spatial-validation"
+        ]
+      },
+      {
+        "id": "breaks",
+        "operation": "disjoint",
+        "observed": "Known departures from the comparison",
+        "criterion": "Departures the analysis cannot absorb",
+        "senses": [
+          "sense:station-homogeneity/candidate-breakpoint",
+          "sense:urban-heat-island/canopy-air-contrast",
+          "sense:spatial-interpolation/spatial-covariance-model"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "moved-screen",
+      "question": "Can the valley record be pooled across the year of the move without adjustment?",
+      "observations": "The review requires a valley series and a neighboring comparison. Both are present. The notes identify an unresolved level shift at the move while the neighboring series stays steady.",
+      "proposal": "The unadjusted record qualifies for pooling.",
+      "rival": "An unexplained observation break requires investigation.",
+      "inputs": {
+        "network": {
+          "sense": "sense:station-homogeneity/neighbor-comparison",
+          "observed": [
+            "valley",
+            "neighbor"
+          ],
+          "criterion": [
+            "valley",
+            "neighbor"
+          ],
+          "reason": "The reference series supplies a check on shared variability."
+        },
+        "breaks": {
+          "sense": "sense:station-homogeneity/candidate-breakpoint",
+          "observed": [
+            "unresolved move shift"
+          ],
+          "criterion": [
+            "unresolved move shift",
+            "instrument gap"
+          ],
+          "reason": "The review excludes unresolved shifts at a change of site."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:climate-anomaly/climatological-normal",
+          "reason": "The normal should be calculated on a series suitable for the chosen period."
+        }
+      ],
+      "judgment": "The record contains the required comparisons, but the reported break prevents pooling under this rule.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [],
+        "evidence": "A parallel series demonstrates that the apparent step came from a plotting offset. The unchanged raw readings agree across the move within the review criterion.",
+        "judgment": "The specific objection is resolved and the raw series qualifies under this check. Keep the paired record with the review."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "roof-and-field",
+      "question": "Can the town compare noon air temperatures across its paved center and meadow?",
+      "observations": "The initial file lists simultaneous readings in the center and meadow at matched screen heights. The comparison is specifically about air temperature.",
+      "proposal": "The site pair supports the stated air comparison.",
+      "rival": "One instrument may have measured a surface.",
+      "inputs": {
+        "network": {
+          "sense": "sense:urban-heat-island/rural-reference-site",
+          "observed": [
+            "center",
+            "meadow"
+          ],
+          "criterion": [
+            "center",
+            "meadow"
+          ],
+          "reason": "Both settings identified by the question are in the file."
+        },
+        "breaks": {
+          "sense": "sense:urban-heat-island/canopy-air-contrast",
+          "observed": [],
+          "criterion": [
+            "mixed media",
+            "unequal times"
+          ],
+          "reason": "The air comparison requires a common medium and time."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:thermal-quantity/temperature",
+          "reason": "An equal temperature unit alone cannot identify the object measured."
+        }
+      ],
+      "judgment": "The initial metadata support a paired air comparison for the two locations.",
+      "revision": {
+        "check": "breaks",
+        "field": "observed",
+        "value": [
+          "mixed media"
+        ],
+        "evidence": "The meadow sensor proves to be an infrared surface thermometer. Its height was entered in the air-sensor field.",
+        "judgment": "The two media differ. Recover a simultaneous air measurement at the meadow before calculating an air contrast."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "ridge-map",
+      "question": "Has the interpolation been tested in both the valley and the ridge terrain?",
+      "observations": "The first validation file contains withheld valley stations only. The field includes a steep escarpment that the current model ignores. Review requires tests in both settings and an account of intervening barriers.",
+      "proposal": "The entire mapped area has adequate validation.",
+      "rival": "The terrain contrast remains untested.",
+      "inputs": {
+        "network": {
+          "sense": "sense:spatial-interpolation/spatial-validation",
+          "observed": [
+            "valley"
+          ],
+          "criterion": [
+            "valley",
+            "ridge"
+          ],
+          "reason": "Validation needs independent information in each named setting."
+        },
+        "breaks": {
+          "sense": "sense:spatial-interpolation/spatial-covariance-model",
+          "observed": [
+            "unmodeled barrier"
+          ],
+          "criterion": [
+            "unmodeled barrier",
+            "one-sided network"
+          ],
+          "reason": "A sharp change in terrain can undermine the assumed continuity."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:model-representation-simulation/model",
+          "reason": "A surface is a prediction under a specific representation of spatial variation."
+        }
+      ],
+      "judgment": "Two issues remain. The validation omits ridge sites and the model crosses an escarpment without an explicit treatment.",
+      "revision": {
+        "check": "network",
+        "field": "observed",
+        "value": [
+          "valley",
+          "ridge"
+        ],
+        "evidence": "An operator recovers a withheld ridge record and includes its prediction error in the assessment.",
+        "judgment": "The validation now covers both terrain classes. The ignored escarpment remains a separate modeling concern."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

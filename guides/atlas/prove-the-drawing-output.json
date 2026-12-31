@@ -1,0 +1,193 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "prove-the-drawing-output",
+    "title": "Can we issue this drawing without changing the design?",
+    "reader": "A drawing coordinator checking a multi-sheet export.",
+    "method": "Separate the model, sheet settings and published artifact. Identify which layer controls the request and test a feature on the finished output that would reveal an incorrect setting.",
+    "limit": "A successful preview covers a particular sheet and environment. Check each distinct page setup, drawing dependency and delivery format in the batch.",
+    "checks": [
+      {
+        "id": "layer",
+        "operation": "same",
+        "observed": "Layer controlling the change",
+        "criterion": "Layer allowed to change",
+        "senses": [
+          "sense:batch-plot-override/sheet-override",
+          "sense:layout-viewport-scale/viewport-ratio",
+          "sense:nested-drawing-reference/reference-mode"
+        ]
+      },
+      {
+        "id": "proof",
+        "operation": "covers",
+        "observed": "Features verified in the delivery",
+        "criterion": "Diagnostic features required",
+        "senses": [
+          "sense:batch-plot-override/monochrome-proof",
+          "sense:layout-viewport-scale/proof-dimension",
+          "sense:nested-drawing-reference/file-resolution"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "black-issue",
+      "question": "Can the black-only issue pass without saving model edits?",
+      "observations": "The publisher uses a named override for the selected sheets. A check of the PDF finds black linework but a colored logo. The issue requires both in black.",
+      "proposal": "The current issue meets the publication request.",
+      "rival": "An exception remains in the output.",
+      "inputs": {
+        "layer": {
+          "sense": "sense:batch-plot-override/sheet-override",
+          "observed": "publication settings",
+          "criterion": "publication settings",
+          "reason": "The permitted change is confined to the delivered rendition."
+        },
+        "proof": {
+          "sense": "sense:batch-plot-override/monochrome-proof",
+          "observed": [
+            "black linework"
+          ],
+          "criterion": [
+            "black linework",
+            "black logo"
+          ],
+          "reason": "The test includes the logo because it can bypass the line-color table."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-revision-lineage/document-rendition",
+          "reason": "A new rendition need not create a new design revision."
+        }
+      ],
+      "judgment": "The override preserves the model but the logo still fails the output brief.",
+      "revision": {
+        "check": "proof",
+        "field": "observed",
+        "value": [
+          "black linework",
+          "black logo"
+        ],
+        "evidence": "A separate monochrome export of the issue PDF retains both features in black without touching the DWGs.",
+        "judgment": "The tested output now satisfies both conditions."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "wall-proof",
+      "question": "Did the layout adjustment restore the required scale?",
+      "observations": "The model contains a four-meter wall. The approved drawing ratio requires a 40-millimeter wall on this sheet. The operator changes only the viewport and the final print measures 40 millimeters.",
+      "proposal": "The adjustment preserves the model and fixes this output check.",
+      "rival": "The size was obtained by editing the design.",
+      "inputs": {
+        "layer": {
+          "sense": "sense:layout-viewport-scale/viewport-ratio",
+          "observed": "viewport",
+          "criterion": "viewport",
+          "reason": "The approved repair changes the layout view only."
+        },
+        "proof": {
+          "sense": "sense:layout-viewport-scale/proof-dimension",
+          "observed": [
+            "forty millimeters",
+            "correct sheet"
+          ],
+          "criterion": [
+            "forty millimeters",
+            "correct sheet"
+          ],
+          "reason": "The measured endpoint length on the intended sheet tests the delivered ratio."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:drawing-scale/scale-residual",
+          "reason": "A residual compares measured scale with the intended ratio after reproduction."
+        }
+      ],
+      "judgment": "The printed size and recorded change are both acceptable.",
+      "revision": {
+        "check": "layer",
+        "field": "observed",
+        "value": "model geometry",
+        "evidence": "The change log is corrected. The operator shortened the actual wall in model space to produce the same print.",
+        "judgment": "The paper length passes while the design itself is altered. Reject this repair."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "survey-host",
+      "question": "Will the issued site copy display the survey on a second workstation?",
+      "observations": "The sender changes a nested overlay to an attachment in the issue copy. The receiving test finds the plan but the survey path points to an unavailable local folder.",
+      "proposal": "The issue copy carries the required visible survey.",
+      "rival": "A receiver dependency is still broken.",
+      "inputs": {
+        "layer": {
+          "sense": "sense:nested-drawing-reference/reference-mode",
+          "observed": "issue copy",
+          "criterion": "issue copy",
+          "reason": "The attachment change is allowed in this delivery, while the master stays fixed."
+        },
+        "proof": {
+          "sense": "sense:nested-drawing-reference/file-resolution",
+          "observed": [
+            "host resolves"
+          ],
+          "criterion": [
+            "host resolves",
+            "survey resolves"
+          ],
+          "reason": "The nested survey must be accessible as well as eligible to propagate."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:system-composition-dependency/dependency",
+          "reason": "A dependency can be present by name yet unavailable at its destination."
+        }
+      ],
+      "judgment": "The attachment is appropriate, but the survey itself is missing at the receiving path.",
+      "revision": {
+        "check": "proof",
+        "field": "observed",
+        "value": [
+          "host resolves",
+          "survey resolves"
+        ],
+        "evidence": "The package adds the survey with a working relative path and the receiving machine resolves both links.",
+        "judgment": "The site copy now shows the intended background without editing the master."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "date-the-trace",
+    "title": "What exactly does the dated trace put before the cutoff?",
+    "reader": "A historian checking an early date proposed for a label or catalog.",
+    "method": "Identify the event tied to the evidence. If that event supplies the year required by the claim, compare it with the first excluded year. Report an earliest surviving record separately from an origin.",
+    "limit": "The examples use positive calendar years and a strict cutoff. A year shared with the cutoff cannot establish an earlier month or day.",
+    "checks": [
+      {
+        "id": "event",
+        "operation": "same",
+        "observed": "Event dated by the record",
+        "criterion": "Event required",
+        "senses": [
+          "sense:first-attestation/attested-use",
+          "sense:record-survival-bias/survival-event",
+          "sense:archaeological-deposit-date/associated-find",
+          "sense:claim-evidence/provenance",
+          "sense:organism-cell-gene-development-metabolism-disease-mechanism/organism"
+        ]
+      },
+      {
+        "id": "year",
+        "operation": "before",
+        "observed": "Recorded year",
+        "criterion": "First excluded year",
+        "unit": "calendar years",
+        "senses": [
+          "sense:first-attestation/attestation-year",
+          "sense:record-survival-bias/survival-year",
+          "sense:archaeological-deposit-date/find-production",
+          "sense:temporal-organization/time-instant",
+          "sense:ecosystem-habitat-niche-food-web-interdependence/habitat"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "bridge-name",
+      "question": "Can the archive document the bridge nickname before 1900?",
+      "observations": "An 1897 register appears under the nickname in a modern catalog. Its date belongs to the register. The searchable heading is separate.",
+      "proposal": "The file attests the nickname before 1900.",
+      "rival": "The date belongs to a different event.",
+      "inputs": {
+        "event": {
+          "sense": "sense:first-attestation/attested-use",
+          "observed": "register creation",
+          "criterion": "nickname in text",
+          "reason": "The catalog term may be a later description."
+        },
+        "year": {
+          "sense": "sense:first-attestation/attestation-year",
+          "observed": 1897,
+          "criterion": 1900,
+          "reason": "The register predates the cutoff but that alone cannot date its label."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:semantic-change/earlier-sense-range",
+          "reason": "The requested usage must match the historical sense."
+        }
+      ],
+      "judgment": "The dated object is old enough. The heading is insufficient.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "nickname in text",
+        "evidence": "A scan reveals the same nickname in a dated 1897 entry written by the keeper.",
+        "judgment": "The archive has a pre-1900 use. The date of invention remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "lost-rent-rolls",
+      "question": "Could the recorded flood explain a shortage in this inventory?",
+      "observations": "An archive records that a July 1908 flood destroyed some of the river ward ledgers. A historian initially dates the close of a stock inventory to January 1910.",
+      "proposal": "The flood predates the inventory and could matter.",
+      "rival": "The recorded destruction came too late for this inventory.",
+      "inputs": {
+        "event": {
+          "sense": "sense:record-survival-bias/survival-event",
+          "observed": "loss of ledgers",
+          "criterion": "loss of ledgers",
+          "reason": "Only the destruction date places the loss relative to this count."
+        },
+        "year": {
+          "sense": "sense:record-survival-bias/survival-year",
+          "observed": 1908,
+          "criterion": 1910,
+          "reason": "A loss before the start of 1910 could have affected the inventory."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:archival-silence/record-survival",
+          "reason": "What survives to a count depends on earlier losses."
+        }
+      ],
+      "judgment": "The flood is a possible source of the shortfall. Its effect still needs a count.",
+      "revision": {
+        "check": "year",
+        "field": "criterion",
+        "value": 1908,
+        "evidence": "The catalog is corrected. The inventory closed in January 1908, before the July flood.",
+        "judgment": "The year no longer falls before the inventory year. The known months also place the flood after closure."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "yard-token",
+      "question": "Does the token supply a secure lower bound earlier than 1850 for the yard fill?",
+      "observations": "A token first issued in 1846 appears beside a later trench. The record has no section showing which fill contained it. The archive needs a securely embedded item with a production year before 1850.",
+      "proposal": "The token supplies the requested early bound.",
+      "rival": "The token is known to be intrusive.",
+      "inputs": {
+        "event": {
+          "sense": "sense:archaeological-deposit-date/associated-find",
+          "observed": null,
+          "criterion": "original inclusion",
+          "reason": "The token must belong to the original deposit for its production year to constrain it."
+        },
+        "year": {
+          "sense": "sense:archaeological-deposit-date/find-production",
+          "observed": 1846,
+          "criterion": 1850,
+          "reason": "The project compares the lower bound. Deposition can occur later."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:geologic-relative-age/cross-cutting-event",
+          "reason": "A cut can introduce later material across an older surface."
+        }
+      ],
+      "judgment": "The year qualifies but the association remains unknown. Intrusion is possible.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "original inclusion",
+        "evidence": "A section drawing shows the token sealed beneath the intact yard surface outside the trench.",
+        "judgment": "The fill is no earlier than 1846. It could still have formed well after 1850."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "contract-stamp",
+      "question": "Can this stamp place a copy in the guild archive before 1920?",
+      "observations": "The stamp records entry to the guild archive. A damaged final digit makes its year unreadable. A separate annotation dates a later loan.",
+      "proposal": "The acquisition predates 1920.",
+      "rival": "The acquisition falls in 1920 or later.",
+      "inputs": {
+        "event": {
+          "sense": "sense:claim-evidence/provenance",
+          "observed": "guild receipt",
+          "criterion": "guild receipt",
+          "reason": "A loan date cannot replace evidence of the acquisition event."
+        },
+        "year": {
+          "sense": "sense:temporal-organization/time-instant",
+          "observed": null,
+          "criterion": 1920,
+          "reason": "The test needs a dated point on the archive's timeline."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:first-attestation/attestation-year",
+          "reason": "The date of a document can differ from the date attached to a specific mark."
+        }
+      ],
+      "judgment": "The event matches. The surviving image cannot place it on either side of the cutoff.",
+      "revision": {
+        "check": "year",
+        "field": "observed",
+        "value": 1920,
+        "evidence": "A second impression identifies the receipt year as 1920.",
+        "judgment": "A year of 1920 fails the strict earlier-than condition."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "heron-island",
+      "question": "Does the field book place an individual heron in the reed bed before 1960?",
+      "observations": "A 1957 survey maps suitable beds. The claim needs an actual sighting in that habitat before 1960. The catalog's dated event is the habitat survey.",
+      "proposal": "The record documents a bird there before the cutoff.",
+      "rival": "The early date belongs only to a habitat description.",
+      "inputs": {
+        "event": {
+          "sense": "sense:organism-cell-gene-development-metabolism-disease-mechanism/organism",
+          "observed": "habitat survey",
+          "criterion": "individual sighting",
+          "reason": "A suitable place is different evidence from a recorded organism."
+        },
+        "year": {
+          "sense": "sense:ecosystem-habitat-niche-food-web-interdependence/habitat",
+          "observed": 1957,
+          "criterion": 1960,
+          "reason": "The date must concern presence in this bed."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:record-survival-bias/survival-year",
+          "reason": "A date has to belong to the event under investigation."
+        }
+      ],
+      "judgment": "The map documents the habitat. It cannot place a bird there.",
+      "revision": {
+        "check": "event",
+        "field": "observed",
+        "value": "individual sighting",
+        "evidence": "A dated field entry from the same 1957 visit describes one heron standing in that bed.",
+        "judgment": "The entry supports presence of an individual before 1960. It does not establish continuous occupation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "try-the-function-at-the-boundary",
+    "title": "Does the proposed rule survive a simple diagnostic input?",
+    "reader": "A modeler checking a mathematical claim before applying it across a range.",
+    "method": "Check that all diagnostic inputs belong to the stated domain. Choose a necessary consequence of the claim and compare the calculated pattern with it. Distinguish a failed condition from a local pass.",
+    "limit": "A single violation can refute a universal claim. Passing a finite diagnostic leaves untested inputs open unless an argument covers them too.",
+    "checks": [
+      {
+        "id": "admitted",
+        "operation": "covers",
+        "observed": "Inputs available under the model",
+        "criterion": "Inputs needed for this test",
+        "senses": [
+          "sense:convex-function/convex-domain",
+          "sense:inverse-function-domain/inverse-domain",
+          "sense:exponential-change/growth-step",
+          "sense:real-nominal-value/constant-price-basis"
+        ]
+      },
+      {
+        "id": "signature",
+        "operation": "same",
+        "observed": "Pattern computed from those inputs",
+        "criterion": "Necessary pattern for this claim",
+        "senses": [
+          "sense:convex-function/convexity-gap",
+          "sense:inverse-function-domain/roundtrip-identity",
+          "sense:exponential-change/multiplicative-factor",
+          "sense:comparative-quantity/ratio"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "midpoint-cost",
+      "question": "Does this cost table pass the convex midpoint check?",
+      "observations": "Production levels two, four and six are feasible. The corresponding costs are four, twenty-two and thirty-six.",
+      "proposal": "The table passes this necessary condition.",
+      "rival": "The midpoint violates convexity.",
+      "inputs": {
+        "admitted": {
+          "sense": "sense:convex-function/convex-domain",
+          "observed": [
+            "two",
+            "four",
+            "six"
+          ],
+          "criterion": [
+            "two",
+            "four",
+            "six"
+          ],
+          "reason": "Both endpoints and their equally weighted mixture must be feasible."
+        },
+        "signature": {
+          "sense": "sense:convex-function/convexity-gap",
+          "observed": "above chord",
+          "criterion": "on or below chord",
+          "reason": "The midpoint cost twenty-two exceeds the endpoint average twenty."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:statistical-summary-interval/weighted-mean",
+          "reason": "The same half weights define the midpoint and the benchmark cost."
+        }
+      ],
+      "judgment": "The value above the chord rules out convexity on this interval.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": "on or below chord",
+        "evidence": "A corrected middle cost of eighteen falls below twenty.",
+        "judgment": "This midpoint now passes. Other mixtures remain to be checked."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "root-return",
+      "question": "Does the proposed inverse return minus three correctly?",
+      "observations": "The permitted inputs are nonpositive. Squaring minus three gives nine. The proposed inverse is the principal square root.",
+      "proposal": "The round trip restores the test input.",
+      "rival": "The inverse selects the other branch.",
+      "inputs": {
+        "admitted": {
+          "sense": "sense:inverse-function-domain/inverse-domain",
+          "observed": [
+            "minus three",
+            "nine"
+          ],
+          "criterion": [
+            "minus three",
+            "nine"
+          ],
+          "reason": "The forward input lies in the chosen domain and nine lies in its range."
+        },
+        "signature": {
+          "sense": "sense:inverse-function-domain/roundtrip-identity",
+          "observed": "opposite sign",
+          "criterion": "same input",
+          "reason": "A valid inverse must return minus three at nine."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:mathematical-relation-solving/mathematical-function",
+          "reason": "A function must choose one output for the specified input."
+        }
+      ],
+      "judgment": "The principal root returns three and leaves the declared branch.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": "same input",
+        "evidence": "The inverse is changed to the negative of the principal square root.",
+        "judgment": "The round trip restores minus three. The nonpositive restriction explains the sign."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "annual-count",
+      "question": "Do the three annual counts fit a constant growth factor?",
+      "observations": "Counts at equal year ends are 100, 110 and 120. The report calls this ten percent growth in each interval.",
+      "proposal": "The ten-percent model fits both transitions.",
+      "rival": "The second increase is smaller in percentage terms.",
+      "inputs": {
+        "admitted": {
+          "sense": "sense:exponential-change/growth-step",
+          "observed": [
+            "first year",
+            "second year",
+            "third year"
+          ],
+          "criterion": [
+            "first year",
+            "second year",
+            "third year"
+          ],
+          "reason": "Two consecutive ratios require three equally spaced counts."
+        },
+        "signature": {
+          "sense": "sense:exponential-change/multiplicative-factor",
+          "observed": "different ratios",
+          "criterion": "both ratios 1.1",
+          "reason": "Ten divided by 110 is less than ten divided by 100."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:comparative-quantity/relative-change",
+          "reason": "Relative change uses the starting value of each interval."
+        }
+      ],
+      "judgment": "Equal additions produced unequal percentages.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": "both ratios 1.1",
+        "evidence": "The last count is corrected to 121. The second increase becomes eleven on a base of 110.",
+        "judgment": "Both observed ratios now match. A long-term extrapolation still needs a reason."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "replacement-basket",
+      "question": "Did the cost of replacing this basket double in real terms over the decade?",
+      "observations": "The archive compares the same repair supplies ten years apart. An indexed worksheet gives a real cost ratio of two for the two bills. The bills and price index are archived separately.",
+      "proposal": "The worksheet ratio supports a doubling of real cost.",
+      "rival": "The real cost has stayed level.",
+      "inputs": {
+        "admitted": {
+          "sense": "sense:real-nominal-value/constant-price-basis",
+          "observed": [
+            "same quantities",
+            "common index",
+            "two dates"
+          ],
+          "criterion": [
+            "same quantities",
+            "common index",
+            "two dates"
+          ],
+          "reason": "The worksheet specifies common quantities, a price series covering the same two dates and a common reference year."
+        },
+        "signature": {
+          "sense": "sense:comparative-quantity/ratio",
+          "observed": "two",
+          "criterion": "two",
+          "reason": "The worksheet labels two as the ratio after deflation. Verify that label against the source bills."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:exponential-change/doubling-interval",
+          "reason": "A claim about doubling must identify the quantity that doubles and the elapsed interval."
+        }
+      ],
+      "judgment": "The reported ratio supports a doubling under the stated definition. Check the underlying bills before using the result.",
+      "revision": {
+        "check": "signature",
+        "field": "observed",
+        "value": "one",
+        "evidence": "The bills show 40 and 80 current credits and the price index doubled. The new bill therefore costs 40 old credits. The corrected ratio is one.",
+        "judgment": "The nominal price doubled while the real cost stayed level."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

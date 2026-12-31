@@ -1,0 +1,233 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "sequence-of-talk",
+    "title": "What is the next speaker doing here?",
+    "reader": "A transcript editor deciding how to annotate a short exchange.",
+    "method": "Identify the prior action to which the turn could respond. Match it to the proposed reading, then look for the participants' own evidence in timing, repetition or what they do next.",
+    "limit": "The checks identify support for one reading in the supplied extract. Tone, gesture and missing turns can leave alternatives open.",
+    "checks": [
+      {
+        "id": "anchor",
+        "operation": "same",
+        "observed": "Earlier action addressed",
+        "criterion": "Earlier action presupposed",
+        "senses": [
+          "sense:turn-taking/next-speaker-selection",
+          "sense:repair-in-conversation/repair-initiation",
+          "sense:adjacency-pair/pair-opening",
+          "sense:communication-conversation-discourse-narrative-dialogue/dialogue"
+        ]
+      },
+      {
+        "id": "uptake",
+        "operation": "includes",
+        "observed": "Cues in the sequence",
+        "criterion": "Cue needed for the annotation",
+        "senses": [
+          "sense:turn-taking/transition-opportunity",
+          "sense:repair-in-conversation/repair-solution",
+          "sense:adjacency-pair/pair-response",
+          "sense:interaction-request-response-correlation/response"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "name-at-end",
+      "question": "Did Ali select June to answer before she began?",
+      "observations": "Ali asks who has the key and says June's name. A quick transcript places the name before June's answer. The editor requires evidence that the nomination preceded her start.",
+      "proposal": "June took a turn allocated by Ali.",
+      "rival": "June may have begun on her own.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:turn-taking/next-speaker-selection",
+          "observed": "key question",
+          "criterion": "key question",
+          "reason": "The nomination must relate to this question."
+        },
+        "uptake": {
+          "sense": "sense:turn-taking/transition-opportunity",
+          "observed": [
+            "name before answer"
+          ],
+          "criterion": "name before answer",
+          "reason": "The onset order establishes whether the address was available to June."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-question",
+          "reason": "The question makes an answer relevant."
+        }
+      ],
+      "judgment": "The initial transcript supports prior selection.",
+      "revision": {
+        "check": "uptake",
+        "field": "observed",
+        "value": [
+          "name after answer starts"
+        ],
+        "evidence": "Separate microphones put June's first syllable just before Ali begins the name.",
+        "judgment": "The spoken nomination came too late to explain the start. A visible cue remains possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "thirty-or-thirteen",
+      "question": "Did the passenger repair the number after the clerk asked?",
+      "observations": "The passenger names a platform. The clerk asks which number. The transcript attributes the clarified digits to the clerk as well.",
+      "proposal": "The clerk initiated repair and the passenger supplied it.",
+      "rival": "The clerk supplied a candidate answer.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:repair-in-conversation/repair-initiation",
+          "observed": "clerk query",
+          "criterion": "clerk query",
+          "reason": "The question identifies who initiated the repair."
+        },
+        "uptake": {
+          "sense": "sense:repair-in-conversation/repair-solution",
+          "observed": [
+            "clerk gives digits"
+          ],
+          "criterion": "passenger gives digits",
+          "reason": "The speaker of the clarified digits resolves the annotation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:interaction-request-response-correlation/request",
+          "reason": "The query requests a clarification rather than a new ticket."
+        }
+      ],
+      "judgment": "On this transcription the passenger has yet to supply the solution.",
+      "revision": {
+        "check": "uptake",
+        "field": "observed",
+        "value": [
+          "passenger gives digits"
+        ],
+        "evidence": "A second recording assigns the two digits to the passenger's voice.",
+        "judgment": "Code repair by the original speaker following initiation by the other participant."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "friday-dinner",
+      "question": "Does the next recorded turn establish acceptance of the invitation?",
+      "observations": "A host invites Rowan. Rowan asks which day. A note says the next extract contains an answer to the day question. Its wording is missing.",
+      "proposal": "The extract records acceptance of the invitation.",
+      "rival": "It may simply resolve the question about timing.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:adjacency-pair/pair-opening",
+          "observed": "day question",
+          "criterion": "invitation",
+          "reason": "An answer about timing belongs to the inserted sequence."
+        },
+        "uptake": {
+          "sense": "sense:adjacency-pair/pair-response",
+          "observed": null,
+          "criterion": "acceptance",
+          "reason": "The missing words could include an additional action."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:communication-conversation-discourse-narrative-dialogue/conversation",
+          "reason": "The invitation can stay open across several turns."
+        }
+      ],
+      "judgment": "The note supports a timing answer. It cannot support an acceptance yet.",
+      "revision": {
+        "check": "uptake",
+        "field": "observed",
+        "value": [
+          "day supplied"
+        ],
+        "evidence": "The restored line reads Friday and ends there.",
+        "judgment": "The line supplies a day. Continue to the guest's later turn for a response to the invitation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "receipt-or-answer",
+      "question": "Has the volunteer answered the request for a room number?",
+      "observations": "A visitor asks which room. The volunteer replies that the question was received and then looks at the directory. The transcript ends there.",
+      "proposal": "The exchange contains the requested answer.",
+      "rival": "The volunteer has acknowledged the request.",
+      "inputs": {
+        "anchor": {
+          "sense": "sense:communication-conversation-discourse-narrative-dialogue/dialogue",
+          "observed": "room request",
+          "criterion": "room request",
+          "reason": "The dialogue establishes what information is being sought."
+        },
+        "uptake": {
+          "sense": "sense:interaction-request-response-correlation/response",
+          "observed": [
+            "receipt confirmed"
+          ],
+          "criterion": "room supplied",
+          "reason": "An answer would supply the room number."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:adjacency-pair/response-relevance",
+          "reason": "The initial request leaves a specific next action relevant."
+        }
+      ],
+      "judgment": "Code an acknowledgment and leave the request pending.",
+      "revision": {
+        "check": "uptake",
+        "field": "observed",
+        "value": [
+          "receipt confirmed",
+          "room supplied"
+        ],
+        "evidence": "The next recorded words give room eighteen.",
+        "judgment": "The volunteer has now answered. Whether room eighteen is correct needs another source."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

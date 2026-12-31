@@ -1,0 +1,10 @@
+{
+  "edition_lock_sha256": "eec202df2b78a8ba5fa8a74ae3ee1a205465959e7f104faa0d7d43f17e48a34c",
+  "fourth_lock_sha256": "dda268ea8db7d1e5284476e64954051a59984f3b75f1f62859f114a46559f382",
+  "questions_sha256": "c4701a9b2f8151f346ec55f3907b4d6209e77b1bb532f60148d0d6c46ca1ff88",
+  "results": {
+    "fourth-routes.json": "9d915e1abb52656e02a7b82c9770eca0f4ffb82ec5f7e3191f3628de8530af6b",
+    "fourth-browser.json": "29c596803b15a261d2c9a48e9022c604ab97b784af57d61d4b29d5544c324e63"
+  },
+  "review_sha256": "76d10b16b6e0774fbb581f6c92c819628a13d3c76ee921100f4ce08422a1918c"
+}

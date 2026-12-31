@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-the-thread",
+    "title": "Where in the textile did the pattern enter?",
+    "reader": "A textile cataloger comparing a sample with a workshop description.",
+    "method": "Locate the feature on the material or in the production sequence. Check for the physical traces that must accompany that account. Test different parts of a composite textile separately.",
+    "limit": "A match on one sample cannot establish the history of the whole cloth, place of manufacture or identity of a maker.",
+    "checks": [
+      {
+        "id": "basis",
+        "operation": "same",
+        "observed": "Material or stage examined",
+        "criterion": "Basis required for the account",
+        "senses": [
+          "sense:weave-structure/interlacement",
+          "sense:resist-dyeing/resist-stage",
+          "sense:embroidery-ground/embroidery-base",
+          "sense:amount-concentration-composition/mass-fraction"
+        ]
+      },
+      {
+        "id": "traces",
+        "operation": "covers",
+        "observed": "Evidence on record",
+        "criterion": "Evidence needed for the distinction",
+        "senses": [
+          "sense:weave-structure/weave-repeat",
+          "sense:resist-dyeing/resist-material",
+          "sense:embroidery-ground/stitch-path",
+          "sense:matter-load-measure/mass"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "sixth-pick",
+      "question": "Does the blue band change the crossing pattern?",
+      "observations": "A swatch shows alternating red and blue bands. A chart claims a new repeat in blue. One thread path has been traced in blue. The red comparison is missing.",
+      "proposal": "The chart demonstrates a change in structure.",
+      "rival": "The chart establishes only a color change so far.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:weave-structure/interlacement",
+          "observed": "thread crossings",
+          "criterion": "thread crossings",
+          "reason": "Interlacement can change independently of hue."
+        },
+        "traces": {
+          "sense": "sense:weave-structure/weave-repeat",
+          "observed": [
+            "blue path"
+          ],
+          "criterion": [
+            "blue path",
+            "red path"
+          ],
+          "reason": "A claim of difference needs both paths."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:pattern-regularity-motif-template-pattern-formation/regularity",
+          "reason": "A visible regularity can arise from several structures."
+        }
+      ],
+      "judgment": "The blue path alone cannot establish a change.",
+      "revision": {
+        "check": "traces",
+        "field": "observed",
+        "value": [
+          "blue path",
+          "red path"
+        ],
+        "evidence": "A matching trace shows single alternation in red and a repeated over-two sequence in blue.",
+        "judgment": "The differing sequences establish a structural change in the sampled bands."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "tied-bundle",
+      "question": "Did the workshop protect the yarn before weaving the scarf?",
+      "observations": "A bundle from the scarf batch shows tied yarn. The record names the yarn stage and includes the ties and a batch match.",
+      "proposal": "The records support yarn resist for this scarf.",
+      "rival": "The recorded operation happened on finished cloth.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:resist-dyeing/resist-stage",
+          "observed": "yarn",
+          "criterion": "yarn",
+          "reason": "The proposed sequence needs protection before weaving."
+        },
+        "traces": {
+          "sense": "sense:resist-dyeing/resist-material",
+          "observed": [
+            "ties",
+            "batch match"
+          ],
+          "criterion": [
+            "ties",
+            "batch match"
+          ],
+          "reason": "The ties show a barrier and the number links it to this batch."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:workshop-production/workshop-execution",
+          "reason": "A workshop can apply different processes within the same design."
+        }
+      ],
+      "judgment": "The dated bundle record supports protection at the yarn stage.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "finished cloth",
+        "evidence": "The full description identifies the tied bundle as a folded finished scarf from that batch.",
+        "judgment": "The tie evidence survives. Its position in the sequence supports cloth resist."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "red-petal",
+      "question": "Is the red petal an added stitched motif?",
+      "observations": "A continuous ground runs beneath the petal. A reverse photograph shows red entry points. The cataloger asks for a return path as well.",
+      "proposal": "The recorded path supports added stitches.",
+      "rival": "The path is only partly documented.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:embroidery-ground/embroidery-base",
+          "observed": "existing ground",
+          "criterion": "existing ground",
+          "reason": "The flower is being tested as an addition to a textile."
+        },
+        "traces": {
+          "sense": "sense:embroidery-ground/stitch-path",
+          "observed": [
+            "entry points"
+          ],
+          "criterion": [
+            "entry points",
+            "return path"
+          ],
+          "reason": "The reverse must connect the red marks as a stitch."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conservation-restoration/intervention-record",
+          "reason": "Repairs can add stitches much later than the original design."
+        }
+      ],
+      "judgment": "The ground is visible, but the marks are still disconnected.",
+      "revision": {
+        "check": "traces",
+        "field": "observed",
+        "value": [
+          "entry points",
+          "return path"
+        ],
+        "evidence": "An adjoining image follows the same red thread back through the ground to the next petal.",
+        "judgment": "The connected path supports embroidery. A later repair remains possible."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fleece-fraction",
+      "question": "Does the sample card support thirty percent wool by dry mass?",
+      "observations": "The numerator is 30 grams of dry wool. A scale records 100 grams for the whole damp swatch. Both readings are labeled and the tare was removed.",
+      "proposal": "The two masses support a dry fraction of thirty percent.",
+      "rival": "The denominator includes moisture on a different basis.",
+      "inputs": {
+        "basis": {
+          "sense": "sense:amount-concentration-composition/mass-fraction",
+          "observed": "damp whole",
+          "criterion": "dry whole",
+          "reason": "The component and total must refer to the same material condition."
+        },
+        "traces": {
+          "sense": "sense:matter-load-measure/mass",
+          "observed": [
+            "wool mass",
+            "total mass",
+            "tare"
+          ],
+          "criterion": [
+            "wool mass",
+            "total mass",
+            "tare"
+          ],
+          "reason": "The fraction requires both net masses."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:resist-dyeing/resist-stage",
+          "reason": "The stage of measurement can matter even when the label follows the same sample."
+        }
+      ],
+      "judgment": "Thirty divided by one hundred mixes dry and damp material.",
+      "revision": {
+        "check": "basis",
+        "field": "observed",
+        "value": "dry whole",
+        "evidence": "A log correction confirms the whole sample was already dry at the recorded 100 grams.",
+        "judgment": "The two dry masses now give 30 percent wool by mass for this sample."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -5,7 +5,15 @@ Status: active
 Current milestones: **R4 - Volume prototype evidence** and
 **R5 - First substantial volume**
 
-Current execution state: Factor Forge intake and internal Proof Set simulation
+[Collection Wave 5](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-WAVE-5-RESULT.md)
+reaches the [collection target](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-COLLECTION-PROGRAM.md)
+of 1,000 concepts, 250 recipes and 1,000 cases for internal use in `sim-82`.
+The 400 readings and [paired lookup study](fixtures/lexicon-destination/README.md)
+expose gaps on unfamiliar questions. Use the [follow-up list](fixtures/lexicon-destination/next-work.tsv)
+to distinguish retrieval problems from missing explanations. External
+reader evidence, review custody and historical compatibility remain open.
+
+Factor Forge intake and the earlier internal Proof Set simulation
 are both at evidence-gated fixed points. External Sieve and invited preview
 sessions are deferred until readers are available; they remain release
 evidence boundaries. Maintenance reopens only through the recorded content or
@@ -246,13 +254,13 @@ forward-applied deliberately rather than silently rewriting its evidence.
 
 Publish approximately 250 reviewed entries as a coherent reference volume.
 
-The owner-authorized and fully funded next coverage program is recorded in
+The earlier owner-authorized and fully funded coverage program is recorded in
 [`context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-FUNDED-DOMAIN-GAP-ROADMAP.md`](context/waves/2026-08-21-funded-domain-gap-roadmap/LEXICON-FUNDED-DOMAIN-GAP-ROADMAP.md).
 It closes the most visible post-sim-69 domain-anchor gaps through six bounded
 execution waves, with reader validation running in parallel rather than as a
 precondition to begin. Its 30-36 proposed Tables are an editorial capacity
 envelope, not an automatic admission quota.
-The current canonical scale is 101 Tables, 680 senses, 1,170 factors, and 100
+Its `sim-69` baseline was 101 Tables, 680 senses, 1,170 factors, and 100
 specialized views. The remaining distance is a planning horizon, not a quota;
 new owners still require demonstrated lookup or composition need.
 Coverage should include foundational structure, quantities and measures,

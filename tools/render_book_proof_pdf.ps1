@@ -66,15 +66,16 @@ $temporaryPdf = Join-Path $outputDirectory (
 $sidecarPath = "$OutputPath.manifest.json"
 $temporarySidecar = "$temporaryPdf.manifest.json"
 
-try {
-    $bookUri = ([uri](Resolve-Path -LiteralPath $bookHtml).Path).AbsoluteUri
+function Invoke-LexiconBookPrint {
+    param([string]$PagePath, [string]$RenderPath)
+    $bookUri = ([uri](Resolve-Path -LiteralPath $PagePath).Path).AbsoluteUri
     $arguments = @(
         "--headless=new",
         "--disable-gpu",
         "--no-pdf-header-footer",
         "--user-data-dir=$profile",
         "--generate-pdf-document-outline",
-        "--print-to-pdf=$temporaryPdf",
+        "--print-to-pdf=$RenderPath",
         $bookUri
     )
     $process = Start-Process `
@@ -91,8 +92,28 @@ try {
     }
 
     Start-Sleep -Seconds 2
-    if (-not (Test-Path -LiteralPath $temporaryPdf -PathType Leaf)) {
-        throw "Browser completed without creating the PDF: $temporaryPdf"
+    if (-not (Test-Path -LiteralPath $RenderPath -PathType Leaf)) {
+        throw "Browser completed without creating the PDF: $RenderPath"
+    }
+}
+
+try {
+    if ($Edition -in @("sim-78", "sim-79", "sim-82")) {
+        # The first pass measures pagination. Keep the intermediate copy
+        # and its print assets in the temporary workspace, outside the site.
+        $firstPdf = Join-Path $profile "pagination.pdf"
+        $indexedHtml = Join-Path $profile "book.html"
+        $checker = Join-Path $PSScriptRoot "check_lexicon_atlas_books.py"
+        Invoke-LexiconBookPrint $bookHtml $firstPdf
+        & python $checker --edition $Edition --number-index $firstPdf $indexedHtml
+        if ($LASTEXITCODE) { throw "Could not number the Lexicon Table index" }
+        Copy-Item -LiteralPath (Join-Path $proofDirectory "assets") -Destination $profile -Recurse
+        Invoke-LexiconBookPrint $indexedHtml $temporaryPdf
+        & python $checker --edition $Edition --check-index $temporaryPdf
+        if ($LASTEXITCODE) { throw "The numbered index did not match final pagination" }
+    }
+    else {
+        Invoke-LexiconBookPrint $bookHtml $temporaryPdf
     }
 
     $validation = & (Join-Path $PSScriptRoot "check_book_proof_pdf.ps1") `

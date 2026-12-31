@@ -1,0 +1,185 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "retrieve-the-right-record",
+    "title": "Does this hit answer the question?",
+    "reader": "A reader moving from a search result to a citation.",
+    "method": "Restate the intended use without the search terms. Pick the smallest unit on which the claim can be true. Open the containing record and list the properties carried by the version in hand.",
+    "limit": "A keyword match can suggest a place to look. It cannot move metadata from a collection to each item, or recover a feature lost in reproduction.",
+    "checks": [
+      {
+        "id": "unit",
+        "operation": "same",
+        "observed": "Unit actually described",
+        "criterion": "Unit of the claim",
+        "senses": [
+          "sense:document-revision-lineage/version-citation",
+          "sense:indexing-retrieval-unit/passage-window",
+          "sense:metadata-scope/description-target"
+        ]
+      },
+      {
+        "id": "features",
+        "operation": "covers",
+        "observed": "Features inspected",
+        "criterion": "Features needed for this use",
+        "senses": [
+          "sense:dataset-documentation/missing-value-convention",
+          "sense:preservation-surrogate/significant-property",
+          "sense:search-relevance/situational-relevance"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "indexed-exception",
+      "question": "Does the archive permit every reader to copy its photographs?",
+      "observations": "The top result reads copying permitted. Its thumbnail shows a handbook paragraph with a footnote mark and no footnote. The handbook contains different permissions by collection.",
+      "proposal": "The highlighted words settle the request.",
+      "rival": "An exception below the search window may narrow the permission.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:indexing-retrieval-unit/passage-window",
+          "observed": "handbook paragraph",
+          "criterion": "handbook paragraph",
+          "reason": "The fragment belongs to the relevant paragraph."
+        },
+        "features": {
+          "sense": "sense:search-relevance/situational-relevance",
+          "observed": [
+            "permission"
+          ],
+          "criterion": [
+            "permission",
+            "footnote"
+          ],
+          "reason": "The reader needs the conditions on this permission."
+        }
+      },
+      "judgment": "Keep the hit as a lead. Before promising copies, read the footnote and check the status of the print.",
+      "revision": {
+        "check": "features",
+        "field": "observed",
+        "value": [
+          "permission",
+          "footnote"
+        ],
+        "evidence": "The full page supplies a footnote excluding loaned prints.",
+        "judgment": "The page answers the question in the negative. A search hit can become more useful while weakening the original claim."
+      },
+      "context": [
+        {
+          "sense": "sense:access-permission-authorization-entitlement/permission",
+          "reason": "The requested permission attaches to copying a particular item under the handbook’s terms."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "borrowed-date",
+      "question": "Was this photograph made in 1924?",
+      "observations": "An envelope in a family file has 1924 handwritten on the flap. The catalog repeats that date on the photograph screen. A scan shows both the inscription and the catalog field.",
+      "proposal": "The print itself bears a maker’s mark dating the exposure to 1924.",
+      "rival": "An archivist carried a filing date down to the item.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:metadata-scope/description-target",
+          "observed": "envelope",
+          "criterion": "print",
+          "reason": "The date belongs to the marked object."
+        },
+        "features": {
+          "sense": "sense:preservation-surrogate/significant-property",
+          "observed": [
+            "inscription",
+            "field source"
+          ],
+          "criterion": [
+            "inscription",
+            "field source"
+          ],
+          "reason": "Visible lettering and its catalog origin let us trace the date."
+        }
+      },
+      "judgment": "The envelope date supports filing history. Look for an item-specific statement that dates the exposure.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "print",
+        "evidence": "A second scan reveals a maker stamp on the back of the print reading exposed in 1924.",
+        "judgment": "The stamp supplies just such a statement. Cite the print as evidence for exposure, leaving the date of printing open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "blank-code",
+      "question": "Can a blank in the older release be counted as zero visits?",
+      "observations": "The downloadable field guide defines zero and a missing code. Its cover is cropped. A later release reuses the column name.",
+      "proposal": "This guide supplies the earlier coding rule.",
+      "rival": "The releases used different encodings for an unasked question.",
+      "inputs": {
+        "unit": {
+          "sense": "sense:document-revision-lineage/version-citation",
+          "observed": null,
+          "criterion": "release two",
+          "reason": "The citation must resolve to the data release in use."
+        },
+        "features": {
+          "sense": "sense:dataset-documentation/missing-value-convention",
+          "observed": [
+            "zero",
+            "missing"
+          ],
+          "criterion": [
+            "zero",
+            "missing"
+          ],
+          "reason": "Both categories are needed to interpret an apparent absence."
+        }
+      },
+      "judgment": "Retrieve the release-specific guide before recoding. A familiar column label leaves the convention unresolved.",
+      "revision": {
+        "check": "unit",
+        "field": "observed",
+        "value": "release two",
+        "evidence": "The repository pairs the guide with release two and gives its uncropped title page. It states that blanks mean unasked.",
+        "judgment": "Preserve unasked as missing. A count of people reporting no visits must exclude these rows or discuss their treatment explicitly."
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/field",
+          "reason": "A column name locates a field. Its codebook determines how to interpret the stored values."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "unresolved"
+        }
+      }
+    }
+  ]
+}

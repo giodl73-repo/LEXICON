@@ -1,0 +1,246 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "interpret-a-movement-map",
+    "title": "Which movements does a wildlife map support?",
+    "reader": "A conservation planner comparing a proposed route with observations of moving animals.",
+    "method": "Fix the spatial and temporal extent of the claim. Identify the locations available to the animal, the tracks that connect them and gaps in observation. Decide whether a narrower map would support the conclusion.",
+    "limit": "A path can establish use by a tracked animal. A population preference or durable connection requires a broader sampling argument.",
+    "checks": [
+      {
+        "id": "scope",
+        "operation": "same",
+        "observed": "Extent of the movement evidence",
+        "criterion": "Extent of the claim",
+        "senses": [
+          "sense:animal-migration/seasonal-range",
+          "sense:resource-selection/available-habitat",
+          "sense:animal-home-range/relocation-sample",
+          "sense:wildlife-connectivity/landscape-patch"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Documented pieces of the movement account",
+        "criterion": "Pieces needed for the interpretation",
+        "senses": [
+          "sense:animal-migration/stopover-use",
+          "sense:resource-selection/recorded-use",
+          "sense:animal-home-range/range-contour",
+          "sense:wildlife-connectivity/functional-connectivity"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "april-lake",
+      "question": "Is the lake a documented stopover on the spring trip?",
+      "observations": "A spring track shows arrival at the lake and a cluster of fixes over three days. The file ends on the third day. The destination lies farther north.",
+      "proposal": "The track documents a temporary stop on a longer trip.",
+      "rival": "The record may end during a longer residence.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:animal-migration/seasonal-range",
+          "observed": "spring trip",
+          "criterion": "spring trip",
+          "reason": "The seasonal movement under review is the spring journey."
+        },
+        "support": {
+          "sense": "sense:animal-migration/stopover-use",
+          "observed": [
+            "arrival",
+            "pause"
+          ],
+          "criterion": [
+            "arrival",
+            "pause",
+            "onward travel"
+          ],
+          "reason": "A pause needs a subsequent movement to be identifiable as a stopover here."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:motion-measure/spatial-position",
+          "reason": "Each fix supplies a position, with time and sequence establishing movement."
+        }
+      ],
+      "judgment": "The cluster supports a stay. Its role in the journey remains uncertain.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "arrival",
+          "pause",
+          "onward travel"
+        ],
+        "evidence": "A later segment from the same transmitter shows departure north on day four and arrival at the summer range.",
+        "judgment": "The continued journey supports a stopover interpretation for this animal and season."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fenced-pasture",
+      "question": "Does the pasture comparison use the accessible land for this herd?",
+      "observations": "The location sample comes from a fenced valley. A land inventory supplies meadow and scrub shares for the entire watershed. Both files identify the same classes.",
+      "proposal": "The inventory gives an appropriate availability denominator.",
+      "rival": "Land across the fence can distort the contrast.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:resource-selection/available-habitat",
+          "observed": "watershed",
+          "criterion": "fenced valley",
+          "reason": "The herd's opportunity set is bounded by the valley fence."
+        },
+        "support": {
+          "sense": "sense:resource-selection/recorded-use",
+          "observed": [
+            "meadow",
+            "scrub"
+          ],
+          "criterion": [
+            "meadow",
+            "scrub"
+          ],
+          "reason": "Both used habitat categories must have comparable inventory classes."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ecosystem-habitat-niche-food-web-interdependence/habitat",
+          "reason": "The habitat labels must describe environments the herd could reach."
+        }
+      ],
+      "judgment": "The categories align but the watershed inventory includes inaccessible alternatives.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "fenced valley",
+        "evidence": "A new tabulation restricts both available shares to the fenced valley.",
+        "judgment": "The availability set now matches the herd's extent. Compare observed use with those revised shares."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "fox-season",
+      "question": "Can the atlas label this contour as a full-year estimate?",
+      "observations": "The file lists monthly fixes throughout the year, a recorded contour level and a named estimator. Review requires a full year of observations with both method details.",
+      "proposal": "The annual label meets the atlas rule.",
+      "rival": "The sample may represent a single season.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:animal-home-range/relocation-sample",
+          "observed": "full year",
+          "criterion": "full year",
+          "reason": "A seasonal sample would narrow the scope of the label."
+        },
+        "support": {
+          "sense": "sense:animal-home-range/range-contour",
+          "observed": [
+            "estimator",
+            "level"
+          ],
+          "criterion": [
+            "estimator",
+            "level"
+          ],
+          "reason": "The contour is interpretable only with both its method and level."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ecological-disturbance/study-extent",
+          "reason": "The study extent constrains which period the mapped activity represents."
+        }
+      ],
+      "judgment": "The file supports the requested full-year label under the stated metadata rule.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "summer",
+        "evidence": "The apparent monthly sequence consists of repeated exports of the same summer fixes.",
+        "judgment": "Relabel the contour for summer. The method description remains usable."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "rail-gap",
+      "question": "Does the greenway map establish movement between both woods?",
+      "observations": "The corridor model spans the western and eastern woods. Track data cover the western approach only. The map shows an unobserved rail crossing between them.",
+      "proposal": "Observed movement supports the entire proposed link.",
+      "rival": "The eastern approach and the crossing remain undocumented.",
+      "inputs": {
+        "scope": {
+          "sense": "sense:wildlife-connectivity/landscape-patch",
+          "observed": "west approach",
+          "criterion": "both woods",
+          "reason": "The two endpoints define the geographic span of the claim."
+        },
+        "support": {
+          "sense": "sense:wildlife-connectivity/functional-connectivity",
+          "observed": [
+            "approach"
+          ],
+          "criterion": [
+            "approach",
+            "completed crossing"
+          ],
+          "reason": "Movement evidence must connect the approaches through the rail gap."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:regionalization/regional-delineation",
+          "reason": "The endpoints fix the boundary of the proposed connection."
+        }
+      ],
+      "judgment": "The modeled link extends beyond the observations on both counts.",
+      "revision": {
+        "check": "scope",
+        "field": "observed",
+        "value": "both woods",
+        "evidence": "A second survey supplies positions throughout both woods. The rail gap still has no through-track.",
+        "judgment": "The spatial coverage now spans both woods. Separate observations on either side leave a completed passage unproven."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

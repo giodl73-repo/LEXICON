@@ -1,0 +1,221 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "binding-teaching",
+    "title": "When does a teaching bind?",
+    "reader": "An editor describing the standing of a religious text or utterance.",
+    "method": "Identify the community whose practice is at issue. Ask which body or tradition recognizes the speaker for this purpose. Compare the exact status it confers with the status the description claims.",
+    "limit": "Use the community’s recorded distinctions. Witnessing a practice establishes neither universal assent nor the truth of a revelation.",
+    "checks": [
+      {
+        "id": "mandate",
+        "operation": "same",
+        "observed": "Recognized sphere",
+        "criterion": "Sphere in the claim",
+        "senses": [
+          "sense:exegesis-authority/interpretive-jurisdiction",
+          "sense:prayer-devotional-address/petitionary-prayer",
+          "sense:revelation-transmission/textual-transmission"
+        ]
+      },
+      {
+        "id": "standing",
+        "operation": "includes",
+        "observed": "Statuses actually conferred",
+        "criterion": "Status asserted",
+        "senses": [
+          "sense:doctrine-opinion/required-assent",
+          "sense:doctrine-opinion/theological-opinion",
+          "sense:prophecy-divination/prophetic-commission",
+          "sense:scripture-canon/canonical-inclusion"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "winter-readings",
+      "question": "Does the winter reading list settle which texts belong to the canon?",
+      "observations": "A congregation reads the same travel account each winter. Its own register labels the account suitable for reading. Teachers disagree about whether that makes it scripture.",
+      "proposal": "Repeated public reading establishes inclusion.",
+      "rival": "The list authorizes use while leaving a separate canon intact.",
+      "inputs": {
+        "mandate": {
+          "sense": "sense:exegesis-authority/interpretive-jurisdiction",
+          "observed": "local assembly",
+          "criterion": "local assembly",
+          "reason": "Only the assembly’s classification is at issue."
+        },
+        "standing": {
+          "sense": "sense:scripture-canon/canonical-inclusion",
+          "observed": [
+            "public reading"
+          ],
+          "criterion": "canonical inclusion",
+          "reason": "A place on the reading list establishes a use, leaving canonical inclusion to its own record."
+        }
+      },
+      "judgment": "Report public reading and seek the list that controls inclusion. Frequency alone does not change standing.",
+      "revision": {
+        "check": "standing",
+        "field": "observed",
+        "value": [
+          "public reading",
+          "canonical inclusion"
+        ],
+        "evidence": "The assembly’s closed list of canonical works includes this account under an older title.",
+        "judgment": "The title match supplies local inclusion. Cite the canon list for status and the reading list for use."
+      },
+      "context": [
+        {
+          "sense": "sense:collection-identity-membership-arrangement-completeness/membership-rule",
+          "reason": "Ask which list sets membership and which list assigns a use to each selected work."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "traveling-commentary",
+      "question": "Must a visiting teacher endorse a commentator’s account of a difficult passage?",
+      "observations": "The district teaching handbook requires instructors to affirm the commentary’s reading. The visitor’s school uses the same handbook but its district affiliation is missing.",
+      "proposal": "The district rule applies to this visiting teacher.",
+      "rival": "The school may adopt it as a resource without adopting district obligations.",
+      "inputs": {
+        "mandate": {
+          "sense": "sense:exegesis-authority/interpretive-jurisdiction",
+          "observed": null,
+          "criterion": "north district",
+          "reason": "The relevant mandate is the teacher’s placement."
+        },
+        "standing": {
+          "sense": "sense:doctrine-opinion/required-assent",
+          "observed": [
+            "instructor assent"
+          ],
+          "criterion": "instructor assent",
+          "reason": "The handbook expressly states what an instructor affirms."
+        }
+      },
+      "judgment": "Quote the requirement conditionally until the appointment’s scope is known.",
+      "revision": {
+        "check": "mandate",
+        "field": "observed",
+        "value": "north district",
+        "evidence": "An appointment letter enrolls this visitor as a north district instructor for the term.",
+        "judgment": "The rule now reaches this appointment. It establishes an institutional expectation, leaving private conviction open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "recorded-dream",
+      "question": "Does the scribe’s account count as a commission to speak for the group?",
+      "observations": "A scribe copied a traveler’s account of a dream. A local circle entered the account in its book of testimony and recorded no other standing for it.",
+      "proposal": "The traveler was charged to speak for the circle.",
+      "rival": "The circle received a personal account without appointing a messenger.",
+      "inputs": {
+        "mandate": {
+          "sense": "sense:revelation-transmission/textual-transmission",
+          "observed": "local circle",
+          "criterion": "local circle",
+          "reason": "The copy preserves what this circle received."
+        },
+        "standing": {
+          "sense": "sense:prophecy-divination/prophetic-commission",
+          "observed": [
+            "received testimony"
+          ],
+          "criterion": "public commission",
+          "reason": "A claim of reception and a charge to speak are different records."
+        }
+      },
+      "judgment": "Describe the transmission and ask for a charge or recognized commissioning act.",
+      "revision": {
+        "check": "standing",
+        "field": "observed",
+        "value": [
+          "received testimony",
+          "public commission"
+        ],
+        "evidence": "A signed continuation directs the traveler to deliver the message on behalf of the circle.",
+        "judgment": "The continuation warrants reporting a local commission. The underlying experience remains the traveler’s report."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "festival-petition",
+      "question": "Does the annual petition commit members to one explanation of a failed harvest?",
+      "observations": "An association asks for rain in an annual address. Its teaching rule treats explanations of drought as permitted opinions. A leaflet offers one explanation in emphatic language.",
+      "proposal": "Joining the petition by itself demonstrates assent to the leaflet.",
+      "rival": "Speakers can join in a request while differing about its premise.",
+      "inputs": {
+        "mandate": {
+          "sense": "sense:prayer-devotional-address/petitionary-prayer",
+          "observed": "festival association",
+          "criterion": "festival association",
+          "reason": "Read the speech act within its own gathering."
+        },
+        "standing": {
+          "sense": "sense:doctrine-opinion/theological-opinion",
+          "observed": [
+            "permitted opinion"
+          ],
+          "criterion": "required teaching",
+          "reason": "The governing rule classifies the explanation separately."
+        }
+      },
+      "judgment": "Report a shared request. Look to the teaching rule before attributing uniform belief to participants.",
+      "revision": {
+        "check": "standing",
+        "field": "observed",
+        "value": [
+          "required teaching"
+        ],
+        "evidence": "An amended rule effective for this festival explicitly adds that explanation to required teaching.",
+        "judgment": "Members now face a stated requirement. The amendment changes their formal obligation without proving that any speaker believes the claim."
+      },
+      "context": [
+        {
+          "sense": "sense:illocutionary-force-speech-acts/illocutionary-directive",
+          "reason": "Asking for rain and asserting a cause of drought perform different communicative acts."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

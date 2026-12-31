@@ -1,0 +1,242 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "trace-the-signal-chain",
+    "title": "Can the recorded data still contain the requested detail?",
+    "reader": "A technician checking why a recorded tone or pulse looks different from its source.",
+    "method": "Follow the signal through conditioning, sampling and conversion. Check the stage at which the needed distinction must survive. Then inspect a measured response at that stage against the stated criterion.",
+    "limit": "Later processing can use retained information. When two inputs become indistinguishable, reconstructing one of them needs additional assumptions or another measurement.",
+    "checks": [
+      {
+        "id": "stage",
+        "operation": "same",
+        "observed": "Stage inspected",
+        "criterion": "Stage the claim concerns",
+        "senses": [
+          "sense:antialias-filter/prefilter-position",
+          "sense:converter-clipping/gain-path",
+          "sense:filter-response/stopband-test",
+          "sense:information-data-signal-noise/signal"
+        ]
+      },
+      {
+        "id": "evidence",
+        "operation": "covers",
+        "observed": "Response checks documented",
+        "criterion": "Checks needed for the claimed fidelity",
+        "senses": [
+          "sense:antialias-filter/rejection-test",
+          "sense:converter-clipping/linearity-check",
+          "sense:filter-response/passband-tolerance",
+          "sense:measurement-quality/metrological-calibration"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "vibration-log",
+      "question": "Does the filter protect the 300-hertz measurement?",
+      "observations": "A logger takes 1,000 samples per second. A filter design passes 300 hertz and suppresses 700 hertz. The wiring sheet places it after conversion at the final sample rate.",
+      "proposal": "The filter protects the signal against this alias.",
+      "rival": "The filtering comes too late to separate the tones.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:antialias-filter/prefilter-position",
+          "observed": "after sampling",
+          "criterion": "before sampling",
+          "reason": "The unwanted component can fold into the measured band at conversion."
+        },
+        "evidence": {
+          "sense": "sense:antialias-filter/rejection-test",
+          "observed": [
+            "passes 300",
+            "rejects 700"
+          ],
+          "criterion": [
+            "passes 300",
+            "rejects 700"
+          ],
+          "reason": "A test of the proposed filter in isolation confirms the required response."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:period-alias/alias-peak",
+          "reason": "The recorded peak could represent a higher-frequency input."
+        }
+      ],
+      "judgment": "The filter response is suitable but its placement leaves the ambiguity.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "before sampling",
+        "evidence": "A redesign puts the tested analog filter upstream of the sampler with the same measured response.",
+        "judgment": "The unwanted input is now attenuated before the two sampled representations could coincide."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "flat-pulses",
+      "question": "Does the reduced gain preserve the two test peaks?",
+      "observations": "The converter clips above two volts. At the reduced gain the two reference pulses should produce 1.2 and 1.6 volts. The report describes the input connector but tests only the plot display.",
+      "proposal": "The report verifies the converter input response.",
+      "rival": "The evidence comes from a different stage.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:converter-clipping/gain-path",
+          "observed": "display",
+          "criterion": "converter input",
+          "reason": "The comparison requires a check before conversion."
+        },
+        "evidence": {
+          "sense": "sense:converter-clipping/linearity-check",
+          "observed": [
+            "two distinct peaks",
+            "proportional response"
+          ],
+          "criterion": [
+            "two distinct peaks",
+            "proportional response"
+          ],
+          "reason": "The response test needs to separate both amplitudes at the named stage."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:electrical-quantity/potential-difference",
+          "reason": "Potential differences have to be tied to a particular pair of terminals."
+        }
+      ],
+      "judgment": "The plot test alone cannot verify the input voltage.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "converter input",
+        "evidence": "A calibrated measurement at the converter input shows the two proportional peaks at 1.2 and 1.6 volts.",
+        "judgment": "The measured peaks fit the available range at that stage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "speaker-band",
+      "question": "Has the replacement filter met both specified amplitude tests?",
+      "observations": "The test bench measures the output of the filter itself. The report verifies stopband rejection. The page for passband variation is missing.",
+      "proposal": "The response meets both requested limits.",
+      "rival": "One of the specified tests failed.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:filter-response/stopband-test",
+          "observed": "filter output",
+          "criterion": "filter output",
+          "reason": "The question concerns the filter before the amplifier and speaker."
+        },
+        "evidence": {
+          "sense": "sense:filter-response/passband-tolerance",
+          "observed": null,
+          "criterion": [
+            "rejection passes",
+            "passband passes"
+          ],
+          "reason": "Both requirements must be documented for this acceptance claim."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:requirement-specification-verification-validation/verification",
+          "reason": "Verification links a test outcome to the requirement it addresses."
+        }
+      ],
+      "judgment": "The stopband passes. The other result is unresolved.",
+      "revision": {
+        "check": "evidence",
+        "field": "observed",
+        "value": [
+          "rejection passes",
+          "passband fails"
+        ],
+        "evidence": "The recovered sweep shows excessive passband variation.",
+        "judgment": "The filter fails the pair of requirements even though it rejects the unwanted band."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "logger-signal",
+      "question": "Can the logger report a calibrated signal at the sensor output?",
+      "observations": "An operator measures a reference tone at the sensor output. A second tone check passes there too. The current calibration record applies to that measurement point.",
+      "proposal": "The report supports the requested calibrated comparison.",
+      "rival": "A different point in the chain was checked.",
+      "inputs": {
+        "stage": {
+          "sense": "sense:information-data-signal-noise/signal",
+          "observed": "sensor output",
+          "criterion": "sensor output",
+          "reason": "The signal must be observed at the location named in the report."
+        },
+        "evidence": {
+          "sense": "sense:measurement-quality/metrological-calibration",
+          "observed": [
+            "current calibration",
+            "two test tones"
+          ],
+          "criterion": [
+            "current calibration",
+            "two test tones"
+          ],
+          "reason": "Both matching test records and a valid calibration are requested."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:converter-clipping/gain-path",
+          "reason": "An intervening gain stage could change the amplitude after the sensor."
+        }
+      ],
+      "judgment": "The two checks and their calibration apply at the required point.",
+      "revision": {
+        "check": "stage",
+        "field": "observed",
+        "value": "amplifier output",
+        "evidence": "The record is corrected. Both probes and the applicable calibration were at the amplifier output.",
+        "judgment": "The downstream data cannot establish the sensor-output values without the intervening transfer relation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

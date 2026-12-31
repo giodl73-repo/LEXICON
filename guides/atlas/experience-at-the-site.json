@@ -1,0 +1,253 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "experience-at-the-site",
+    "title": "Does the new site preserve the encounter?",
+    "reader": "A curator evaluating the experience specified for a work at a particular site.",
+    "method": "Take the intended route as the unit of comparison. List the required encounters and then look for barriers along that route. Test from the visitor’s actual position and at the advertised time.",
+    "limit": "The brief here specifies necessary conditions. A route that satisfies them can still receive a different interpretation from a new public. Ask visitors before claiming the experience has been reproduced.",
+    "checks": [
+      {
+        "id": "route",
+        "operation": "covers",
+        "observed": "Encounters possible on one route",
+        "criterion": "Encounters required by the brief",
+        "senses": [
+          "sense:curatorial-framing/display-juxtaposition",
+          "sense:installation-display/visitor-path",
+          "sense:site-relocation/site-dependency",
+          "sense:sound-audition/listening-position"
+        ]
+      },
+      {
+        "id": "barriers",
+        "operation": "disjoint",
+        "observed": "Conditions observed on that route",
+        "criterion": "Conditions that interrupt the encounter",
+        "senses": [
+          "sense:installation-display/spatial-prescription",
+          "sense:public-art-audience/audience-access",
+          "sense:sound-audition/propagation-path",
+          "sense:visual-viewpoint/visual-occlusion"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "mirror-stair",
+      "question": "Does reinstalling every mirror recreate the stair work?",
+      "observations": "The gallery placed all six mirrors at the correct intervals. Visitors enter from the landing above. The installation instructions require the reflection to appear only after the turn on ascent.",
+      "proposal": "The installed work preserves the specified sequence.",
+      "rival": "An opposite approach changes the first revelation.",
+      "inputs": {
+        "route": {
+          "sense": "sense:installation-display/visitor-path",
+          "observed": [
+            "turn",
+            "reflection"
+          ],
+          "criterion": [
+            "turn",
+            "reflection"
+          ],
+          "reason": "The visitor can encounter both events."
+        },
+        "barriers": {
+          "sense": "sense:installation-display/spatial-prescription",
+          "observed": [
+            "descent first"
+          ],
+          "criterion": [
+            "descent first",
+            "reflection before turn"
+          ],
+          "reason": "The prescribed sequence constrains the approach."
+        }
+      },
+      "judgment": "The components are present but the approach violates the sequence. Walk the route from below.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [
+          "ascent first"
+        ],
+        "evidence": "The entrance is moved below the stair and a walk-through confirms that the first reflection follows the turn.",
+        "judgment": "The revised approach meets the spatial test. A visitor study would be needed to compare surprise."
+      },
+      "context": [
+        {
+          "sense": "sense:aesthetic-property-experience-judgment-taste-value/aesthetic-experience",
+          "reason": "A walk-through verifies an approach. A visitor’s experience of surprise would require direct evidence."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bench-listening",
+      "question": "Can a listener at the replacement bench still hear the two calls separately?",
+      "observations": "The sound work pairs a short call at the gate with a distant response. At the replacement bench both sources are audible. In a noon test the response overlaps a regular announcement.",
+      "proposal": "The listener has a clear interval for both calls.",
+      "rival": "A masking announcement obscures the response.",
+      "inputs": {
+        "route": {
+          "sense": "sense:sound-audition/listening-position",
+          "observed": [
+            "gate call",
+            "response"
+          ],
+          "criterion": [
+            "gate call",
+            "response"
+          ],
+          "reason": "Both signals reach the listening point."
+        },
+        "barriers": {
+          "sense": "sense:sound-audition/propagation-path",
+          "observed": [
+            "announcement overlap"
+          ],
+          "criterion": [
+            "announcement overlap",
+            "echo overlap"
+          ],
+          "reason": "Intervening sounds can obscure the second event."
+        }
+      },
+      "judgment": "The path carries both sounds, but the scheduled interference defeats the specified test. Repeat at the proposed performance time.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [],
+        "evidence": "A timed rehearsal moves the two calls outside announcements and confirms no overlap at the bench.",
+        "judgment": "The calls now have an unobstructed interval at this position. This does not predict intelligibility at the gate."
+      },
+      "context": [
+        {
+          "sense": "sense:perception-sensation-appearance-illusion-hallucination/perceptual-content",
+          "reason": "What a listener can distinguish at the bench is a separate question from which sources emit a sound."
+        }
+      ],
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "wall-pair",
+      "question": "Can visitors compare the paired portraits in one glance?",
+      "observations": "Two portraits face a common bench across adjacent walls. The exhibition label invites a comparison. A new partition is visible on the plan, but its height is missing.",
+      "proposal": "The bench still offers the intended juxtaposition.",
+      "rival": "The partition may block a seated visitor’s view of one portrait.",
+      "inputs": {
+        "route": {
+          "sense": "sense:curatorial-framing/display-juxtaposition",
+          "observed": [
+            "first portrait",
+            "second portrait"
+          ],
+          "criterion": [
+            "first portrait",
+            "second portrait"
+          ],
+          "reason": "The curatorial pairing specifies both objects."
+        },
+        "barriers": {
+          "sense": "sense:visual-viewpoint/visual-occlusion",
+          "observed": null,
+          "criterion": [
+            "blocked sightline"
+          ],
+          "reason": "The plan alone lacks seated eye-height information."
+        }
+      },
+      "judgment": "Keep the proposed comparison conditional. Check lines of sight from the position named in the label.",
+      "revision": {
+        "check": "barriers",
+        "field": "observed",
+        "value": [
+          "blocked sightline"
+        ],
+        "evidence": "An eye-height photograph from the bench cuts off the second face.",
+        "judgment": "The pairing exists in the catalog, while a seated visitor must move to make the comparison. Revise the label or restore the sightline."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "ferry-memorial",
+      "question": "Can the memorial retain its public role after the ferry moves?",
+      "observations": "The commission requires a river view and free access for passengers before departure. The new sculpture garden overlooks the river but lies outside the passenger route. Entry is free and open all day.",
+      "proposal": "The garden installation preserves the intended public encounter.",
+      "rival": "Moving away from the approach loses the waiting passengers.",
+      "inputs": {
+        "route": {
+          "sense": "sense:site-relocation/site-dependency",
+          "observed": [
+            "river view"
+          ],
+          "criterion": [
+            "river view",
+            "waiting passengers"
+          ],
+          "reason": "The original situation includes a relation to travelers."
+        },
+        "barriers": {
+          "sense": "sense:public-art-audience/audience-access",
+          "observed": [
+            "open access"
+          ],
+          "criterion": [
+            "entry fee",
+            "closed before departure"
+          ],
+          "reason": "General access is a separate condition."
+        }
+      },
+      "judgment": "The garden meets the access condition but lacks the commissioning audience on that route. Observe the queue location.",
+      "revision": {
+        "check": "route",
+        "field": "observed",
+        "value": [
+          "river view",
+          "waiting passengers"
+        ],
+        "evidence": "A permanent change routes the waiting line through the garden without changing access hours.",
+        "judgment": "The route again reaches waiting passengers with the river in view. Their response to the relocated work remains an empirical question."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "edition_lock_commit": "47dd0a3f38afb142753b35816f86907e031ae9e7",
+  "edition_lock_sha256": "9a286779935b91d4a115022a9e7aefc9254eee4c1a6a1f1eb095985c14c991e1",
+  "pools_sha256": "ab0772e66ebf960560bac0f482bf6587f27a6793071098aba0139bdf8df9240c",
+  "queue_sha256": "e8a414a8fc23ef76b7ac0e85201a90901c2c17607f32e80fa1fb09ce9eec0510",
+  "questions_sha256": "5908aa7baf523adaa30abab1544f2f2928c949eedc619751a28ed9b301e3a409",
+  "order": "Two comparisons, meaning, application, open. The open question was selected first among popular titles.",
+  "decision_key": "P = pair, W = what, PO = popular. Numbers are original API ranks after paging. Through lists every automatically eligible rank up to the last pick in each pool. Skips explain every row not selected in that prefix.",
+  "decisions": {
+    "cs": {
+      "through": {
+        "pair": [
+          1,
+          3,
+          4
+        ],
+        "what": [
+          1,
+          2
+        ],
+        "popular": [
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "P3": "Asks for a set operation algorithm, without comparing two named things.",
+        "W1": "Requests a representation procedure rather than the meaning of a term."
+      }
+    },
+    "academia": {
+      "through": {
+        "pair": [
+          4,
+          6
+        ],
+        "what": [
+          2,
+          4
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "W2": "Asks how people view a gap year, not what the term means."
+      }
+    },
+    "philosophy": {
+      "through": {
+        "pair": [
+          1,
+          3
+        ],
+        "what": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          9
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "W2": "Asks for an argument by Kant.",
+        "W3": "Asks for a reading of a passage or work by Nietzsche.",
+        "W4": "Poses an ontological problem about inaccessible information, without asking for a term's meaning.",
+        "W6": "Same account as the first distinction and asks about cultural influence.",
+        "W7": "A comparison of two named things."
+      }
+    },
+    "psychology": {
+      "through": {
+        "pair": [
+          1,
+          3
+        ],
+        "what": [
+          1,
+          4
+        ],
+        "popular": [
+          1,
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "W1": "Also requests a judgment of another person's mental health.",
+        "PO2": "Asks about a research association, without applying it to a practical choice or explaining a stated observation."
+      }
+    },
+    "christianity": {
+      "through": {
+        "pair": [
+          2,
+          5
+        ],
+        "what": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "popular": [
+          2,
+          4,
+          5
+        ]
+      },
+      "skips": {
+        "W1": "Asks for an origin and acceptance across traditions.",
+        "W2": "Asks for the grounds of a moral judgment.",
+        "W4": "Asks about a visual symbol on a particular building rather than a term.",
+        "PO4": "Requests a list of churches and recognition status."
+      }
+    },
+    "buddhism": {
+      "through": {
+        "pair": [
+          1,
+          2
+        ],
+        "what": [
+          1,
+          2,
+          9,
+          10
+        ],
+        "popular": [
+          2,
+          3,
+          5,
+          7,
+          8,
+          9
+        ]
+      },
+      "skips": {
+        "W1": "Asks for a starting point or origin.",
+        "W2": "Asks whether a teaching is compatible with a set of values.",
+        "W9": "A comparison of two attainments.",
+        "PO3": "Compares beliefs without a practical choice or an observation to explain.",
+        "PO5": "Unspecified personal experiences would need the body.",
+        "PO7": "Sensitive personal distress.",
+        "PO8": "Historical attribution of a discovery."
+      }
+    },
+    "economics": {
+      "through": {
+        "pair": [
+          1,
+          2,
+          3
+        ],
+        "what": [
+          1,
+          3,
+          5,
+          7
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "P2": "Requests a comparative-static result for unspecified substitute goods.",
+        "W1": "Asks about the allocation of disaster aid.",
+        "W3": "Same account as the first distinction and requests a paper.",
+        "W5": "Asks for the benefit of a strategy."
+      }
+    },
+    "politics": {
+      "through": {
+        "pair": [
+          1,
+          2,
+          4
+        ],
+        "what": [
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "popular": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "skips": {
+        "P1": "Requires dating and updating comparative public opinion on an ongoing conflict.",
+        "W3": "Seeks a normative rationale.",
+        "W4": "Also depends on a pending release.",
+        "W5": "Explicitly requests a current position.",
+        "W6": "Asks for a specific entity identified by a superlative.",
+        "PO3": "No election, setting or source of the request is specified.",
+        "PO4": "No election year or model edition identifies the forecast to explain.",
+        "PO5": "Requests examples rather than a practical task or an explanation of an observation."
+      }
+    },
+    "english": {
+      "through": {
+        "pair": [
+          1,
+          2
+        ],
+        "what": [
+          1,
+          2
+        ],
+        "popular": [
+          3,
+          5
+        ]
+      },
+      "skips": {
+        "W1": "Asks for a formatting recommendation."
+      }
+    },
+    "linguistics": {
+      "through": {
+        "pair": [
+          2,
+          3
+        ],
+        "what": [
+          3
+        ],
+        "popular": [
+          2,
+          3
+        ]
+      },
+      "skips": {}
+    },
+    "stats": {
+      "through": {
+        "pair": [
+          2,
+          3
+        ],
+        "what": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "popular": [
+          1,
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "W1": "Requests a derivative.",
+        "W3": "Requests a sample size recommendation.",
+        "W4": "Asks about uses of a mathematical tool rather than the meaning of its name.",
+        "PO2": "Topic only, without a stated question about the paradox."
+      }
+    },
+    "physics": {
+      "through": {
+        "pair": [
+          1,
+          2,
+          5
+        ],
+        "what": [
+          2
+        ],
+        "popular": [
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "P1": "Repeats original task 61 in reverse order."
+      }
+    },
+    "engineering": {
+      "through": {
+        "pair": [
+          1,
+          4,
+          6
+        ],
+        "what": [
+          1,
+          2
+        ],
+        "popular": [
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "P1": "Names one heat exchanger quantity but no pair to compare.",
+        "W1": "Requests a component recommendation for safety-critical infrastructure."
+      }
+    },
+    "cooking": {
+      "through": {
+        "pair": [
+          2,
+          3,
+          4
+        ],
+        "what": [
+          1,
+          2
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "P2": "Asks which wine to use without naming two to compare.",
+        "W1": "Asks how to interpret physical markings on a can rather than a term."
+      }
+    },
+    "music": {
+      "through": {
+        "pair": [
+          1,
+          3
+        ],
+        "what": [
+          1
+        ],
+        "popular": [
+          1,
+          4
+        ]
+      },
+      "skips": {}
+    },
+    "photo": {
+      "through": {
+        "pair": [
+          2,
+          3,
+          5
+        ],
+        "what": [
+          1,
+          2
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "P2": "No two packs or models are named.",
+        "W1": "Requests a display recommendation."
+      }
+    },
+    "writing": {
+      "through": {
+        "pair": [
+          1,
+          2
+        ],
+        "what": [
+          2
+        ],
+        "popular": [
+          3,
+          4
+        ]
+      },
+      "skips": {}
+    },
+    "literature": {
+      "through": {
+        "pair": [
+          1,
+          4,
+          6
+        ],
+        "what": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "popular": [
+          1,
+          3
+        ]
+      },
+      "skips": {
+        "P1": "Seeks the source of a quotation.",
+        "W2": "Requests an interpretation of an episode, not a term.",
+        "W4": "Asks for a character's source of funds.",
+        "W5": "Does not supply the cryptic answer to be interpreted."
+      }
+    },
+    "history": {
+      "through": {
+        "pair": [
+          1,
+          2,
+          3
+        ],
+        "what": [
+          1,
+          3
+        ],
+        "popular": [
+          1,
+          2
+        ]
+      },
+      "skips": {
+        "P1": "Requests an instance of combat rather than a distinction between the weapons.",
+        "W1": "Asks for the origin of a heraldic motif."
+      }
+    },
+    "gis": {
+      "through": {
+        "pair": [
+          1,
+          3
+        ],
+        "what": [
+          2,
+          5,
+          6,
+          8,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          18
+        ],
+        "popular": [
+          2,
+          3
+        ]
+      },
+      "skips": {
+        "W2": "Requests a raster calculation procedure.",
+        "W5": "No coordinate system is specified.",
+        "W6": "Requests a projection definition string, not the meaning of the term.",
+        "W8": "Requests an input format for software.",
+        "W9": "Asks for a hosting recommendation.",
+        "W11": "Asks for a code equivalent to a processing step.",
+        "W12": "Asks for a workflow.",
+        "W13": "Debugging a visual artifact needs details of data or code.",
+        "W14": "Requests a numerical limit.",
+        "W15": "Unspecified parameters require the body.",
+        "W17": "Asks for a software default."
+      }
+    }
+  }
+}

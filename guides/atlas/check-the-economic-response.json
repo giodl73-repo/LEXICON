@@ -1,0 +1,249 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "check-the-economic-response",
+    "title": "What happens when the next unit or round feeds back into the calculation?",
+    "reader": "A reader examining a cost curve, a pay settlement or a fiscal projection.",
+    "method": "Match the change in the claim to the unit and period in the evidence. Look for the intermediate steps through which the response would occur. Test what happens when one link is absent.",
+    "limit": "A comparison can fit a mechanism without showing that it dominates other forces. State what is held fixed and stop at the observed range.",
+    "checks": [
+      {
+        "id": "comparison",
+        "operation": "same",
+        "observed": "Basis of the observation",
+        "criterion": "Basis assumed by the argument",
+        "senses": [
+          "sense:convex-production-cost/output-domain",
+          "sense:wage-price-feedback/pricing-pass-through",
+          "sense:fiscal-feedback/budget-sector",
+          "sense:real-nominal-value/constant-price-basis"
+        ]
+      },
+      {
+        "id": "links",
+        "operation": "covers",
+        "observed": "Steps or conditions actually supported",
+        "criterion": "Steps needed by the proposed response",
+        "senses": [
+          "sense:convex-production-cost/cost-curvature",
+          "sense:wage-price-feedback/wage-reopening",
+          "sense:fiscal-feedback/tax-base-return",
+          "sense:consumer-price-basket/basket-weight"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "workshop-batches",
+      "question": "Does the observed batch schedule fit discrete convexity in output?",
+      "observations": "The added costs of three successive equal batches are 20, 30 and 50 credits. They refer to one production line in the same shift.",
+      "proposal": "The observed increments are nondecreasing.",
+      "rival": "The last increment falls below its predecessor.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:convex-production-cost/output-domain",
+          "observed": "equal batches",
+          "criterion": "equal batches",
+          "reason": "Each step adds the same output."
+        },
+        "links": {
+          "sense": "sense:convex-production-cost/cost-curvature",
+          "observed": [
+            "second at least first",
+            "third at least second"
+          ],
+          "criterion": [
+            "second at least first",
+            "third at least second"
+          ],
+          "reason": "The comparisons are 30 against 20 and 50 against 30."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:marginal-cost/incremental-unit-cost",
+          "reason": "Incremental cost per unit is directly comparable when each increment has the same size."
+        }
+      ],
+      "judgment": "These sampled steps meet the discrete condition.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "second at least first"
+        ],
+        "evidence": "The last cost was a cumulative invoice adjustment. The corrected third increment is 25 credits.",
+        "judgment": "The fall from 30 to 25 breaks the condition across those batches."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "second-settlement",
+      "question": "Does this example include a return from selling prices to the next wage round?",
+      "observations": "In a stipulated workshop model, higher unit labor costs raise the list price. The agreement indexes the next wage adjustment to this price and the adjustment occurs.",
+      "proposal": "The model closes the loop back to wages.",
+      "rival": "It ends after a price adjustment.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:wage-price-feedback/pricing-pass-through",
+          "observed": "cost passed into price",
+          "criterion": "cost passed into price",
+          "reason": "The model explicitly passes the labor cost change into the list price."
+        },
+        "links": {
+          "sense": "sense:wage-price-feedback/wage-reopening",
+          "observed": [
+            "index clause",
+            "second wage change"
+          ],
+          "criterion": [
+            "index clause",
+            "second wage change"
+          ],
+          "reason": "Both the contractual link and the resulting further wage change are given."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:real-nominal-value/real-change",
+          "reason": "A nominal rise can recover earlier purchasing power without increasing real pay."
+        }
+      ],
+      "judgment": "The model exhibits one complete feedback round. Persistence would require more evidence.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "clause suspended"
+        ],
+        "evidence": "Before the new round the parties suspend the index clause and wages stay unchanged.",
+        "judgment": "The model now stops at the price increase. The proposed next link is absent."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "budget-receipts",
+      "question": "Does this forecast justify an improvement smaller than the cut itself?",
+      "observations": "A national projection reduces purchases by 100 units. It specifies lower supplier income and a linked decline of 20 in tax receipts, with no other changes.",
+      "proposal": "The projection supports a net improvement of 80.",
+      "rival": "The stated changes improve the balance by the full 100.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:fiscal-feedback/budget-sector",
+          "observed": "national budget",
+          "criterion": "national budget",
+          "reason": "The tax receipts and purchase cut belong to the same government."
+        },
+        "links": {
+          "sense": "sense:fiscal-feedback/tax-base-return",
+          "observed": [
+            "supplier income falls",
+            "receipts down twenty"
+          ],
+          "criterion": [
+            "supplier income falls",
+            "receipts down twenty"
+          ],
+          "reason": "Both links are specified in the projection."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:public-budget-stages/cash-outlay",
+          "reason": "A change to an actual outlay can have consequences beyond its initial cash amount."
+        }
+      ],
+      "judgment": "Subtract the reduction in receipts from the direct saving.",
+      "revision": {
+        "check": "links",
+        "field": "observed",
+        "value": [
+          "supplier income falls",
+          "receipts unchanged"
+        ],
+        "evidence": "All affected income is exempt in the revised model, and receipts stay flat.",
+        "judgment": "With the return channel removed and all else fixed, the balance improves by 100."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "pay-comparison",
+      "question": "Can the two wage settlements be compared in constant purchasing power?",
+      "observations": "The office deflates both settlements to the same base year. The comparison uses a common expenditure basket with documented weights for both periods.",
+      "proposal": "The office has supplied the basis for a like-for-like comparison.",
+      "rival": "One figure still uses a different price basis.",
+      "inputs": {
+        "comparison": {
+          "sense": "sense:real-nominal-value/constant-price-basis",
+          "observed": "common base year",
+          "criterion": "common base year",
+          "reason": "Both figures use the same reference prices."
+        },
+        "links": {
+          "sense": "sense:consumer-price-basket/basket-weight",
+          "observed": [
+            "same basket",
+            "documented weights"
+          ],
+          "criterion": [
+            "same basket",
+            "documented weights"
+          ],
+          "reason": "The specified purchasing-power comparison requires those common weights."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:wage-price-feedback/nominal-pay-response",
+          "reason": "The announced pay change is a money amount before adjustment for prices."
+        }
+      ],
+      "judgment": "The deflated changes can be compared for this basket.",
+      "revision": {
+        "check": "comparison",
+        "field": "observed",
+        "value": "different base years",
+        "evidence": "One settlement is found to be in its own year’s prices despite the shared basket.",
+        "judgment": "Rebase it before comparing the two figures."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

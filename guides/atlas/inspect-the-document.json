@@ -1,0 +1,245 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "inspect-the-document",
+    "title": "What can this feature of the manuscript identify?",
+    "reader": "A cataloger deciding how much to attribute to a mark on a document.",
+    "method": "Name the thing a mark could identify. Compare its diagnostic features with a known example. Check for the additional record needed to move from a visual match to a claim about a person or act.",
+    "limit": "These checks describe evidence for a catalog entry. They give no certification of authenticity, legal force or permission to reproduce a document.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Object identified by the evidence",
+        "criterion": "Target of the proposed attribution",
+        "senses": [
+          "sense:document-seal/seal-owner",
+          "sense:historical-letterform/scribal-shape",
+          "sense:scribal-hand/hand-sample",
+          "sense:access-permission-authorization-entitlement/permission"
+        ]
+      },
+      {
+        "id": "support",
+        "operation": "covers",
+        "observed": "Evidence present",
+        "criterion": "Evidence required",
+        "senses": [
+          "sense:document-seal/seal-attachment",
+          "sense:historical-letterform/comparison-alphabet",
+          "sense:scribal-hand/joining-habit",
+          "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-permission"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "ribbon-end",
+      "question": "Can the catalog associate this office seal with grant six?",
+      "observations": "The impression names the harbor office. An inventory for grant six describes a red ribbon. The archive requires a matching cord break as well as the inventory.",
+      "proposal": "The recorded attachment test is satisfied.",
+      "rival": "The office name and ribbon alone are insufficient.",
+      "inputs": {
+        "target": {
+          "sense": "sense:document-seal/seal-owner",
+          "observed": "harbor office",
+          "criterion": "harbor office",
+          "reason": "The identified office must match the grant."
+        },
+        "support": {
+          "sense": "sense:document-seal/seal-attachment",
+          "observed": [
+            "inventory"
+          ],
+          "criterion": [
+            "inventory",
+            "cord break"
+          ],
+          "reason": "Several grants use a similar ribbon."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:object-provenance/object-match",
+          "reason": "Matching an object to an earlier description needs distinguishing features."
+        }
+      ],
+      "judgment": "The seal is compatible with the grant. The attachment evidence is partial.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "inventory",
+          "cord break"
+        ],
+        "evidence": "An earlier photograph documents the matching break on this ribbon and grant.",
+        "judgment": "The recorded association now meets the catalog rule. The photograph cannot identify the person who sealed it."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "looped-tail",
+      "question": "Does the comparison support reading the loop as the clerk's final letter?",
+      "observations": "A loop appears at the end of a surname. A cataloger records a clear parallel in the same clerk's work and the same position within a word.",
+      "proposal": "The comparison is local to this clerk.",
+      "rival": "The comparison uses a different hand.",
+      "inputs": {
+        "target": {
+          "sense": "sense:historical-letterform/scribal-shape",
+          "observed": "same clerk",
+          "criterion": "same clerk",
+          "reason": "The clerk's own alphabet is the test set."
+        },
+        "support": {
+          "sense": "sense:historical-letterform/comparison-alphabet",
+          "observed": [
+            "clear parallel",
+            "final position"
+          ],
+          "criterion": [
+            "clear parallel",
+            "final position"
+          ],
+          "reason": "Both the shape and its position contribute to the comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:textual-variant/attested-reading",
+          "reason": "A claim about the attested spelling requires a supported reading."
+        }
+      ],
+      "judgment": "The comparison supports the proposed letter in this hand.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "other clerk",
+        "evidence": "A revised hand list assigns the comparison page to another clerk.",
+        "judgment": "The shape remains a possible analogy. The within-hand test has lost its example."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "new-quire",
+      "question": "Can the editor compare two ordinary text samples across the quire break?",
+      "observations": "The project requires body text on both sides with two recurring joins. A page image shows a heading beside the first body passage. Only one join is legible.",
+      "proposal": "The pair meets the comparison standard.",
+      "rival": "The samples are still insufficient.",
+      "inputs": {
+        "target": {
+          "sense": "sense:scribal-hand/hand-sample",
+          "observed": "heading and body",
+          "criterion": "two body samples",
+          "reason": "Headings can differ in formality from continuous writing."
+        },
+        "support": {
+          "sense": "sense:scribal-hand/joining-habit",
+          "observed": [
+            "first join"
+          ],
+          "criterion": [
+            "first join",
+            "second join"
+          ],
+          "reason": "One join cannot provide the two-feature comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:creation-authorship-performance-interpretation-reception/authorship",
+          "reason": "A copyist may reproduce wording composed by another person."
+        }
+      ],
+      "judgment": "The task and the number of joins both fall short.",
+      "revision": {
+        "check": "target",
+        "field": "observed",
+        "value": "two body samples",
+        "evidence": "A new crop replaces the heading with the neighboring body passage. The second join is still obscured.",
+        "judgment": "The writing tasks now match. The missing join keeps the attribution open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "permission-slip",
+      "question": "Does a reading-room pass permit publication under this archive's stated rule?",
+      "observations": "The archive issues a pass to consult an album. Its local publication rule requires a separate grant covering use in print, with an album number and a publication mark.",
+      "proposal": "The pass satisfies the stated publication condition.",
+      "rival": "The evidence falls short of permission to print.",
+      "inputs": {
+        "target": {
+          "sense": "sense:access-permission-authorization-entitlement/permission",
+          "observed": "consultation",
+          "criterion": "publication",
+          "reason": "Access to the album covers the act named on the pass."
+        },
+        "support": {
+          "sense": "sense:deontic-obligation-permission-prohibition-optionality-waiver-exemption/deontic-permission",
+          "observed": [
+            "album number"
+          ],
+          "criterion": [
+            "album number",
+            "publication mark"
+          ],
+          "reason": "The local rule requires express permission for this act."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:document-seal/sealing-act",
+          "reason": "Evidence that an office authorized one act need not cover another."
+        }
+      ],
+      "judgment": "The pass supports consultation only. The publication mark is absent.",
+      "revision": {
+        "check": "support",
+        "field": "observed",
+        "value": [
+          "album number",
+          "publication mark"
+        ],
+        "evidence": "A publication mark is found in the margin, but the operative wording still grants consultation only.",
+        "judgment": "The mark is now present. The conflict over scope requires clarification from the archive."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

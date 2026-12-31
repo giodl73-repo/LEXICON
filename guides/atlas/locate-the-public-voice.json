@@ -1,0 +1,309 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "locate-the-public-voice",
+    "title": "Whose decision or presence does the record show?",
+    "reader": "A civic reporter evaluating a claim made on behalf of a larger group.",
+    "method": "Name the public, then match the record to the specific act or attribute at issue. Look for the evidence connecting people to that act. A change of population or stage changes what can be said.",
+    "limit": "A documented choice or resemblance does not by itself establish legitimacy, motivation or durable support.",
+    "checks": [
+      {
+        "id": "public",
+        "operation": "same",
+        "observed": "Group described by the record",
+        "criterion": "Group named in the claim",
+        "senses": [
+          "sense:descriptive-representation/represented-population",
+          "sense:referendum-question/referendum-electorate",
+          "sense:recall-procedure/recall-sponsorship",
+          "sense:deliberative-sampling/civic-invitation-frame",
+          "sense:equality-equity-fairness-justice-desert/normative-equality"
+        ]
+      },
+      {
+        "id": "warrant",
+        "operation": "covers",
+        "observed": "Links established",
+        "criterion": "Links needed for this inference",
+        "senses": [
+          "sense:descriptive-representation/substantive-advocacy",
+          "sense:referendum-question/bundled-proposition",
+          "sense:recall-procedure/signature-qualification",
+          "sense:deliberative-sampling/panel-volunteer-pool",
+          "sense:choice-alternative-selection/alternative"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "tenant-seats",
+      "question": "Does the file document action on the tenant council's repair request?",
+      "observations": "Renters occupy three of nine seats. The report identifies the tenant council and its request, then relies on the seat roster to claim that members advanced repairs.",
+      "proposal": "The report documents action on the request.",
+      "rival": "The roster may show presence alone.",
+      "inputs": {
+        "public": {
+          "sense": "sense:descriptive-representation/represented-population",
+          "observed": "tenant council",
+          "criterion": "tenant council",
+          "reason": "The claim concerns the request of this particular council."
+        },
+        "warrant": {
+          "sense": "sense:descriptive-representation/substantive-advocacy",
+          "observed": [
+            "request",
+            "roster"
+          ],
+          "criterion": [
+            "request",
+            "recorded motion"
+          ],
+          "reason": "The review calls for an action addressing the proposed repairs."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:political-representation-constituency-mandate-delegation-election/political-representation",
+          "reason": "Acting for the council calls for evidence beyond shared tenure."
+        }
+      ],
+      "judgment": "The roster describes who serves. It leaves the requested action open.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "request",
+          "roster",
+          "recorded motion"
+        ],
+        "evidence": "The minutes record two members moving the repair request onto the funding agenda.",
+        "judgment": "The motion supports a narrow claim of advocacy. The funding outcome is unknown."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "pool-and-park",
+      "question": "Did district voters give separate approval to the swimming pool?",
+      "observations": "The election packet for district voters shows a majority next to a pool question. The proof sheet gives the pool a separate yes box and records the question total.",
+      "proposal": "A separate vote establishes approval for the pool.",
+      "rival": "The approval may concern a package.",
+      "inputs": {
+        "public": {
+          "sense": "sense:referendum-question/referendum-electorate",
+          "observed": "district voters",
+          "criterion": "district voters",
+          "reason": "The district electorate is the group in the report."
+        },
+        "warrant": {
+          "sense": "sense:referendum-question/bundled-proposition",
+          "observed": [
+            "separate option",
+            "majority"
+          ],
+          "criterion": [
+            "separate option",
+            "majority"
+          ],
+          "reason": "A standalone item permits a pool decision independent of the park."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "reason": "The ballot determines which combinations voters can choose."
+        }
+      ],
+      "judgment": "The supplied proof and tally support a separate approval.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "majority",
+          "joint option"
+        ],
+        "evidence": "The printer supplies the final ballot. A single option covers the pool and park together.",
+        "judgment": "Report the package majority. Support for a pool alone cannot be recovered from these marks."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "river-ward",
+      "question": "Did the petition qualify for a removal vote in River Ward?",
+      "observations": "The charter requires River Ward signers and a certificate accepting the threshold. The certificate records enough verified signatures but the cover names Lake Ward.",
+      "proposal": "The certificate supports calling the River vote.",
+      "rival": "It may concern another ward.",
+      "inputs": {
+        "public": {
+          "sense": "sense:recall-procedure/recall-sponsorship",
+          "observed": "Lake Ward",
+          "criterion": "River Ward",
+          "reason": "The charter restricts initiation to the affected electorate."
+        },
+        "warrant": {
+          "sense": "sense:recall-procedure/signature-qualification",
+          "observed": [
+            "validation",
+            "threshold certificate"
+          ],
+          "criterion": [
+            "validation",
+            "threshold certificate"
+          ],
+          "reason": "Qualification depends on a certified result rather than names submitted."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:political-power-authority-legitimacy-influence-coercion/political-authority",
+          "reason": "The charter assigns the election officer a limited power to call a vote."
+        }
+      ],
+      "judgment": "The ward mismatch prevents use of this certificate for River.",
+      "revision": {
+        "check": "public",
+        "field": "observed",
+        "value": "River Ward",
+        "evidence": "The signed attestation identifies River Ward electors and the clerk corrects the copied cover.",
+        "judgment": "The petition qualifies under the stated test. No decision about removal has occurred."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "night-panel",
+      "question": "Can the conveners document recruitment from every adult resident?",
+      "observations": "They used the ratepayer file. The packet shows random selection of invitations and final attendance but omits who volunteered.",
+      "proposal": "The path from all adults to the panel is documented.",
+      "rival": "Both the starting list and an intermediate step warrant scrutiny.",
+      "inputs": {
+        "public": {
+          "sense": "sense:deliberative-sampling/civic-invitation-frame",
+          "observed": "ratepayers",
+          "criterion": "all adults",
+          "reason": "A person can be an adult resident without paying a bill."
+        },
+        "warrant": {
+          "sense": "sense:deliberative-sampling/panel-volunteer-pool",
+          "observed": [
+            "invitation log",
+            "attendance"
+          ],
+          "criterion": [
+            "invitation log",
+            "reply log",
+            "attendance"
+          ],
+          "reason": "The volunteer stage separates invitation from continued participation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/sampling-frame",
+          "reason": "The available frame restricts the draw before any response."
+        }
+      ],
+      "judgment": "The starting population is narrower than the claim and the response stage is absent.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "invitation log",
+          "reply log",
+          "attendance"
+        ],
+        "evidence": "A sealed reply log is released showing every volunteer and decline.",
+        "judgment": "The response path is now visible for ratepayers. Residents outside that file still lacked a chance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "studio-choice",
+      "question": "Did the studio's rule give every apprentice the same choice of rooms?",
+      "observations": "Each apprentice was to choose either room. The roster lists apprentices, and the form offers both spaces. No record shows who received a key.",
+      "proposal": "Equal practical choice is documented.",
+      "rival": "A listed option might not be accessible.",
+      "inputs": {
+        "public": {
+          "sense": "sense:equality-equity-fairness-justice-desert/normative-equality",
+          "observed": "all apprentices",
+          "criterion": "all apprentices",
+          "reason": "The equality claim covers everyone in the cohort."
+        },
+        "warrant": {
+          "sense": "sense:choice-alternative-selection/alternative",
+          "observed": [
+            "both rooms listed"
+          ],
+          "criterion": [
+            "both rooms listed",
+            "access to both"
+          ],
+          "reason": "The local rule treats a room as an alternative only if the apprentice can enter."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:referendum-question/bundled-proposition",
+          "reason": "The ballot example likewise calls for checking whether each desired option can actually be chosen."
+        }
+      ],
+      "judgment": "A common menu leaves practical equality unestablished.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "both rooms listed",
+          "access to both"
+        ],
+        "evidence": "The key register shows that every apprentice received working keys to both rooms.",
+        "judgment": "All apprentices had the two stated options. This does not settle whether room allocations were fair."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

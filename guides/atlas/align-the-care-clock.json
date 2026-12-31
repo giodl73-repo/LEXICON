@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "align-the-care-clock",
+    "title": "Did the service really shorten the wait?",
+    "reader": "A reviewer comparing two administrative reports on waiting for care.",
+    "method": "Write down what opens the interval, what closes it and which people or pathways qualify. Use the same comparison population on both sides, retaining unresolved and cancelled records under explicit rules.",
+    "limit": "An aligned measure supports a comparison of recorded waits. It cannot establish why the interval changed or whether a person benefited from care.",
+    "checks": [
+      {
+        "id": "definition",
+        "operation": "same",
+        "observed": "Event or unit used in the new report",
+        "criterion": "Event or unit fixed by the comparison",
+        "senses": [
+          "sense:care-waiting-time/wait-endpoint",
+          "sense:waiting-list-snapshot/open-pathway",
+          "sense:appointment-disposition/recorded-attendance",
+          "sense:waiting-pathway-count/distinct-waiter-count"
+        ]
+      },
+      {
+        "id": "population",
+        "operation": "disjoint",
+        "observed": "Departures found in the two reports",
+        "criterion": "Departures that invalidate this comparison",
+        "senses": [
+          "sense:care-waiting-time/waiting-eligibility",
+          "sense:waiting-list-snapshot/snapshot-age",
+          "sense:appointment-disposition/replacement-booking",
+          "sense:waiting-pathway-count/service-overlap"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "earlier-offer",
+      "question": "Did the new report establish a shorter wait to attendance?",
+      "observations": "The first period measures twelve elapsed days from receipt to attendance. The second reports six from receipt to offer. Both use first referrals with the same eligibility and interruption rules.",
+      "proposal": "The second period measures a shorter attendance wait.",
+      "rival": "The endpoint changed while actual attendance may be unchanged.",
+      "inputs": {
+        "definition": {
+          "sense": "sense:care-waiting-time/wait-endpoint",
+          "observed": "offer",
+          "criterion": "attendance",
+          "reason": "The requested interval ends when a person is seen."
+        },
+        "population": {
+          "sense": "sense:care-waiting-time/waiting-eligibility",
+          "observed": [],
+          "criterion": [
+            "eligibility change",
+            "interruption change"
+          ],
+          "reason": "The two periods retain the same population and interruption rules."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:care-handoff/referral-receipt",
+          "reason": "Receipt of the referral fixes a common start for both clocks."
+        }
+      ],
+      "judgment": "The six days measure an offer. The comparison cannot yet support a conclusion about attendance.",
+      "revision": {
+        "check": "definition",
+        "field": "observed",
+        "value": "attendance",
+        "evidence": "A timestamp audit confirms that the six-day field actually uses attendance. Only its heading was wrong.",
+        "judgment": "The second period records six fewer elapsed days to attendance for this comparison. The cause remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "june-list",
+      "question": "Can the two teams compare the age of open waits on June 30?",
+      "observations": "Both teams describe open pathways. The east extract ends June 30. A west note says June 23 and includes no information for the final week.",
+      "proposal": "The extracts support a June 30 age comparison.",
+      "rival": "The two snapshots may describe different cutoffs.",
+      "inputs": {
+        "definition": {
+          "sense": "sense:waiting-list-snapshot/open-pathway",
+          "observed": "open pathways",
+          "criterion": "open pathways",
+          "reason": "Both reports select intervals without a qualifying stop."
+        },
+        "population": {
+          "sense": "sense:waiting-list-snapshot/snapshot-age",
+          "observed": [
+            "different cutoff"
+          ],
+          "criterion": [
+            "different cutoff",
+            "missing starts"
+          ],
+          "reason": "A common date makes the elapsed ages commensurate."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:bottleneck-queue/waiting-backlog",
+          "reason": "The snapshot concerns work still waiting on a particular date."
+        }
+      ],
+      "judgment": "The populations have the same definition but the cutoff differs.",
+      "revision": {
+        "check": "population",
+        "field": "observed",
+        "value": [],
+        "evidence": "West supplies the final June 30 snapshot with the original start dates intact.",
+        "judgment": "Both extracts now support the age comparison for open pathways at month end."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "friday-ledger",
+      "question": "Is the Friday attendance count comparable with last month's count?",
+      "observations": "Both extracts initially select attended slots only. The scheduler records replacement links and separates cancellations. The reporting rule excludes unresolved statuses.",
+      "proposal": "Both monthly counts describe attended encounters.",
+      "rival": "A later extract might include reservations regardless of outcome.",
+      "inputs": {
+        "definition": {
+          "sense": "sense:appointment-disposition/recorded-attendance",
+          "observed": "attended slots",
+          "criterion": "attended slots",
+          "reason": "The reported event is actual attendance."
+        },
+        "population": {
+          "sense": "sense:appointment-disposition/replacement-booking",
+          "observed": [],
+          "criterion": [
+            "duplicate replacements",
+            "unknown statuses"
+          ],
+          "reason": "The linked records permit one final disposition per booking."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:care-health-service-provider-recipient-pathway-continuity/health-service",
+          "reason": "A reservation is distinct from receipt of the service."
+        }
+      ],
+      "judgment": "The stated filters support comparison of attendance counts.",
+      "revision": {
+        "check": "definition",
+        "field": "observed",
+        "value": "all bookings",
+        "evidence": "A query review finds that Friday's status filter was removed, allowing cancelled reservations into the total.",
+        "judgment": "Restore the attendance filter before comparing months. The new extract measures bookings."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "shared-register",
+      "question": "Do the service totals establish the number of distinct people waiting across the district?",
+      "observations": "The district adds two counts of active pathways. It has no cross-service person links and no information about overlap. Both lists use the same cutoff.",
+      "proposal": "The sum equals the district's distinct people count.",
+      "rival": "Some people may occur in both lists.",
+      "inputs": {
+        "definition": {
+          "sense": "sense:waiting-pathway-count/distinct-waiter-count",
+          "observed": "pathways",
+          "criterion": "people",
+          "reason": "The requested district unit is a person with any wait."
+        },
+        "population": {
+          "sense": "sense:waiting-pathway-count/service-overlap",
+          "observed": null,
+          "criterion": [
+            "cross-service duplicates",
+            "within-service duplicates"
+          ],
+          "reason": "Cross-list linkage is needed to check repeated people."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:census-coverage/duplicate-enumeration",
+          "reason": "One individual can be counted more than once in a sum of service lists."
+        }
+      ],
+      "judgment": "The sum describes pathways. The amount of overlap is unresolved.",
+      "revision": {
+        "check": "population",
+        "field": "observed",
+        "value": [
+          "cross-service duplicates"
+        ],
+        "evidence": "A linked summary confirms that some people appear in both services.",
+        "judgment": "The overlap is now known to exist. The pathway sum cannot serve as the district's distinct people count."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

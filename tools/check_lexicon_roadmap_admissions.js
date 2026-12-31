@@ -20,16 +20,16 @@ const index = JSON.parse(read("reference/lexicon-admission-index-v1.json"));
 assert.equal(index.contract, "lexicon-admission-index-v1");
 assert.equal(new Set(index.manifests).size, index.manifests.length);
 const manifests = index.manifests.map((relative) => JSON.parse(read(relative)));
-const roadmap = manifests.filter(({ contract }) =>
-  /^lexicon-roadmap-wave-[0-9]+-admissions-v[0-9]+$/.test(contract));
-assert.ok(roadmap.length >= 1);
+const waves = manifests.filter(({ contract }) =>
+  /^lexicon-(?:roadmap|collection)-wave-[0-9]+-admissions-v[0-9]+$/.test(contract));
+assert.ok(waves.length >= 1);
 
 const reference = read("reference/lexicon-reference-v4.lexicon");
 const assurance = read("reference/lexicon-assurance-v4.lexicon");
 const seen = new Set();
 let admitted = 0;
 let senses = 0;
-for (const manifest of roadmap) {
+for (const manifest of waves) {
   assert.ok(fs.existsSync(path.join(root, manifest.admission_review)));
   assert.ok(fs.existsSync(path.join(root, manifest.literature_review)));
   for (const entry of manifest.entries) {
@@ -69,4 +69,4 @@ assert.equal(totalEntries, 101 + admitted);
 assert.equal(totalSenses, 680 + senses);
 assert.equal(totalViews, 100);
 assert.equal(totalReviews, 212 + admitted);
-console.log(`OK roadmap_admissions=${admitted} roadmap_senses=${senses} entries=${totalEntries} senses=${totalSenses} factors=${totalFactors} views=${totalViews} assurance=${totalReviews}`);
+console.log(`OK wave_admissions=${admitted} wave_senses=${senses} entries=${totalEntries} senses=${totalSenses} factors=${totalFactors} views=${totalViews} assurance=${totalReviews}`);

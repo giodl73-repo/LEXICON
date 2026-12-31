@@ -1,0 +1,1059 @@
+{
+  "contract": "lexicon-collection-wave-2-admissions-v1",
+  "date": "2026-12-28",
+  "maturity": "candidate",
+  "admission_review": "signals/roles/check/lexicon-collection-wave-2-content-review.md",
+  "literature_review": "signals/discover/literature/lexicon-collection-wave-2-sources.md",
+  "entries": [
+    {
+      "id": "catalog-crossmatch",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "07bcb7ccf9d563c36d96cd19993ea0d2604419213f925f9dd6adef64e54a6a85"
+    },
+    {
+      "id": "classification-threshold",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "b6814cafa9cce67c4521883d7be33d171ea915cb8ecf7e0b53d6daa2b0c6980d"
+    },
+    {
+      "id": "missing-data-codes",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "fb2593f7952b3891155471cad17eda0ccb3c895ffd15528eb7f0f3412b5f2f6c"
+    },
+    {
+      "id": "observation-grain",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "a5c242fe80a1014a31c7df8c05411fd288996422c420d39f0d15c47090641f4c"
+    },
+    {
+      "id": "provisional-data",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "f5c66e8a10c652273188cf865a19b839dbf734c53883938f3ac9498e4711037b"
+    },
+    {
+      "id": "record-linkage-quality",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "bf10b751f339dd5335897cb1eb7d3964a8ac13c62db902125fb447d1bb44226c"
+    },
+    {
+      "id": "temporal-aggregation",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "07cb23279f598a89fbf5219f5d0ec35c64a904614996973760f42249b8986705"
+    },
+    {
+      "id": "timestamp-semantics",
+      "domain": "information",
+      "division": "000",
+      "source_sha256": "7b4ceb7a62fd67fa465827c751e9c6dcc83b394ec78acf781d0350e62f087cac"
+    },
+    {
+      "id": "records-disposition",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "c8fc47bce38ab0f7b0f4264aeefa021b6fcc7d1a2eda4d45a6951f7be189f7d6"
+    },
+    {
+      "id": "retrieval-effectiveness",
+      "domain": "information",
+      "division": "020",
+      "source_sha256": "e485e5459c08ae729b39eb4c2bf943589bf0bb62346db74c112a31990640e30d"
+    },
+    {
+      "id": "auxiliary-hypothesis",
+      "domain": "philosophy",
+      "division": "100",
+      "source_sha256": "48faa90f0cfb447ca99c1968143c6a648e0600863b42cfdb8940884700900221"
+    },
+    {
+      "id": "empirical-underdetermination",
+      "domain": "philosophy",
+      "division": "100",
+      "source_sha256": "ecd600a677e040a8eaddd7e0a0816504a60b729cc8746b695bc784a7fd1162d6"
+    },
+    {
+      "id": "confirmation-bias",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "9e48f7aca835ec4a62546e95842e2b47efe00352bb4e40ad1aa15877e51b1164"
+    },
+    {
+      "id": "judgment-anchoring",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "8108483a3465833c45a30d32b5ceb26cf0d6089aa59b559f4478ea4e62a0c581"
+    },
+    {
+      "id": "response-shift",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "6719a04bf82a43d96b4ced696bd15d8271179f7a8df8b519019a5bb1e2b53806"
+    },
+    {
+      "id": "signal-detection",
+      "domain": "psychology",
+      "division": "150",
+      "source_sha256": "4d9452f23e1d3e88b3fc38d66776eafddf39407a41f6ffc4b86d9667094a91bd"
+    },
+    {
+      "id": "crescent-attestation",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "c3d7b85278e8e491a2c2b8d0c41bbb94a474eccb25e17699b84e8248e0d8456a"
+    },
+    {
+      "id": "spiritual-care-request",
+      "domain": "religion",
+      "division": "200",
+      "source_sha256": "0a63ae42cfc4a0a6e56230d3d36e37b365f7ee5398e2a71e6e16146583f492ca"
+    },
+    {
+      "id": "lectionary-selection",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "f032ec894cdb15470212050dff37818f14edbf721048aabe0226749ec471db26"
+    },
+    {
+      "id": "liturgical-rubric",
+      "domain": "religion",
+      "division": "260",
+      "source_sha256": "0c3286d0c6c310e3f5254dfe3b4f1b7bddb23502452e53e8b436add8786b67e1"
+    },
+    {
+      "id": "cluster-sampling",
+      "domain": "social",
+      "division": "310",
+      "source_sha256": "062301e12d981679e5bd33f63060487cbfb6669d5c9a40d702911bba27ca9d5b"
+    },
+    {
+      "id": "farm-census-unit",
+      "domain": "social",
+      "division": "310",
+      "source_sha256": "67ae4cb5c9872b6c64f5d38945deb592f93ecf000d7879ef1484be8b0596aa48"
+    },
+    {
+      "id": "survey-imputation",
+      "domain": "social",
+      "division": "310",
+      "source_sha256": "a5385df29ad26695b7242cfbd6d8f61c6d74f88f7142e81e4502d3022b942a72"
+    },
+    {
+      "id": "survey-nonresponse",
+      "domain": "social",
+      "division": "310",
+      "source_sha256": "5d0ac8e63d3a19b0698689da08eb0991d4d0f38fd3b21b5b066999892e113cd5"
+    },
+    {
+      "id": "survey-weighting",
+      "domain": "social",
+      "division": "310",
+      "source_sha256": "8b9c141ff641e677bc127295287a86538ee41a34db550a794425e5425b9db30c"
+    },
+    {
+      "id": "meeting-quorum",
+      "domain": "social",
+      "division": "320",
+      "source_sha256": "e07fde5832b61fdf9c7efb3a84740225a1b62bf14e481240ab4006ccf66168ab"
+    },
+    {
+      "id": "electricity-tariff",
+      "domain": "social",
+      "division": "330",
+      "source_sha256": "f22e330b1fecce6fa86ba344658908758d114a25b800c46e436d78fbf017236e"
+    },
+    {
+      "id": "museum-custody-title",
+      "domain": "social",
+      "division": "340",
+      "source_sha256": "2ec67de2df9117594990febb37bc9c47b474f81ea613a90361d8ffaf973fda94"
+    },
+    {
+      "id": "program-effectiveness-efficiency",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "528197fcd8146e1569c558429181040b68fc660009fc736599bcb28688cd120e"
+    },
+    {
+      "id": "public-budget-stages",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "742195b8ff97be376434eacbf8450580f4d671f2661721e6ce65b2b42fd7ea07"
+    },
+    {
+      "id": "reserved-decisions",
+      "domain": "social",
+      "division": "350",
+      "source_sha256": "fd94f4cc3ba8b36f36f80b94b070a8f5174c03bf60a805b1a74aaa967f932869"
+    },
+    {
+      "id": "community-service-reach",
+      "domain": "social",
+      "division": "360",
+      "source_sha256": "8c0a8a85dd51cc7d827c545d8d268a79265d8281f512eea60fb315960a931ed6"
+    },
+    {
+      "id": "conflict-of-interest-management",
+      "domain": "social",
+      "division": "360",
+      "source_sha256": "3afc6ee3d8dbdf859b5ba929d33938ce77365542137feada79e89e1602010d9e"
+    },
+    {
+      "id": "service-coverage",
+      "domain": "social",
+      "division": "360",
+      "source_sha256": "e9167a4616efe1051b917f1982a12b8d303e770bd58d3d1d4072924a209e5510"
+    },
+    {
+      "id": "service-coverage-gap",
+      "domain": "social",
+      "division": "360",
+      "source_sha256": "9f331684dd8029ddc4ccce9e7d24fc4f0c3cb932e4e166a85fbce5bed9c6e947"
+    },
+    {
+      "id": "school-materials-review",
+      "domain": "social",
+      "division": "370",
+      "source_sha256": "0929338908802355c2eeec4f7f1531bff81037c3a1fe864d954fce62711de49f"
+    },
+    {
+      "id": "evidential-marking",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "dc38e239d8f61a72fcbf840e700304dfc2371280bbcd12c7a9ec5fa28a4f56da"
+    },
+    {
+      "id": "interpreting-translation",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "84eff748ff8b5db8d8b95ef1e41d5762789135b02ad27108b7ca1b8e2497a99f"
+    },
+    {
+      "id": "quantifier-scope",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "15b9392deb3971e539fd38ea9ffadf56099702c30e01143fa9d6cf8fcab3bfe9"
+    },
+    {
+      "id": "reported-speech",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "1acc056330984dd9f955a16e0fc0ee0adbef1365d45b7f7a1c4b5e98d06573d6"
+    },
+    {
+      "id": "semantic-change",
+      "domain": "language",
+      "division": "410",
+      "source_sha256": "7cf6d21fccd17749549c0cc4e64d7081613ab9aef50645a5f2f1ee67b28a273f"
+    },
+    {
+      "id": "blocked-experiment",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "e23cbf3fcbcb411d0df79a6c7196b32776272bfad4863acba6c8380c4bce70d7"
+    },
+    {
+      "id": "censored-observation",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "370ad7b595887322bd4b5801ecdb1436a244cdfab9d078a049b99261fa4a4acd"
+    },
+    {
+      "id": "factor-interaction",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "fc9500328a6c4fd1fe58f71306def6885de2162adbdf912d78e4c9b2c248c4bc"
+    },
+    {
+      "id": "paired-comparison",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "bc22a22b06927327ab4a0f638bace49466694ae6590c61e8cccffe073e127870"
+    },
+    {
+      "id": "prediction-interval",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "cc33ada38e733190c6cb77716e556347ca4d0dc72c1bd22feded41992294ebfd"
+    },
+    {
+      "id": "pseudoreplication",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "cc37ce2aba2cde4f40c8b953e7bba1da6f07ca2212b738f7064cb0e868bd8093"
+    },
+    {
+      "id": "residual-structure",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "64ca779dfffddf5f55579450c6244a8c7882aedc927c72c21ebc65e2243777ee"
+    },
+    {
+      "id": "split-plot-design",
+      "domain": "mathematics",
+      "division": "510",
+      "source_sha256": "b20424149c54eda289fc2516249b5b2617dc277ac738f0547f4f010397a35127"
+    },
+    {
+      "id": "eclipse-path",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "3b99a8730403a654abf7e579a0493a111678172f6af6e759de5f1315ff4a55b0"
+    },
+    {
+      "id": "eclipsing-binary",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "7ff4fb8103e48caefffebe5a4ffc0c782c493a028be752baf604449c16afea07"
+    },
+    {
+      "id": "period-alias",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "540211ad3fb0ee58943b9d6b12c380fe808f33e433422efedcf2aa7422960513"
+    },
+    {
+      "id": "stellar-parallax",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "58d1987853a718c0df3df09048168c34bda7821db12e5145a721095601e94e39"
+    },
+    {
+      "id": "stellar-velocity",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "9c4e65cc2b3d3fc161bc59ce01c010eb565a8cc3b0427febbb2f451c93cbd3b1"
+    },
+    {
+      "id": "target-visibility",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "3092a751faf42d4a3d163c0691aebf178b6f08c4e9752aee460513bc469e050f"
+    },
+    {
+      "id": "transit-photometry",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "d6c45550817f2d5e47a96ac5aabeb4b3e610b26f5b0929d7547d42539f00b6a7"
+    },
+    {
+      "id": "twilight",
+      "domain": "science",
+      "division": "520",
+      "source_sha256": "2a6ab3fabf6f6e6bec92aea89e0f43089f07ead1699b040efab4f180a5fc523a"
+    },
+    {
+      "id": "conductive-heat-flux",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "6a3945eccf30e96f9d7616835ea78c0b30b4269b1dd5010ed371f1a17826208f"
+    },
+    {
+      "id": "elastic-modulus",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "9833148d15fb364b0323f7242342e77bbc18bb831b75fe18c699c0d2acdc7ac6"
+    },
+    {
+      "id": "metrological-traceability",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "c9d30291810226407c9d07fbb6ffa86304538a8444ccbd05e64e0503a81286bb"
+    },
+    {
+      "id": "thermal-expansion",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "76273d358b53f1406af8d1b6f866ce1deab25b4f464bb6943787a46ed9dd2fdf"
+    },
+    {
+      "id": "uncertainty-budget",
+      "domain": "science",
+      "division": "530",
+      "source_sha256": "0da759e31cdc7204e362ace63d704d85dd52c8e84ec9e1d249d41b27da99dad9"
+    },
+    {
+      "id": "field-blank",
+      "domain": "science",
+      "division": "540",
+      "source_sha256": "8ed9fb2cf24741801e4b04a32ee402196ae854453268c28aebc1ccad361f5da2"
+    },
+    {
+      "id": "reference-material",
+      "domain": "science",
+      "division": "540",
+      "source_sha256": "25ed88843db96a46982edafe7a8eb415e0eeb48d388c15bc96e4dec661aa503e"
+    },
+    {
+      "id": "geologic-relative-age",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "28d1ca6390875e938835fde87e146fb8f3e3884c96e3c4de4d42c1723ffc48ed"
+    },
+    {
+      "id": "groundwater-storage",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "f1ede8d8a77d445b6966d94aaf55890100b2108c07712c8d27467c466375fd9a"
+    },
+    {
+      "id": "relative-sea-level",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "7b2757793463a9dba6aa860177a77f01fdb8c90cd3dd82563280068387ca3aa5"
+    },
+    {
+      "id": "sea-ice-coverage",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "9ca9d1b1c277cd232c52431fdd338306d5aafdceb5268b2db8762149e20fa2c0"
+    },
+    {
+      "id": "snow-water-equivalent",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "b56f81f42b125a9031443b370fcdd7a9d73abc4c0e1b0fec12d553a74bc3b9b7"
+    },
+    {
+      "id": "station-homogeneity",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "0927292edbe016ed8457367b8305e00137221e4db04ad546e4f5c8c707d9155f"
+    },
+    {
+      "id": "storm-hydrograph",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "d0f5572e13a7933ff3f3a106dcc74dda274862df68889de28c9ba6d62372306b"
+    },
+    {
+      "id": "surface-reflectance",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "a498c91728f44485438927e966ab206f5c96c06c18fe9041f4039ee5435eb8e4"
+    },
+    {
+      "id": "tree-ring-crossdating",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "aa909f3679d0bec33da15e48018e4b08c548e163c92154ecd1f291204d25636c"
+    },
+    {
+      "id": "urban-heat-island",
+      "domain": "science",
+      "division": "550",
+      "source_sha256": "106c4578f891340c0170737cfeb9e7a8834caf6f12576fc3ceab505c987a53e0"
+    },
+    {
+      "id": "species-diversity",
+      "domain": "science",
+      "division": "570",
+      "source_sha256": "2f7fd98c8a9bb5ace353cb8c4e06daeb1638d345507f82b8b884ea95ff121d72"
+    },
+    {
+      "id": "plant-phenophase",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "3de4f3dcb945f7493f3d580cc9b4601c79cb3f07d1214e3e83f054bc75591cae"
+    },
+    {
+      "id": "plant-regrowth",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "aedb80c818b20f85f5b09ce69f3eafdb889d16dcb0d3c0168d945ed3f364bb4c"
+    },
+    {
+      "id": "plant-source-sink",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "1da88d90b828f34944c11b113084e032f52550a2cccd3e9c8de45fa13a34e167"
+    },
+    {
+      "id": "pollen-transfer",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "cf679e723fb48417536154dcb09911c1c1f8f3e1822d4ace8ff8ab8b8f4b431a"
+    },
+    {
+      "id": "seed-dispersal",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "7f0ab45147580d3b73aa1412a64d382be097144b81a1ffd51bdbc9e5c77d030c"
+    },
+    {
+      "id": "seedling-recruitment",
+      "domain": "science",
+      "division": "580",
+      "source_sha256": "771477e8a4ab605d40fb0461d96292b88f02dd970b7db6037fe0cc4f2284907a"
+    },
+    {
+      "id": "animal-density",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "717a0c5670e27e89cadd94a00b793592507abfaf2b2965e50aae7fb7b127ac1c"
+    },
+    {
+      "id": "animal-home-range",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "798d1b23f680c44af552cea2007d05243d6e001756873eba169d3eb3a2858084"
+    },
+    {
+      "id": "animal-migration",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "6d22abd1960d8b14d089c31245033df1084332ac48be3118c4bce379565a09f8"
+    },
+    {
+      "id": "apparent-survival",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "cf39bc0c2c5091c36034b0f09a4cbb9acd017d3310986b3fc5fa9f27f44411cd"
+    },
+    {
+      "id": "camera-trap-encounter",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "02fa06ac5dd3b8fc43fe79f77550dbc26f3374ba9f16817c538da18d579d0d3e"
+    },
+    {
+      "id": "capture-recapture",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "b569e7719aa2c0ade33f002db1f90e5422828d4bd24bc20f036b71c7c13d753c"
+    },
+    {
+      "id": "nest-survival",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "387e42935173a754a1c4e46b869542ef296706ffec338406308ea95395a52dd9"
+    },
+    {
+      "id": "population-age-structure",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "5012ef43b7928bc701f1cb8c18ee580420b0d97fa9b829919dc30d8c1ae6568d"
+    },
+    {
+      "id": "resource-selection",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "3f6ad0c3ba8e2d8027fe157ecbfa66f970cdf596dc11403301d1ed7496500faf"
+    },
+    {
+      "id": "site-occupancy",
+      "domain": "science",
+      "division": "590",
+      "source_sha256": "b2520367091c632c25025c6cb83f3dc48f2b1211bc9a5417973c40b7a1e190d4"
+    },
+    {
+      "id": "appointment-disposition",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "f2ca4020769a6229736a028e8ac83d85b6c5d15107bb7721a192fdc3b5f0159c"
+    },
+    {
+      "id": "balancing-measure",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "cffd8a94005cebf8d6d411ae71828a1879f0eb57fbe2c8711068acdc431451bb"
+    },
+    {
+      "id": "care-waiting-time",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "ae0b31d2ab4016a1df69f71223e0e25360c5d1326872ed945194c5c0e107ce9a"
+    },
+    {
+      "id": "case-mix-adjustment",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "c39607b29393078968270ba288ecf4c4817b6913d876ea85c70780dda632f675"
+    },
+    {
+      "id": "composite-care-measure",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "afcd22ebf29a5b1a2bc168f3cb1267970b65d049d4feaaf5a5af052b48cc474e"
+    },
+    {
+      "id": "discharge-follow-up",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "92dbf07bbfcb6272ff80c93534a1a129fb0428d13bae9b9133b6a9c62df0f509"
+    },
+    {
+      "id": "facility-reporting-completeness",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "79c5f36f29af167501e65bc2ade6b5cf4451ff92e672892a64c86f59e60dc73a"
+    },
+    {
+      "id": "health-classification-bridge",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "24cdedc419a926185d4c84658fe409816a11518889f14206239173e1d95cf7bc"
+    },
+    {
+      "id": "health-table-suppression",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "6f144388336c2966e85a7759c2f34dd89a40e68edafa2d389a2285d48e4aa509"
+    },
+    {
+      "id": "health-workforce-density",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "20e367571c710f587411c2e3b597436c430f359a09ad1bd118257abd46655b09"
+    },
+    {
+      "id": "hospital-bed-occupancy",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "e7a4970ce5c789028b6416495084851493e93fb83685ef81565cfc62ed75d824"
+    },
+    {
+      "id": "hospital-care-episode",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "e2a6145adb41f26990d6a03d94e41e87d893975f3c42fe5fcd8227512d1e048a"
+    },
+    {
+      "id": "hospital-readmission",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "590b9adcf9608df199175d43ce546ed4849114c70fee628495fd861e6b3abcf5"
+    },
+    {
+      "id": "incident-reporting-rate",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "097705a151bb09629c5f8686fc628bf75094f6a92fea63e6b26d8767cbeb3939"
+    },
+    {
+      "id": "inpatient-length-of-stay",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "8b593ce371496c6dea919e8cf009dd571dc5d2c9f09969a3c033f61f49c20947"
+    },
+    {
+      "id": "outpatient-encounter",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "29192199eb01bd09197f170921d755cf4051f3bf80b72a593a4712fc5fb53866"
+    },
+    {
+      "id": "patient-experience-report",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "b19577374b99d4f32f8e391ac09126ff98d334b8b3b9eecaefd40c8e01484041"
+    },
+    {
+      "id": "patient-reported-outcome",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "0624d0c4e72d6c8fe8a524fe10528df3239443195dfa149ca37f2a5141a5bde0"
+    },
+    {
+      "id": "provider-continuity-index",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "089302db53e07b8919c6b6b172396c397e58da5e54abfddb8e7a212f2c674c20"
+    },
+    {
+      "id": "quality-measure-denominator",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "2316f840ae01ca39c6e1e3a67f985d414f1a0689b559c56c5e4cb5e51741edf4"
+    },
+    {
+      "id": "staffed-hospital-beds",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "a52b96fa285da9bd085e3ad65021dcf1bbd553d4907fd636dcb137aba4c1e278"
+    },
+    {
+      "id": "waiting-list-snapshot",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "cd9357a898245b1eb341f870da91c6955e45404d11af199c5b755ae7ae18b072"
+    },
+    {
+      "id": "waiting-pathway-count",
+      "domain": "health",
+      "division": "610",
+      "source_sha256": "9b6b90e9dc27d699a4d9fbe2fe4158ef247f92e9f148100f97e90f8b29c20baf"
+    },
+    {
+      "id": "air-leakage-ventilation",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "7f2e3a4fc8f89fa7d5856dbbe8c5068a9fa1deea020183897215602daef7be45"
+    },
+    {
+      "id": "asset-life-cycle-plan",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "bf29deab09bea0139213ff7ab758b6aa0e60e627e880eb21f8a3c0fb5e2dc0eb"
+    },
+    {
+      "id": "bridge-condition-share",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "2fc31707db37529c362e5f15ceed7bfbef3dd450977f32f8afa1a0892c309ae6"
+    },
+    {
+      "id": "building-energy-intensity",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "20ae2d2dd9ef81440594b61d050e572a3d631247b4606676fe5d41f7a7dffb7d"
+    },
+    {
+      "id": "check-standard",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "cdf5bb40f3b5940184f144a4d870ae371260a973f954f3f49a1ee5a94fc43902"
+    },
+    {
+      "id": "coincident-peak",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "7b03a892bf6f4f9e71c0e35d26bafc40a6dbf44f7738352290909464df3fc9e1"
+    },
+    {
+      "id": "corrosion-distribution",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "50ada9220a043baf357f4b656c0335a9d8bf943890d8d2b6b2655dcb47818d7b"
+    },
+    {
+      "id": "creep-relaxation",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "f22a77c5261ef8b12ccc96fa97d9a40f602a9e09894f5d979d8568659ead3f67"
+    },
+    {
+      "id": "demand-response-baseline",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "2bb3b1b65275bfa40f570781374cf938910903f0df9b64f756c7534f9a5b3c34"
+    },
+    {
+      "id": "ductility-and-toughness",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "4b43b48e1e9dc637d4fe37b3e8e1e5c29bac3c45d2664c1da5566deb57dd6015"
+    },
+    {
+      "id": "electric-net-load",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "e20328c3066abf574feaf8fceffc7ee155a91a84b3b54129b1ac8fbf5862eba3"
+    },
+    {
+      "id": "fatigue-loading",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "492f4ad07f01189fdd70948a7e39ac022a86b17b392316d78340d16d991e39fb"
+    },
+    {
+      "id": "friction-and-wear",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "a28f63d623efa7008069bd5eea324e3cc4ef837398fc91b781fbb90841631e0f"
+    },
+    {
+      "id": "generation-capacity-factor",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "5b1836ee49d02ce0863479034302419808a09c98dbb06d3d5355334d8bbb3901"
+    },
+    {
+      "id": "gross-net-generation",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "57a6cb2f850061b50c7525bdee914aa70678dd3e9312b8dc7417873808d0ed8a"
+    },
+    {
+      "id": "interruption-indices",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "0479e4cec877382755c907a2f476c9a502bcad89dbb6fc277a7cb19b95213a67"
+    },
+    {
+      "id": "load-shifting",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "efe544a31c9b44ef46dde141d681b86c3cc92b3acb3cf1b10611c34f3557b6bb"
+    },
+    {
+      "id": "pavement-roughness",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "485bfee069ee0b35bcfa9f3590c90a5ff04833a362848b2885a0f8843d7171f0"
+    },
+    {
+      "id": "seasonal-generating-capacity",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "6fb3460e42ed8bd5413df1e45446be3c4f7b30d51100dfeb0951fe5c3d6ee00b"
+    },
+    {
+      "id": "shared-power-reserve",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "f89928874cad1d1bf3590eaa8c6e02f59972b098e46acade8e04915b9e94e33f"
+    },
+    {
+      "id": "storage-discharge-duration",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "f3188e0a7b3e615f5a9a59c1674cc94368c92937ff25a28ee4985b928442de1e"
+    },
+    {
+      "id": "storage-round-trip-efficiency",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "360aa9814dc57e52e46b67f69b1d896d8c70c216871ddff739f23b18bcfbd868"
+    },
+    {
+      "id": "traffic-flow-density",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "6a6d691b35c47a0ad7b1679082422bc2232a344dc5c6e40a351f9e7439e6f500"
+    },
+    {
+      "id": "transit-boardings",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "1a1806a354586b469afc954e28b7f74d696fb0e8929afceb4fadd59e2237ce94"
+    },
+    {
+      "id": "transit-headway",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "efd9bacc0fede44f59a991db2a6df858182838b21c433dae7746854060b10bcf"
+    },
+    {
+      "id": "travel-time-reliability",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "bffca81fde7873b834f50960af762f33746bffe62c2b8c88a77ba5b23543fcec"
+    },
+    {
+      "id": "water-demand-peak",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "3e4bef132a27e6410aefd283088a7d1f1319189258a6bac4c73b7a57b49c5d54"
+    },
+    {
+      "id": "water-utility-losses",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "e8f393e6b95ebe1428d6595944c2e2f918878512aa6c282a035cb9ecc9665a99"
+    },
+    {
+      "id": "water-withdrawal-consumption",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "282706f2d28264ca5cb23e4d233a468fbb7770ab9efa60057ddf9f0474772443"
+    },
+    {
+      "id": "yield-and-ultimate-strength",
+      "domain": "technology",
+      "division": "620",
+      "source_sha256": "7ee8f25ab592a593a36a8242b3f92023a1ac65947832b4c2fb7a79349e2c3ef3"
+    },
+    {
+      "id": "available-soil-water",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "354b94f6e8e5740767bb26c8caa30008c2bf70fe759204231783c34a349f522f"
+    },
+    {
+      "id": "crop-evapotranspiration",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "f8840f1ababa3aeeebe9fc44efc24eecbb8336b3003b775d6fbf25e0081651f6"
+    },
+    {
+      "id": "crop-water-productivity",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "3e9ccbda6e31acf21f38bc4e9a7d937d28bf5379b122727d7aba9d495e782f1c"
+    },
+    {
+      "id": "cropping-intensity",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "ccfaa45a7d7e77d5b818dc91fd6ce3691c5f52a1c7861a626055acc057d570b1"
+    },
+    {
+      "id": "grain-moisture-basis",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "acd763154010f31da9a227ae331785b54fc2900c1510522f1392ab210667c8de"
+    },
+    {
+      "id": "irrigation-efficiency",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "73e4679ede991206b50c067741a511a891496c29499c89f2d3ae94194bed2c22"
+    },
+    {
+      "id": "land-equivalent-ratio",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "4b9bb233db212c840e8c90eeb9672c69a44679f36bd5efea31350fe9d4905a7a"
+    },
+    {
+      "id": "marketable-yield",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "fd164937446d6383c89fc11832e6e0430f8f691521239d48b7e3634b467cd98e"
+    },
+    {
+      "id": "orchard-fruit-set",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "9f9e2cd3688ea72e23837fc97c8f1f57b282fdbc66d78193adbce45d84375ef9"
+    },
+    {
+      "id": "postharvest-loss",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "b57b406d3094b3b02e3826115e7423770cba3b5c45c2b8ff473f0a4d3e603139"
+    },
+    {
+      "id": "produce-lot-grade",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "52bf6c3a4cb741f0507dc50eac56b86eac56207059c9444b0cf64846985930aa"
+    },
+    {
+      "id": "thermal-time",
+      "domain": "technology",
+      "division": "630",
+      "source_sha256": "17a9fa06525caa34f9161fea2fe0ad0d2b5565498057ac4546a9e78f6f9410e4"
+    },
+    {
+      "id": "art-exhibition-history",
+      "domain": "arts",
+      "division": "700",
+      "source_sha256": "4048b06e713cbda9a4bcd001f65fbc0caf6606c487cfe6dcb48740bb6d0313d6"
+    },
+    {
+      "id": "artwork-title",
+      "domain": "arts",
+      "division": "700",
+      "source_sha256": "f891c8e83429ff55dc75b818be5cc46af85bde6dc55dbad7871fb545abd21322"
+    },
+    {
+      "id": "architectural-daylighting",
+      "domain": "arts",
+      "division": "720",
+      "source_sha256": "2bc56388d9fba59ea19014c237a27be0295cadc2f388651116ae71581aadf771"
+    },
+    {
+      "id": "axis-transformation",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "165f6b3ad09b0f57c00c29c26cf963234d07c6a924af839cb673e9fd1008ce0a"
+    },
+    {
+      "id": "color-scale",
+      "domain": "arts",
+      "division": "740",
+      "source_sha256": "7329a6a17218c1b87ccac1deab9acf61c540956394addd2650eb813c5b4bb752"
+    },
+    {
+      "id": "painting-condition-report",
+      "domain": "arts",
+      "division": "750",
+      "source_sha256": "b62a61e6b0a364ccca3ae2e9615f652d8a461b2fd4fcc479a130bf7a57022f07"
+    },
+    {
+      "id": "false-color-composite",
+      "domain": "arts",
+      "division": "770",
+      "source_sha256": "45359ecd72cd634069d38c192d4d7b1b200d9beec1794ccb88274eb8296c023e"
+    },
+    {
+      "id": "diary-inscription",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "5bba4e0ae97abbb86738250a86b8d7b0fac248f5f874866f048a5301f53559d9"
+    },
+    {
+      "id": "literary-abridgment",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "1198a953b4fbbc246a12ce4211819f782bf968b3151aee9d6669e59cf8ed33d9"
+    },
+    {
+      "id": "literary-marginalia",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "25e72bef938662f109c6d61d9a2832ba3d13348a897d4e4f8ec585d2c76584c4"
+    },
+    {
+      "id": "literary-paratext",
+      "domain": "literature",
+      "division": "800",
+      "source_sha256": "51cdda3b3c6cd7837a1abc93908239e647b403a8cf32611832a1e9b37d460787"
+    },
+    {
+      "id": "radiocarbon-chronology",
+      "domain": "history",
+      "division": "900",
+      "source_sha256": "536557749b30fdf8ec4c87c67a4b56aa507a6020b59295273956dd675c9dfcef"
+    },
+    {
+      "id": "drainage-area",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "a2c1e50fe332540d150416f7ab1ac07ac25962429e9af1bc550274abcdbc5a55"
+    },
+    {
+      "id": "interbasin-water-transfer",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "d25687217c491f2f8f0a234b5376920775214c191b1ab46fefe3fd79e92c0733"
+    },
+    {
+      "id": "land-cover-transition-matrix",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "83d64832b0edba1bb63f502af738bdf5ef50cf255cf1f0cb2047e3594769b2ba"
+    },
+    {
+      "id": "raster-resampling",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "6502f34d16273191e211b6d2c43837c5e8d313c37ede2ae11990dcaa9cc1ae6c"
+    },
+    {
+      "id": "spatial-interpolation",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "64500e8537ef393e739c7eee47a47e1989d496a87f5a42bc106efcb9d5663d3f"
+    },
+    {
+      "id": "vertical-datum",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "1bcc50ea4c37eec3d6b41c61ffce201c4fececeb00420623d0b7b21068550c6b"
+    },
+    {
+      "id": "wildlife-connectivity",
+      "domain": "geography",
+      "division": "910",
+      "source_sha256": "76c3671d7a598eaaf80ca9917693de6cab2e9f1ad5cef76a09397c128432e17e"
+    }
+  ]
+}

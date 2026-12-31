@@ -1,0 +1,234 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "follow-a-museum-object",
+    "title": "Which assertions about the object can travel with it?",
+    "reader": "A registrar reconciling two museum files for the same loan or exhibition.",
+    "method": "Establish that the records identify the same object, then name the specific event each document can establish. Separate catalog choices, physical observations, display history and title to the object. Look for changes in the interval between the records.",
+    "limit": "An inventory entry can support one assertion while leaving another open. The exercise evaluates documentation and cannot adjudicate ownership or attribute responsibility for damage.",
+    "checks": [
+      {
+        "id": "identity",
+        "operation": "same",
+        "observed": "Object or period identified in the evidence",
+        "criterion": "Object or period under review",
+        "senses": [
+          "sense:artwork-title/creator-title",
+          "sense:painting-condition-report/condition-notation",
+          "sense:art-exhibition-history/exhibition-venue",
+          "sense:museum-custody-title/entry-receipt"
+        ]
+      },
+      {
+        "id": "record",
+        "operation": "includes",
+        "observed": "Kinds of evidence in the file",
+        "criterion": "Record needed for the stated assertion",
+        "senses": [
+          "sense:artwork-title/assigned-art-title",
+          "sense:painting-condition-report/examination-scope",
+          "sense:art-exhibition-history/display-confirmation",
+          "sense:museum-custody-title/title-transfer-record"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "blue-bowl",
+      "question": "Can the exhibition label credit the title Blue Bowl to its maker?",
+      "observations": "The inventory card identifies the correct ceramic vessel by its accession number. Blue Bowl appears in a field marked descriptive catalog title. The exhibition needs maker attribution for that title.",
+      "proposal": "The record documents the maker's own title.",
+      "rival": "The words may originate with a cataloger.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:artwork-title/creator-title",
+          "observed": "vessel seven",
+          "criterion": "vessel seven",
+          "reason": "The title evidence must refer to the exhibited vessel."
+        },
+        "record": {
+          "sense": "sense:artwork-title/assigned-art-title",
+          "observed": [
+            "catalog card"
+          ],
+          "criterion": "maker title record",
+          "reason": "A descriptive record supports catalog usage but leaves authorship open."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:curatorial-framing/interpretive-label",
+          "reason": "The label is a later presentation of the work and needs a source for each attribution."
+        }
+      ],
+      "judgment": "Keep the descriptive label if useful, without attributing its words to the maker.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "catalog card",
+          "maker title record"
+        ],
+        "evidence": "A signed maker's inventory identifies vessel seven under the same title and predates the catalog.",
+        "judgment": "The earlier record supports crediting this title to the maker for the identified vessel."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "red-canvas",
+      "question": "Do the two records establish a change near the lower edge?",
+      "observations": "Both reports identify the red canvas. An outgoing image shows the same corner clearly and lacks the visible mark in the return image. The reviewer checks only whether a change is documented.",
+      "proposal": "The comparison supports an observed change at this corner.",
+      "rival": "The earlier image might cover a different region.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:painting-condition-report/condition-notation",
+          "observed": "lower right",
+          "criterion": "lower right",
+          "reason": "The two observations must concern the same surface location."
+        },
+        "record": {
+          "sense": "sense:painting-condition-report/examination-scope",
+          "observed": [
+            "outward detail",
+            "return detail"
+          ],
+          "criterion": "outward detail",
+          "reason": "The outward photograph must have enough detail to reveal a comparable mark."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:object-provenance/object-match",
+          "reason": "A match to the same painting precedes any feature comparison."
+        }
+      ],
+      "judgment": "The paired images support a visible change between examinations. They leave the cause open.",
+      "revision": {
+        "check": "identity",
+        "field": "observed",
+        "value": "upper right",
+        "evidence": "A mounting diagram shows that the outward photograph was rotated and depicts the upper right corner.",
+        "judgment": "The earlier view concerns a different location. The lower mark is documented on return only."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "second-stop",
+      "question": "Does the exhibition file establish display at the second stop?",
+      "observations": "The archive identifies the print by its inventory number. The second venue appears in a tour catalog listing the print, but no installation record is attached.",
+      "proposal": "The print is documented on display at the second venue.",
+      "rival": "Tour catalog inclusion may survive a later substitution.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:art-exhibition-history/exhibition-venue",
+          "observed": "second venue",
+          "criterion": "second venue",
+          "reason": "The question is specific to the second stop."
+        },
+        "record": {
+          "sense": "sense:art-exhibition-history/display-confirmation",
+          "observed": [
+            "tour catalog"
+          ],
+          "criterion": "verified display",
+          "reason": "A catalog lists the plan but cannot alone verify the final installation."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:curatorial-framing/curatorial-selection",
+          "reason": "Selection can precede a change to the objects ultimately shown."
+        }
+      ],
+      "judgment": "The file documents catalog inclusion and the intended stop. Actual display remains open.",
+      "revision": {
+        "check": "record",
+        "field": "observed",
+        "value": [
+          "tour catalog",
+          "verified display"
+        ],
+        "evidence": "The second venue supplies a dated open-gallery record that identifies the same print by number.",
+        "judgment": "Record actual display at that stop with the supporting date and identifier."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "bronze-pair",
+      "question": "Does this file contain evidence of a title transfer for the bronze bird?",
+      "observations": "The file has a receipt for a bronze fish and a temporary loan entry. A curator is investigating an asserted gift of a bronze bird. The bird and fish once traveled in the same box.",
+      "proposal": "The file documents a gift of the bird.",
+      "rival": "The item and type of record do not match the asserted gift.",
+      "inputs": {
+        "identity": {
+          "sense": "sense:museum-custody-title/entry-receipt",
+          "observed": "bronze fish",
+          "criterion": "bronze bird",
+          "reason": "A shared shipment does not establish identity of the object."
+        },
+        "record": {
+          "sense": "sense:museum-custody-title/title-transfer-record",
+          "observed": [
+            "receipt",
+            "loan"
+          ],
+          "criterion": "title transfer record",
+          "reason": "A receipt or loan alone does not document a gift."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:possession-ownership-property-interest-agreement-contract-exchange-transaction/possession",
+          "reason": "Holding an object and acquiring title to it are distinct assertions."
+        }
+      ],
+      "judgment": "Both object identity and evidence of transfer are missing.",
+      "revision": {
+        "check": "identity",
+        "field": "observed",
+        "value": "bronze bird",
+        "evidence": "The registrar locates the matching bird receipt and temporary loan entry in a second folder.",
+        "judgment": "Custody of the bird is documented. A transfer of title remains unverified."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    }
+  ]
+}

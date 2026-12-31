@@ -1,0 +1,289 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "review-route",
+    "title": "What may this reviewing body decide on the supplied file?",
+    "reader": "A volunteer summarizing a fictional tribunal's docket.",
+    "method": "Identify the specific party, issue or earlier disposition under consideration. Match the target to the review rule. Read the record for exclusions that stop the requested step, treating a missing report as an open question.",
+    "limit": "Passing these gates permits one procedural step. The merits and the availability of further remedies remain separate.",
+    "checks": [
+      {
+        "id": "object",
+        "operation": "same",
+        "observed": "Subject of the request",
+        "criterion": "Subject covered by the rule",
+        "senses": [
+          "sense:legal-standing/party-seeking-relief",
+          "sense:appeal-record/record-designation",
+          "sense:standard-of-review/reviewed-determination",
+          "sense:claim-preclusion/claim-identity",
+          "sense:law-legal-rule-precedent-judgment-remedy-enforcement/legal-judgment"
+        ]
+      },
+      {
+        "id": "bars",
+        "operation": "disjoint",
+        "observed": "Recorded circumstances",
+        "criterion": "Circumstances defeating this step",
+        "senses": [
+          "sense:legal-standing/redressability",
+          "sense:appeal-record/record-omission",
+          "sense:standard-of-review/independent-reconsideration",
+          "sense:claim-preclusion/preclusion-exception",
+          "sense:responsibility-answerability-blame-liability-excuse/answerability"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "unused-studio",
+      "question": "Can Mira ask the panel to restore the studio booking?",
+      "observations": "The charter admits the affected booker if restoration can still help. Mira lost her booked evening to a cancellation. The studio diary reports the evening is still available.",
+      "proposal": "Mira can seek restoration.",
+      "rival": "The panel may be unable to address the loss through this request.",
+      "inputs": {
+        "object": {
+          "sense": "sense:legal-standing/party-seeking-relief",
+          "observed": "affected booker",
+          "criterion": "affected booker",
+          "reason": "Mira held the booking that was cancelled."
+        },
+        "bars": {
+          "sense": "sense:legal-standing/redressability",
+          "observed": [
+            "slot available"
+          ],
+          "criterion": [
+            "slot elapsed",
+            "restoration impossible"
+          ],
+          "reason": "Restoration can help only while the slot can be used."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:jurisdiction-venue/subject-matter-jurisdiction",
+          "reason": "The panel is stipulated to hear booking disputes."
+        }
+      ],
+      "judgment": "Admit the request under the stated rule. The cancellation's validity is open.",
+      "revision": {
+        "check": "bars",
+        "field": "observed",
+        "value": [
+          "slot elapsed"
+        ],
+        "evidence": "The corrected diary dates the slot to last week.",
+        "judgment": "Restoration no longer satisfies this rule. A different remedy would need a separate assessment."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "numbered-photo",
+      "question": "Can the panel consult exhibit nine in its ordinary review?",
+      "observations": "Review covers designated exhibits already lodged below and excludes unresolved omissions. A brief cites nine. The filing sheet lists nine as designated and omitted.",
+      "proposal": "The panel can consult the exhibit directly.",
+      "rival": "The record needs settlement first.",
+      "inputs": {
+        "object": {
+          "sense": "sense:appeal-record/record-designation",
+          "observed": "designated exhibit",
+          "criterion": "designated exhibit",
+          "reason": "Designation brings this item within the requested category."
+        },
+        "bars": {
+          "sense": "sense:appeal-record/record-omission",
+          "observed": [
+            "unresolved omission"
+          ],
+          "criterion": [
+            "new material",
+            "unresolved omission"
+          ],
+          "reason": "A reference alone cannot supply the missing photograph."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:information-data-signal-noise/record",
+          "reason": "The entry and the object it indexes have different roles."
+        }
+      ],
+      "judgment": "Seek settlement of the omission before relying on the image.",
+      "revision": {
+        "check": "bars",
+        "field": "observed",
+        "value": [
+          "certified correction"
+        ],
+        "evidence": "The clerk certifies a corrected bundle containing the original exhibit.",
+        "judgment": "The image is available under the record rule. Its interpretation remains contested."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "closing-hour",
+      "question": "Can the board independently read the closing clause?",
+      "observations": "Under the training rules an interpretation gets fresh review unless expressly reserved to the examiner. The appeal asks what the clause means. No reservation appears in the complete charter.",
+      "proposal": "The board can interpret it afresh.",
+      "rival": "The issue may belong to the examiner alone.",
+      "inputs": {
+        "object": {
+          "sense": "sense:standard-of-review/reviewed-determination",
+          "observed": "interpretation",
+          "criterion": "interpretation",
+          "reason": "The appeal targets the meaning of the words."
+        },
+        "bars": {
+          "sense": "sense:standard-of-review/independent-reconsideration",
+          "observed": [],
+          "criterion": [
+            "express reservation"
+          ],
+          "reason": "The charter defines the exception to fresh consideration."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:institutional-comparison/formal-competence",
+          "reason": "The assignment of decision authority controls this step."
+        }
+      ],
+      "judgment": "Proceed to independent interpretation under the exercise rule.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "finding of time",
+        "evidence": "An amended appeal accepts the wording and challenges only the hour shown on a clock.",
+        "judgment": "Fresh interpretation no longer answers the appeal. Apply the separate rule for factual findings."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "april-rent",
+      "question": "Does the moot rule foreclose the April demand?",
+      "observations": "The same parties return after a final order. The rule forecloses a repeated monthly demand unless reserved. The old caption says March and the reservation page is missing.",
+      "proposal": "The new April demand is foreclosed.",
+      "rival": "The old caption identifies a different month.",
+      "inputs": {
+        "object": {
+          "sense": "sense:claim-preclusion/claim-identity",
+          "observed": "March rent",
+          "criterion": "April rent",
+          "reason": "The monthly obligation identifies the demand here."
+        },
+        "bars": {
+          "sense": "sense:claim-preclusion/preclusion-exception",
+          "observed": null,
+          "criterion": [
+            "express reservation"
+          ],
+          "reason": "The surviving pages cannot establish the absence of an exception."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:law-legal-rule-precedent-judgment-remedy-enforcement/legal-judgment",
+          "reason": "A final order is the source of the claimed restriction."
+        }
+      ],
+      "judgment": "The caption points away from a repeat and the exception remains unchecked.",
+      "revision": {
+        "check": "object",
+        "field": "observed",
+        "value": "April rent",
+        "evidence": "A certified correction identifies April as the month actually decided.",
+        "judgment": "The demand now matches. With the reservation page missing, preclusion remains unresolved."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "written-account",
+      "question": "May the board require an explanation under the earlier order?",
+      "observations": "The order requires a written account from the named custodian unless a discharge is filed. A later clerk requests an account from the custodian. The register lists a discharge.",
+      "proposal": "The explanation is still due under the order.",
+      "rival": "The discharge ended this obligation.",
+      "inputs": {
+        "object": {
+          "sense": "sense:law-legal-rule-precedent-judgment-remedy-enforcement/legal-judgment",
+          "observed": "named custodian",
+          "criterion": "named custodian",
+          "reason": "The order identifies the person subject to the direction."
+        },
+        "bars": {
+          "sense": "sense:responsibility-answerability-blame-liability-excuse/answerability",
+          "observed": [
+            "discharge filed"
+          ],
+          "criterion": [
+            "discharge filed"
+          ],
+          "reason": "The demand concerns answering for the funds entrusted to that person."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-preclusion/earlier-disposition",
+          "reason": "The operative wording of the earlier outcome supplies the starting point."
+        }
+      ],
+      "judgment": "The registered discharge blocks the demand under this rule.",
+      "revision": {
+        "check": "bars",
+        "field": "observed",
+        "value": [
+          "draft discharge"
+        ],
+        "evidence": "Inspection shows an unsigned draft misindexed as a filing. The register is otherwise complete.",
+        "judgment": "The account can be requested. The duty to explain leaves blame and liability open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

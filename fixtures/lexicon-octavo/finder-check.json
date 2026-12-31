@@ -1,0 +1,48 @@
+{
+  "finder_sha256": "2a03b67b05bb6beec41fe45a4267ba2ed42635e5395367ecc81f388e499b1684",
+  "sets": {
+    "original": {
+      "queries": 100,
+      "controls": 100,
+      "first": 95,
+      "top_five": 100,
+      "guide_only": [],
+      "unlocated": []
+    },
+    "fresh": {
+      "queries": 100,
+      "controls": 100,
+      "first": 99,
+      "top_five": 100,
+      "guide_only": [],
+      "unlocated": []
+    },
+    "third": {
+      "queries": 100,
+      "controls": 100,
+      "first": 93,
+      "top_five": 100,
+      "guide_only": [],
+      "unlocated": []
+    },
+    "fourth": {
+      "queries": 100,
+      "controls": 5,
+      "first": 2,
+      "top_five": 3,
+      "guide_only": [
+        81,
+        100
+      ],
+      "unlocated": []
+    },
+    "fifth": {
+      "queries": 100,
+      "controls": 5,
+      "first": 3,
+      "top_five": 5,
+      "guide_only": [],
+      "unlocated": []
+    }
+  }
+}

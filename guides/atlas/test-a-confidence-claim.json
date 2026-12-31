@@ -1,0 +1,307 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "test-a-confidence-claim",
+    "title": "What justifies this statement of confidence or logical force?",
+    "reader": "A forecast reviewer distinguishing a strong belief from a logical guarantee.",
+    "method": "Translate the assertion into the comparison it needs. Match the direction of that comparison to the supporting record and inspect the data for the reference counts, outcomes or counterexamples the assertion requires.",
+    "limit": "A statistical comparison can assess calibration in the sample. Only an appropriate logical argument can establish a guarantee beyond the observed examples.",
+    "checks": [
+      {
+        "id": "direction",
+        "operation": "same",
+        "observed": "Comparison made",
+        "criterion": "Comparison needed",
+        "senses": [
+          "sense:overconfidence/absolute-overestimation",
+          "sense:reliability-diagram/observed-bin-frequency",
+          "sense:base-rate-neglect/updated-proportion",
+          "sense:necessary-sufficient-condition/implication-direction",
+          "sense:prediction-forecast-conditional-projection-backtest-skill/prediction"
+        ]
+      },
+      {
+        "id": "warrant",
+        "operation": "covers",
+        "observed": "Evidence on record",
+        "criterion": "Evidence required for this reading",
+        "senses": [
+          "sense:overconfidence/confidence-benchmark",
+          "sense:reliability-diagram/bin-support",
+          "sense:base-rate-neglect/cue-diagnosticity",
+          "sense:necessary-sufficient-condition/implication-countermodel",
+          "sense:consistency-contradiction-satisfiability-completeness/contradiction"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "first-in-class",
+      "question": "Can the reviewer document overestimation of the score?",
+      "observations": "The candidate predicts 90 out of 100 and earns 80. The register contains both values on the same scale. A note also reports a correct prediction of first place.",
+      "proposal": "The score estimate exceeded the result.",
+      "rival": "The size of the score difference may be unknown.",
+      "inputs": {
+        "direction": {
+          "sense": "sense:overconfidence/absolute-overestimation",
+          "observed": "predicted versus actual score",
+          "criterion": "predicted versus actual score",
+          "reason": "The claim concerns the level of performance."
+        },
+        "warrant": {
+          "sense": "sense:overconfidence/confidence-benchmark",
+          "observed": [
+            "prediction",
+            "result",
+            "common scale"
+          ],
+          "criterion": [
+            "prediction",
+            "result",
+            "common scale"
+          ],
+          "reason": "The reported values can be compared directly."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:evaluation-measure-scale-criterion/score",
+          "reason": "The points refer to the same assessment score."
+        }
+      ],
+      "judgment": "Record a ten-point overestimate for this attempt. The rank prediction was accurate.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "prediction",
+          "result"
+        ],
+        "evidence": "The marking office reports that 80 is a raw score on a different scale. The conversion is missing.",
+        "judgment": "A ten-point excess is no longer established. Obtain a common score scale before comparing the values."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "fourteen-showers",
+      "question": "Is the plotted point at seven tenths supported?",
+      "observations": "Twenty verified forecasts each say 70 percent. The chart reports fourteen observed showers and uses the event rate among those forecasts. The audit requires the forecast level, verified total and event count.",
+      "proposal": "The plotted comparison is supported.",
+      "rival": "The axes may have been filled from forecast counts alone.",
+      "inputs": {
+        "direction": {
+          "sense": "sense:reliability-diagram/observed-bin-frequency",
+          "observed": "outcomes within forecast bin",
+          "criterion": "outcomes within forecast bin",
+          "reason": "The denominator is the group receiving this probability."
+        },
+        "warrant": {
+          "sense": "sense:reliability-diagram/bin-support",
+          "observed": [
+            "probability",
+            "verified total",
+            "event count"
+          ],
+          "criterion": [
+            "probability",
+            "verified total",
+            "event count"
+          ],
+          "reason": "Fourteen divided by twenty is seven tenths."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/event-probability",
+          "reason": "The forecast concerns the same event defined by the verification record."
+        }
+      ],
+      "judgment": "The point lies on the calibration line for this sample.",
+      "revision": {
+        "check": "direction",
+        "field": "observed",
+        "value": "forecasts within event days",
+        "evidence": "The query groups by days with showers and asks what share received the forecast. The displayed counts coincide by chance.",
+        "judgment": "The conditioning direction is reversed. Rebuild the point from all verified forecasts in the bin."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        }
+      }
+    },
+    {
+      "id": "starred-envelope",
+      "question": "Does the student's calculation answer the question about a starred envelope?",
+      "observations": "A class finds eight starred priority and eighteen starred ordinary envelopes. There are ten priority envelopes in all. The student divides eight by ten when asked for the priority share among starred envelopes.",
+      "proposal": "The calculation answers the stated question.",
+      "rival": "The calculation reverses the conditioning.",
+      "inputs": {
+        "direction": {
+          "sense": "sense:base-rate-neglect/updated-proportion",
+          "observed": "stars among priority",
+          "criterion": "priority among stars",
+          "reason": "The question restricts the group to starred envelopes."
+        },
+        "warrant": {
+          "sense": "sense:base-rate-neglect/cue-diagnosticity",
+          "observed": [
+            "priority stars",
+            "ordinary stars"
+          ],
+          "criterion": [
+            "priority stars",
+            "ordinary stars"
+          ],
+          "reason": "The table supplies both counts needed for the denominator."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:probability-risk-uncertainty/conditional-probability",
+          "reason": "The order of target and condition changes the probability."
+        }
+      ],
+      "judgment": "Eight tenths answers the reverse question. This alone cannot explain the student's reasoning.",
+      "revision": {
+        "check": "direction",
+        "field": "observed",
+        "value": "priority among stars",
+        "evidence": "The student revises the calculation to eight divided by the sum of eight and eighteen.",
+        "judgment": "The calculation now gives eight out of twenty-six. Assess the student's use of background frequency separately."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "ticket-only",
+      "question": "Does the rule make a ticket sufficient for entry?",
+      "observations": "The charter grants entry exactly when a ticket and reservation are both present. The editor cites the rule that entry implies a ticket. The checklist requires an operative rule and a check of possible counterexamples.",
+      "proposal": "The cited implication supports the editor's current claim.",
+      "rival": "The citation points in the opposite direction to the claim.",
+      "inputs": {
+        "direction": {
+          "sense": "sense:necessary-sufficient-condition/implication-direction",
+          "observed": "entry implies ticket",
+          "criterion": "ticket implies entry",
+          "reason": "The cited implication runs toward the prerequisite."
+        },
+        "warrant": {
+          "sense": "sense:necessary-sufficient-condition/implication-countermodel",
+          "observed": [
+            "operative rule",
+            "counterexample checked"
+          ],
+          "criterion": [
+            "operative rule",
+            "counterexample checked"
+          ],
+          "reason": "A possible ticket holder without a reservation defeats the proposed converse."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:counterexamples-defeaters/counterinstance",
+          "reason": "The missing reservation supplies a counterinstance."
+        }
+      ],
+      "judgment": "A ticket is necessary. A ticket alone leaves entry open.",
+      "revision": {
+        "check": "direction",
+        "field": "criterion",
+        "value": "entry implies ticket",
+        "evidence": "The editor narrows the assertion to a ticket being required for entry and retains the same charter.",
+        "judgment": "The citation now supports the revised claim of necessity. The guarantee remains false."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "contradictory-forecast",
+      "question": "Does the record support a charge of inconsistent forecasts?",
+      "observations": "The audit requires a prediction of an event and a prediction denying the event for the same place, period and conditions. One note predicts a closure and another denies a closure. Both notes name East Pier and Monday. The assumptions page is lost.",
+      "proposal": "The forecasts contradict each other.",
+      "rival": "The two forecasts may have different conditions.",
+      "inputs": {
+        "direction": {
+          "sense": "sense:prediction-forecast-conditional-projection-backtest-skill/prediction",
+          "observed": "closure and denial",
+          "criterion": "closure and denial",
+          "reason": "The predictions take opposite positions on the event."
+        },
+        "warrant": {
+          "sense": "sense:consistency-contradiction-satisfiability-completeness/contradiction",
+          "observed": [
+            "place",
+            "period"
+          ],
+          "criterion": [
+            "place",
+            "period",
+            "conditions"
+          ],
+          "reason": "Contradiction requires that they concern the same circumstances."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:necessary-sufficient-condition/implication-countermodel",
+          "reason": "Two statements under different assumptions could both hold."
+        }
+      ],
+      "judgment": "Reserve judgment because the missing conditions matter.",
+      "revision": {
+        "check": "warrant",
+        "field": "observed",
+        "value": [
+          "place",
+          "period",
+          "conditions"
+        ],
+        "evidence": "The assumptions page shows both are unconditional claims about the same pier on the same Monday.",
+        "judgment": "The two claims cannot both hold as stated. Their inconsistency does not tell us which forecast is accurate."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

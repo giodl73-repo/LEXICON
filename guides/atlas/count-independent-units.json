@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "count-independent-units",
+    "title": "How many independent comparisons did the design buy?",
+    "reader": "An analyst reviewing a claim about the size of a study.",
+    "method": "Identify the unit that received a condition or entered a sample independently. Compare that unit with the analysis unit. Count distinct contributing units at the relevant level and compare the count with the study's own minimum.",
+    "limit": "A declared minimum is a local design requirement. Passing it does not establish adequate statistical power. Dependence, losses and the allocation procedure still matter.",
+    "checks": [
+      {
+        "id": "level",
+        "operation": "same",
+        "observed": "Unit used in the proposed count",
+        "criterion": "Unit specified by the design",
+        "senses": [
+          "sense:pseudoreplication/treatment-delivery-unit",
+          "sense:paired-comparison/pairing-key",
+          "sense:split-plot-design/whole-plot-assignment",
+          "sense:cluster-sampling/primary-sampling-unit"
+        ]
+      },
+      {
+        "id": "count",
+        "operation": "at-least",
+        "observed": "Distinct contributing units at that level",
+        "criterion": "Minimum in the study plan",
+        "unit": "units",
+        "senses": [
+          "sense:pseudoreplication/replication-count",
+          "sense:paired-comparison/complete-pair",
+          "sense:split-plot-design/whole-plot-error",
+          "sense:cluster-sampling/contributing-cluster"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "kiln-tiles",
+      "question": "Did the trial reach its six independent units for the firing comparison?",
+      "observations": "Six kiln loads each received a separately assigned firing schedule. The trial measured twenty tiles in each load. The analyst reports 120 units for a plan that requires six independently assigned loads in total.",
+      "proposal": "The report counts the right unit.",
+      "rival": "The report promotes tile subsamples to independent assignments.",
+      "inputs": {
+        "level": {
+          "sense": "sense:pseudoreplication/treatment-delivery-unit",
+          "observed": "tile",
+          "criterion": "kiln load",
+          "reason": "The schedule can change between loads and is common to the tiles inside one."
+        },
+        "count": {
+          "sense": "sense:pseudoreplication/replication-count",
+          "observed": 6,
+          "criterion": 6,
+          "reason": "Six loads carry distinct schedule assignments."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:experimental-comparison/experimental-unit",
+          "reason": "The experimental unit follows the firing schedule."
+        }
+      ],
+      "judgment": "The study has six loads, enough for its stated count. The analysis mislabels the 120 tiles as the assigned units.",
+      "revision": {
+        "check": "level",
+        "field": "observed",
+        "value": "kiln load",
+        "evidence": "The revised analysis reports one load mean for each independently fired batch.",
+        "judgment": "The six means match the design level and the declared minimum. Retain the tile readings to describe variation within each load."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-weighings",
+      "question": "Are there twelve usable before-and-after weights for the parcels?",
+      "observations": "The clerk requires twelve complete parcel pairs. Twelve arrival slips and twelve departure slips exist. One arrival key has no departure match and a new parcel appears at departure.",
+      "proposal": "The matched file reaches the planned size.",
+      "rival": "Two slips belong to different parcels and leave the file one pair short.",
+      "inputs": {
+        "level": {
+          "sense": "sense:paired-comparison/pairing-key",
+          "observed": "parcel pair",
+          "criterion": "parcel pair",
+          "reason": "A persistent parcel identifier links readings."
+        },
+        "count": {
+          "sense": "sense:paired-comparison/complete-pair",
+          "observed": 11,
+          "criterion": 12,
+          "reason": "Only complete matches provide the required differences."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:similarity-difference-analogy-equivalence-match/match",
+          "reason": "An equal weight cannot substitute for parcel identity."
+        }
+      ],
+      "judgment": "The paired file has eleven differences. Expose the two unmatched slips.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 12,
+        "evidence": "A custody ledger shows the unmatched departure used a replacement label for the unmatched arrival. Both labels refer uniquely to one parcel.",
+        "judgment": "The verified link supplies the twelfth pair. Compare departure minus arrival in every pair."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "oven-runs",
+      "question": "Do the surviving runs meet the plan for comparing oven temperature?",
+      "observations": "The plan asks for eight independent oven runs. Temperature is set by run and surface finish by panel. Eight runs initially have complete summaries, each based on four panels.",
+      "proposal": "The temperature summaries meet the run-count rule.",
+      "rival": "A run may be unusable even if some panels still have readings.",
+      "inputs": {
+        "level": {
+          "sense": "sense:split-plot-design/whole-plot-assignment",
+          "observed": "oven run",
+          "criterion": "oven run",
+          "reason": "The temperature setting belongs to the entire run."
+        },
+        "count": {
+          "sense": "sense:split-plot-design/whole-plot-error",
+          "observed": 8,
+          "criterion": 8,
+          "reason": "The plan counts usable run summaries in its temperature comparison."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:random-allocation/allocation-implementation",
+          "reason": "The actual assignments establish which panels share a setting."
+        }
+      ],
+      "judgment": "Eight summaries meet the declared count. Panel numbers do not enlarge it.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 7,
+        "evidence": "An audit excludes one run after discovering its temperature record belongs to the preceding run.",
+        "judgment": "Seven usable runs remain. The thirty-two original panel observations cannot restore the missing assignment record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "library-branches",
+      "question": "Does the reading survey cover the ten independently drawn branches the protocol requires?",
+      "observations": "A city selected twelve branches and received forms marked with individual desk codes. The analyst uses desks as the first-stage unit. The directory connecting desks to branches is unavailable.",
+      "proposal": "The desk file demonstrates the planned branch coverage.",
+      "rival": "Several desks could come from one branch.",
+      "inputs": {
+        "level": {
+          "sense": "sense:cluster-sampling/primary-sampling-unit",
+          "observed": "desk",
+          "criterion": "branch",
+          "reason": "The city selected branches in the first draw."
+        },
+        "count": {
+          "sense": "sense:cluster-sampling/contributing-cluster",
+          "observed": null,
+          "criterion": 10,
+          "reason": "Branch-level response requires an authenticated mapping from desks."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:sampling-generalization/sampling-frame",
+          "reason": "The original list enumerates branches eligible for selection."
+        }
+      ],
+      "judgment": "The desk count uses the wrong level. The number of distinct responding branches is still open.",
+      "revision": {
+        "check": "count",
+        "field": "observed",
+        "value": 9,
+        "evidence": "The directory ties all returned forms to nine branches.",
+        "judgment": "The response count falls one branch short. Correcting the unit label afterwards would still leave the missing coverage."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

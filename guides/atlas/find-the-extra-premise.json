@@ -1,0 +1,248 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "find-the-extra-premise",
+    "title": "What would make this stronger interpretation follow?",
+    "reader": "A reader marking the step from a reported disagreement to an explanation of it.",
+    "method": "State the starting observation as narrowly as possible. Identify the premise that would connect it to the proposed interpretation. Check the record for that connection and leave other explanations visible.",
+    "limit": "Finding support for an interpretation does not establish a theory in general. Failure to find support is compatible with the interpretation turning out to be true.",
+    "checks": [
+      {
+        "id": "starting-point",
+        "operation": "same",
+        "observed": "Observation on record",
+        "criterion": "Observation the reasoning starts from",
+        "senses": [
+          "sense:testimonial-injustice/credibility-deficit",
+          "sense:moral-relativism/moral-variation",
+          "sense:interpretive-charity/interpretation-puzzle",
+          "sense:governance-obligation-compliance/obligation"
+        ]
+      },
+      {
+        "id": "bridge",
+        "operation": "covers",
+        "observed": "Additional support in the account",
+        "criterion": "Support required for the proposed step",
+        "senses": [
+          "sense:testimonial-injustice/prejudice-link",
+          "sense:moral-relativism/relative-correctness",
+          "sense:interpretive-charity/coherence-constraint",
+          "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/constitutive-norm"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "same-window",
+      "question": "Does the record support an explanation in terms of identity prejudice?",
+      "observations": "A panel treats one detailed report as worthless while accepting a matching report from a witness at the same window with comparable access. A panel note attributes the dismissal to a stereotype about the first witness's social group.",
+      "proposal": "There is evidence for a prejudicial credibility deficit.",
+      "rival": "The file establishes unequal weight without evidence of that connection.",
+      "inputs": {
+        "starting-point": {
+          "sense": "sense:testimonial-injustice/credibility-deficit",
+          "observed": "unwarranted discount",
+          "criterion": "unwarranted discount",
+          "reason": "The stipulated comparison holds access and report quality fixed."
+        },
+        "bridge": {
+          "sense": "sense:testimonial-injustice/prejudice-link",
+          "observed": [
+            "comparable reports",
+            "prejudicial reason"
+          ],
+          "criterion": [
+            "comparable reports",
+            "prejudicial reason"
+          ],
+          "reason": "The comparison supports a deficit. The note connects the deficit to prejudice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:trust-credibility-reputation-legitimacy-reliance/credibility",
+          "reason": "Credibility is an assessment of a source. It can diverge from what the evidence warrants."
+        }
+      ],
+      "judgment": "Both parts of this interpretation have support in the file.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "comparable reports"
+        ],
+        "evidence": "The note belongs to a different hearing. No other account records why these reports received different weight.",
+        "judgment": "The shortfall remains. Its explanation is now open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "priority-in-line",
+      "question": "Does the writer endorse a framework-relative view of moral correctness?",
+      "observations": "The writer describes two opposed judgments about priority and identifies the communities' different standards. The text gives no verdict on what makes a judgment correct.",
+      "proposal": "The writer endorses relative correctness.",
+      "rival": "The text reports diversity without that further commitment.",
+      "inputs": {
+        "starting-point": {
+          "sense": "sense:moral-relativism/moral-variation",
+          "observed": "different duties affirmed",
+          "criterion": "different duties affirmed",
+          "reason": "The disagreement concerns what people owe one another."
+        },
+        "bridge": {
+          "sense": "sense:moral-relativism/relative-correctness",
+          "observed": [
+            "community standards"
+          ],
+          "criterion": [
+            "community standards",
+            "truth depends on standards"
+          ],
+          "reason": "An attribution of relativism needs more than distinct standards of conduct."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:conceptual-dispute/substantive-disagreement",
+          "reason": "A substantive disagreement can persist even when everyone understands the terms."
+        }
+      ],
+      "judgment": "The report does not commit its author on the truth of either judgment.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "community standards",
+          "truth depends on standards"
+        ],
+        "evidence": "A concluding paragraph explicitly argues that each judgment is true only in relation to the relevant community's standards.",
+        "judgment": "The additional thesis licenses this attribution. Nothing yet follows about a policy of tolerance."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "empty-house",
+      "question": "Is a booking interpretation supported for the visitor's word full?",
+      "observations": "The visitor describes an empty auditorium as full. Other remarks consistently concern reservations. The booking record for this performance cannot be read.",
+      "proposal": "The reading fits both wider usage and the specific booking situation.",
+      "rival": "The reading conflicts with evidence from this performance.",
+      "inputs": {
+        "starting-point": {
+          "sense": "sense:interpretive-charity/interpretation-puzzle",
+          "observed": "empty auditorium called full",
+          "criterion": "empty auditorium called full",
+          "reason": "The apparent puzzle is a mismatch with visible occupancy."
+        },
+        "bridge": {
+          "sense": "sense:interpretive-charity/coherence-constraint",
+          "observed": null,
+          "criterion": [
+            "consistent usage",
+            "all seats reserved"
+          ],
+          "reason": "The other remarks fit. Whether the specific situation fits remains unknown."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:meaning-reference-interpretation-use/use-context",
+          "reason": "Which activity the speakers were discussing bears on the word's meaning."
+        }
+      ],
+      "judgment": "The wider pattern suggests the interpretation. A check against this event is still open.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "consistent usage",
+          "all seats reserved"
+        ],
+        "evidence": "A legible booking sheet confirms every seat was reserved at the time of the remark.",
+        "judgment": "The proposed reading fits this occurrence and the wider pattern. A different explanation could still fit."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "club-bell",
+      "question": "Does the bell itself put the members under a duty to vote?",
+      "observations": "Members usually vote when a bell rings. A club handbook says that ringing the bell counts as opening the ballot. It says nothing about whether members must vote.",
+      "proposal": "The rules require members to vote after the bell.",
+      "rival": "The rules only establish that voting has opened.",
+      "inputs": {
+        "starting-point": {
+          "sense": "sense:governance-obligation-compliance/obligation",
+          "observed": "vote after bell",
+          "criterion": "vote after bell",
+          "reason": "The members' response is a regular practice."
+        },
+        "bridge": {
+          "sense": "sense:institution-constitutive-regulative-social-object-status-function-reified-relationship/constitutive-norm",
+          "observed": [
+            "opens ballot"
+          ],
+          "criterion": [
+            "opens ballot",
+            "participation required"
+          ],
+          "reason": "A rule establishing a ballot can leave participation optional."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:moral-relativism/relativist-inference",
+          "reason": "An observed practice needs a further premise to establish an obligation."
+        }
+      ],
+      "judgment": "The handbook identifies the opening act without establishing a duty to vote.",
+      "revision": {
+        "check": "bridge",
+        "field": "observed",
+        "value": [
+          "opens ballot",
+          "participation required"
+        ],
+        "evidence": "A second clause directs every member present to cast a vote whenever the ballot opens.",
+        "judgment": "The two clauses together support a duty for those present under this club's rules."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "read-a-memory-shortcut",
+    "title": "Which answer can a small summary guarantee?",
+    "reader": "An engineer deciding when a compact lookup can replace a full record.",
+    "method": "State exactly which question the summary answers. List errors the design can make under its update rules and reject the shortcut when one of those errors would decide the case.",
+    "limit": "A one-sided guarantee depends on the actual update history. An accurate total can coexist with complete ignorance of who contributed to it.",
+    "checks": [
+      {
+        "id": "target",
+        "operation": "same",
+        "observed": "Question answered",
+        "criterion": "Question needed",
+        "senses": [
+          "sense:bloom-membership/filter-population",
+          "sense:bounded-key-cache/retained-hit",
+          "sense:distinct-count-sketch/cardinality-estimate"
+        ]
+      },
+      {
+        "id": "hazards",
+        "operation": "disjoint",
+        "observed": "Possible errors or losses",
+        "criterion": "Errors that defeat this use",
+        "senses": [
+          "sense:bloom-membership/filter-collision",
+          "sense:bounded-key-cache/forgotten-repeat",
+          "sense:distinct-count-sketch/sketch-uncertainty"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "archive-bypass",
+      "question": "Can a clear bit spare an archive lookup?",
+      "observations": "Every identifier in last night’s archive entered a new filter. The reader skips the archive on a negative and checks every positive against the records.",
+      "proposal": "A negative is sufficient to skip this archive.",
+      "rival": "A skipped identifier could already be present.",
+      "inputs": {
+        "target": {
+          "sense": "sense:bloom-membership/filter-population",
+          "observed": "archive membership",
+          "criterion": "archive membership",
+          "reason": "The inspected archive is precisely the set used to fill the filter."
+        },
+        "hazards": {
+          "sense": "sense:bloom-membership/filter-collision",
+          "observed": [
+            "false positive"
+          ],
+          "criterion": [
+            "false negative"
+          ],
+          "reason": "An extra lookup costs time. Only a missed member defeats the bypass."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:classification-threshold/false-negative-cell",
+          "reason": "A false negative would hide an item that the full archive contains."
+        }
+      ],
+      "judgment": "The filter can add work on a new identifier but cannot hide a member under these updates.",
+      "revision": {
+        "check": "hazards",
+        "field": "observed",
+        "value": [
+          "false positive",
+          "false negative"
+        ],
+        "evidence": "A maintenance job begins clearing shared bits while the archive stays unchanged.",
+        "judgment": "A cleared bit can now belong to a retained key. Resume full lookups."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "repeated-ticket",
+      "question": "May the scanner mark a ticket as previously presented on a cache hit?",
+      "observations": "Ticket numbers are unique within this show. The cache starts empty for the show, compares full numbers before replacement and sometimes evicts a number.",
+      "proposal": "A hit proves an earlier presentation at this show.",
+      "rival": "A hit can also arise on a first presentation.",
+      "inputs": {
+        "target": {
+          "sense": "sense:bounded-key-cache/retained-hit",
+          "observed": "previous presentation",
+          "criterion": "previous presentation",
+          "reason": "A hit compares the incoming ticket with a genuinely retained earlier number."
+        },
+        "hazards": {
+          "sense": "sense:bounded-key-cache/forgotten-repeat",
+          "observed": [
+            "forgotten repeat"
+          ],
+          "criterion": [
+            "false repeat"
+          ],
+          "reason": "Missing a repeat is allowed by this particular claim. Inventing one is decisive."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:identity-naming-classification-versioning/namespace",
+          "reason": "The show defines the namespace in which a number is unique."
+        }
+      ],
+      "judgment": "Replacement weakens misses while exact hits remain evidence.",
+      "revision": {
+        "check": "hazards",
+        "field": "observed",
+        "value": [
+          "forgotten repeat",
+          "false repeat"
+        ],
+        "evidence": "The vendor switches to comparing only the final two digits.",
+        "judgment": "Two different tickets can now coincide. A hit calls for the full record."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "attendance-estimate",
+      "question": "Is the weekly sketch enough for the planning chart?",
+      "observations": "The chart asks for a rough count of distinct badges. The sketch represents all scans. A policy note about allowed approximation is missing.",
+      "proposal": "The estimate meets the chart requirement.",
+      "rival": "The chart needs a more exact record.",
+      "inputs": {
+        "target": {
+          "sense": "sense:distinct-count-sketch/cardinality-estimate",
+          "observed": "distinct badges",
+          "criterion": "distinct badges",
+          "reason": "Repeated scans do not change the unit requested."
+        },
+        "hazards": {
+          "sense": "sense:distinct-count-sketch/sketch-uncertainty",
+          "observed": [
+            "approximation",
+            "no roster"
+          ],
+          "criterion": null,
+          "reason": "The owner must say which losses invalidate the chart."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:cardinality-ordinality-rank-index-relationship-cardinality-ordinal-scale-value/set-cardinality",
+          "reason": "A set counts each badge once however often it appears."
+        }
+      ],
+      "judgment": "The target agrees. The acceptable error still needs confirmation.",
+      "revision": {
+        "check": "hazards",
+        "field": "criterion",
+        "value": [
+          "approximation"
+        ],
+        "evidence": "The chart owner supplies a rule requiring an exact integer count of unique badges.",
+        "judgment": "The sketch alone cannot certify an exact result."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    }
+  ]
+}

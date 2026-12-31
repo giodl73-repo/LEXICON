@@ -1,0 +1,242 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "try-the-deciding-row",
+    "title": "Which reading survives this combination of facts?",
+    "reader": "A reader translating an everyday rule into a truth condition.",
+    "method": "Choose a valuation on which the readings differ. Verify the component truth values and evaluate the proposed translation under the declared convention. Compare with the outcome the rule writer intends.",
+    "limit": "A distinguishing row can eliminate a candidate. Check all rows before claiming two arbitrary formulas equivalent. Preserve any causal or practical implications separately.",
+    "checks": [
+      {
+        "id": "facts",
+        "operation": "covers",
+        "observed": "Assignments established",
+        "criterion": "Assignments needed for the test row",
+        "senses": [
+          "sense:material-conditional/truth-antecedent",
+          "sense:inclusive-disjunction/first-disjunct",
+          "sense:negation-scope/mixed-row",
+          "sense:requirement-specification-verification-validation/requirement"
+        ]
+      },
+      {
+        "id": "value",
+        "operation": "same",
+        "observed": "Proposed formula on this row",
+        "criterion": "Intended truth value",
+        "senses": [
+          "sense:material-conditional/vacuous-conditional",
+          "sense:inclusive-disjunction/both-true-row",
+          "sense:negation-scope/negated-conjunction",
+          "sense:necessary-sufficient-condition/implication-countermodel"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "unused-invitation",
+      "question": "Does “registered implies entered” capture the restriction on this guest?",
+      "observations": "The stated condition is entry only if registered. One registered guest stayed home. The venue treats this as compliant.",
+      "proposal": "The proposed direction fits this example.",
+      "rival": "The direction reverses the rule on this row.",
+      "inputs": {
+        "facts": {
+          "sense": "sense:material-conditional/truth-antecedent",
+          "observed": [
+            "registered",
+            "stayed home"
+          ],
+          "criterion": [
+            "registered",
+            "stayed home"
+          ],
+          "reason": "The proposed antecedent is true and its consequent false."
+        },
+        "value": {
+          "sense": "sense:material-conditional/vacuous-conditional",
+          "observed": "false",
+          "criterion": "true",
+          "reason": "The proposed conditional fails, while the intended entry condition is vacuously satisfied."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:necessary-sufficient-condition/implication-direction",
+          "reason": "Reversing the implication swaps which combination is forbidden."
+        }
+      ],
+      "judgment": "The converse would force a registered guest to enter.",
+      "revision": {
+        "check": "value",
+        "field": "observed",
+        "value": "true",
+        "evidence": "The editor changes the formula to entered implies registered. On this row the antecedent is false.",
+        "judgment": "The corrected formula permits the unused invitation."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "dual-contact",
+      "question": "Does the exclusive reading fit this form?",
+      "observations": "The form accepts both contact methods. A test record has an email address. Its phone field is hidden in the preview. The proposed rule gives false for the overlap row.",
+      "proposal": "The exclusive reading fits the test record.",
+      "rival": "The exclusive reading would reject a permitted overlap.",
+      "inputs": {
+        "facts": {
+          "sense": "sense:inclusive-disjunction/first-disjunct",
+          "observed": null,
+          "criterion": [
+            "email",
+            "phone"
+          ],
+          "reason": "Seeing both values establishes the deciding row."
+        },
+        "value": {
+          "sense": "sense:inclusive-disjunction/both-true-row",
+          "observed": "false",
+          "criterion": "true",
+          "reason": "The proposed overlap result differs from the accepted outcome if both were supplied."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:false-dilemma/offered-alternatives",
+          "reason": "The listed alternatives can both be available at once."
+        }
+      ],
+      "judgment": "We need to know whether this record supplies the overlap that would distinguish the readings.",
+      "revision": {
+        "check": "facts",
+        "field": "observed",
+        "value": [
+          "email",
+          "phone"
+        ],
+        "evidence": "The original test record confirms that both entries are present.",
+        "judgment": "The overlap explains the conflict. Use inclusive or for this form."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "unresolved"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "hall-repair",
+      "question": "Does banning both closures let the hall close alone?",
+      "observations": "The hall closes and the stage stays open. The manager permits it. The translator writes the negation over the complete conjunction of closures.",
+      "proposal": "The translation permits this repair.",
+      "rival": "The translation wrongly forbids a single closure.",
+      "inputs": {
+        "facts": {
+          "sense": "sense:negation-scope/mixed-row",
+          "observed": [
+            "hall closed",
+            "stage open"
+          ],
+          "criterion": [
+            "hall closed",
+            "stage open"
+          ],
+          "reason": "A mixed assignment distinguishes the scope choices."
+        },
+        "value": {
+          "sense": "sense:negation-scope/negated-conjunction",
+          "observed": "true",
+          "criterion": "true",
+          "reason": "The conjunction of closures is false. Its negation is true."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:ambiguity-vagueness/structural-ambiguity",
+          "reason": "Structural ambiguity concerns which part of the sentence the negative modifies."
+        }
+      ],
+      "judgment": "The repair respects the ban on simultaneous closures.",
+      "revision": {
+        "check": "value",
+        "field": "observed",
+        "value": "false",
+        "evidence": "The translator replaces the conjunction inside the negative with inclusive or.",
+        "judgment": "The new formula forbids either closure. It is too strong."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "eligibility-example",
+      "question": "Does this eligibility test allow a student with a portfolio alone?",
+      "observations": "The commission accepts an audition or a portfolio or both. An applicant has a portfolio and no audition. The software requires an audition whenever a portfolio is present.",
+      "proposal": "The test implements the eligibility rule on this application.",
+      "rival": "The application is a counterexample.",
+      "inputs": {
+        "facts": {
+          "sense": "sense:requirement-specification-verification-validation/requirement",
+          "observed": [
+            "portfolio",
+            "no audition"
+          ],
+          "criterion": [
+            "portfolio",
+            "no audition"
+          ],
+          "reason": "These are the requirement facts that distinguish the readings."
+        },
+        "value": {
+          "sense": "sense:necessary-sufficient-condition/implication-countermodel",
+          "observed": "false",
+          "criterion": "true",
+          "reason": "A portfolio without an audition defeats the software implication but meets the commission rule."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:negation-scope/mixed-row",
+          "reason": "Exactly one component holds, a useful row for distinguishing compound conditions."
+        }
+      ],
+      "judgment": "The test excludes an applicant whom the commission accepts.",
+      "revision": {
+        "check": "value",
+        "field": "observed",
+        "value": "true",
+        "evidence": "The test now accepts either credential without requiring the other.",
+        "judgment": "This counterexample is repaired. Test the remaining combinations as well."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}

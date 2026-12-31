@@ -12,7 +12,8 @@ const tasks = JSON.parse(read("reference/lexicon-roadmap-ordinary-language-tasks
 const protocol = JSON.parse(read("reference/lexicon-domain-gap-reader-protocol-v1.json"));
 const roundTwo = JSON.parse(read("reference/lexicon-domain-gap-reader-round-2-v1.json"));
 const records = JSON.parse(read(`target/proof-set-${edition}/search-index.json`));
-const search = require(path.join(root, "volumes/01-structure-quantity-choice/proof-set-search-families.js"));
+const search = require(path.join(root, "volumes/01-structure-quantity-choice",
+  edition === "sim-82" ? "lexicon-search.js" : "proof-set-search-families.js"));
 
 assert.equal(tasks.contract, "lexicon-roadmap-ordinary-language-tasks-v1");
 assert.equal(tasks.tasks.length, 18);
@@ -43,7 +44,7 @@ assert.equal(
   "round-two analysis source drift",
 );
 const canonical = records.filter((record) => record.recordClass === "canonical-entry");
-assert.equal(canonical.length, 133);
+assert.equal(canonical.length, edition === "sim-82" ? 1000 : ["sim-79", "sim-80", "sim-81"].includes(edition) ? 800 : edition === "sim-78" ? 625 : edition === "sim-77" ? 450 : edition === "sim-76" ? 275 : 133);
 const recordByOwner = new Map(canonical.map((record) => [path.basename(record.path, ".md"), record]));
 
 for (const task of tasks.tasks) {
@@ -54,4 +55,4 @@ for (const task of tasks.tasks) {
   assert.ok(rankedOwners.has(task.primary_owner), `${task.id}: primary owner outside first 20 results`);
 }
 
-console.log(`OK ordinary_language_tasks=18 edition=${edition} canonical=133 primary_owner_top20=18 round_two=frozen external_observations=0`);
+console.log(`OK ordinary_language_tasks=18 edition=${edition} canonical=${canonical.length} primary_owner_top20=18 round_two=frozen external_observations=0`);

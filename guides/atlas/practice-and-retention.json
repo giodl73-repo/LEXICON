@@ -1,0 +1,219 @@
+{
+  "schema": "lexicon.atlas-guide.v1",
+  "recipe": {
+    "id": "practice-and-retention",
+    "title": "Does this comparison test the proposed practice strategy?",
+    "reader": "A tutor choosing what to infer from a practice log.",
+    "method": "Identify the feature that varies between sessions. Match it to the strategy named in the claim. Count full days from the end of practice to the independent check and compare the delay with the study plan.",
+    "limit": "A match makes the comparison relevant. Differences in total time, feedback and prior skill may still explain the results. The delays here are local design choices.",
+    "checks": [
+      {
+        "id": "contrast",
+        "operation": "same",
+        "observed": "Difference actually arranged",
+        "criterion": "Strategy contrast claimed",
+        "senses": [
+          "sense:retrieval-practice/recall-attempt",
+          "sense:distributed-practice/practice-lag",
+          "sense:interleaved-practice/mixed-sequence",
+          "sense:human-action-error-and-recovery/error-recovery"
+        ]
+      },
+      {
+        "id": "delay",
+        "operation": "at-least",
+        "observed": "Days after final practice",
+        "criterion": "Minimum delay in the plan",
+        "senses": [
+          "sense:retrieval-practice/retention-check",
+          "sense:distributed-practice/test-lag",
+          "sense:interleaved-practice/discrimination-test",
+          "sense:learning-memory-attention-reasoning-skill/learning"
+        ],
+        "unit": "days"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "visible-key",
+      "question": "Can the tutor compare retrieval with rereading after a week?",
+      "observations": "Both groups study symbols. One is meant to name them from memory and the other rereads. The first group's display shows the key alongside every symbol. Both sit a test seven days later.",
+      "proposal": "The study compares retrieval with rereading at one week.",
+      "rival": "The display may have turned both sessions into rereading.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:retrieval-practice/recall-attempt",
+          "observed": "two visible keys",
+          "criterion": "retrieval versus rereading",
+          "reason": "The practice group needs a chance to respond without the answer."
+        },
+        "delay": {
+          "sense": "sense:retrieval-practice/retention-check",
+          "observed": 7,
+          "criterion": 7,
+          "reason": "The independent check has the planned delay."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/memory",
+          "reason": "The task concerns access to earlier material from memory."
+        }
+      ],
+      "judgment": "The timing works but the intended practice contrast is missing.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": "retrieval versus rereading",
+        "evidence": "A recording shows the visible-key screen belonged to the feedback phase after each answer attempt.",
+        "judgment": "The recorded sequence supports the intended comparison. It supplies no result about which group learned more."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "two-thursdays",
+      "question": "Does the log support the planned delayed spacing comparison?",
+      "observations": "Two equal rounds were spread across days in one group and completed together in the other. Both finished Thursday. The plan calls for a check at least four days later. The log places it the following Tuesday.",
+      "proposal": "This is a delayed comparison of spacing.",
+      "rival": "The test may have taken place too close to practice.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:distributed-practice/practice-lag",
+          "observed": "spread versus massed",
+          "criterion": "spread versus massed",
+          "reason": "The groups differ in the interval between rounds."
+        },
+        "delay": {
+          "sense": "sense:distributed-practice/test-lag",
+          "observed": 5,
+          "criterion": 4,
+          "reason": "The logged Tuesday is five days after the last Thursday practice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:claim-evidence/provenance",
+          "reason": "The log supplies the dates used in the comparison."
+        }
+      ],
+      "judgment": "The schedules and reported delay meet the plan.",
+      "revision": {
+        "check": "delay",
+        "field": "observed",
+        "value": 1,
+        "evidence": "The signed answer sheets are dated Friday. Tuesday was the marking day.",
+        "judgment": "The study still contrasts schedules. It cannot answer the planned question at four or more days."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "selected",
+          "rival": "rejected"
+        },
+        "revised": {
+          "proposal": "rejected",
+          "rival": "selected"
+        }
+      }
+    },
+    {
+      "id": "tile-orders",
+      "question": "Can the tile exercise test mixed against blocked practice after two days?",
+      "observations": "One class alternates floor area and border length. The other finishes each type in a block. They take an unlabeled mixed test, but its date was lost. The plan requires a two-day delay.",
+      "proposal": "The exercise meets the delayed comparison plan.",
+      "rival": "The delay may be shorter than required.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:interleaved-practice/mixed-sequence",
+          "observed": "mixed versus blocked",
+          "criterion": "mixed versus blocked",
+          "reason": "The practice order changes between classes."
+        },
+        "delay": {
+          "sense": "sense:interleaved-practice/discrimination-test",
+          "observed": null,
+          "criterion": 2,
+          "reason": "The test needs a known date relative to the last practice."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:learning-memory-attention-reasoning-skill/skill",
+          "reason": "Choosing an approach is part of the skill examined by the final task."
+        }
+      ],
+      "judgment": "The practice contrast is documented. The timing remains open.",
+      "revision": {
+        "check": "delay",
+        "field": "observed",
+        "value": 3,
+        "evidence": "The assessment register places the test three days after both classes finished.",
+        "judgment": "The comparison qualifies. Check prior differences between the classes before attributing an effect to the order."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "unresolved",
+          "rival": "retained-option"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    },
+    {
+      "id": "repair-a-route",
+      "question": "Did the learner demonstrate independent recovery a week after coaching?",
+      "observations": "The exercise asks for a self-corrected turn at least seven days after coaching. The log records a correction eight days later and attributes it to a tutor prompt.",
+      "proposal": "The learner displayed the recovery skill unaided.",
+      "rival": "The tutor supplied the correction.",
+      "inputs": {
+        "contrast": {
+          "sense": "sense:human-action-error-and-recovery/error-recovery",
+          "observed": "prompted recovery",
+          "criterion": "self correction",
+          "reason": "The source of the correction matters to the claim of recovery."
+        },
+        "delay": {
+          "sense": "sense:learning-memory-attention-reasoning-skill/learning",
+          "observed": 8,
+          "criterion": 7,
+          "reason": "The interval separates later performance from the coaching event."
+        }
+      },
+      "context": [
+        {
+          "sense": "sense:retrieval-practice/retrieval-cue",
+          "reason": "An unsolicited hint changes the cue available at the point of response."
+        }
+      ],
+      "judgment": "The delayed trial is relevant but it documents assistance.",
+      "revision": {
+        "check": "contrast",
+        "field": "observed",
+        "value": "self correction",
+        "evidence": "The recording shows the learner turned back before the tutor spoke.",
+        "judgment": "This trial supports independent recovery after the delay. Performance on unfamiliar routes remains open."
+      },
+      "readings": {
+        "initial": {
+          "proposal": "rejected",
+          "rival": "selected"
+        },
+        "revised": {
+          "proposal": "selected",
+          "rival": "rejected"
+        }
+      }
+    }
+  ]
+}
