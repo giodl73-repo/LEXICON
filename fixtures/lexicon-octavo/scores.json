@@ -1,0 +1,704 @@
+{
+  "fourth": {
+    "n": 100,
+    "pooled_pairs": 1263,
+    "systems": {
+      "folio": {
+        "totals": {
+          "first": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          },
+          "title": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          },
+          "retry": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          },
+          "both": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          }
+        },
+        "empty": {
+          "title": 100,
+          "retry": 96,
+          "both": 96
+        },
+        "vs_book": {
+          "first": {
+            "better": [],
+            "worse": [
+              1,
+              2,
+              4,
+              9,
+              11,
+              52,
+              53,
+              54,
+              57,
+              59,
+              73,
+              74,
+              76,
+              79,
+              80,
+              84,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54,
+              57
+            ]
+          },
+          "title": {
+            "better": [],
+            "worse": [
+              1,
+              2,
+              4,
+              9,
+              11,
+              28,
+              31,
+              52,
+              53,
+              54,
+              57,
+              59,
+              73,
+              74,
+              76,
+              77,
+              79,
+              80,
+              81,
+              82,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54,
+              57,
+              82
+            ]
+          },
+          "retry": {
+            "better": [],
+            "worse": [
+              1,
+              2,
+              4,
+              9,
+              11,
+              28,
+              31,
+              52,
+              53,
+              54,
+              57,
+              59,
+              73,
+              74,
+              76,
+              77,
+              79,
+              80,
+              81,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54,
+              57,
+              81
+            ]
+          },
+          "both": {
+            "better": [],
+            "worse": [
+              1,
+              2,
+              4,
+              9,
+              11,
+              28,
+              31,
+              52,
+              53,
+              54,
+              57,
+              59,
+              73,
+              74,
+              76,
+              77,
+              79,
+              80,
+              81,
+              82,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54,
+              57,
+              81,
+              82
+            ]
+          }
+        }
+      },
+      "drive": {
+        "totals": {
+          "first": {
+            "direct": 1,
+            "partial": 9,
+            "miss": 90
+          },
+          "title": {
+            "direct": 2,
+            "partial": 10,
+            "miss": 88
+          },
+          "retry": {
+            "direct": 2,
+            "partial": 13,
+            "miss": 85
+          },
+          "both": {
+            "direct": 2,
+            "partial": 13,
+            "miss": 85
+          }
+        },
+        "empty": {
+          "title": 32,
+          "retry": 31,
+          "both": 22
+        },
+        "vs_book": {
+          "first": {
+            "better": [],
+            "worse": [
+              9,
+              53,
+              54,
+              73,
+              76,
+              79,
+              84,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54
+            ]
+          },
+          "title": {
+            "better": [],
+            "worse": [
+              9,
+              28,
+              53,
+              76,
+              77,
+              79,
+              81,
+              82,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              82
+            ]
+          },
+          "retry": {
+            "better": [],
+            "worse": [
+              28,
+              76,
+              77,
+              81,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              81
+            ]
+          },
+          "both": {
+            "better": [],
+            "worse": [
+              28,
+              76,
+              77,
+              81,
+              82,
+              84,
+              90,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              81,
+              82
+            ]
+          }
+        }
+      },
+      "book": {
+        "totals": {
+          "first": {
+            "direct": 2,
+            "partial": 15,
+            "miss": 83
+          },
+          "title": {
+            "direct": 3,
+            "partial": 20,
+            "miss": 77
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 19,
+            "miss": 78
+          },
+          "both": {
+            "direct": 4,
+            "partial": 19,
+            "miss": 77
+          }
+        },
+        "empty": {
+          "title": 1,
+          "retry": 3,
+          "both": 1
+        },
+        "vs_book": {}
+      },
+      "bm25": {
+        "totals": {
+          "first": {
+            "direct": 1,
+            "partial": 10,
+            "miss": 89
+          },
+          "title": {
+            "direct": 2,
+            "partial": 18,
+            "miss": 80
+          },
+          "retry": {
+            "direct": 3,
+            "partial": 19,
+            "miss": 78
+          },
+          "both": {
+            "direct": 3,
+            "partial": 20,
+            "miss": 77
+          }
+        },
+        "empty": {
+          "title": 0,
+          "retry": 2,
+          "both": 0
+        },
+        "vs_book": {
+          "first": {
+            "better": [],
+            "worse": [
+              4,
+              54,
+              76,
+              79,
+              84,
+              100
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              54
+            ]
+          },
+          "title": {
+            "better": [
+              63
+            ],
+            "worse": [
+              79,
+              81,
+              82,
+              90
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              82
+            ]
+          },
+          "retry": {
+            "better": [],
+            "worse": [],
+            "direct_gained": [],
+            "direct_lost": []
+          },
+          "both": {
+            "better": [
+              63
+            ],
+            "worse": [
+              82
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              82
+            ]
+          }
+        }
+      }
+    }
+  },
+  "fifth": {
+    "n": 100,
+    "pooled_pairs": 1273,
+    "systems": {
+      "folio": {
+        "totals": {
+          "first": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          },
+          "title": {
+            "direct": 0,
+            "partial": 0,
+            "miss": 100
+          },
+          "retry": {
+            "direct": 1,
+            "partial": 0,
+            "miss": 99
+          },
+          "both": {
+            "direct": 1,
+            "partial": 0,
+            "miss": 99
+          }
+        },
+        "empty": {
+          "title": 100,
+          "retry": 94,
+          "both": 94
+        },
+        "vs_book": {
+          "first": {
+            "better": [],
+            "worse": [
+              2,
+              3,
+              6,
+              18,
+              28,
+              30,
+              32,
+              35,
+              63,
+              79,
+              88
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              6,
+              30,
+              35
+            ]
+          },
+          "title": {
+            "better": [],
+            "worse": [
+              2,
+              3,
+              6,
+              11,
+              18,
+              28,
+              30,
+              32,
+              35,
+              63,
+              79,
+              88,
+              98
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              6,
+              30,
+              35,
+              79
+            ]
+          },
+          "retry": {
+            "better": [],
+            "worse": [
+              2,
+              3,
+              11,
+              18,
+              28,
+              30,
+              32,
+              35,
+              63,
+              79,
+              88,
+              98
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              30,
+              35,
+              79
+            ]
+          },
+          "both": {
+            "better": [],
+            "worse": [
+              2,
+              3,
+              11,
+              18,
+              28,
+              30,
+              32,
+              35,
+              63,
+              79,
+              88,
+              98
+            ],
+            "direct_gained": [],
+            "direct_lost": [
+              30,
+              35,
+              79
+            ]
+          }
+        }
+      },
+      "drive": {
+        "totals": {
+          "first": {
+            "direct": 3,
+            "partial": 3,
+            "miss": 94
+          },
+          "title": {
+            "direct": 5,
+            "partial": 6,
+            "miss": 89
+          },
+          "retry": {
+            "direct": 5,
+            "partial": 10,
+            "miss": 85
+          },
+          "both": {
+            "direct": 5,
+            "partial": 11,
+            "miss": 84
+          }
+        },
+        "empty": {
+          "title": 47,
+          "retry": 29,
+          "both": 23
+        },
+        "vs_book": {
+          "first": {
+            "better": [],
+            "worse": [
+              2,
+              18,
+              32,
+              63,
+              88
+            ],
+            "direct_gained": [],
+            "direct_lost": []
+          },
+          "title": {
+            "better": [
+              13,
+              54
+            ],
+            "worse": [
+              2,
+              63,
+              88,
+              98
+            ],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          },
+          "retry": {
+            "better": [
+              13,
+              48,
+              54
+            ],
+            "worse": [
+              28
+            ],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          },
+          "both": {
+            "better": [
+              13,
+              48,
+              54
+            ],
+            "worse": [],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          }
+        }
+      },
+      "book": {
+        "totals": {
+          "first": {
+            "direct": 3,
+            "partial": 8,
+            "miss": 89
+          },
+          "title": {
+            "direct": 4,
+            "partial": 9,
+            "miss": 87
+          },
+          "retry": {
+            "direct": 4,
+            "partial": 9,
+            "miss": 87
+          },
+          "both": {
+            "direct": 4,
+            "partial": 9,
+            "miss": 87
+          }
+        },
+        "empty": {
+          "title": 0,
+          "retry": 0,
+          "both": 0
+        },
+        "vs_book": {}
+      },
+      "bm25": {
+        "totals": {
+          "first": {
+            "direct": 4,
+            "partial": 5,
+            "miss": 91
+          },
+          "title": {
+            "direct": 5,
+            "partial": 10,
+            "miss": 85
+          },
+          "retry": {
+            "direct": 5,
+            "partial": 11,
+            "miss": 84
+          },
+          "both": {
+            "direct": 5,
+            "partial": 11,
+            "miss": 84
+          }
+        },
+        "empty": {
+          "title": 0,
+          "retry": 1,
+          "both": 0
+        },
+        "vs_book": {
+          "first": {
+            "better": [
+              54
+            ],
+            "worse": [
+              3,
+              28,
+              32
+            ],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          },
+          "title": {
+            "better": [
+              40,
+              54
+            ],
+            "worse": [],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          },
+          "retry": {
+            "better": [
+              40,
+              48,
+              54
+            ],
+            "worse": [],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          },
+          "both": {
+            "better": [
+              40,
+              48,
+              54
+            ],
+            "worse": [],
+            "direct_gained": [
+              54
+            ],
+            "direct_lost": []
+          }
+        }
+      }
+    }
+  }
+}

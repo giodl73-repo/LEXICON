@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Lexicon · Can I find an answer?</title>
+<style>
+:root{--ink:#173837;--mid:#476362;--paper:#fcfbf6;--rule:#cbd6cc;--accent:#a04428;--direct:#006953;--partial:#9c6031;--miss:#6a7474}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif;overflow-wrap:anywhere}
+main,header,footer{margin:auto;width:min(1110px,93%)}
+header{padding:22px 0 9px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid}
+header b{font:700 24px Georgia,serif}header span{font-size:13px;color:var(--mid)}
+h1,h2,h3{font:normal clamp(30px,5vw,58px)/1.1 Georgia,serif;letter-spacing:-.025em;margin:22px 0 12px;text-wrap:balance}
+h2{font-size:31px}h3{font-size:22px;line-height:1.27;margin:7px 0}p{margin:.6rem 0;max-width:80ch}
+.col{display:flex;gap:14px;align-items:end;flex-wrap:wrap}
+label,.sub,.meta{font-size:13px;color:var(--mid)}label{display:grid;gap:4px;font-weight:600}
+select,input,button{font:inherit;color:var(--ink);background:#fff;border:1px solid #8ea59a;border-radius:5px;padding:8px 10px;min-width:0;max-width:100%}
+select,button,summary{cursor:pointer}input,select{font-size:16px;font-weight:400}
+:focus-visible{outline:3px solid #bc5a38;outline-offset:3px}
+button:hover,summary:hover{background:#ebefe7}
+a{color:#006757;text-underline-offset:.19em}a:hover{color:var(--accent)}
+.deck{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;margin-bottom:22px}
+#focus{font-size:18px;max-width:62ch}
+.table{overflow:auto;margin:15px 0 9px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:10px 9px 10px 0;border-bottom:1px solid var(--rule);text-align:right}
+tr>:first-child{text-align:left}
+thead{color:var(--mid);font-size:13px}
+thead th{border-top:1px solid var(--ink)}
+tr[data-active=true]{background:#e7f0e7}
+th button{font-weight:650;border:none;padding:4px 8px;background:transparent}
+.bar{width:29%}.bar div{display:flex;height:12px;background:#dee3df;min-width:90px}.bar span{display:block}
+.direct{color:var(--direct)}.partial{color:var(--partial)}.miss{color:var(--miss)}
+.bar .direct{background:var(--direct)}.bar .partial{background:#cf9454}
+#follow{border-top:2px solid var(--ink);padding:18px 22px;background:#edf2e9}
+#follow h2{margin-top:7px}
+#finder a{display:inline-block;margin:5px 0 0;background:var(--ink);color:white;padding:9px 13px;border-radius:4px;text-decoration:none}
+#finder a:hover{background:#286352}
+#insight{padding:12px 16px;border-left:3px solid var(--accent);background:#f5eee3;max-width:none}
+section{margin-top:27px}#shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{padding:15px;background:#f2f5ed;border-top:1px solid #91ab9e}
+.card b{display:block;margin:.35rem 0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+.ctrl{padding:14px 0;display:flex;gap:10px;align-items:end;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.grow{flex:1 1 170px}#count{font-weight:600}
+details{border-bottom:1px solid var(--rule)}summary{padding:13px 5px;list-style:none;font-size:16px;display:flex;align-items:baseline;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-size:19px}
+details[open]>summary:after{content:'−'}details[open]>summary{background:#eef2ea}
+summary .meta{font-variant-numeric:tabular-nums;width:88px;flex-shrink:0}
+summary .topic{flex:auto;font-weight:550}
+summary .grade,.badge{font-weight:650;font-size:13px;text-transform:capitalize}
+.body{padding:4px 18px 18px}
+quote,blockquote{display:block;font:20px/1.42 Georgia,serif;margin:9px 0;border-left:3px solid #bf9666;padding-left:14px;max-width:75ch}
+.evidence{border:1px solid var(--rule);background:white;margin:13px 0;padding:13px}
+.route{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 0}
+ol{margin:6px 0;padding-left:22px;font-size:14px}li{padding:3px}
+li b{margin-left:6px}.body p{font-size:15px}
+#methods{margin-top:14px}#methods summary{justify-content:space-between;font-weight:600}
+footer{padding:25px 0 45px;color:var(--mid);font-size:13px}
+@media(max-width:750px){.deck,#shortcuts,.route{display:block}.card{margin-bottom:10px}.bar{display:none}summary{gap:6px;flex-wrap:wrap}summary .topic{flex:1 0 100%;order:2}summary .meta{flex:auto}h1{font-size:37px}.body{padding:6px 3px 14px}.col{margin-top:16px}th,td{font-size:14px;padding:7px 3px}th button{padding:3px}header span{max-width:60%;text-align:right}.route>div{margin-top:12px}}
+</style>
+<header><b>Lexicon</b><span>Access review &nbsp; / &nbsp; Wave 5 &nbsp; / &nbsp; 30 Dec 2026</span></header>
+<main>
+<div class="deck"><div><h1>Can I find an answer?</h1><p id="focus"></p></div>
+<div class="col">
+<label>Question set<select id="set"><option value="fifth">100 fresh questions</option><option value="fourth">100 earlier questions</option></select></label>
+<label>Search budget<select id="budget"><option value="title">Title · first 5</option><option value="first">Title · first 1</option><option value="retry">Retry · first 5</option><option value="both">Best of both attempts</option></select></label></div></div>
+<div class="table"><table aria-label="Single-page judgments per 100 questions"><thead><tr><th>Entrance</th><th class="bar">Share of 100</th><th>Direct</th><th>Partial</th><th>Miss</th><th>Empty</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p class="sub">Each row covers 100 titles. Empty searches count as misses. The colored bars show direct and partial answers. Select a name to examine its results.</p>
+<p id="insight" role="status"></p>
+<details id="methods"><summary>What counted as an answer?</summary><div class="body">
+<p>Five titles per community across 20 Stack Exchange sites, with different credited accounts. Authors did not participate. Each full title and a shorter retry were fixed before retrieval. The first five destinations per attempt were pooled for review with rank and search method hidden. Reused earlier evidence where the text matched. One implementing assistant screened the pages against the stated requirements and froze judgments before scoring. No independent review or observed-user success rate is implied.</p>
+<p>Direct means a single returned page meets the requirement. Partial means it contributes a material step. A topic match alone earns no credit. Multiple partials cannot make one direct answer. “Best of both” takes the strongest page reached in either search. The first result always refers to the title search.</p>
+<p>Folio uses the current view of all Lexicon entries. Drive uses the local START HERE reader. Both treat recipes and cases separately. Book is the sim-82 search and BM25 is a word-frequency ranking method used for comparison on the same index. These two group the first twenty records by destination and can show a whole Atlas guide. Reviewed items may differ in scope.</p>
+<p>The primary comparison uses the full title and first five results on the fresh set. It is a small descriptive test. Both sets are now development evidence. None of the guided links below contributes to scores.</p>
+</div></details>
+<section id="follow"><span class="sub">FOLLOW-UP &nbsp; / &nbsp; KNOWN ANSWERS ONLY</span>
+<h2>From a question into Folio</h2>
+<p id="replay"></p>
+<p>These were development checks, including earlier questions that influenced the finder. They measure recovery of a known passage. The four scores above stay fixed. The other 190 questions did not have a known direct page in this check and received no new grade.</p>
+<p id="finder"></p></section>
+<section><h2>Two answers worth keeping close</h2>
+<p>These earlier questions missed a direct answer in the book’s first five results for the full title. Look in Folio under Personal workspace → Guided collections.</p>
+<div id="shortcuts"></div></section>
+<section><h2>Inspect the evidence</h2>
+<div class="ctrl">
+<label>Entrance<select id="method"></select></label>
+<label>Finding<select id="grade"><option value="all">All outcomes</option><option value="direct">Direct</option><option value="partial">Partial</option><option value="miss">Miss</option><option value="empty">Empty</option><option value="any">Evidence anywhere</option><option value="better">Better than Book</option><option value="worse">Worse than Book</option></select></label>
+<label>Community<select id="community"><option value="all">All 20</option></select></label>
+<label class="grow">Find a title or number<input id="filter" type="search" placeholder="e.g. citation or 35"></label>
+<button id="clear">Clear filters</button></div>
+<p id="count" role="status"></p><div id="items"></div></section>
+</main>
+<footer>Lexicon · Internal candidate sim-82. Question titles link to their authors, posts and individual CC BY-SA licenses. Shorter queries are editorial adaptations. Lexicon text by Gio Della-Libera under CC BY-NC 4.0, with third-party terms preserved. Book and Drive links use this computer’s files. Folio links need the connected desktop server. No external request is made on opening this report.<br>Public repository LEXICON · Historical checkout repos/knowledge-systems/factorium · Formarium and Factorium imports are frozen.</footer>
+<script type="application/json" id="payload"><!--DATA--></script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), data=JSON.parse($('payload').textContent);
+const methods={folio:'Folio',drive:'Drive',book:'Book',bm25:'BM25'}, grades=['miss','partial','direct'];
+const make=(tag,txt='',cls='')=>{const e=document.createElement(tag);e.className=cls;e.textContent=txt;return e};
+const link=(txt,url)=>{const a=make('a',txt);a.href=url;a.target='_blank';a.rel='noreferrer noopener';return a};
+const actions=d=>{const e=make('div','','actions');for(const [where,href] of Object.entries(d.links))e.append(link('Open in '+where+' ↗',href));return e};
+$('finder').append(link('Open the question finder ↗',data.finder));
+$('replay').textContent='We ran 500 titles through the new Drive finder. For '+data.audit.controls+' we already knew an answer page. The first five suggestions contained a known direct passage for '+data.audit.top_five+' titles. A separate guide reached the remaining '+data.audit.guide_only+'.';
+for(const [k,v] of Object.entries(methods))$('method').add(new Option(v,k));
+$('method').value='drive';
+for(const c of [...new Set(data.sets.fifth.map(q=>q.community))].sort())$('community').add(new Option(c,c));
+for(const [n,x] of Object.entries(data.shortcuts)){
+  const q=data.sets.fourth[n-1], el=make('div','','card');
+  el.append(make('span','Earlier '+n+' · '+x.guide+' · Step '+x.step,'meta'),make('h3',q.question),
+    link(q.author,q.source),make('b',x.destination.name),actions(x.destination));
+  el.append(' ',link(q.license,q.license_url));$('shortcuts').append(el);
+}
+const rank=(q,id)=>grades.indexOf(q.evidence[id]?.grade||'miss');
+function picks(q,m){
+  const [a,b]=q.traces[m];
+  return {first:a.slice(0,1),title:a,retry:b,both:a.concat(b)}[$('budget').value];
+}
+const best=(q,m)=>Math.max(0,...picks(q,m).map(id=>rank(q,id)));
+function table(){
+  const tag=$('set').value,metric=$('budget').value,selected=$('method').value;
+  const totals=data.scores[tag].systems,rows=$('summary');rows.replaceChildren();
+  $('focus').textContent=tag==='fifth'?'One hundred unfamiliar titles. Four ways into the same edition. Which entrance brings a useful page within reach?':'The earlier hundred questions allow a direct comparison with the Wave 5 book search. Their previous grades are unchanged.';
+  for(const [m,name] of Object.entries(methods)){
+    const t=totals[m],g=t.totals[metric],tr=make('tr'),cell=make('th'),btn=make('button',name);
+    tr.dataset.active=m===selected;btn.setAttribute('aria-pressed',String(m===selected));
+    btn.onclick=()=>{$('method').value=m;update();$('summary').querySelector('[aria-pressed=true]').focus({preventScroll:true})};
+    cell.scope='row';cell.append(btn);const bar=make('td','','bar'),rail=make('div');
+    for(const grade of ['direct','partial']){const item=make('span','',grade);item.style.width=g[grade]+'%';rail.append(item)}
+    bar.append(rail);bar.setAttribute('aria-hidden','true');
+    tr.append(cell,bar,make('td',g.direct,'direct'),make('td',g.partial,'partial'),make('td',g.miss),make('td',t.empty[metric==='first'?'title':metric]));rows.append(tr);
+    const set=data.sets[tag],count=k=>set.filter(q=>best(q,m)===k).length;
+    if(grades.some((k,i)=>g[k]!==count(i)))throw new Error('Unmatched grade count');
+  }
+  const t=totals[selected],c=t.vs_book[metric];
+  $('insight').textContent=c?methods[selected]+' compared with Book on matching questions. '+c.better.length+' better, '+c.worse.length+' worse and '+(100-c.better.length-c.worse.length)+' tied. '+c.direct_gained.length+' direct answers gained and '+c.direct_lost.length+' lost.':'Book is the reference for the paired comparisons. Select any other entrance to compare it with Book.';
+}
+function body(q,m){
+  const block=make('div','','body');
+  const credit=make('p','','meta');credit.append(link(q.author,q.profile),' · ',link('Original on '+q.community,q.source),' · ',link(q.license,q.license_url));
+  block.append(credit,make('p','Minimum answer — '+q.requirement),make('p','Review of '+q.screened+' destinations — '+q.assessment));
+  const routes=make('div','','route'), seen=new Set(picks(q,m));
+  for(const [i,ids] of q.traces[m].entries()){
+    const side=make('div');side.append(make('b',i?'Retry · '+q.retry:'Full title'));
+    const list=make('ol');
+    for(const id of ids){
+      const d=data.pages[id],label=m==='drive'?'Drive':m==='folio'?'Folio':'Book',li=make('li'),g=grades[rank(q,id)];
+      li.append(link(d.name,d.links[label]),make('b',g,'badge '+g));list.append(li);
+    }
+    side.append(ids.length?list:make('p','No results','meta'));routes.append(side);
+  }
+  block.append(routes);
+  const pairs=Object.entries(q.evidence).sort(([a],[b])=>Number(seen.has(+b))-Number(seen.has(+a))||rank(q,b)-rank(q,a));
+  for(const [id,e] of pairs){
+    const box=make('div','','evidence'),d=data.pages[id];
+    box.append(make('b',e.grade+' · '+(seen.has(+id)?'within selection':'outside selection'),'badge '+e.grade),
+      make('h3',d.name),make('blockquote',e.anchor),make('p',e.reason),actions(d));block.append(box);
+  }
+  if(!pairs.length)block.append(make('p','No qualifying passage in any of the four searches or their retries.','sub'));
+  return block;
+}
+function show(){
+  const tag=$('set').value,m=$('method').value,topic=$('community').value,filter=$('grade').value;
+  const term=$('filter').value.toLowerCase().trim(),list=$('items'),opened=new Set(Array.from(list.querySelectorAll('details[open]'),e=>e.id));
+  list.replaceChildren();
+  for(const q of data.sets[tag]){
+    if(topic!=='all'&&topic!==q.community)continue;
+    if(term&&(/^[0-9]+$/.test(term)?Number(term)!==q.n:!(q.question+' '+q.retry+' '+q.community).toLowerCase().includes(term)))continue;
+    const r=best(q,m),g=grades[r];
+    if(filter!=='all'&&filter!==g&&!({empty:picks(q,m).length===0,any:Object.keys(q.evidence).length>0,better:r>best(q,'book'),worse:r<best(q,'book')})[filter])continue;
+    const row=make('details'),heading=make('summary');row.id=tag+'-'+q.n;
+    heading.append(make('span',q.n+' · '+q.community,'meta'),make('span',q.question,'topic'),make('span',g,'grade '+g));
+    row.append(heading);row.ontoggle=()=>{if(row.open&&row.childElementCount===1)row.append(body(q,m))};
+    list.append(row);row.open=opened.has(row.id);
+  }
+  const n=list.childElementCount;
+  $('count').textContent=n?methods[m]+' · '+$('budget').selectedOptions[0].text+' · '+n+(n===1?' question':' questions'):'No questions match. Try clearing the filters.';
+}
+function update(){table();show()}
+for(const key of ['set','method','budget','grade','community'])$(key).onchange=update;
+$('filter').oninput=show;
+$('clear').onclick=()=>{$('grade').value='all';$('community').value='all';$('filter').value='';show()};
+update();
+</script></html>
