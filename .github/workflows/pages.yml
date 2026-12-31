@@ -28,13 +28,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.sha }}
+          ref: ${{ needs.build.outputs.inspector_commit }}
       - uses: actions/download-artifact@v4
         with:
           name: lexicon-inspector-qualification
           path: .
       - name: Verify the exact downloaded artifact and source commit
-        run: python -B browser/inspector/verify-site.py --expected-commit "${{ github.sha }}"
+        run: python -B browser/inspector/verify-site.py --expected-commit "${{ needs.build.outputs.inspector_commit }}"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
