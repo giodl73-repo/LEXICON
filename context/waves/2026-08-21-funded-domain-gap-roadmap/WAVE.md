@@ -2,6 +2,10 @@
 
 Status: internal implementation complete; external reader round pending
 
+## Repository ownership
+
+- [Standalone repository handoff and review](LEXICON-STANDALONE.md)
+
 ## Collection program
 
 The later [collection program](LEXICON-COLLECTION-PROGRAM.md) has its own wave
